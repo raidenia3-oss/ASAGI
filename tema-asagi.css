@@ -270,7 +270,11 @@ html, body { font-family: var(--sans); color: var(--papel); }
 .sugerencias { display: flex; gap: 8px; overflow-x: auto; padding: 4px 14px 8px; scrollbar-width: none; }
 .sugerencias::-webkit-scrollbar { display: none; }
 .sugerencias button { flex: 0 0 auto; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 215, 0, 0.35);
-  background: rgba(255, 215, 0, 0.06); color: #F0F0F8; font: 500 0.82rem/1 var(--sans); cursor: pointer; }
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(255, 215, 0, 0.03)); color: #F0F0F8; font: 500 0.82rem/1 var(--sans); cursor: pointer;
+  position: relative; overflow: hidden; box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.4); }
+.sugerencias button::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), transparent); opacity: 0; transition: opacity .2s; }
+.sugerencias button:hover::before { opacity: 1; }
+.sugerencias button:active { transform: scale(0.94, 0.9); transition: transform 0.06s ease-out; }
 .sugerencias button:focus-visible { outline: 2px solid #FFD700; outline-offset: 2px; }
 #assistant.con-usuario .sugerencias { display: none; }
 

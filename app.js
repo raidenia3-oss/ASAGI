@@ -69,6 +69,7 @@ const brainMistralKey = document.getElementById('brain-mistral-key');
 
 const botReplyEl = document.getElementById('bot-reply-status');
 const brainAlert = document.getElementById('brain-alert');
+const typingEl = document.getElementById('typing');
 
 function loadState() {
   try {
@@ -275,6 +276,17 @@ function showReplyStatus(text) {
   }
   botReplyEl.classList.remove('hidden');
   botReplyEl.textContent = text;
+}
+
+// Indicador de escritura: ASAGI está pensando / generando respuesta.
+function mostrarEscribiendo() {
+  if (!typingEl) return;
+  typingEl.classList.remove('typing-oculto');
+  chat.scrollTop = chat.scrollHeight;
+}
+function ocultarEscribiendo() {
+  if (!typingEl) return;
+  typingEl.classList.add('typing-oculto');
 }
 
 function setBrainMode(mode) {
@@ -684,6 +696,7 @@ async function startBotStreaming(userText) {
   saveState();
   const brain = getBrainBridge();
 
+  mostrarEscribiendo();
   try {
     // Usar router si disponible
     if (typeof window !== 'undefined' && window.AsagiBrainRouter && typeof window.AsagiBrainRouter.BrainRouter === 'function') {
@@ -800,6 +813,8 @@ async function startBotStreaming(userText) {
     const reason = error && error.message ? error.message : String(error);
     appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Te respondo con las respuestas de prueba.');
     appendMessage('bot', createBotReply(userText));
+  } finally {
+    ocultarEscribiendo();
   }
 }
 
@@ -1148,6 +1163,8 @@ chatForm.addEventListener('submit', (event) => {
     }
     const RC = window.AsagiRecetas, cr = !reesc && RC && RC.parsear(text, RC.nombres());
     if (cr) { RC.ejecutar(cr, tareaDecir()).catch((e) => appendMessage('bot', '🧪 No pude: ' + ((e && e.message) || e))); return; }
+    const RL = window.AsagiRollerCoin, rl = !reesc && RL && RL.parsear(text);
+    if (rl) { RL.ejecutar(rl, tareaDecir()).catch((e) => appendMessage('bot', '🪙 No pude: ' + ((e && e.message) || e))); return; }
     if (!reesc && /^(?:editor de videos?|edita(?:r)? (?:un |mi |este |el )?video|quiero editar un video)$/i.test(text.trim().replace(/[.!]+$/, ''))) {
       appendMessage('bot', '🎬 Los videos los edita ARIA en tu PC (así no gasto la RAM del celular). En ARIA di: «edita el último video: recorta de 0:05 a 0:20, vertical, estilo noir, texto \"HOLA\"». Para fotos: «editor».'); return;
     }
@@ -2031,8 +2048,48 @@ renderBrainControls();
       return k || '';
     } catch (e) { return ''; }
   }
-  const cli = L.crearCliente({ plugin: plugin, clave: clave });
+  const cli = L.crearCliente({
+    plugin: plugin,
+    clave: clave,
+    onPush: (pushes) => {
+      for (const p of pushes) {
+        if (p.t === 'aviso') {
+          appendMessage('bot', '🔔 ' + (p.texto || 'ARIA te avisa'));
+        } else if (p.t === 'bot') {
+          appendMessage('bot', '🤖 ' + (p.respuesta || 'Bot completado'));
+        } else if (p.t === 'web') {
+          appendMessage('bot', '🌐 ' + (p.resp || 'Web lista'));
+        } else if (p.t === 'wiki') {
+          appendMessage('bot', '📚 ' + (p.resp || 'Wiki lista'));
+        } else if (p.t === 'correo') {
+          appendMessage('bot', '📧 ' + (p.resp || 'Correo nuevo'));
+        } else if (p.t === 'personaje') {
+          appendMessage('bot', '🎭 ' + (p.resp || 'Personaje actualizado'));
+        } else if (p.t === 'nivel') {
+          appendMessage('bot', '📊 ' + (p.resp || 'Nivel actualizado'));
+        } else if (p.t === 'estado') {
+          appendMessage('bot', '📈 ' + (p.resp || 'Estado actualizado'));
+        } else {
+          appendMessage('bot', '📡 Push ARIA: ' + JSON.stringify(p));
+        }
+      }
+    }
+  });
   window._asagiLan = cli;
+  // Poll periódico para recibir pushes proactivos de ARIA (protocolo v2)
+  let pollTimer = null;
+  function iniciarPoll() {
+    if (pollTimer) return;
+    pollTimer = setInterval(async () => {
+      if (document.hidden) return;
+      try { await cli.poll(); } catch (e) {}
+    }, 15000);
+  }
+  function pararPoll() {
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pararPoll(); else iniciarPoll(); });
+  iniciarPoll();
   // Wikipedia sin internet: si ARIA ya la tiene lista y aquí falta, me la traigo sola por WiFi
   // (al abrir la app y cada 20 min con la app a la vista; reanuda si se corta).
   window._asagiWikiTraer = async (avisar) => {
@@ -4874,6 +4931,7 @@ setTimeout(() => {
 }, 1000);
 
 // Atajos de la casa: un toque abre el chat y lo pide por ti. Si ASAGI preparó algo sola, aparece primero «📦 Nuevo».
+// También muestra tus temas recurrentes (de la iniciativa) como sugerencias dinámicas.
 (function atajosCasa() {
   const c = document.getElementById('home-atajos'); if (!c) return;
   function nuevo() {
@@ -4881,6 +4939,23 @@ setTimeout(() => {
     let b = c.querySelector('[data-nuevo]');
     if (t && !b) { b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-nuevo', '1'); b.setAttribute('data-atajo', 'qué hiciste sola'); b.className = 'atajo-nuevo'; c.insertBefore(b, c.firstChild); }
     if (b) { if (t) b.textContent = '📦 Nuevo: ' + t.slice(0, 22); else b.remove(); }
+    sugerencias();
+  }
+  function sugerencias() {
+    let ints = []; try { ints = JSON.parse(localStorage.getItem('asagi-intereses') || '[]'); } catch (e) {}
+    if (!ints.length) return;
+    ints = ints.filter(i => i.n >= 2).sort((a, b) => b.n - a.n).slice(0, 3);
+    c.querySelectorAll('[data-sugerencia]').forEach(el => el.remove());
+    ints.forEach(i => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-sugerencia', '1');
+      btn.setAttribute('data-atajo', 'explora ' + i.tema);
+      btn.textContent = '🔍 ' + i.tema.slice(0, 18);
+      btn.style.borderColor = 'rgba(220,20,60,.4)';
+      btn.style.background = 'rgba(220,20,60,.1)';
+      c.appendChild(btn);
+    });
   }
   c.addEventListener('click', (e) => {
     const b = e.target.closest('[data-atajo]'); if (!b) return;
@@ -4890,4 +4965,23 @@ setTimeout(() => {
     setTimeout(() => { try { chatForm.requestSubmit(); } catch (err) {} setTimeout(nuevo, 800); }, 250);
   });
   nuevo(); setInterval(nuevo, 60000); document.addEventListener('visibilitychange', nuevo);
+})();
+
+// WorkManager events: disparados por workers nativos (vigilante, YouTube, Musa)
+// Reemplazan setInterval que no corren con app cerrada.
+(function initWorkManager() {
+  if (!window.AsagiWorkManager) return;
+  window.AsagiWorkManager.addListener((event) => {
+    const ev = event && event.evento;
+    if (!ev) return;
+    if (ev === 'vigilante_tick' && window.AsagiVigia) {
+      window.AsagiVigia.vigilar((t) => proactivo(t, '👁')).catch(() => {});
+    } else if (ev === 'youtube_tick' && window.AsagiYouTube) {
+      window.AsagiYouTube.vigilar((t) => proactivo(t, '📺')).catch(() => {});
+    } else if (ev === 'musa_tick' && window.AsagiMusica) {
+      // Musa: sincronizar cache, limpiar descargas antiguas, etc.
+      // Por ahora solo log; se puede expandir según necesidad.
+      console.log('[WorkManager] musa_tick recibido');
+    }
+  });
 })();

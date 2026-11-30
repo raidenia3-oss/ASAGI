@@ -404,6 +404,11 @@ function describeBrain() {
   const nubeTxt = [gk && 'Gemini', ak && 'Atria', mk0 && 'Mistral'].concat(extras.map((c) => c.prov[0].toUpperCase() + c.prov.slice(1)))
     .filter((x, i, a) => x && a.indexOf(x) === i).join(' → ');
 
+  // Cerebro LOCAL por Termux (llama.cpp con el modelo ya en el celular): si está, es cerebro de verdad.
+  if (!nubeTxt && window._asagiTermuxListo) {
+    return { detail: 'Local · cerebro de Termux' + (/3b/i.test(window._asagiTermuxModelo || '') ? ' (3B)' : ''), alert: '', descargar: false };
+  }
+
   const dl = window._asagiModelo;
   if (b.mode === 'local') {
     if (brain && brain.loaded) {
@@ -1406,6 +1411,17 @@ chatForm.addEventListener('submit', (event) => {
       return;
     }
     if (/^importa(?:r)?\s+el\s+modelo$/.test(tm)) { importarAhora(tareaDecir()); return; }
+  }
+
+  // Manual de Termux/Nix: qué puede hacer ASAGI y el comando para cada tarea (informa; no ejecuta).
+  if (window.AsagiTermuxSaber && !/\b(?:termux|nix)\s*:/i.test(text)) {
+    const TS = window.AsagiTermuxSaber, tts = text.trim();
+    if (/^(?:qu[eé]\s+(?:puedo|puedes|se\s+puede)\s+hacer\s+con\s+(?:termux|nix|el\s+celular)|manual\s+(?:de\s+)?(?:termux|nix)|comandos\s+(?:de\s+)?(?:termux|nix)|ayuda\s+(?:de\s+)?(?:termux|nix))\b/i.test(tts)) {
+      appendMessage('bot', TS.ayuda()); return;
+    }
+    if (/^(?:c[oó]mo|qu[eé]\s+comando)\b/i.test(tts) && /\b(?:termux|nix|video|audio|mp3|convert\w*|transcrib\w*|comprim\w*|cortar|qr|pdf|imagen|descarg\w*|bajar|clonar|repo)\b/i.test(tts)) {
+      appendMessage('bot', TS.comoHago(tts)); return;
+    }
   }
 
   // Piloto automático: un reto al día (pregunta + acción) que hace crecer el «cerebro». Local, nada se publica.
@@ -3139,20 +3155,13 @@ if ('serviceWorker' in navigator) {
   function val(id) { const e = document.getElementById(id); return e && e.value ? e.value.trim() : ''; }
 
   // --- Cerebro en Termux: usa el modelo .gguf con llama.cpp del celular (sin PC, sin nube) ---
-  let _termuxCerebro = null;          // null=sin saber, true/false=cache
   let _termuxModelo = '~/asagi.gguf'; // se ajusta al mejor modelo presente
   async function termuxTieneModelo() {
-    if (_termuxCerebro === true) return true;
-    const AC = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiControl;
-    if (!AC || !AC.termuxRun) { _termuxCerebro = false; return false; }
-    try {
-      const r = await AC.termuxRun({ cmd: 'if ! command -v llama-cli >/dev/null; then echo SINCLI; elif [ -f ~/asagi-3b.gguf ]; then echo M3B; elif [ -f ~/asagi.gguf ]; then echo M05; else echo SINMOD; fi', timeoutMs: 15000 });
-      const o = (r && r.stdout) || '';
-      if (/M3B/.test(o)) { _termuxModelo = '~/asagi-3b.gguf'; _termuxCerebro = true; }   // prefiere el 3B (más listo)
-      else if (/M05/.test(o)) { _termuxModelo = '~/asagi.gguf'; _termuxCerebro = true; }
-      else _termuxCerebro = false;
-    } catch (e) { _termuxCerebro = false; }
-    return _termuxCerebro;
+    // Usa la detección automática global (se comparte con el arranque); si ya detectó, no re-consulta.
+    if (window._asagiTermuxListo) { _termuxModelo = window._asagiTermuxModelo || _termuxModelo; return true; }
+    if (window._asagiTermuxListo === false) return false;
+    if (window._asagiDetectarTermux) { await window._asagiDetectarTermux(); if (window._asagiTermuxListo) { _termuxModelo = window._asagiTermuxModelo || _termuxModelo; return true; } }
+    return false;
   }
   function limpiarSalidaLlama(out) {
     if (!out) return '';
@@ -3172,7 +3181,7 @@ if ('serviceWorker' in navigator) {
     if (!(await termuxTieneModelo())) return '';
     const limpio = String(prompt).replace(/\s+/g, ' ').trim().slice(0, 1200);
     const b64 = btoa(unescape(encodeURIComponent(limpio)));
-    const cmd = "echo '" + b64 + "' | base64 -d | llama-cli -m " + _termuxModelo + " -n 240 2>/dev/null";
+    const cmd = "echo '" + b64 + "' | base64 -d | llama-cli -m " + (window._asagiTermuxModelo || _termuxModelo) + " -n 240 2>/dev/null";
     const r = await AC.termuxRun({ cmd: cmd, timeoutMs: 240000 });   // el 3B es más lento: más margen
     return limpiarSalidaLlama((r && r.stdout) || '');
   }
@@ -4801,6 +4810,36 @@ if ('serviceWorker' in navigator) {
   setTimeout(revisar, 500);
   window.addEventListener('online', () => setTimeout(revisar, 500));
   setInterval(() => { if (!document.hidden) revisar(); }, 60000);   // si fallo, reintenta solo
+})();
+
+// --- Cerebro local por Termux: detecta y usa el modelo del celular AUTOMÁTICAMENTE (sin comandos) ---
+(function autoCerebroTermux() {
+  let avisado = false;
+  async function detectar() {
+    try {
+      const AC = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiControl;
+      if (!AC || !AC.termuxRun) { window._asagiTermuxListo = false; return; }
+      const r = await AC.termuxRun({ cmd: 'command -v llama-cli >/dev/null 2>&1 && command -v nix-portable >/dev/null 2>&1; NX=$?; if ! command -v llama-cli >/dev/null 2>&1; then echo SINCLI; elif [ -f ~/asagi-3b.gguf ]; then echo M3B nix=$NX; elif [ -f ~/asagi.gguf ]; then echo M05 nix=$NX; else echo SINMOD; fi', timeoutMs: 20000 });
+      const o = (r && r.stdout) || '';
+      const prev = window._asagiTermuxListo;
+      if (/M3B/.test(o)) { window._asagiTermuxModelo = '~/asagi-3b.gguf'; window._asagiTermuxListo = true; }
+      else if (/M05/.test(o)) { window._asagiTermuxModelo = '~/asagi.gguf'; window._asagiTermuxListo = true; }
+      else { window._asagiTermuxListo = false; }
+      try { refreshBrainStatus(); } catch (e) {}
+      if (window._asagiTermuxListo && !prev && !avisado) {
+        avisado = true;
+        const cual = /3b/i.test(window._asagiTermuxModelo || '') ? '3B' : '0.5B';
+        try { appendMessage('bot', '🧠 Cerebro local conectado solo: uso el modelo (' + cual + ') que tienes en Termux, sin internet. Escríbeme normal.'); } catch (e) {}
+      }
+    } catch (e) { /* Termux no disponible: queda en el estado anterior */ }
+  }
+  window._asagiDetectarTermux = detectar;
+  try {
+    if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
+      setTimeout(detectar, 3500);                       // al abrir
+      setInterval(() => { if (!document.hidden && !window._asagiTermuxListo) detectar(); }, 5 * 60 * 1000);  // reintenta si aún no
+    }
+  } catch (e) {}
 })();
 
 // --- Herramientas (permisos) y Discord ---

@@ -1413,6 +1413,17 @@ chatForm.addEventListener('submit', (event) => {
     if (/^importa(?:r)?\s+el\s+modelo$/.test(tm)) { importarAhora(tareaDecir()); return; }
   }
 
+  // Manual de Termux/Nix: qué puede hacer ASAGI y el comando para cada tarea (informa; no ejecuta).
+  if (window.AsagiTermuxSaber && !/\b(?:termux|nix)\s*:/i.test(text)) {
+    const TS = window.AsagiTermuxSaber, tts = text.trim();
+    if (/^(?:qu[eé]\s+(?:puedo|puedes|se\s+puede)\s+hacer\s+con\s+(?:termux|nix|el\s+celular)|manual\s+(?:de\s+)?(?:termux|nix)|comandos\s+(?:de\s+)?(?:termux|nix)|ayuda\s+(?:de\s+)?(?:termux|nix))\b/i.test(tts)) {
+      appendMessage('bot', TS.ayuda()); return;
+    }
+    if (/^(?:c[oó]mo|qu[eé]\s+comando)\b/i.test(tts) && /\b(?:termux|nix|video|audio|mp3|convert\w*|transcrib\w*|comprim\w*|cortar|qr|pdf|imagen|descarg\w*|bajar|clonar|repo)\b/i.test(tts)) {
+      appendMessage('bot', TS.comoHago(tts)); return;
+    }
+  }
+
   // Piloto automático: un reto al día (pregunta + acción) que hace crecer el «cerebro». Local, nada se publica.
   if (window.AsagiPiloto) {
     const PI = window.AsagiPiloto, tp = text.trim();

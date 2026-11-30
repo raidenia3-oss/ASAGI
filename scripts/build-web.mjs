@@ -14,6 +14,7 @@ const files = [
   'memoria.js',
   'rea.js',
   'piloto.js',
+  'termux-saber.js',
   'voz.js',
   'ads.js',
   'launcher.js',

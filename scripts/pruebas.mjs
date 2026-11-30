@@ -202,6 +202,14 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   r = HA.aplicar(r.lista, r.papelera, { tipo: 'recuperar', nombre: 'tomar agua' }, d('2026-11-12'));
   ok(r.lista.length === 1 && r.lista[0].dias.length === 3, 'hábitos: borrar y recuperar');
 }
+{ const TS = require('../termux-saber.js');
+  ok(TS.todas().length >= 20 && TS.ayuda().includes('Termux'), 'termux-saber: catálogo y ayuda');
+  const s = TS.sugerir('cómo bajo un video de youtube');
+  ok(s.length && /yt-dlp/.test(s[0].cmd), 'termux-saber: sugiere yt-dlp para bajar video');
+  ok(/ffmpeg/.test(TS.sugerir('convertir audio a mp3')[0].cmd), 'termux-saber: ffmpeg para audio');
+  ok(/whisper/.test(TS.comoHago('transcribir un audio a texto')), 'termux-saber: whisper para transcribir');
+  ok(TS.sugerir('xyzqwerty sin sentido').length === 0, 'termux-saber: no inventa para tareas sin match'); }
+
 { const OG = require('../ojos.js'); const t = Date.UTC(2026, 10, 20, 12);
   ok(OG.categoria('KFC Javier Prado', []) === 'Comida' && OG.categoria('Grifo Primax', []) === 'Transporte' && OG.categoria('Movistar', []) === 'Servicios' && OG.categoria('Inkafarma', []) === 'Salud' && OG.categoria('Cosa Rara SAC', []) === 'Otros', 'gastos: categoría por comercio');
   const bl = [{ comercio: 'KFC', total: 30, moneda: 'S/', ts: t }, { comercio: 'Uber', total: 15, moneda: 'S/', ts: t }, { comercio: 'KFC', total: 20, moneda: 'S/', ts: t }];

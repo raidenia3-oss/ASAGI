@@ -3583,46 +3583,8 @@ def run_desktop():
         bandeja_sys = None
     if silencioso and bandeja_sys is not None:
         print("[UI] Modo silencioso armado (la ventana no se mostrara al arrancar)", flush=True)
-    try:
-        import conversation_starters as cs
-        window._append_chat("ARIA", cs.elegir_starter("Daniel"), C_ACCENT_CYAN_BRIGHT)
-    except Exception:
-        pass
-    if not isinstance(window, LinuxDesktopWindow) and hasattr(window, "load_skills"):
-        window.load_skills()
-        print("[UI] Skills loaded", flush=True)
-
-    # ---- Enlace ASAGI: mensajes que llegan del celular aparecen en el chat ----
-    if va.brain is not None:
-        def _enlace_cb_desktop(texto):
-            texto = str(texto or "").strip()
-            if not texto:
-                return
-            # Thread-safe: Shell usa cola + timer; ChatWindow usa senal pyqt
-            if hasattr(window, "_bots_cola") and window._bots_cola is not None:
-                window._bots_cola.put(lambda: window._linea("«ASAGI» %s" % texto, "aria"))
-            elif hasattr(window, "aria_says"):
-                window.aria_says.emit(texto)
-            elif hasattr(window, "_append_chat"):
-                window._append_chat("ARIA", "«ASAGI» %s" % texto, C_ACCENT_CYAN_BRIGHT)
-        va.brain._enlace_cb = _enlace_cb_desktop
-        print("[UI] Enlace ASAGI callback conectado", flush=True)
-
-        # OSD notification overlay (sobre la ventana principal)
-        osd = OSDNotification(window)
-        window._osd = osd
-        print("[UI] OSD notification created", flush=True)
-
-        # Floating overlay orb (always-on-top mini widget)
-        overlay = OverlayOrb(window)
-        overlay.show()
-        print("[UI] OverlayOrb created (80x80, always-on-top)", flush=True)
-
-        # System tray
-        tray_icon = QIcon.fromTheme("preferences-desktop-personal")
-        if tray_icon.isNull():
-            tray_icon = _make_tray_pixmap() if False else tray_icon
-
+    # Mostrar la ventana YA, antes del cableado pesado, para que aparezca al instante
+    # y Windows no diga «no responde». El resto se arma con el bucle de eventos corriendo.
     if silencioso and bandeja_sys is not None:
         window.hide()
         print("[UI] MODO SILENCIOSO: ventana oculta (visible=%s), solo bandeja"
@@ -3630,6 +3592,46 @@ def run_desktop():
     else:
         window.show()
         print("[UI] Window shown, visible=%s" % window.isVisible(), flush=True)
+
+    def _post_arranque():
+        """Cableado pesado, ya con la ventana visible y el bucle de eventos corriendo."""
+        try:
+            import conversation_starters as cs
+            window._append_chat("ARIA", cs.elegir_starter("Daniel"), C_ACCENT_CYAN_BRIGHT)
+        except Exception:
+            pass
+        if not isinstance(window, LinuxDesktopWindow) and hasattr(window, "load_skills"):
+            try:
+                window.load_skills()
+                print("[UI] Skills loaded", flush=True)
+            except Exception as e:
+                print("[UI] load_skills fallo: %s" % e, flush=True)
+        # ---- Enlace ASAGI: mensajes que llegan del celular aparecen en el chat ----
+        if va.brain is not None:
+            def _enlace_cb_desktop(texto):
+                texto = str(texto or "").strip()
+                if not texto:
+                    return
+                # Thread-safe: Shell usa cola + timer; ChatWindow usa senal pyqt
+                if hasattr(window, "_bots_cola") and window._bots_cola is not None:
+                    window._bots_cola.put(lambda: window._linea("«ASAGI» %s" % texto, "aria"))
+                elif hasattr(window, "aria_says"):
+                    window.aria_says.emit(texto)
+                elif hasattr(window, "_append_chat"):
+                    window._append_chat("ARIA", "«ASAGI» %s" % texto, C_ACCENT_CYAN_BRIGHT)
+            va.brain._enlace_cb = _enlace_cb_desktop
+            print("[UI] Enlace ASAGI callback conectado", flush=True)
+            try:
+                window._osd = OSDNotification(window)                # aviso sobre la ventana
+                overlay = OverlayOrb(window)                          # orbe flotante always-on-top
+                overlay.show()
+                window._overlay_orb = overlay                        # guardar ref (si no, lo borra el GC)
+                print("[UI] OSD + OverlayOrb creados", flush=True)
+            except Exception as e:
+                print("[UI] overlays fallo: %s" % e, flush=True)
+
+    from PyQt5.QtCore import QTimer as _QTimer
+    _QTimer.singleShot(0, _post_arranque)
     # 17-nov-2026 (revisión como usuario): aquí se abrían HUDs de la ARIA vieja que estorbaban:
     #   - «actividad» (el cuadro «0 COSAS HOY» en medio del escritorio) -> ahora: tarjetas de hoy del Shell
     #   - selector de «modos» flotante -> ahora: botón «Cuerpo» del Shell y «nivel» en el chat

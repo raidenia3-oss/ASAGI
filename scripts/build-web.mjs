@@ -15,6 +15,7 @@ const files = [
   'rea.js',
   'piloto.js',
   'termux-saber.js',
+  'diagrama.js',
   'voz.js',
   'ads.js',
   'launcher.js',

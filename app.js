@@ -253,12 +253,13 @@ function renderMessages() {
     const textEl = document.createElement('div');
     textEl.className = 'msg-text';
     const _txt = (message.text == null) ? '' : (typeof message.text === 'string' ? message.text : String(message.text));
-    if (message.sender === 'bot') pintarConFrases(textEl, _txt);
+    if (message.mono) { const pre = document.createElement('pre'); pre.className = 'msg-mono'; pre.textContent = _txt; textEl.appendChild(pre); }
+    else if (message.sender === 'bot') pintarConFrases(textEl, _txt);
     else textEl.textContent = _txt;
     bubble.appendChild(textEl);
     if (message.secreto) bubble.appendChild(cajaSecreto(message.id));
     // mensajes largos de ASAGI: se ven ~14 líneas y un «Ver más» (el chat no se vuelve una pared de texto)
-    if (message.sender === 'bot' && !message.herr && (_txt.split('\n').length > 16 || _txt.length > 1100)) {
+    if (message.sender === 'bot' && !message.herr && !message.mono && (_txt.split('\n').length > 16 || _txt.length > 1100)) {
       window._asagiAbiertos = window._asagiAbiertos || {};
       if (!window._asagiAbiertos[message.id]) {
         textEl.classList.add('msg-largo');
@@ -619,6 +620,7 @@ function appendMessage(sender, text, opts) {
   if (opts && opts.secreto) { message.secreto = true; (window._asagiSecretos = window._asagiSecretos || {})[message.id] = String(opts.secreto); }
   // resultado de una herramienta que ASAGI usó sola (clima, búsqueda…): se muestra compacto
   if (sender === 'bot' && window._asagiHerr > 0) message.herr = true;
+  if (sender === 'bot' && window._asagiMono > 0) { message.mono = true; window._asagiMono--; }
 
   state.messages.push(message);
   window._asagiUltimoMsg = Date.now();
@@ -1394,6 +1396,14 @@ chatForm.addEventListener('submit', (event) => {
     appendMessage('bot', window._asagiNivelTexto ? window._asagiNivelTexto() : window.AsagiNiveles.formato(window.AsagiNiveles.actual()));
     return;
   }
+  // Diagramas tipo terminal (flujo / mapa mental), en monoespaciado, sin librerías ni internet.
+  if ((/^\s*(?:diagrama|diagram|esquema|flujo|mapa\s*mental)\b/i.test(text) ||
+       /^\s*(?:haz(?:me)?|dibuja(?:me)?)\s+un\s+diagrama\b/i.test(text)) && window.AsagiDiagrama) {
+    const d = window.AsagiDiagrama.diagrama(text);
+    if (d) { window._asagiMono = 1; appendMessage('bot', d); }
+    else appendMessage('bot', window.AsagiDiagrama.AYUDA);
+    return;
+  }
 
   // Bajar el modelo con Termux (cuando la red bloquea la descarga directa) e importarlo a ASAGI.
   {
@@ -2144,7 +2154,7 @@ renderBrainControls();
     if (e.nivel > previo) {
       if (previo > 0) {
         // aviso discreto arriba (no en medio de la conversación)
-        if (window.AsagiEfectos) window.AsagiEfectos.grito('¡NIVEL ' + e.nivel + '!');
+        if (window.AsagiEfectos) { if (!(window.AsagiEfectos.limitBreak && window.AsagiEfectos.limitBreak({ nivel: e.nivel, nombre: e.nombre }))) window.AsagiEfectos.grito('¡NIVEL ' + e.nivel + '!'); }
         if (window._asagiAviso) window._asagiAviso('Subí a nivel ' + e.nivel + ': ' + e.nombre + '. ' + e.lema, false, '✨');
         else appendMessage('bot', '✨ Subí a nivel ' + e.nivel + ': ' + e.nombre + '. ' + e.lema + ' Ahora: ' + e.abre);
         if (window._asagiAvatarEstado) { window._asagiAvatarEstado('presumida'); setTimeout(() => window._asagiAvatarEstado('reposo'), 2600); }

@@ -106,9 +106,10 @@
   "desktop_ui.py": {
    "previos": [
     "38c3eed85a4211c8004093de7e3ca7188cd79d976015b04f8f79f35da84ef455",
-    "b6c46b25a0831407dcc1e2ed870bbede7074b28a72db36e3fe54f56653cba1fa"
+    "b6c46b25a0831407dcc1e2ed870bbede7074b28a72db36e3fe54f56653cba1fa",
+    "3fc74cdf79529b1a7d6dbaf28d4e8902c41a95abdc46378b44ba96b69a1b58c5"
    ],
-   "sha256": "3fc74cdf79529b1a7d6dbaf28d4e8902c41a95abdc46378b44ba96b69a1b58c5"
+   "sha256": "eac48e9f83c120e9196498a071c238e10bff91187d2f66586c99fad479947214"
   },
   "dictado_pc.py": {
    "previos": [

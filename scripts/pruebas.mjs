@@ -113,6 +113,14 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
        mp && mp.tipo === 'mapa' && mp.centro === 'IA' && mp.ramas.length === 2 && mp.ramas[0].hijos.length === 2 &&
        /◆ IA/.test(mt) && /├─ a/.test(mt) && /└─ b/.test(mt) &&
        DG.parsear('hola sin estructura') === null, 'diagrama: flujo y mapa mental'); }
+  { const VZ = require('../voz.js');
+    const uno = VZ.trocear('Hola. ¿Cómo estás? Todo bien.');     // cortas -> un solo bloque (no picado)
+    const dos = VZ.trocear('Frase uno que ocupa bastante espacio aqui para empujar el buffer del troceo hacia su limite real. ' +
+                           'Frase dos igual de larga para asegurar que el resultado tenga mas de un pedazo bien separado.');
+    const largo = VZ.trocear('a'.repeat(400));
+    ok(uno.length === 1 && uno[0] === 'Hola. ¿Cómo estás? Todo bien.' &&
+       dos.length >= 2 && dos.every((s) => s.length <= 180) &&
+       VZ.trocear('').length === 0 && largo.length >= 2 && largo.every((s) => s.length <= 180), 'voz: trocear por frases'); }
   { const MEm = require('../memoria.js'); const t = 1e9, viejo = { texto: 'mi perro se llama Rex', ts: t - 400 * 86400 }, nuevo = { texto: 'mi perro se llama Toby', ts: t - 86400 }, usado = { texto: 'mi perro come pollo', ts: t - 400 * 86400, usos: 15, ult: t - 3600 };
     ok(MEm.buscarEn([viejo, nuevo], 'perro llama', 2, t)[0] === nuevo && MEm.activacion(usado, t) > MEm.activacion(viejo, t) && MEm.activacion(nuevo, t) < 1, 'memoria: lo reciente y lo usado pesan más'); }
   { const MEm = require('../memoria.js'), t = 1e9; const r = MEm.sonar([{ texto: 'A Daniel le gusta el ramen de pollo picante', ts: t - 900 }, { texto: 'a daniel le gusta el ramen de pollo picante!', ts: t - 100 }, { texto: 'Su perro se llama Toby', ts: t - 50 }], t);

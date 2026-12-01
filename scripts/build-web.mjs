@@ -85,6 +85,7 @@ const files = [
   'iniciativa.js',
   'creador.js',
   'recetas.js',
+  'emergencia.js',
   'editor.js',
   'ojos.js',
   'tipeo.js',

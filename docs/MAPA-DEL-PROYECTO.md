@@ -89,6 +89,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `iniciativa.js` | 107 | Iniciativa propia y creatividad: |
 | `creador.js` | 143 | Taller de ASAGI en el celular: ella CREA cosas nuevas para ti y quedan guardadas para abrirlas cuando quieras. |
 | `recetas.js` | 99 | Recetas: convierte cualquier página en un «dato que puedes pedir» (idea de site2cli / browser-to-api: una web → una API), |
+| `emergencia.js` | 86 | Emergencias y primeros auxilios SIN internet ni cerebro (idea de SLM-medical: asistente de primeros auxilios offline-first). |
 | `editor.js` | 224 | Editor de imágenes propio de ASAGI (sin librerías; todo en el celular, nada se sube): |
 | `ojos.js` | 194 | Ojos de ASAGI (idea de «Rose, highlight the pumpkin» y de TaxHacker): le muestras algo con la cámara y ella lo entiende. |
 | `tipeo.js` | 103 | Juego de tipeo «Defensa» (idea de Typing Attack, con la paleta de ASAGI): caen palabras, las escribes y la torreta las |
@@ -96,8 +97,8 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `utiles.js` | 232 | Lo cotidiano que una persona le pide a su asistente y que NO necesita cerebro (antes caía en |
 | `piensa.js` | 175 | ASAGI - Razonamiento mejorado. Antes de que cualquier cerebro (Gemini, Atria, Mistral, |
 | `discord.js` | 202 | ASAGI - Discord: ASAGI conversa en un canal (y puede hablar con ARIA, que ya |
-| `app.js` | 5228 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
-| `sw.js` | 127 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `app.js` | 5238 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `sw.js` | 128 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 
 **ARIA (`aria/`)**
 

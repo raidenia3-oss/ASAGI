@@ -28,8 +28,48 @@ function motivo(estado) {
   return estado.sigilo ? 'sigilo: hablo solo por audifono' : 'hablo en voz alta';
 }
 
+// Trocea un texto en frases para hablarlas encoladas (suena natural, sin cortes
+// a media frase). Idea de TTS conversacional (Deepgram Flux): mantener el hilo
+// cortando en límites de oración en vez de soltar todo de golpe. PURA.
+function trocear(texto, max) {
+  max = max || 180;
+  var t = String(texto == null ? '' : texto).replace(/\s+/g, ' ').trim();
+  if (!t) return [];
+  var partes = t.split(/(?<=[.!?…;:])\s+/);
+  var out = [], buf = '';
+  function empuja(s) { s = s.trim(); if (s) out.push(s); }
+  partes.forEach(function (p) {
+    p = p.trim(); if (!p) return;
+    if (!buf) buf = p;
+    else if ((buf + ' ' + p).length <= max) buf += ' ' + p;
+    else { empuja(buf); buf = p; }
+    while (buf.length > max) {                 // una frase sola más larga que max: cortar por coma/espacio
+      var corte = buf.lastIndexOf(',', max);
+      if (corte < max * 0.5) corte = buf.lastIndexOf(' ', max);
+      if (corte <= 0) corte = max;
+      empuja(buf.slice(0, corte));
+      buf = buf.slice(corte).trim();
+    }
+  });
+  empuja(buf);
+  return out;
+}
+
+// Elige una voz en español del sistema (cacheada). Impura.
+var _vozCache;
+function _vozEs() {
+  try {
+    if (_vozCache !== undefined) return _vozCache;
+    var vs = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
+    if (!vs.length) return null;               // aún no cargan; se reintenta luego
+    _vozCache = vs.find(function (v) { return /^es/i.test(v.lang) && /google|monica|mónica|paulina|helena|female|mujer/i.test(v.name); }) ||
+                vs.find(function (v) { return /^es/i.test(v.lang); }) || null;
+    return _vozCache;
+  } catch (e) { return null; }
+}
+
 // Habla el texto si corresponde. Impura (usa el sintetizador).
-//   opts: { habilitado, sigilo, audifonos, lang, rate, speak }
+//   opts: { habilitado, sigilo, audifonos, lang, rate, pitch, speak }
 //   speak(texto,opts) opcional; si no, usa window.speechSynthesis.
 function hablar(texto, opts = {}) {
   const estado = {
@@ -48,11 +88,20 @@ function hablar(texto, opts = {}) {
       window._asagiHablando = true;
       N.hablar({ texto: texto, velocidad: opts.rate || 1 }).then(function () { window._asagiHablando = false; }, function () { window._asagiHablando = false; });
     } else if (typeof window !== 'undefined' && window.speechSynthesis) {
-      const u = new window.SpeechSynthesisUtterance(texto);
-      u.lang = opts.lang || 'es-ES';
-      if (opts.rate) u.rate = opts.rate;
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(u);
+      const trozos = trocear(texto);                 // por frases: fluye natural, no se corta a media idea
+      const voz = _vozEs();
+      window.speechSynthesis.cancel();               // corta lo anterior y empieza limpio
+      window._asagiHablando = true;
+      trozos.forEach(function (tr, i) {
+        const u = new window.SpeechSynthesisUtterance(tr);
+        u.lang = opts.lang || 'es-ES';
+        if (voz) u.voice = voz;
+        u.rate = opts.rate || 1;
+        u.pitch = opts.pitch || 1;
+        if (i === trozos.length - 1) u.onend = function () { window._asagiHablando = false; };
+        window.speechSynthesis.speak(u);             // se encolan y suenan en orden
+      });
+      if (!trozos.length) window._asagiHablando = false;
     } else {
       return { hablado: false, motivo: 'sin sintetizador de voz' };
     }
@@ -79,7 +128,7 @@ async function audifonosConectados(detectorNativo) {
   return false;
 }
 
-const API = { debeHablar, motivo, hablar, audifonosConectados };
+const API = { debeHablar, motivo, hablar, trocear, audifonosConectados };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.AsagiVoz = API;
 

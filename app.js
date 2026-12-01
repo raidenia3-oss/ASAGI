@@ -2118,7 +2118,7 @@ renderBrainControls();
     if (e.nivel > previo) {
       if (previo > 0) {
         // aviso discreto arriba (no en medio de la conversación)
-        if (window.AsagiEfectos) window.AsagiEfectos.grito('¡NIVEL ' + e.nivel + '!');
+        if (window.AsagiEfectos) { if (!(window.AsagiEfectos.limitBreak && window.AsagiEfectos.limitBreak({ nivel: e.nivel, nombre: e.nombre }))) window.AsagiEfectos.grito('¡NIVEL ' + e.nivel + '!'); }
         if (window._asagiAviso) window._asagiAviso('Subí a nivel ' + e.nivel + ': ' + e.nombre + '. ' + e.lema, false, '✨');
         else appendMessage('bot', '✨ Subí a nivel ' + e.nivel + ': ' + e.nombre + '. ' + e.lema + ' Ahora: ' + e.abre);
         if (window._asagiAvatarEstado) { window._asagiAvatarEstado('presumida'); setTimeout(() => window._asagiAvatarEstado('reposo'), 2600); }

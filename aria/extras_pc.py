@@ -18,7 +18,7 @@ DATA = os.path.join(BASE, "data")
 ESTADO = os.path.join(DATA, "extras_estado.json")
 VOCES = os.path.join(DATA, "voces")
 
-PAQUETES = {"faster_whisper": "faster-whisper", "piper": "piper-tts"}
+PAQUETES = {"faster_whisper": "faster-whisper", "piper": "piper-tts", "qrcode": "qrcode"}
 VOZ = os.environ.get("ARIA_VOZ_PIPER", "es_MX-claude-high")
 _HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 _lock = threading.Lock()

@@ -20,6 +20,8 @@ function _coincide(texto, cmd) { var st = _stem(cmd); return st.length > 2 && _n
 var Z = [
   { id:'dojo', cap:'Dojo Zen’in', jjk:'Entrenamiento', ic:'⛩️', min:1,
     sk:[['Ver tu grado','niveles'],['Reto del día','reto']] },
+  { id:'mente', cap:'Mente de ASAGI', jjk:'Iniciativa', ic:'🧠', min:2,
+    sk:[['Sorpréndeme (algo nuevo)','sorpréndeme'],['Qué preparaste sola','qué hiciste sola'],['Crea una guía','crea una guía de '],['Crea un quiz','crea un quiz de '],['Mis creaciones','mis creaciones']] },
   { id:'biblio', cap:'Biblioteca Prohibida', jjk:'Saber', ic:'📖', min:1,
     sk:[['Estudiar un tema','estudia '],['Wiki sin internet','wiki '],['Explorar','explórame '],['Ingeniería inversa','rea ']] },
   { id:'herreria', cap:'Herrería de Dominio', jjk:'Crear', ic:'⚒️', min:2,
@@ -114,7 +116,8 @@ function render() {
   H.push('<div class="in">');
   H.push('<div class="top"><div class="cr"><span class="k">呼</span> <span class="n">MUNDO ASAGI</span></div>'
     + '<button class="x" data-act="cerrar">✕</button></div>');
-  H.push('<div><div class="gr">' + _grado(nivel) + '</div><div class="lv">Nivel ' + nivel + (e.nombre ? ' · ' + e.nombre : '') + ' · insignias ' + S.badges.length + '/' + Z.length + '</div></div>');
+  var brain = window._asagiTermuxListo ? '🧠 cerebro local' : (window._asagiTermuxListo === false ? '☁️ cerebro en la nube' : '');
+  H.push('<div><div class="gr">' + _grado(nivel) + '</div><div class="lv">Nivel ' + nivel + (e.nombre ? ' · ' + e.nombre : '') + ' · insignias ' + S.badges.length + '/' + Z.length + (brain ? ' · ' + brain : '') + '</div></div>');
   H.push('<div class="xp"><i style="width:' + prog + '%"></i></div>');
 
   H.push('<h3><span class="k">領</span>Dominios · lo que ASAGI sabe hacer</h3>');

@@ -1638,6 +1638,30 @@ chatForm.addEventListener('submit', (event) => {
     window._asagiLanEstado();
     return;
   }
+  // Emparejar con ARIA por QR (respaldo del emparejamiento automático por WiFi).
+  if (/^\s*(?:escanear?\s+(?:el\s+)?qr|empareja(?:r)?\s+(?:por\s+)?qr|conecta(?:r)?\s+(?:por\s+)?qr|leer\s+(?:el\s+)?qr)\s*$/i.test(text) && window.AsagiEnlaceQR) {
+    const decir = tareaDecir();
+    if (!window.AsagiEnlaceQR.soporta()) {
+      decir('Aquí no puedo escanear el QR (falta cámara o el lector del sistema). No pasa nada: ASAGI y ARIA se emparejan solas por WiFi.');
+      return;
+    }
+    decir('📷 Abriendo la cámara… apunta al QR que muestra ARIA.');
+    window.AsagiEnlaceQR.escanear({}).then((raw) => {
+      const o = window.AsagiEnlaceQR.parsear(raw);
+      if (!o) { appendMessage('bot', '⚠ Ese QR no es de ARIA. En ARIA pide «muestra el QR de enlace».'); return; }
+      window.AsagiEnlaceQR.aplicar(o);
+      if (window.AsagiNiveles) window.AsagiNiveles.registrar('enlace');
+      appendMessage('bot', '✅ Emparejado por QR con ARIA. Ya puedo hablar con tu PC.');
+      if (window._asagiLanEstado) window._asagiLanEstado();
+    }).catch((e) => {
+      const m = String((e && e.message) || e);
+      appendMessage('bot', m === 'cancelado' ? 'Cancelado.' :
+        m === 'timeout' ? 'No encontré el QR. Intenta otra vez con buena luz y el QR centrado.' :
+        m === 'sin-soporte' ? 'Este celular no trae lector de QR en el navegador.' :
+        'No pude usar la cámara: ' + m);
+    });
+    return;
+  }
 
   // Herramientas del celular: wifi, bluetooth, termux:, nix: (solo por orden escrita aqui).
   const herr = window.AsagiHerr && window.AsagiHerr.parsear(text);

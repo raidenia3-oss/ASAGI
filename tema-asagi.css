@@ -468,6 +468,16 @@ html, body { font-family: var(--sans); color: var(--papel); }
 @keyframes sk-lb-out { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sk-lb { display: none; } }
 
+/* Cámara para escanear el QR de enlace (enlace-qr.js) */
+.qr-capa { position: fixed; inset: 0; z-index: 10000; background: #080408; display: grid; place-items: center; }
+.qr-capa video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.qr-marco { position: relative; width: min(68vw, 300px); height: min(68vw, 300px); border: 3px solid #FFD700;
+  border-radius: 18px; box-shadow: 0 0 0 100vmax rgba(8, 4, 8, 0.6); }
+.qr-txt { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 0; right: 0; text-align: center;
+  color: #F0F0F8; font-size: 1rem; text-shadow: 0 2px 6px #080408; }
+.qr-x { position: absolute; bottom: calc(24px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  padding: 12px 22px; border-radius: 14px; border: 1px solid rgba(220, 20, 60, 0.7); background: #1c0810; color: #F0F0F8; font-size: 1rem; }
+
 /* Diagramas / código: bloque monoespaciado alineado (app.js → message.mono) */
 .msg-text .msg-mono { margin: 6px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(8, 4, 8, 0.55);
   border: 1px solid rgba(255, 215, 0, 0.28); color: #F0F0F8; white-space: pre; overflow-x: auto; -webkit-overflow-scrolling: touch;

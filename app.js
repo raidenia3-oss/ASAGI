@@ -1051,6 +1051,8 @@ chatForm.addEventListener('submit', (event) => {
 
   if (!text) return;
 
+  if (window.AsagiMundo && window.AsagiMundo.visto) { try { window.AsagiMundo.visto(text); } catch (e) {} }
+
   if (!reesc) appendMessage('user', text);
   // Entrevista «conóceme» (capa 1 del Jarvis): mientras está activa, cada mensaje es la respuesta a su pregunta
   {
@@ -1376,6 +1378,11 @@ chatForm.addEventListener('submit', (event) => {
     appendMessage('bot', window._asagiNivelTexto ? window._asagiNivelTexto() : window.AsagiNiveles.formato(window.AsagiNiveles.actual()));
     return;
   }
+  // El Mundo: pantalla-juego (grado real, dominios que ejecutan, misiones, apps).
+  if (/^\s*(mundo|abre el mundo|mapa del mundo|mundo asagi|el mundo|abrir mundo)\s*$/i.test(text) && window.AsagiMundo) {
+    window.AsagiMundo.abrir();
+    return;
+  }
   // Diagramas tipo terminal (flujo / mapa mental), en monoespaciado, sin librerías ni internet.
   if ((/^\s*(?:diagrama|diagram|esquema|flujo|mapa\s*mental)\b/i.test(text) ||
        /^\s*(?:haz(?:me)?|dibuja(?:me)?)\s+un\s+diagrama\b/i.test(text)) && window.AsagiDiagrama) {
@@ -1616,6 +1623,30 @@ chatForm.addEventListener('submit', (event) => {
   }
   if (/^\s*(enlace pc|conecta(?:te)? (?:con|a) (?:la )?pc|conecta(?:te)? (?:con|a) aria)\s*$/i.test(text) && window._asagiLanEstado) {
     window._asagiLanEstado();
+    return;
+  }
+  // Emparejar con ARIA por QR (respaldo del emparejamiento automático por WiFi).
+  if (/^\s*(?:escanear?\s+(?:el\s+)?qr|empareja(?:r)?\s+(?:por\s+)?qr|conecta(?:r)?\s+(?:por\s+)?qr|leer\s+(?:el\s+)?qr)\s*$/i.test(text) && window.AsagiEnlaceQR) {
+    const decir = tareaDecir();
+    if (!window.AsagiEnlaceQR.soporta()) {
+      decir('Aquí no puedo escanear el QR (falta cámara o el lector del sistema). No pasa nada: ASAGI y ARIA se emparejan solas por WiFi.');
+      return;
+    }
+    decir('📷 Abriendo la cámara… apunta al QR que muestra ARIA.');
+    window.AsagiEnlaceQR.escanear({}).then((raw) => {
+      const o = window.AsagiEnlaceQR.parsear(raw);
+      if (!o) { appendMessage('bot', '⚠ Ese QR no es de ARIA. En ARIA pide «muestra el QR de enlace».'); return; }
+      window.AsagiEnlaceQR.aplicar(o);
+      if (window.AsagiNiveles) window.AsagiNiveles.registrar('enlace');
+      appendMessage('bot', '✅ Emparejado por QR con ARIA. Ya puedo hablar con tu PC.');
+      if (window._asagiLanEstado) window._asagiLanEstado();
+    }).catch((e) => {
+      const m = String((e && e.message) || e);
+      appendMessage('bot', m === 'cancelado' ? 'Cancelado.' :
+        m === 'timeout' ? 'No encontré el QR. Intenta otra vez con buena luz y el QR centrado.' :
+        m === 'sin-soporte' ? 'Este celular no trae lector de QR en el navegador.' :
+        'No pude usar la cámara: ' + m);
+    });
     return;
   }
 

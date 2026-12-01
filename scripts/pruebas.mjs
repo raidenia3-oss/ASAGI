@@ -121,6 +121,24 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
     ok(uno.length === 1 && uno[0] === 'Hola. ¿Cómo estás? Todo bien.' &&
        dos.length >= 2 && dos.every((s) => s.length <= 180) &&
        VZ.trocear('').length === 0 && largo.length >= 2 && largo.every((s) => s.length <= 180), 'voz: trocear por frases'); }
+  { const QR = require('../enlace-qr.js');
+    const txt = QR.construir({ clave: 'ABC123def', host: '192.168.1.5', tcp: 47832 });
+    const a = QR.parsear(txt);
+    const b = QR.parsear('LAN1-abc123def');
+    const store = (() => { const m = {}; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); } }; })();
+    QR.aplicar(a, store);
+    ok(txt === 'ASAGI1|LAN1-abc123def|192.168.1.5|47832' &&
+       a && a.clave === 'abc123def' && a.host === '192.168.1.5' && a.tcp === 47832 &&
+       b && b.clave === 'abc123def' && !b.host &&
+       QR.parsear('http://algo.com') === null && QR.parsear('') === null &&
+       store.getItem('asagi-lan-clave') === 'abc123def' && store.getItem('asagi-lan-fuente') === 'qr', 'enlace-qr: construir/parsear/aplicar'); }
+  { const M = require('../mundo.js');
+    ok(M._grado(1) === 'Grado 4' && M._grado(6) === 'Grado Especial' && M._grado(3) === 'Semi-Grado 2' &&
+       M._stem('diagrama: idea → x') === 'diagrama' &&
+       M._coincide('diagrama: pan', 'diagrama: idea') === true &&
+       M._coincide('escanear qr', 'escanear qr') === true &&
+       M._coincide('estudia los hoyos', 'estudia ') === true &&
+       M._coincide('hola mundo', 'noticias') === false, 'mundo: grado y coincidencia de comandos'); }
   { const MEm = require('../memoria.js'); const t = 1e9, viejo = { texto: 'mi perro se llama Rex', ts: t - 400 * 86400 }, nuevo = { texto: 'mi perro se llama Toby', ts: t - 86400 }, usado = { texto: 'mi perro come pollo', ts: t - 400 * 86400, usos: 15, ult: t - 3600 };
     ok(MEm.buscarEn([viejo, nuevo], 'perro llama', 2, t)[0] === nuevo && MEm.activacion(usado, t) > MEm.activacion(viejo, t) && MEm.activacion(nuevo, t) < 1, 'memoria: lo reciente y lo usado pesan más'); }
   { const MEm = require('../memoria.js'), t = 1e9; const r = MEm.sonar([{ texto: 'A Daniel le gusta el ramen de pollo picante', ts: t - 900 }, { texto: 'a daniel le gusta el ramen de pollo picante!', ts: t - 100 }, { texto: 'Su perro se llama Toby', ts: t - 50 }], t);

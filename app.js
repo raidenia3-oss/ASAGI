@@ -1401,6 +1401,12 @@ chatForm.addEventListener('submit', (event) => {
     else appendMessage('bot', window.AsagiDiagrama.AYUDA);
     return;
   }
+  // Acceso a todo el celular (Termux:API): batería, ubicación, contactos, mensajes, cámara, linterna…
+  if (window.AsagiCelular && window.AsagiCelular.puede(text)) {
+    let _celDi = null; const diCel = (m) => { if (!_celDi) _celDi = tareaDecir(); _celDi(m); };
+    Promise.resolve(window.AsagiCelular.confirmar(text, diCel)).then((h) => { if (!h) window.AsagiCelular.intentar(text, diCel); });
+    return;
+  }
 
   // Bajar el modelo con Termux (cuando la red bloquea la descarga directa) e importarlo a ASAGI.
   {

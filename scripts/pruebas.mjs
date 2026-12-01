@@ -102,6 +102,25 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   { const Lm = require('../navegador-lector.js'), AGm = require('../agente.js'); const o = Lm.parsear('investiga a fondo baterías de sodio');
     ok(o && o.profundo && o.pregunta === 'baterías de sodio' && !(AGm.parsear && AGm.parsear('investiga a fondo baterías de sodio')), 'investigar a fondo'); }
   { const EFm = require('../efectos.js'); const r = EFm.rayos(14, 7); ok(r.length === 14 && r.every((x) => x.l > 0.5 && x.l <= 1 && x.g >= 1) && JSON.stringify(r) === JSON.stringify(EFm.rayos(14, 7)) && EFm.gotas(11, 5).length === 11 && EFm.gotas(11, 5).every((d) => d.y >= 0 && d.y < 1.1 && d.r > 0.06), 'efectos: rayos del destello y gotas de tinta'); }
+  { const EFm = require('../efectos.js'); const lb = EFm._textoLimitBreak({ nivel: 3, nombre: 'APRENDIZ' }); ok(lb.titulo === 'LIMIT BREAK' && lb.kanji === '極限突破' && lb.sub === 'NV 3 · APRENDIZ' && EFm._textoLimitBreak().sub === 'NV 1', 'efectos: banner LIMIT BREAK'); }
+  { const DG = require('../diagrama.js');
+    const f = DG.parsear('diagrama: idea -> prototipo -> lanzar');
+    const fl = DG.flujo(['A', 'B']);
+    const mp = DG.parsear('mapa mental de IA: aprende: supervisado, no; crea');
+    const mt = DG.mapa('IA', [{ t: 'a', hijos: ['x'] }, { t: 'b', hijos: [] }]);
+    ok(f && f.tipo === 'flujo' && f.pasos.length === 3 && f.pasos[0] === 'idea' &&
+       /┌/.test(fl) && /▼/.test(fl) && fl.indexOf('A') >= 0 &&
+       mp && mp.tipo === 'mapa' && mp.centro === 'IA' && mp.ramas.length === 2 && mp.ramas[0].hijos.length === 2 &&
+       /◆ IA/.test(mt) && /├─ a/.test(mt) && /└─ b/.test(mt) &&
+       DG.parsear('hola sin estructura') === null, 'diagrama: flujo y mapa mental'); }
+  { const VZ = require('../voz.js');
+    const uno = VZ.trocear('Hola. ¿Cómo estás? Todo bien.');     // cortas -> un solo bloque (no picado)
+    const dos = VZ.trocear('Frase uno que ocupa bastante espacio aqui para empujar el buffer del troceo hacia su limite real. ' +
+                           'Frase dos igual de larga para asegurar que el resultado tenga mas de un pedazo bien separado.');
+    const largo = VZ.trocear('a'.repeat(400));
+    ok(uno.length === 1 && uno[0] === 'Hola. ¿Cómo estás? Todo bien.' &&
+       dos.length >= 2 && dos.every((s) => s.length <= 180) &&
+       VZ.trocear('').length === 0 && largo.length >= 2 && largo.every((s) => s.length <= 180), 'voz: trocear por frases'); }
   { const MEm = require('../memoria.js'); const t = 1e9, viejo = { texto: 'mi perro se llama Rex', ts: t - 400 * 86400 }, nuevo = { texto: 'mi perro se llama Toby', ts: t - 86400 }, usado = { texto: 'mi perro come pollo', ts: t - 400 * 86400, usos: 15, ult: t - 3600 };
     ok(MEm.buscarEn([viejo, nuevo], 'perro llama', 2, t)[0] === nuevo && MEm.activacion(usado, t) > MEm.activacion(viejo, t) && MEm.activacion(nuevo, t) < 1, 'memoria: lo reciente y lo usado pesan más'); }
   { const MEm = require('../memoria.js'), t = 1e9; const r = MEm.sonar([{ texto: 'A Daniel le gusta el ramen de pollo picante', ts: t - 900 }, { texto: 'a daniel le gusta el ramen de pollo picante!', ts: t - 100 }, { texto: 'Su perro se llama Toby', ts: t - 50 }], t);

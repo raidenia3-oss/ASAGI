@@ -25,6 +25,38 @@ os.environ.setdefault(
     "Eres ARIA, el asistente personal de Daniel (estilo Jarvis). Respondes en español, directo y con iniciativa.")
 
 
+def _instancia_unica():
+    """Candado de instancia única: True si somos la primera ARIA, False si ya hay otra abierta
+    (hay que salir sin abrir otra ventana). Windows: mutex con nombre. Otros: lockfile. Nunca lanza."""
+    try:
+        if os.name == "nt":
+            import ctypes
+            k = ctypes.windll.kernel32
+            h = k.CreateMutexW(None, False, "Global\\ARIA_UNA_SOLA_INSTANCIA")
+            if not h:
+                return True
+            if k.GetLastError() == 183:            # ERROR_ALREADY_EXISTS: ya hay otra ARIA
+                k.CloseHandle(h)
+                return False
+            globals()["_ARIA_MUTEX"] = h           # mantener vivo el handle mientras viva ARIA
+            return True
+    except Exception:
+        return True                                # ante la duda, abrir
+    try:
+        import fcntl
+        ruta = os.path.join(str(ARIA_APP), "data")
+        os.makedirs(ruta, exist_ok=True)
+        f = open(os.path.join(ruta, "aria.lock"), "w")
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return False
+        globals()["_ARIA_LOCK"] = f
+        return True
+    except Exception:
+        return True
+
+
 def _abrir_ventana():
     if str(ARIA_APP) not in sys.path:
         sys.path.insert(0, str(ARIA_APP))
@@ -51,6 +83,9 @@ def main():
     if "ARIA_LOGIC_PROCESS" in os.environ:
         import aria_logic_engine
         aria_logic_engine.main()
+        return
+    if not _instancia_unica():
+        print("[ARIA] Ya hay una ARIA abierta; no abro otra ventana.", flush=True)
         return
     os.environ["ARIA_LOGIC_PROCESS"] = "1"
 

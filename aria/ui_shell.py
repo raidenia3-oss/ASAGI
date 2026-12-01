@@ -1354,6 +1354,25 @@ if _QT:
             _th.Thread(target=_hilo, daemon=True).start()
             return True
 
+        def _cmd_qr(self, t):
+            """«muestra el qr» / «qr de enlace»: enseña un QR para que ASAGI se empareje escaneándolo."""
+            import re as _re, unicodedata as _ud
+            n = "".join(c for c in _ud.normalize("NFD", (t or "").lower()) if _ud.category(c) != "Mn")
+            n = _re.sub(r"[¿?¡!.,]", "", n).strip()
+            if not _re.search(r"\bqr\b", n):
+                return False
+            if not (n in ("qr", "qr de enlace", "muestra el qr", "codigo qr") or
+                    _re.search(r"\b(muestra|muestrame|ensena|ensename|dame|ver|abre|enlace|empareja|emparejar|codigo)\b", n)):
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            try:
+                import enlace_qr as _q
+                ok, msg = _q.mostrar(self)
+            except Exception as exc:
+                msg = "No pude mostrar el QR: %s" % exc
+            self._linea(msg, "aria")
+            return True
+
         def _cmd_rollercoin(self, t):
             """«conecta rollercoin»: login con Google en Chrome normal; ARIA no ve contraseñas."""
             try:
@@ -2160,6 +2179,8 @@ if _QT:
             if self._cmd_fondo(t):
                 return
             if self._cmd_rollercoin(t):
+                return
+            if self._cmd_qr(t):
                 return
             if self._cmd_sesiones(t):
                 return

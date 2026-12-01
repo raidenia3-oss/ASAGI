@@ -137,6 +137,23 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
        b && b.clave === 'abc123def' && !b.host &&
        QR.parsear('http://algo.com') === null && QR.parsear('') === null &&
        store.getItem('asagi-lan-clave') === 'abc123def' && store.getItem('asagi-lan-fuente') === 'qr', 'enlace-qr: construir/parsear/aplicar'); }
+  { const M = require('../mundo.js');
+    ok(M._grado(1) === 'Grado 4' && M._grado(6) === 'Grado Especial' && M._grado(3) === 'Semi-Grado 2' &&
+       M._stem('diagrama: idea → x') === 'diagrama' &&
+       M._coincide('diagrama: pan', 'diagrama: idea') === true &&
+       M._coincide('escanear qr', 'escanear qr') === true &&
+       M._coincide('estudia los hoyos', 'estudia ') === true &&
+       M._coincide('hola mundo', 'noticias') === false &&
+       M._rachaNueva('2026-12-01', '2026-12-02', 3) === 4 && M._rachaNueva('2026-11-20', '2026-12-02', 3) === 1 &&
+       M._rachaNueva('2026-12-02', '2026-12-02', 3) === 3 && M._rachaNueva('', '2026-12-02', 0) === 1 &&
+       typeof M._semana() === 'number', 'mundo: grado, coincidencia y racha'); }
+  { const C = require('../celular.js');
+    ok(C.sugerir('cuánta batería tengo').id === 'bateria' &&
+       C.sugerir('dónde estoy').id === 'ubicacion' &&
+       C.sugerir('lee mis mensajes').id === 'leer_sms' &&
+       C.sugerir('llama a 999888777').id === 'llamar' &&
+       C.argDe('llama a 999 888 777', { arg: 'tel' }) === '999888777' &&
+       C.sugerir('hola qué tal como estas') === null, 'celular: sugerir y argumento'); }
   { const MEm = require('../memoria.js'); const t = 1e9, viejo = { texto: 'mi perro se llama Rex', ts: t - 400 * 86400 }, nuevo = { texto: 'mi perro se llama Toby', ts: t - 86400 }, usado = { texto: 'mi perro come pollo', ts: t - 400 * 86400, usos: 15, ult: t - 3600 };
     ok(MEm.buscarEn([viejo, nuevo], 'perro llama', 2, t)[0] === nuevo && MEm.activacion(usado, t) > MEm.activacion(viejo, t) && MEm.activacion(nuevo, t) < 1, 'memoria: lo reciente y lo usado pesan más'); }
   { const MEm = require('../memoria.js'), t = 1e9; const r = MEm.sonar([{ texto: 'A Daniel le gusta el ramen de pollo picante', ts: t - 900 }, { texto: 'a daniel le gusta el ramen de pollo picante!', ts: t - 100 }, { texto: 'Su perro se llama Toby', ts: t - 50 }], t);

@@ -451,6 +451,28 @@ html, body { font-family: var(--sans); color: var(--papel); }
 @keyframes sk-grito { 0% { transform: translate(-50%, -50%) rotate(-14deg) scale(0); opacity: 0; } 18% { transform: translate(-50%, -50%) rotate(-8deg) scale(1.12); opacity: 1; }
   30% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); } 75% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); opacity: 1; } 100% { transform: translate(-50%, -62%) rotate(-8deg) scale(1.05); opacity: 0; } }
 
+/* LIMIT BREAK: banner estilo HUD de pelea anime (efectos.js → limitBreak) al subir de etapa */
+.sk-lb { position: fixed; left: 50%; top: 42%; z-index: 9998; pointer-events: none; white-space: nowrap;
+  display: grid; justify-items: center; gap: 7px; transform: translate(-50%, -50%); animation: sk-lb-out 1.9s ease forwards; }
+.sk-lb-k { font-family: var(--mono, monospace); color: #FFD700; font-size: clamp(14px, 4.5vw, 22px); letter-spacing: 8px;
+  padding-left: 8px; text-shadow: 0 0 10px rgba(220, 20, 60, 0.75); }
+.sk-lb-t { font: italic 900 clamp(40px, 13vw, 72px)/1 'Arial Black', Impact, system-ui, sans-serif; letter-spacing: -1px; color: #FFD700;
+  -webkit-text-stroke: 2px #080408; text-shadow: 4px 4px 0 #DC143C, 7px 7px 0 #080408;
+  transform: scale(0); animation: sk-lb-pop 1.9s cubic-bezier(0.2, 1.6, 0.4, 1) forwards; }
+.sk-lb-bar { width: min(70vw, 340px); height: 10px; border: 2px solid rgba(255, 215, 0, 0.7); border-radius: 6px; overflow: hidden;
+  background: rgba(8, 4, 8, 0.7); box-shadow: 0 0 14px rgba(220, 20, 60, 0.55); }
+.sk-lb-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #DC143C, #FFD700); animation: sk-lb-fill 0.55s ease 0.12s forwards; }
+.sk-lb-s { font-family: var(--mono, monospace); color: #F0F0F8; font-size: clamp(13px, 3.5vw, 17px); letter-spacing: 2px; }
+@keyframes sk-lb-pop { 0% { transform: scale(0); opacity: 0; } 16% { transform: scale(1.12); opacity: 1; } 28% { transform: scale(1); } 80% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.04) translateY(-8%); opacity: 0; } }
+@keyframes sk-lb-fill { to { width: 100%; } }
+@keyframes sk-lb-out { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sk-lb { display: none; } }
+
+/* Diagramas / código: bloque monoespaciado alineado (app.js → message.mono) */
+.msg-text .msg-mono { margin: 6px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(8, 4, 8, 0.55);
+  border: 1px solid rgba(255, 215, 0, 0.28); color: #F0F0F8; white-space: pre; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  font-family: var(--mono, 'Courier New', monospace); font-size: 0.8rem; line-height: 1.18; letter-spacing: 0; tab-size: 2; }
+
 /* Casa: fila de atajos (se desliza de lado si no caben) */
 .home-atajos { position: relative; z-index: 2; flex: none; display: flex; gap: 8px; overflow-x: auto; padding: 10px 40px 30px 4px; -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .home-atajos::-webkit-scrollbar { display: none; }

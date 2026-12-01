@@ -1052,6 +1052,8 @@ chatForm.addEventListener('submit', (event) => {
 
   if (!text) return;
 
+  if (window.AsagiMundo && window.AsagiMundo.visto) { try { window.AsagiMundo.visto(text); } catch (e) {} }
+
   if (!reesc) appendMessage('user', text);
   // Entrevista «conóceme» (capa 1 del Jarvis): mientras está activa, cada mensaje es la respuesta a su pregunta
   {
@@ -1374,6 +1376,11 @@ chatForm.addEventListener('submit', (event) => {
   }
   if (/^\s*(nivel|mi nivel|tu nivel|niveles|cu[aá]nto has aprendido|qu[eé] nivel tienes)\s*\??\s*$/i.test(text) && window.AsagiNiveles) {
     appendMessage('bot', window._asagiNivelTexto ? window._asagiNivelTexto() : window.AsagiNiveles.formato(window.AsagiNiveles.actual()));
+    return;
+  }
+  // El Mundo: pantalla-juego (grado real, dominios que ejecutan, misiones, apps).
+  if (/^\s*(mundo|abre el mundo|mapa del mundo|mundo asagi|el mundo|abrir mundo)\s*$/i.test(text) && window.AsagiMundo) {
+    window.AsagiMundo.abrir();
     return;
   }
   // Diagramas tipo terminal (flujo / mapa mental), en monoespaciado, sin librerías ni internet.

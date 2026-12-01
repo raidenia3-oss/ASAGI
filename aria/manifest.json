@@ -124,6 +124,10 @@
    ],
    "sha256": "83f1333b4b845add5678c007183006912a864ec09c3f653729f693e82d7fd65b"
   },
+  "enlace_qr.py": {
+   "previos": [],
+   "sha256": "29a09a9bf3e7ebb9004dd66c37b92ed9491b0d95fdb30bd143bad06a95f59598"
+  },
   "ensenar.py": {
    "previos": [],
    "sha256": "c342df0c3f7ba428915b44596eb1964ec6c019b989216696ce02f610f3de62a6"
@@ -135,8 +139,10 @@
    "sha256": "431934d0fe7ee003d6a869bd135d65e5fa36ecea7969f7241c6b3b7a48839093"
   },
   "extras_pc.py": {
-   "previos": [],
-   "sha256": "e825308e6c66fca6e262ecd3db8df880ba2c457a0fc43ba8552cf67acd31f9d2"
+   "previos": [
+    "e825308e6c66fca6e262ecd3db8df880ba2c457a0fc43ba8552cf67acd31f9d2"
+   ],
+   "sha256": "dc054a74c122ec098004ad4afbb0f355946ae873423e1b7cbb5ac584c10f1d75"
   },
   "fondo_foto.py": {
    "previos": [],
@@ -276,7 +282,6 @@
   },
   "ui_shell.py": {
    "previos": [
-    "43a6e4d4684766ad3eb58f5c7c87911857490492b66910e68e61755673f74d51",
     "0b39b99c48a679f37c52a2ecaeaacc3991aa71378b3886582494ccfcfa7f5730",
     "95a101f7aed511a395d737b28c46fceff4e6a978dac12d43ad58231e6330fabd",
     "1a30c02a37ef498f9e8367f752a6c44d0fe76b73529b584d77bf4fb8ea269f73",
@@ -295,9 +300,10 @@
     "abe8694af6ed51683904a45b7328c26a42b3f1999d0e77d798bf93eaf3729042",
     "df11ac29564e39aaea20c4a69a108fb690171fa145ee46b0a9f2ea2ec3ac4c34",
     "f1d8c774db5dacd4dba1c5b77c213dbe7a56be6544b18feba54bfd089eb087e7",
-    "10d8dbedfe09ab42540d4f689d9582e4dca9d99f4c866507dd27565d93016f33"
+    "10d8dbedfe09ab42540d4f689d9582e4dca9d99f4c866507dd27565d93016f33",
+    "6a4473e046fb838289d8e77e88c1808ffd09cdba667a7390a21dcbe62e039034"
    ],
-   "sha256": "6a4473e046fb838289d8e77e88c1808ffd09cdba667a7390a21dcbe62e039034"
+   "sha256": "1ad85e245ac7110d1dfe7f1a99e9a7eb62645463d734c054f558dee561494180"
   },
   "voz_local.py": {
    "previos": [

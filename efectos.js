@@ -95,10 +95,35 @@ function tinta(alMedio, dur) {
 }
 function sobre(el, fuerza) { if (!el || !el.getBoundingClientRect) return; var r = el.getBoundingClientRect(); if (r.width) destello(r.left + r.width / 2, r.top + r.height / 2, fuerza); }
 
+// LIMIT BREAK: banner estilo HUD de pelea anime (idea «AURA CLASH») para el gran momento de subir de
+// etapa. Barra de energía que se llena + kanji 極限突破 + destello. Un solo nodo, se va en ~1,9 s. Paleta fija.
+// PURO: las tres líneas del banner, para probarlo sin DOM.
+function _textoLimitBreak(info) {
+  info = info || {};
+  var n = info.nivel || 1, nombre = info.nombre || '';
+  return { kanji: '極限突破', titulo: 'LIMIT BREAK', sub: 'NV ' + n + (nombre ? ' · ' + nombre : '') };
+}
+function limitBreak(info) {
+  if (quieto() || document.hidden || !document.body) return false;
+  var d = _textoLimitBreak(info);
+  var w = document.createElement('div'); w.className = 'sk-lb'; w.setAttribute('aria-hidden', 'true');
+  function linea(cls, txt) { var s = document.createElement('span'); s.className = cls; s.textContent = txt; return s; }
+  w.appendChild(linea('sk-lb-k', d.kanji));
+  w.appendChild(linea('sk-lb-t', d.titulo));
+  var barra = document.createElement('span'); barra.className = 'sk-lb-bar'; barra.appendChild(document.createElement('i'));
+  w.appendChild(barra);
+  w.appendChild(linea('sk-lb-s', d.sub));
+  document.body.appendChild(w);
+  destello(window.innerWidth / 2, window.innerHeight * 0.42, 2.4);
+  setTimeout(function () { destello(window.innerWidth / 2, window.innerHeight * 0.42, 1.5); }, 260);
+  setTimeout(function () { if (w.parentNode) w.remove(); }, 1900);
+  return true;
+}
+
 if (typeof document !== 'undefined') {
   document.addEventListener('submit', function (e) { if (e.target && e.target.id === 'chat-form') sobre(e.target.querySelector('button[type="submit"]') || e.target, 0.8); }, true);
 }
-var API = { rayos: rayos, destello: destello, sobre: sobre, grito: grito, gotas: gotas, tinta: tinta };
+var API = { rayos: rayos, destello: destello, sobre: sobre, grito: grito, gotas: gotas, tinta: tinta, limitBreak: limitBreak, _textoLimitBreak: _textoLimitBreak };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.AsagiEfectos = API;
 })();

@@ -102,6 +102,7 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   { const Lm = require('../navegador-lector.js'), AGm = require('../agente.js'); const o = Lm.parsear('investiga a fondo baterías de sodio');
     ok(o && o.profundo && o.pregunta === 'baterías de sodio' && !(AGm.parsear && AGm.parsear('investiga a fondo baterías de sodio')), 'investigar a fondo'); }
   { const EFm = require('../efectos.js'); const r = EFm.rayos(14, 7); ok(r.length === 14 && r.every((x) => x.l > 0.5 && x.l <= 1 && x.g >= 1) && JSON.stringify(r) === JSON.stringify(EFm.rayos(14, 7)) && EFm.gotas(11, 5).length === 11 && EFm.gotas(11, 5).every((d) => d.y >= 0 && d.y < 1.1 && d.r > 0.06), 'efectos: rayos del destello y gotas de tinta'); }
+  { const EFm = require('../efectos.js'); const lb = EFm._textoLimitBreak({ nivel: 3, nombre: 'APRENDIZ' }); ok(lb.titulo === 'LIMIT BREAK' && lb.kanji === '極限突破' && lb.sub === 'NV 3 · APRENDIZ' && EFm._textoLimitBreak().sub === 'NV 1', 'efectos: banner LIMIT BREAK'); }
   { const MEm = require('../memoria.js'); const t = 1e9, viejo = { texto: 'mi perro se llama Rex', ts: t - 400 * 86400 }, nuevo = { texto: 'mi perro se llama Toby', ts: t - 86400 }, usado = { texto: 'mi perro come pollo', ts: t - 400 * 86400, usos: 15, ult: t - 3600 };
     ok(MEm.buscarEn([viejo, nuevo], 'perro llama', 2, t)[0] === nuevo && MEm.activacion(usado, t) > MEm.activacion(viejo, t) && MEm.activacion(nuevo, t) < 1, 'memoria: lo reciente y lo usado pesan más'); }
   { const MEm = require('../memoria.js'), t = 1e9; const r = MEm.sonar([{ texto: 'A Daniel le gusta el ramen de pollo picante', ts: t - 900 }, { texto: 'a daniel le gusta el ramen de pollo picante!', ts: t - 100 }, { texto: 'Su perro se llama Toby', ts: t - 50 }], t);
@@ -188,6 +189,14 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   }
   ok(PR.parsear('compara precios de RTX 4060').q === 'rtx 4060' && PR.precioPrincipal(PR.precios('Precio S/ 1,299.00 Antes S/ 1,599 Cuotas de S/ 108.25 al mes S/ 1,299 Funda S/ 49')) === 1299, 'precios');
   ok(PR.tiendaDe('https://articulo.mercadolibre.com.pe/x') === 'Mercado Libre' && PR.tiendaDe('https://evil.com') === null, 'precios: tiendas'); }
+
+{ const TS = require('../termux-saber.js');
+  ok(TS.todas().length >= 20 && TS.ayuda().includes('Termux'), 'termux-saber: catálogo y ayuda');
+  const s = TS.sugerir('cómo bajo un video de youtube');
+  ok(s.length && /yt-dlp/.test(s[0].cmd), 'termux-saber: sugiere yt-dlp para bajar video');
+  ok(/ffmpeg/.test(TS.sugerir('convertir audio a mp3')[0].cmd), 'termux-saber: ffmpeg para audio');
+  ok(/whisper/.test(TS.comoHago('transcribir un audio a texto')), 'termux-saber: whisper para transcribir');
+  ok(TS.sugerir('xyzqwerty sin sentido').length === 0, 'termux-saber: no inventa para tareas sin match'); }
 
 { const OG = require('../ojos.js'); const t = Date.UTC(2026, 10, 20, 12);
   ok(OG.categoria('KFC Javier Prado', []) === 'Comida' && OG.categoria('Grifo Primax', []) === 'Transporte' && OG.categoria('Movistar', []) === 'Servicios' && OG.categoria('Inkafarma', []) === 'Salud' && OG.categoria('Cosa Rara SAC', []) === 'Otros', 'gastos: categoría por comercio');

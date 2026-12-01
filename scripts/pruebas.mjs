@@ -138,7 +138,10 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
        M._coincide('diagrama: pan', 'diagrama: idea') === true &&
        M._coincide('escanear qr', 'escanear qr') === true &&
        M._coincide('estudia los hoyos', 'estudia ') === true &&
-       M._coincide('hola mundo', 'noticias') === false, 'mundo: grado y coincidencia de comandos'); }
+       M._coincide('hola mundo', 'noticias') === false &&
+       M._rachaNueva('2026-12-01', '2026-12-02', 3) === 4 && M._rachaNueva('2026-11-20', '2026-12-02', 3) === 1 &&
+       M._rachaNueva('2026-12-02', '2026-12-02', 3) === 3 && M._rachaNueva('', '2026-12-02', 0) === 1 &&
+       typeof M._semana() === 'number', 'mundo: grado, coincidencia y racha'); }
   { const MEm = require('../memoria.js'); const t = 1e9, viejo = { texto: 'mi perro se llama Rex', ts: t - 400 * 86400 }, nuevo = { texto: 'mi perro se llama Toby', ts: t - 86400 }, usado = { texto: 'mi perro come pollo', ts: t - 400 * 86400, usos: 15, ult: t - 3600 };
     ok(MEm.buscarEn([viejo, nuevo], 'perro llama', 2, t)[0] === nuevo && MEm.activacion(usado, t) > MEm.activacion(viejo, t) && MEm.activacion(nuevo, t) < 1, 'memoria: lo reciente y lo usado pesan más'); }
   { const MEm = require('../memoria.js'), t = 1e9; const r = MEm.sonar([{ texto: 'A Daniel le gusta el ramen de pollo picante', ts: t - 900 }, { texto: 'a daniel le gusta el ramen de pollo picante!', ts: t - 100 }, { texto: 'Su perro se llama Toby', ts: t - 50 }], t);

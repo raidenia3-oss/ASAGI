@@ -21,7 +21,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `diagrama.js` | 93 | ASAGI - Diagramas estilo terminal (idea de diagram-design: dibujar diagramas propios, sin |
 | `enlace-qr.js` | 100 | ASAGI - Emparejar con ARIA por QR (respaldo del emparejamiento automático por WiFi). |
-| `mundo.js` | 179 | ASAGI - El Mundo: pantalla-juego tipo Pokémon + Jujutsu Kaisen DENTRO de ASAGI. |
+| `mundo.js` | 249 | ASAGI - El Mundo: pantalla-juego tipo Pokémon + Jujutsu Kaisen DENTRO de ASAGI. |
 | `voz.js` | 135 | ASAGI - Voz + Sigilo. Asagi habla por TTS, pero con DISCRECION: |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `launcher.js` | 116 | ASAGI - Launcher (lanzadera): reloj + rejilla de apps buscable. La lista de apps y |

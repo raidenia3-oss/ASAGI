@@ -21,6 +21,7 @@ const files = [
   'celular.js',
   'diseno.js',
   'skills-carpeta.js',
+  'pantalla.js',
   'voz.js',
   'ads.js',
   'launcher.js',

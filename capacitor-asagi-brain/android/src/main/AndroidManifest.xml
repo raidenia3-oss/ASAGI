@@ -17,6 +17,7 @@
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- micrófono: dictado y modo conversación (reconocimiento de voz de Android) -->
@@ -100,6 +101,12 @@
             android:name=".AsagiMusicaService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Captura de pantalla (MediaProjection). Obligatorio servicio en primer plano en Android 14+. -->
+        <service
+            android:name=".CapturaPantallaService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
     </application>
 
 </manifest>

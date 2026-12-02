@@ -1071,6 +1071,8 @@ chatForm.addEventListener('submit', (event) => {
 
   if (!text) return;
 
+  if (window.AsagiVoz && window.AsagiVoz.detener) { try { window.AsagiVoz.detener(); } catch (e) {} }
+
   if (window.AsagiMundo && window.AsagiMundo.visto) { try { window.AsagiMundo.visto(text); } catch (e) {} }
 
   if (!reesc) appendMessage('user', text);
@@ -1402,6 +1404,14 @@ chatForm.addEventListener('submit', (event) => {
   if (/^\s*(mundo|abre el mundo|mapa del mundo|mundo asagi|el mundo|abrir mundo)\s*$/i.test(text) && window.AsagiMundo) {
     window.AsagiMundo.abrir();
     return;
+  }
+  // Modo Diseño (brainstorm estilo JARVIS: una pregunta a la vez, propone enfoques, eliges).
+  if (window.AsagiDiseno) {
+    const _di = window.AsagiDiseno, _it = _di.intencion(text);
+    if (_it === 'iniciar') { appendMessage('bot', _di.iniciar(_di.temaDe(text))); return; }
+    if (_it === 'cancelar') { _di.terminar(); appendMessage('bot', 'Salí del modo diseño. 👍'); return; }
+    if (_it && _it.indexOf('elegir:') === 0) { appendMessage('bot', _di.elegir(+_it.split(':')[1])); return; }
+    if (_it === 'responder') { appendMessage('bot', _di.responder(text)); return; }
   }
   // Diagramas tipo terminal (flujo / mapa mental), en monoespaciado, sin librerías ni internet.
   if ((/^\s*(?:diagrama|diagram|esquema|flujo|mapa\s*mental)\b/i.test(text) ||

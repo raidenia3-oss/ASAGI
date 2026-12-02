@@ -21,7 +21,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `diagrama.js` | 93 | ASAGI - Diagramas estilo terminal (idea de diagram-design: dibujar diagramas propios, sin |
 | `enlace-qr.js` | 100 | ASAGI - Emparejar con ARIA por QR (respaldo del emparejamiento automático por WiFi). |
-| `mundo.js` | 249 | ASAGI - El Mundo: pantalla-juego tipo Pokémon + Jujutsu Kaisen DENTRO de ASAGI. |
+| `mundo.js` | 242 | ASAGI - El Mundo: pantalla-juego estilo JUEGO DE PELEA ANIME (ref: Jump Ultimate Stars / MUGEN). |
 | `celular.js` | 132 | ASAGI - Acceso a TODO el celular vía Termux:API (sin dependencias nuevas). Lee/actúa sobre el |
 | `diseno.js` | 79 | ASAGI - Modo Diseño (idea del JARVIS de Gemini Live: pregunta UNA cosa a la vez, propone |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
@@ -41,7 +41,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `recon.js` | 57 | ASAGI - Recon pasivo de dominios (idea OSINT, defensivo). Consulta DNS por |
 | `retro.js` | 99 | ASAGI - taller retro (ideas de ascii-magic.com). Motor PURO y testeable. |
 | `ui-fx.js` | 75 | ASAGI - micro-interacciones "caras" (ideas de Uiverse / Animate UI / Vengeance / |
-| `avatar.js` | 280 | ASAGI - Avatar vivo del asistente (idea robada de livliv-dev/player: personaje |
+| `avatar.js` | 304 | ASAGI - Avatar vivo del asistente (idea robada de livliv-dev/player: personaje |
 | `dictado.js` | 134 | ASAGI - Dictado por voz (idea del artifact: Coucou/Wispr Flow como alternativa |
 | `pendientes.js` | 269 | ASAGI - Pendientes: recordatorios/tareas locales (idea del artifact: OpenProject/ |
 | `notificar.js` | 93 | ASAGI - Notificaciones nativas de los pendientes con hora. Para que el aviso |

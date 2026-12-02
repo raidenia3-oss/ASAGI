@@ -36,6 +36,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(com.asagi.brain.AsagiMusicaPlugin.class);
         registerPlugin(com.asagi.brain.AsagiOirPlugin.class);
         registerPlugin(com.asagi.brain.AsagiHablarPlugin.class);
+        registerPlugin(com.asagi.brain.AsagiPantallaPlugin.class);
         super.onCreate(savedInstanceState);
         ajustarABarrasDelSistema();
         botonAtras();

@@ -274,5 +274,14 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(PIm.racha(o, f3) === 3 && PIm.hechos(o) === 3 && PIm.cerebro(3).nivel >= 1, 'piloto: racha 3 y cerebro crece');
   ok(PIm.racha({ dias: { '2026-11-20': {} } }, f3) === 0, 'piloto: racha cortada si no es hoy/ayer'); }
 
+{ const SEm = require('../series.js'), st = SEm._mem(), P = (x) => SEm.parsear(x);
+  ok(P('anota la serie Frieren').accion === 'nueva' && P('voy en el capítulo 12 de One Piece').cap === 12 && P('vi otro capítulo de Frieren').accion === 'sumar' &&
+     P('¿en qué capítulo voy de Frieren?').accion === 'ver' && P('mis series').accion === 'lista' && P('terminé la serie Frieren').accion === 'fin' &&
+     !P('hola') && !P('qué veo hoy') && !P('mis habilidades') && !P('terminé') && !P('qué puedes hacer'), 'series: frases sin falsos positivos');
+  SEm.ejecutar(P('anota la serie Frieren'), st); SEm.ejecutar(P('voy en el capítulo 12 de frieren'), st);
+  const r = SEm.ejecutar(P('vi otro capítulo de Frieren'), st);
+  ok(/capítulo 13/.test(r) && SEm.cargar(st).length === 1 && /cap\. 13/.test(SEm.ejecutar(P('mis series'), st)) &&
+     /terminada/.test(SEm.ejecutar(P('terminé la serie frieren'), st)) && /No tengo/.test(SEm.ejecutar(P('en qué capítulo voy de Naruto'), st)), 'series: anota, suma y termina'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

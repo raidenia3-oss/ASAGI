@@ -21,7 +21,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `diagrama.js` | 93 | ASAGI - Diagramas estilo terminal (idea de diagram-design: dibujar diagramas propios, sin |
 | `enlace-qr.js` | 100 | ASAGI - Emparejar con ARIA por QR (respaldo del emparejamiento automático por WiFi). |
-| `mundo.js` | 242 | ASAGI - El Mundo: pantalla-juego estilo JUEGO DE PELEA ANIME (ref: Jump Ultimate Stars / MUGEN). |
+| `mundo.js` | 252 | ASAGI - El Mundo: pantalla-juego estilo JUEGO DE PELEA ANIME (ref: Jump Ultimate Stars / MUGEN). |
 | `celular.js` | 132 | ASAGI - Acceso a TODO el celular vía Termux:API (sin dependencias nuevas). Lee/actúa sobre el |
 | `diseno.js` | 79 | ASAGI - Modo Diseño (idea del JARVIS de Gemini Live: pregunta UNA cosa a la vez, propone |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
@@ -68,8 +68,9 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `habilidades.js` | 68 | Habilidades que Daniel le enseña a ASAGI (macros de comandos que ya existen). |
 | `musica.js` | 219 | Reproductor de música de ASAGI (las canciones guardadas en el celular). |
 | `radio.js` | 99 | --- SomaFM radio: 30+ canales sin anuncios, streams MP3 publicos sin key --- |
-| `resumen-dia.js` | 102 | «Resumen del día» sin internet ni cerebro: lo que importa hoy en un solo mensaje. |
+| `resumen-dia.js` | 104 | «Resumen del día» sin internet ni cerebro: lo que importa hoy en un solo mensaje. |
 | `compras.js` | 119 | Lista de compras sin internet ni cerebro (idea de philip211/home-assistant-AI-APK: compras por voz). |
+| `vencimientos.js` | 116 | Lo que se vence en casa, sin internet ni cerebro (idea de Grocy: «best before» de la comida y lo de casa). |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
 | `calculos.js` | 115 | Cálculos de todos los días, sin internet ni cerebro (ideas de Dicio y Leon, asistentes libres): |
 | `gemini-guia.js` | 79 | Guía «Usar Gemini gratis»: en 3 toques ASAGI queda con cerebro en la nube. |
@@ -101,8 +102,8 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `utiles.js` | 232 | Lo cotidiano que una persona le pide a su asistente y que NO necesita cerebro (antes caía en |
 | `piensa.js` | 175 | ASAGI - Razonamiento mejorado. Antes de que cualquier cerebro (Gemini, Atria, Mistral, |
 | `discord.js` | 202 | ASAGI - Discord: ASAGI conversa en un canal (y puede hablar con ARIA, que ya |
-| `app.js` | 5265 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
-| `sw.js` | 132 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `app.js` | 5273 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `sw.js` | 133 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 
 **ARIA (`aria/`)**
 

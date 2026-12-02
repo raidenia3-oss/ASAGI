@@ -68,6 +68,30 @@ function _vozEs() {
   } catch (e) { return null; }
 }
 
+// Corta la voz al instante (web + nativo). Impura. La usa el "barge-in" y app.js al enviar.
+function detener() {
+  try { if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  try { var N = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiHablar;
+    if (N) (N.detener || N.parar || N.stop || function () {}).call(N); } catch (e) {}
+  try { var T = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech; if (T && T.stop) T.stop(); } catch (e) {}
+  if (typeof window !== 'undefined') window._asagiHablando = false;
+}
+
+// Barge-in estilo JARVIS: mientras ASAGI habla, tocar la pantalla o escribir la calla al instante.
+function _armarInterrupcion() {
+  if (typeof document === 'undefined') return;
+  function quitar() {
+    try { document.removeEventListener('pointerdown', stop, true); } catch (e) {}
+    try { var inp = document.getElementById('message-input'); if (inp) inp.removeEventListener('focus', stop); } catch (e) {}
+  }
+  function stop() { detener(); quitar(); }
+  setTimeout(function () {
+    if (!window._asagiHablando) return;                 // ya terminó de hablar
+    try { document.addEventListener('pointerdown', stop, true); } catch (e) {}
+    try { var inp = document.getElementById('message-input'); if (inp) inp.addEventListener('focus', stop); } catch (e) {}
+  }, 350);                                              // deja pasar el toque que mandó el mensaje
+}
+
 // Habla el texto si corresponde. Impura (usa el sintetizador).
 //   opts: { habilitado, sigilo, audifonos, lang, rate, pitch, speak }
 //   speak(texto,opts) opcional; si no, usa window.speechSynthesis.
@@ -108,6 +132,7 @@ function hablar(texto, opts = {}) {
   } catch (e) {
     return { hablado: false, motivo: 'error de voz: ' + (e && e.message || e) };
   }
+  _armarInterrupcion();                               // se puede interrumpir tocando o escribiendo
   return { hablado: true, motivo: motivo(estado) };
 }
 
@@ -128,7 +153,7 @@ async function audifonosConectados(detectorNativo) {
   return false;
 }
 
-const API = { debeHablar, motivo, hablar, trocear, audifonosConectados };
+const API = { debeHablar, motivo, hablar, trocear, detener, audifonosConectados };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.AsagiVoz = API;
 

@@ -5,6 +5,7 @@
 (function () {
 'use strict';
 function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[¿?¡!.,]+/g, '').replace(/\s+/g, ' ').trim(); }
+function estado(x) { try { if (window._asagiAvatarEstado) window._asagiAvatarEstado(x); } catch (e) {} }  // orbe: escucha/piensa/habla
 
 // PURO
 function parsear(t) {
@@ -93,27 +94,28 @@ function terminar(msg) {
 }
 
 // enviar(texto): manda la frase al chat como si la escribiera Daniel. estado: el state de app.js
-async function iniciar(enviar, estado) {
+async function iniciar(enviar, estadoApp) {
   if (activo) return;
   if (!(window.AsagiDictado && window.AsagiDictado.soportado())) { if (window._asagiDecir) window._asagiDecir('🎙 Este celular no me deja escuchar aquí. Usa el botón del micrófono para dictar.'); return; }
   var yo = activo = { vivo: true }, silencios = 0;
   await decirEnVoz('Te escucho.');
   while (yo.vivo) {
-    barra('🎙 Te escucho…');
+    barra('🎙 Te escucho…'); estado('escuchando');
     var t = await escucharUnaVez();
     if (!yo.vivo) break;
     if (t === null) { terminar('No pude usar el micrófono (¿le diste permiso a ASAGI? Ajustes de Android › Apps › ASAGI › Permisos › Micrófono).'); break; }
     if (!t) { if (++silencios >= 2) { terminar('Como no dijiste nada, terminé la conversación.'); break; } continue; }
     silencios = 0;
     if (esFin(t)) { await decirEnVoz('Listo, hasta luego.'); terminar('Conversación terminada.'); break; }
-    barra('🧠 Pensando…');
-    var desde = estado.messages.length;
+    barra('🧠 Pensando…'); estado('pensando');
+    var desde = estadoApp.messages.length;
     enviar(t);
-    var resp = await esperarRespuesta(estado, desde);
+    var resp = await esperarRespuesta(estadoApp, desde);
     if (!yo.vivo) break;
-    barra('🔊 Hablando…');
+    barra('🔊 Hablando…'); estado('hablando');
     await decirEnVoz(resp);
   }
+  estado('reposo');
 }
 
 var API = { parsear: parsear, esFin: esFin, iniciar: iniciar, terminar: terminar, activo: function () { return !!activo; } };

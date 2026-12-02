@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asagi-pwa-v208';
+const CACHE_NAME = 'asagi-pwa-v210';
 const APP_SHELL = [
   './',
   './index.html',
@@ -17,6 +17,7 @@ const APP_SHELL = [
   './enlace-qr.js',
   './mundo.js',
   './celular.js',
+  './diseno.js',
   './voz.js',
   './launcher.js',
   './wallpaper.js',

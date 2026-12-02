@@ -1054,6 +1054,8 @@ chatForm.addEventListener('submit', (event) => {
 
   if (!text) return;
 
+  if (window.AsagiVoz && window.AsagiVoz.detener) { try { window.AsagiVoz.detener(); } catch (e) {} }
+
   if (window.AsagiMundo && window.AsagiMundo.visto) { try { window.AsagiMundo.visto(text); } catch (e) {} }
 
   if (!reesc) appendMessage('user', text);
@@ -1392,6 +1394,12 @@ chatForm.addEventListener('submit', (event) => {
     const d = window.AsagiDiagrama.diagrama(text);
     if (d) { window._asagiMono = 1; appendMessage('bot', d); }
     else appendMessage('bot', window.AsagiDiagrama.AYUDA);
+    return;
+  }
+  // Acceso a todo el celular (Termux:API): batería, ubicación, contactos, mensajes, cámara, linterna…
+  if (window.AsagiCelular && window.AsagiCelular.puede(text)) {
+    let _celDi = null; const diCel = (m) => { if (!_celDi) _celDi = tareaDecir(); _celDi(m); };
+    Promise.resolve(window.AsagiCelular.confirmar(text, diCel)).then((h) => { if (!h) window.AsagiCelular.intentar(text, diCel); });
     return;
   }
 

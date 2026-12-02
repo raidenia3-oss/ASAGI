@@ -98,11 +98,16 @@ async function notificaciones(decir) {
   decir(resumenNotif((r && r.lista) || []));
 }
 async function gastos(c, decir) {
-  if (!(await asegurar(decir))) return;
   var per = inicioPeriodo(c.periodo);
+  // Lo que Daniel anotó a mano («gasté 15 soles en almuerzo») también cuenta, con o sin la app.
+  var OJ = typeof window !== 'undefined' && window.AsagiOjos, man = OJ && OJ.manualesEntre && !c.soloIngresos ? OJ.manualesEntre(OJ.leer(), per.desde, per.hasta) : null;
+  var lineaMan = man && man.n ? '\n🖊 Anotado a mano ' + c.periodo + ': S/ ' + man.total.toFixed(2) + ' en ' + man.n + ' gasto(s).' : '';
+  var p0 = P();
+  if (lineaMan && (!p0 || !p0.notifEstado)) { decir(lineaMan.trim() + '\n(Los de Yape, Plin y bancos los sumo cuando ASAGI esté instalada en el celular.)'); return; }
+  if (!(await asegurar(decir))) return;
   var r = await P().notifFinanzas({ desde: per.desde });
   var movs = unicos(((r && r.lista) || []).map(movimiento).filter(Boolean)).filter(function (m) { return m.ts < per.hasta; });
-  decir(resumenGastos(movs, c.periodo, c.soloIngresos));
+  decir(resumenGastos(movs, c.periodo, c.soloIngresos) + lineaMan);
 }
 
 var API = { parsear: parsear, monto: monto, movimiento: movimiento, unicos: unicos, inicioPeriodo: inicioPeriodo, resumenGastos: resumenGastos, resumenNotif: resumenNotif, notificaciones: notificaciones, gastos: gastos };

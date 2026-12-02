@@ -2568,7 +2568,7 @@ renderBrainControls();
     async function enviar() {
       var res = construir();
       if (!res || !window._asagiEnlaceEnviar) return;
-      try { await window._asagiEnlaceEnviar(res); } catch (e) {}
+      try { await window._asagiEnlaceEnviar(res, true); } catch (e) {}
     }
     setTimeout(enviar, 30000);
     setInterval(enviar, 24 * 60 * 60 * 1000);
@@ -4698,12 +4698,14 @@ if ('serviceWorker' in navigator) {
   }
 
   // Desde el chat: "dile a ARIA que ..."
-  window._asagiEnlaceEnviar = async function (texto) {
+  // silencioso: envíos automáticos (bitácora diaria) que Daniel no pidió → nada de burbujas en el chat.
+  window._asagiEnlaceEnviar = async function (texto, silencioso) {
     if (!cli.vinculado()) {
-      appendMessage('bot', 'Aún no estoy enlazada con ARIA. Ábrelo en Estado → Enlace con ARIA.');
+      if (!silencioso) appendMessage('bot', 'Aún no estoy enlazada con ARIA. Ábrelo en Estado → Enlace con ARIA.');
       return;
     }
     const r = await enviar('nota', texto);
+    if (silencioso) return r;
     appendMessage('bot', r.ok ? '📡 Enviado a ARIA: ' + texto : '📡 ' + r.texto);
   };
 

@@ -309,7 +309,8 @@ window._asagiDecir = (t) => appendMessage('bot', t);
 window._asagiCompartido = (texto, asunto) => {
   try { setActiveSection('assistant'); } catch (e) {}
   const CP = window.AsagiCompartir; if (!CP) return;
-  CP.recibir(String(texto || ''), String(asunto || ''), tareaDecir()).catch((e) => appendMessage('bot', '📤 No pude: ' + ((e && e.message) || e)));
+  const decir = tareaDecir();
+  CP.recibir(String(texto || ''), String(asunto || ''), decir).catch((e) => decir('📤 No pude: ' + ((e && e.message) || e)));
 };
 // keys de Gemini (para resumir videos de YouTube con Gemini); nunca se muestran
 window._asagiClavesGemini = () => String((readBrainControls() || {}).geminiKey || '').split(/[\s,]+/).filter(Boolean);
@@ -413,10 +414,14 @@ function describeBrain() {
   const nubeTxt = [gk && 'Gemini', ak && 'Atria', mk0 && 'Mistral'].concat(extras.map((c) => c.prov[0].toUpperCase() + c.prov.slice(1)))
     .filter((x, i, a) => x && a.indexOf(x) === i).join(' → ');
 
-  const dl = window._asagiModelo;
+    const dl = window._asagiModelo;
   if (b.mode === 'local') {
     if (brain && brain.loaded) {
       return { detail: 'Local · modelo listo', alert: '' };
+    }
+    // Modelo ya en disco (descargado) pero aún no cargado en memoria: se puede cargar ahora.
+    if (dl && dl.estado === 'listo') {
+      return { detail: 'Local · modelo en disco, cargando…', alert: '', cargar: true };
     }
     if (dl && dl.estado === 'descargando') {
       const pct = dl.total ? Math.min(99, Math.floor(dl.bytes * 100 / dl.total)) : 0;
@@ -784,6 +789,24 @@ async function startBotStreaming(userText) {
       return await streamLocalReply(userText, brain);
     }
 
+    // Modo local: modelo ya en disco pero no cargado en memoria -> cargarlo ahora y reintentar.
+    if (b.mode === 'local' && window._asagiModelo && window._asagiModelo.estado === 'listo' && !brain.loaded) {
+      const cap = window.Capacitor;
+      const plugin = cap && cap.Plugins ? cap.Plugins.AsagiBrain : null;
+      if (plugin && typeof plugin.load === 'function') {
+        try {
+          await plugin.load();
+          const brain2 = getBrainBridge();
+          if (brain2 && brain2.loaded) {
+            return await streamLocalReply(userText, brain2);
+          }
+        } catch (e) {}
+      }
+      appendMessage('bot', 'El modelo está en el celular pero no pude cargarlo en memoria. Lo intento de nuevo en unos segundos.');
+      appendMessage('bot', createBotReply(userText));
+      return;
+    }
+
     // Modo local sin motor utilizable: aviso legible + respuestas de prueba.
     if (b.mode === 'local') {
       let notice = 'El modelo local aún no está descargado (unos 400 MB). Te respondo con las respuestas de prueba mientras tanto.';
@@ -1047,6 +1070,46 @@ if (brainModeRemote) {
   });
 }
 
+// ---------- Claves de IA: se muestra una sola vez, con "Más tarde" ----------
+(function () {
+  const wrap = document.getElementById('brain-claves-wrap');
+  const btnMasTarde = document.getElementById('brain-claves-mas-tarde');
+  const hdr = document.getElementById('brain-claves-hdr');
+  const body = document.getElementById('brain-claves-body');
+  if (!wrap || !btnMasTarde || !hdr || !body) return;
+
+  // Si ya se mostró antes, dejar el acordeón cerrado (el usuario ya decidió)
+  const yaMostradas = localStorage.getItem('asagi-claves-mostradas') === '1';
+  if (yaMostradas) { wrap.hidden = true; }
+
+  btnMasTarde.addEventListener('click', function () {
+    wrap.hidden = true;
+    try { localStorage.setItem('asagi-claves-mostradas', '1'); } catch (e) {}
+    renderBrainControls();
+  });
+
+  // Click en el header abre/cierra el acordeón
+  hdr.addEventListener('click', function () {
+    const abierto = body.classList.toggle('abierto');
+    hdr.classList.toggle('abierto', abierto);
+  });
+})();
+
+// ---------- Acordeones del wall-sheet ----------
+(function () {
+  const sheet = document.getElementById('wall-sheet');
+  if (!sheet) return;
+  sheet.addEventListener('click', function (e) {
+    const hdr = e.target.closest('.acordeon-header');
+    if (!hdr) return;
+    const wrap = hdr.parentElement;
+    const body = wrap.querySelector('.acordeon-body');
+    if (!body) return;
+    const abierto = body.classList.toggle('abierto');
+    hdr.classList.toggle('abierto', abierto);
+  });
+})();
+
 
 
 chatForm.addEventListener('submit', (event) => {
@@ -1162,20 +1225,21 @@ chatForm.addEventListener('submit', (event) => {
       }
     }
     const RC = window.AsagiRecetas, cr = !reesc && RC && RC.parsear(text, RC.nombres());
-    if (cr) { RC.ejecutar(cr, tareaDecir()).catch((e) => appendMessage('bot', '🧪 No pude: ' + ((e && e.message) || e))); return; }
+    const decir = tareaDecir();
+    if (cr) { RC.ejecutar(cr, decir).catch((e) => decir('🧪 No pude: ' + ((e && e.message) || e))); return; }
     const RL = window.AsagiRollerCoin, rl = !reesc && RL && RL.parsear(text);
-    if (rl) { RL.ejecutar(rl, tareaDecir()).catch((e) => appendMessage('bot', '🪙 No pude: ' + ((e && e.message) || e))); return; }
+    if (rl) { RL.ejecutar(rl, decir).catch((e) => decir('🪙 No pude: ' + ((e && e.message) || e))); return; }
     if (!reesc && /^(?:editor de videos?|edita(?:r)? (?:un |mi |este |el )?video|quiero editar un video)$/i.test(text.trim().replace(/[.!]+$/, ''))) {
       appendMessage('bot', '🎬 Los videos los edita ARIA en tu PC (así no gasto la RAM del celular). En ARIA di: «edita el último video: recorta de 0:05 a 0:20, vertical, estilo noir, texto \"HOLA\"». Para fotos: «editor».'); return;
     }
     const OJ = window.AsagiOjos, co = !reesc && OJ && OJ.parsear(text);
-    if (co) { OJ.ejecutar(co, tareaDecir()).catch((e) => appendMessage('bot', '👁 No pude: ' + ((e && e.message) || e))); return; }
+    if (co) { OJ.ejecutar(co, decir).catch((e) => decir('👁 No pude: ' + ((e && e.message) || e))); return; }
     if (!reesc && window.AsagiTipeo && window.AsagiTipeo.parsear(text)) { appendMessage('bot', '⌨ ¡Defensa! Escribe cada palabra antes de que cruce la línea roja.'); window._asagiJuegoTipeo = window.AsagiTipeo.abrir(tareaDecir()); return; }
     if (!reesc && window.AsagiEditor && window.AsagiEditor.parsear(text)) { window.AsagiEditor.abrir(tareaDecir()); return; }
     const CR = window.AsagiCreador, cc = !reesc && CR && CR.parsear(text);
-    if (cc) { CR.ejecutar(cc, tareaDecir()).catch((e) => appendMessage('bot', '🛠 No pude: ' + ((e && e.message) || e))); return; }
+    if (cc) { CR.ejecutar(cc, decir).catch((e) => decir('🛠 No pude: ' + ((e && e.message) || e))); return; }
     const ci = !reesc && IN && IN.parsear(text);
-    if (ci) { IN.ejecutar(ci, tareaDecir()).catch((e) => appendMessage('bot', '📦 No pude: ' + ((e && e.message) || e))); return; }
+    if (ci) { IN.ejecutar(ci, decir).catch((e) => decir('📦 No pude: ' + ((e && e.message) || e))); return; }
   }
   // La PC como extensión del celular: «abre spotify en la pc» · «qué tengo abierto en la pc» (lo hace ARIA; nunca cierra nada)
   {
@@ -1231,18 +1295,21 @@ chatForm.addEventListener('submit', (event) => {
   // Vigía de páginas y precios: «vigila esta página https://…», «avísame si baja el precio de …»
   {
     const VG = window.AsagiVigia, c = !reesc && VG && VG.parsear(text);
-    if (c) { VG.ejecutar(c, tareaDecir()).catch((e) => appendMessage('bot', '👁 No pude: ' + ((e && e.message) || e))); return; }
+    const decir = tareaDecir();
+    if (c) { VG.ejecutar(c, decir).catch((e) => decir('👁 No pude: ' + ((e && e.message) || e))); return; }
   }
   // Modo explorador: «explora …» (Wikipedia + noticias + videos, sin abrir navegador)
   {
     const EX = window.AsagiExplorar, c = !reesc && EX && EX.parsear(text);
-    if (c && c.tendencias) { EX.tendencias(tareaDecir()).catch(() => {}); return; }
-    if (c) { EX.explorar(c.q, tareaDecir()).catch((e) => appendMessage('bot', '🧭 No pude: ' + ((e && e.message) || e))); return; }
+    const decir = tareaDecir();
+    if (c && c.tendencias) { EX.tendencias(decir).catch(() => {}); return; }
+    if (c) { EX.explorar(c.q, decir).catch((e) => decir('🧭 No pude: ' + ((e && e.message) || e))); return; }
   }
   // «compara precios de …» en tiendas del Perú
   {
     const PR = window.AsagiPrecios, c = !reesc && PR && PR.parsear(text);
-    if (c) { PR.comparar(c.q, tareaDecir()).catch((e) => appendMessage('bot', '🛒 No pude: ' + ((e && e.message) || e))); return; }
+    const decir = tareaDecir();
+    if (c) { PR.comparar(c.q, decir).catch((e) => decir('🛒 No pude: ' + ((e && e.message) || e))); return; }
   }
   // «resume este enlace https://…» (lee la página con el escudo y la resume)
   {
@@ -1469,8 +1536,9 @@ chatForm.addEventListener('submit', (event) => {
 
   // Claude Code en la PC: «claude: arregla …», «conecta claude», «activa revisión de claude», «deshaz claude».
   if (/^(?:claude(?: code)?\s*[:,]\s*\S|p[ií]dele a claude\b|conecta claude\b|instala claude\b|activa (?:la )?revisi[oó]n de claude\b|deshaz claude\b)/i.test(text.trim()) && window.AsagiNavegador && window.AsagiNavegador.claude) {
-    window.AsagiNavegador.claude(text.trim(), tareaDecir()).then((r) => appendMessage('bot', r.texto))
-      .catch((e) => appendMessage('bot', '⚠ ' + ((e && e.message) || e)));
+    const decir = tareaDecir();
+    window.AsagiNavegador.claude(text.trim(), decir).then((r) => decir(r.texto))
+      .catch((e) => decir('⚠ ' + ((e && e.message) || e)));
     return;
   }
 
@@ -1492,8 +1560,9 @@ chatForm.addEventListener('submit', (event) => {
   // Lo cotidiano sin cerebro: clima, cambio de moneda, cuánto falta para…, volumen.
   {
     const U = window.AsagiUtiles, c = U && U.parsear(text);
+    const decir = tareaDecir();
     if (c && ['clima', 'cambio', 'falta', 'volumen', 'traducir', 'horaen', 'hecho', 'borrarpend', 'nombre', 'minombre'].includes(c.accion)) {
-      U.ejecutar(c, tareaDecir()).catch(() => appendMessage('bot', c.accion === 'volumen' ? 'No pude cambiar el volumen.' : 'No pude consultarlo (¿sin internet?).'));
+      U.ejecutar(c, decir).catch(() => decir(c.accion === 'volumen' ? 'No pude cambiar el volumen.' : 'No pude consultarlo (¿sin internet?).'));
       return;
     }
   }
@@ -1515,7 +1584,8 @@ chatForm.addEventListener('submit', (event) => {
   // Música del celular: «pon música», «pon canciones de …», «pausa», «siguiente», «mi música».
   {
     const MU = window.AsagiMusica, c = MU && MU.parsear(text, MU.activo());
-    if (c) { MU.ejecutar(c, tareaDecir()).catch((e) => appendMessage('bot', '⚠ ' + ((e && e.message) || e))); return; }
+    const decir = tareaDecir();
+    if (c) { MU.ejecutar(c, decir).catch((e) => decir('⚠ ' + ((e && e.message) || e))); return; }
   }
 
   // Taller web: «crea una web de pollería en Breña» -> la arma ARIA en la PC.
@@ -1523,9 +1593,10 @@ chatForm.addEventListener('submit', (event) => {
     const m = text.replace(/[¿?¡!]/g, '').trim().match(/^(?:crea(?:me)?|haz(?:me)?|arma(?:me)?|genera(?:me)?|dise[nñ]a(?:me)?)\s+(?:una?\s+)?(?:p[aá]gina(?:\s+web)?|web|sitio(?:\s+web)?|landing(?:\s+page)?)\s+(?:de|para|sobre|del|de la)\s+(.{3,200})$/i);
     // también editar/publicar: «edita la web pollería: …», «cambia el color de la web …», «publica la web …», «confirmo publicar …», «mis webs»
     const ed = !m && /^(?:mis (?:webs|paginas|páginas|sitios)|confirmo publicar\b.*|(?:edita|cambia|modifica|mejora|corrige|agrega a|añade a|anade a|pon en|publica|sube|deshaz|revierte)\b.*\b(?:web|pagina|página|sitio)\b.*)$/i.test(text.trim());
+    const decir = tareaDecir();
     if ((m || ed) && window.AsagiNavegador && window.AsagiNavegador.crearSitio) {
-      window.AsagiNavegador.crearSitio(m ? m[1] : text.trim(), tareaDecir()).then((r) => appendMessage('bot', r.texto))
-        .catch((e) => appendMessage('bot', '⚠ ' + ((e && e.message) || e)));
+      window.AsagiNavegador.crearSitio(m ? m[1] : text.trim(), decir).then((r) => decir(r.texto))
+        .catch((e) => decir('⚠ ' + ((e && e.message) || e)));
       return;
     }
   }
@@ -3345,7 +3416,7 @@ if ('serviceWorker' in navigator) {
     if (!data) return;
     try { IDB.poner('img', data); } catch (e) {}           // nítida, persiste (IndexedDB)
     try { localStorage.removeItem('asagi-wall-img'); } catch (e) {}  // la foto va en IndexedDB, no en localStorage
-    if (window._asagiWall) { window._asagiWall.setImagen(data); window._asagiWall.setModo('imagen'); }
+    if (window._asagiWall) { window._asagiWall.setImagen(data); window._asagiWall.setModo('imagen'); window._asagiWall.setConfigImg({ ajuste: cfg.ajuste, x: cfg.x, y: cfg.y }); }
     try { localStorage.setItem('asagi-wall-modo', 'imagen'); } catch (e) {}
     pintar();
   }
@@ -3517,6 +3588,8 @@ if ('serviceWorker' in navigator) {
       else { tint.style.opacity = 0; }
     }
     if (vig) vig.style.opacity = (cfg.vineta / 100).toFixed(2);
+    // También se lo pasa al wallpaper canvas (modo 'imagen') para que cover/contain y posición coincidan.
+    try { if (window._asagiWall) window._asagiWall.setConfigImg({ ajuste: cfg.ajuste, x: cfg.x, y: cfg.y }); } catch (e) {}
   }
   function mostrarFoto(on) {
     capa.classList.toggle('on', on);
@@ -3553,6 +3626,9 @@ if ('serviceWorker' in navigator) {
   function auto() {
     if (!window.AsagiFotoIA) return;
     const st = histograma(); if (!st) { if (notas) { notas.hidden = false; notas.textContent = 'No pude leer la imagen.'; } return; }
+    // Detección de foto corrupta o inutilizable antes de editar.
+    const cor = window.AsagiFotoIA.detectarCorrupcion(img);
+    if (cor.corrupto) { if (notas) { notas.hidden = false; notas.innerHTML = '<b>Foto no válida:</b> ' + cor.razon; } return; }
     const res = window.AsagiFotoIA.analizar(st);
     const a = res.ajustes;
     cfg.exposicion = Math.round(window.AsagiFotoIA.clamp(a.exposicion * 100, 50, 160));

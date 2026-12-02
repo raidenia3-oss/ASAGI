@@ -158,6 +158,9 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
     const p = SK.parsear('<<<SKILL:buenos dias\nclima\nmis pendientes\n>>>END\n<<<SKILL:estudio\npon radio\n>>>END');
     ok(p.length === 2 && p[0].nombre === 'buenos dias' && /clima/.test(p[0].contenido) &&
        SK.puede('sincroniza mis skills') === true && SK.puede('hola') === false, 'skills-carpeta: parsear y puede'); }
+  { const PA = require('../pantalla.js');
+    ok(PA.puede('ve mi pantalla') === true && PA.puede('qué hay en mi pantalla') === true &&
+       PA.puede('captura') === true && PA.puede('hola cómo estás') === false, 'pantalla: puede'); }
   { const MEm = require('../memoria.js'); const t = 1e9, viejo = { texto: 'mi perro se llama Rex', ts: t - 400 * 86400 }, nuevo = { texto: 'mi perro se llama Toby', ts: t - 86400 }, usado = { texto: 'mi perro come pollo', ts: t - 400 * 86400, usos: 15, ult: t - 3600 };
     ok(MEm.buscarEn([viejo, nuevo], 'perro llama', 2, t)[0] === nuevo && MEm.activacion(usado, t) > MEm.activacion(viejo, t) && MEm.activacion(nuevo, t) < 1, 'memoria: lo reciente y lo usado pesan más'); }
   { const MEm = require('../memoria.js'), t = 1e9; const r = MEm.sonar([{ texto: 'A Daniel le gusta el ramen de pollo picante', ts: t - 900 }, { texto: 'a daniel le gusta el ramen de pollo picante!', ts: t - 100 }, { texto: 'Su perro se llama Toby', ts: t - 50 }], t);

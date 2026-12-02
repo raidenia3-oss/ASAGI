@@ -243,6 +243,7 @@ function renderMessages() {
     if (message.mono) { const pre = document.createElement('pre'); pre.className = 'msg-mono'; pre.textContent = _txt; textEl.appendChild(pre); }
     else if (message.sender === 'bot') pintarConFrases(textEl, _txt);
     else textEl.textContent = _txt;
+    if (message.img) { const im = document.createElement('img'); im.src = message.img; im.alt = 'captura de pantalla'; im.className = 'msg-img'; im.loading = 'lazy'; textEl.appendChild(im); }
     bubble.appendChild(textEl);
     // mensajes largos de ASAGI: se ven ~14 líneas y un «Ver más» (el chat no se vuelve una pared de texto)
     if (message.sender === 'bot' && !message.herr && !message.mono && (_txt.split('\n').length > 16 || _txt.length > 1100)) {
@@ -609,6 +610,7 @@ function appendMessage(sender, text) {
   // resultado de una herramienta que ASAGI usó sola (clima, búsqueda…): se muestra compacto
   if (sender === 'bot' && window._asagiHerr > 0) message.herr = true;
   if (sender === 'bot' && window._asagiMono > 0) { message.mono = true; window._asagiMono--; }
+  if (sender === 'bot' && window._asagiImg) { message.img = window._asagiImg; window._asagiImg = null; }
 
   if (sender === 'bot') quitarGenerando();
   state.messages.push(message);
@@ -1409,6 +1411,12 @@ chatForm.addEventListener('submit', (event) => {
     const d = window.AsagiDiagrama.diagrama(text);
     if (d) { window._asagiMono = 1; appendMessage('bot', d); }
     else appendMessage('bot', window.AsagiDiagrama.AYUDA);
+    return;
+  }
+  // Ver la pantalla (captura nativa estilo JARVIS).
+  if (window.AsagiPantalla && window.AsagiPantalla.puede && window.AsagiPantalla.puede(text)) {
+    let _pDi = null; const diP = (m) => { if (!_pDi) _pDi = tareaDecir(); _pDi(m); };
+    window.AsagiPantalla.ver(diP);
     return;
   }
   // Skills desde carpeta (~/asagi-skills): segundo cerebro estilo JARVIS.

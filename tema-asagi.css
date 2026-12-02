@@ -478,6 +478,9 @@ html, body { font-family: var(--sans); color: var(--papel); }
 .qr-x { position: absolute; bottom: calc(24px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
   padding: 12px 22px; border-radius: 14px; border: 1px solid rgba(220, 20, 60, 0.7); background: #1c0810; color: #F0F0F8; font-size: 1rem; }
 
+/* Captura de pantalla mostrada en el chat (app.js → message.img) */
+.msg-text .msg-img { display: block; max-width: 100%; margin-top: 6px; border-radius: 10px; border: 1px solid rgba(255, 215, 0, 0.3); }
+
 /* Diagramas / código: bloque monoespaciado alineado (app.js → message.mono) */
 .msg-text .msg-mono { margin: 6px 0 0; padding: 10px 12px; border-radius: 10px; background: rgba(8, 4, 8, 0.55);
   border: 1px solid rgba(255, 215, 0, 0.28); color: #F0F0F8; white-space: pre; overflow-x: auto; -webkit-overflow-scrolling: touch;

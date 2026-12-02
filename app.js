@@ -240,6 +240,7 @@ function renderMessages() {
     if (message.mono) { const pre = document.createElement('pre'); pre.className = 'msg-mono'; pre.textContent = _txt; textEl.appendChild(pre); }
     else if (message.sender === 'bot') pintarConFrases(textEl, _txt);
     else textEl.textContent = _txt;
+    if (message.img) { const im = document.createElement('img'); im.src = message.img; im.alt = 'captura de pantalla'; im.className = 'msg-img'; im.loading = 'lazy'; textEl.appendChild(im); }
     bubble.appendChild(textEl);
     // mensajes largos de ASAGI: se ven ~14 líneas y un «Ver más» (el chat no se vuelve una pared de texto)
     if (message.sender === 'bot' && !message.herr && !message.mono && (_txt.split('\n').length > 16 || _txt.length > 1100)) {
@@ -602,6 +603,7 @@ function appendMessage(sender, text) {
   // resultado de una herramienta que ASAGI usó sola (clima, búsqueda…): se muestra compacto
   if (sender === 'bot' && window._asagiHerr > 0) message.herr = true;
   if (sender === 'bot' && window._asagiMono > 0) { message.mono = true; window._asagiMono--; }
+  if (sender === 'bot' && window._asagiImg) { message.img = window._asagiImg; window._asagiImg = null; }
 
   state.messages.push(message);
   window._asagiUltimoMsg = Date.now();
@@ -1051,6 +1053,8 @@ chatForm.addEventListener('submit', (event) => {
 
   if (!text) return;
 
+  if (window.AsagiVoz && window.AsagiVoz.detener) { try { window.AsagiVoz.detener(); } catch (e) {} }
+
   if (window.AsagiMundo && window.AsagiMundo.visto) { try { window.AsagiMundo.visto(text); } catch (e) {} }
 
   if (!reesc) appendMessage('user', text);
@@ -1383,12 +1387,32 @@ chatForm.addEventListener('submit', (event) => {
     window.AsagiMundo.abrir();
     return;
   }
+  // Modo Diseño (brainstorm estilo JARVIS: una pregunta a la vez, propone enfoques, eliges).
+  if (window.AsagiDiseno) {
+    const _di = window.AsagiDiseno, _it = _di.intencion(text);
+    if (_it === 'iniciar') { appendMessage('bot', _di.iniciar(_di.temaDe(text))); return; }
+    if (_it === 'cancelar') { _di.terminar(); appendMessage('bot', 'Salí del modo diseño. 👍'); return; }
+    if (_it && _it.indexOf('elegir:') === 0) { appendMessage('bot', _di.elegir(+_it.split(':')[1])); return; }
+    if (_it === 'responder') { appendMessage('bot', _di.responder(text)); return; }
+  }
   // Diagramas tipo terminal (flujo / mapa mental), en monoespaciado, sin librerías ni internet.
   if ((/^\s*(?:diagrama|diagram|esquema|flujo|mapa\s*mental)\b/i.test(text) ||
        /^\s*(?:haz(?:me)?|dibuja(?:me)?)\s+un\s+diagrama\b/i.test(text)) && window.AsagiDiagrama) {
     const d = window.AsagiDiagrama.diagrama(text);
     if (d) { window._asagiMono = 1; appendMessage('bot', d); }
     else appendMessage('bot', window.AsagiDiagrama.AYUDA);
+    return;
+  }
+  // Ver la pantalla (captura nativa estilo JARVIS).
+  if (window.AsagiPantalla && window.AsagiPantalla.puede && window.AsagiPantalla.puede(text)) {
+    let _pDi = null; const diP = (m) => { if (!_pDi) _pDi = tareaDecir(); _pDi(m); };
+    window.AsagiPantalla.ver(diP);
+    return;
+  }
+  // Skills desde carpeta (~/asagi-skills): segundo cerebro estilo JARVIS.
+  if (window.AsagiSkillsCarpeta && window.AsagiSkillsCarpeta.puede(text)) {
+    let _skDi = null; const diSk = (m) => { if (!_skDi) _skDi = tareaDecir(); _skDi(m); };
+    window.AsagiSkillsCarpeta.importar(diSk);
     return;
   }
   // Acceso a todo el celular (Termux:API): batería, ubicación, contactos, mensajes, cámara, linterna…

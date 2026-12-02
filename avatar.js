@@ -110,6 +110,30 @@ function crearAvatar(canvas, opts) {
     ctx.save();
     ctx.translate(W / 2, H / 2 + R * 0.08 + respira);
 
+    // Anillos de energía estilo JARVIS (como el orbe de ARIA), DETRÁS de la cara. Reaccionan al estado.
+    (function energia() {
+      var activo = habla ? 1 : (piensa ? 0.85 : (escucha ? 0.7 : 0.4));
+      var tono = habla ? P.asagi : P.oro;
+      var gh = ctx.createRadialGradient(0, 0, R * 0.6, 0, 0, R * 2.05);
+      gh.addColorStop(0, al(P.oro, 0.10 * activo)); gh.addColorStop(0.7, al(P.asagi, 0.09 * activo)); gh.addColorStop(1, al(P.asagi, 0));
+      ctx.fillStyle = gh; ctx.beginPath(); ctx.arc(0, 0, R * 2.05, 0, 7); ctx.fill();
+      for (var p = 0; p < 3; p++) {                       // anillos de pulso que se expanden
+        var fase = ((t / 1400) + p / 3) % 1, rr = R * (1.35 + fase * 0.8);
+        ctx.strokeStyle = al(tono, (1 - fase) * 0.5 * activo); ctx.lineWidth = Math.max(1, R * 0.02 * (1 - fase));
+        ctx.beginPath(); ctx.arc(0, 0, rr, 0, 7); ctx.stroke();
+      }
+      ctx.strokeStyle = al(P.oro, 0.3 * activo); ctx.lineWidth = Math.max(1, R * 0.008);  // anillo de órbita
+      ctx.beginPath(); ctx.ellipse(0, 0, R * 1.62, R * 1.46, 0, 0, 7); ctx.stroke();
+      var np = 6, vel = habla ? 3 : (piensa ? 2.4 : 1.2);  // partículas en órbita (+ estela)
+      for (var i = 0; i < np; i++) {
+        var ang = (t / 1000) * vel + i * 2 * Math.PI / np;
+        ctx.fillStyle = al(i % 2 ? P.oro : P.asagi, 0.9 * activo);
+        ctx.beginPath(); ctx.arc(Math.cos(ang) * R * 1.62, Math.sin(ang) * R * 1.46, R * 0.03, 0, 7); ctx.fill();
+        ctx.fillStyle = al(P.oro, 0.22 * activo);
+        ctx.beginPath(); ctx.arc(Math.cos(ang - 0.22) * R * 1.62, Math.sin(ang - 0.22) * R * 1.46, R * 0.017, 0, 7); ctx.fill();
+      }
+    })();
+
     // sello: halo + anillo de marcas que gira lento (dorado), pulsa al escuchar/hablar
     var pulso = (escucha || habla) ? 0.5 + 0.5 * Math.sin(t / 180) : 0;
     var g = ctx.createRadialGradient(0, 0, R * 0.3, 0, 0, R * 1.75);

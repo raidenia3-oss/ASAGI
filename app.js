@@ -1411,6 +1411,12 @@ chatForm.addEventListener('submit', (event) => {
     else appendMessage('bot', window.AsagiDiagrama.AYUDA);
     return;
   }
+  // Skills desde carpeta (~/asagi-skills): segundo cerebro estilo JARVIS.
+  if (window.AsagiSkillsCarpeta && window.AsagiSkillsCarpeta.puede(text)) {
+    let _skDi = null; const diSk = (m) => { if (!_skDi) _skDi = tareaDecir(); _skDi(m); };
+    window.AsagiSkillsCarpeta.importar(diSk);
+    return;
+  }
   // Acceso a todo el celular (Termux:API): batería, ubicación, contactos, mensajes, cámara, linterna…
   if (window.AsagiCelular && window.AsagiCelular.puede(text)) {
     let _celDi = null; const diCel = (m) => { if (!_celDi) _celDi = tareaDecir(); _celDi(m); };

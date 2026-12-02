@@ -70,6 +70,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `radio.js` | 99 | --- SomaFM radio: 30+ canales sin anuncios, streams MP3 publicos sin key --- |
 | `resumen-dia.js` | 102 | «Resumen del día» sin internet ni cerebro: lo que importa hoy en un solo mensaje. |
 | `compras.js` | 119 | Lista de compras sin internet ni cerebro (idea de philip211/home-assistant-AI-APK: compras por voz). |
+| `deudas.js` | 97 | Cuentas con amigos sin internet: quién te debe y a quién le debes («le presté 20 soles a Juan», «quién me debe», «Juan me pagó»). Solo anota. |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
 | `calculos.js` | 115 | Cálculos de todos los días, sin internet ni cerebro (ideas de Dicio y Leon, asistentes libres): |
 | `gemini-guia.js` | 79 | Guía «Usar Gemini gratis»: en 3 toques ASAGI queda con cerebro en la nube. |

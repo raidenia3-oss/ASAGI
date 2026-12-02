@@ -1,12 +1,12 @@
 ;(function () {
-// ASAGI - El Mundo: pantalla-juego tipo Pokémon + Jujutsu Kaisen DENTRO de ASAGI.
-// Grado = tu NIVEL REAL (niveles.js). Dominios en un mapa que ejecutan comandos de verdad.
-// Mejoras: mapa con orbe + niebla + día/noche · racha diaria · esencia maldita + tienda
-// (skins/títulos) · cofres de botín · árbol de técnicas (dominios + habilidades) · jefe semanal.
-// Abrir: «mundo». Núcleo (grado/racha/semana/coincidencias) PURO y testeable.
+// ASAGI - El Mundo: pantalla-juego estilo JUEGO DE PELEA ANIME (ref: Jump Ultimate Stars / MUGEN).
+// Estructura tipo SELECCIÓN DE LUCHADOR: los dominios son "personajes/escenarios" en paneles
+// angulares; al elegir uno ves sus "técnicas" (comandos reales). HUD de combate con barra de súper
+// (tu nivel real de niveles.js), racha, esencia + tienda (skins/títulos), cofres, árbol de técnicas
+// y jefe semanal (pelea VS). Abrir: «mundo». Núcleo (grado/racha/semana/coincidencias) PURO.
 'use strict';
 
-function _norm(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); }
+function _norm(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[¿?¡!.,]+/g, '').replace(/\s+/g, ' ').trim(); }
 
 var GRADOS = ['Grado 4', 'Grado 3', 'Semi-Grado 2', 'Grado 2', 'Grado 1', 'Grado Especial'];
 function _grado(nivel) { return GRADOS[Math.max(1, Math.min(6, nivel || 1)) - 1]; }
@@ -16,30 +16,29 @@ function _diaAntes(iso) { var d = new Date(iso + 'T00:00:00'); d.setDate(d.getDa
 function _rachaNueva(ult, hoy, prev) { prev = prev || 0; if (!ult) return 1; if (ult === hoy) return prev || 1; if (ult === _diaAntes(hoy)) return prev + 1; return 1; }
 function _semana(d) { d = d || new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 + 4) / 7); }
 
-// Dominios: nivel mínimo, posición en el mapa (x/y %) y comandos REALES.
+// Dominios = "luchadores/escenarios". min = nivel para desbloquear. sk = técnicas (comandos reales).
 var Z = [
-  { id:'dojo', cap:'Dojo Zen’in', jjk:'Entrenamiento', ic:'⛩️', min:1, x:13, y:74,
+  { id:'dojo', cap:'Dojo Zen’in', jjk:'Entrenamiento', ic:'⛩️', min:1,
     sk:[['Ver tu grado','niveles'],['Reto del día','reto']] },
-  { id:'mente', cap:'Mente de ASAGI', jjk:'Iniciativa', ic:'🧠', min:2, x:31, y:63,
-    sk:[['Sorpréndeme (algo nuevo)','sorpréndeme'],['Qué preparaste sola','qué hiciste sola'],['Crea una guía','crea una guía de '],['Crea un quiz','crea un quiz de '],['Mis creaciones','mis creaciones']] },
-  { id:'biblio', cap:'Biblioteca Prohibida', jjk:'Saber', ic:'📖', min:1, x:22, y:46,
+  { id:'mente', cap:'Mente de ASAGI', jjk:'Iniciativa', ic:'🧠', min:2,
+    sk:[['Sorpréndeme','sorpréndeme'],['Qué preparaste sola','qué hiciste sola'],['Crea una guía','crea una guía de '],['Crea un quiz','crea un quiz de ']] },
+  { id:'biblio', cap:'Biblioteca Prohibida', jjk:'Saber', ic:'📖', min:1,
     sk:[['Estudiar un tema','estudia '],['Wiki sin internet','wiki '],['Explorar','explórame '],['Ingeniería inversa','rea ']] },
-  { id:'herreria', cap:'Herrería de Dominio', jjk:'Crear', ic:'⚒️', min:2, x:17, y:28,
+  { id:'herreria', cap:'Herrería de Dominio', jjk:'Crear', ic:'⚒️', min:2,
     sk:[['Diagrama','diagrama: idea → prueba → lanzar'],['Mapa mental','mapa mental de ASAGI: cerebro; enlace']] },
-  { id:'portal', cap:'Portal del Enlace', jjk:'Conexión', ic:'🔮', min:2, x:41, y:21,
+  { id:'portal', cap:'Portal del Enlace', jjk:'Conexión', ic:'🔮', min:2,
     sk:[['Escanear QR de ARIA','escanear qr'],['Conectar con la PC','enlace pc']] },
-  { id:'vigia', cap:'Torre del Vigía', jjk:'Ojos', ic:'👁️', min:2, x:52, y:49,
-    sk:[['Noticias de hoy','noticias'],['Comparar precios','precio de ']] },
-  { id:'caverna', cap:'Caverna Maldita', jjk:'Poder', ic:'🕳️', min:3, x:63, y:32,
+  { id:'vigia', cap:'Torre del Vigía', jjk:'Ojos', ic:'👁️', min:2,
+    sk:[['Noticias de hoy','noticias'],['Comparar precios','precio de '],['Ver la pantalla','ve mi pantalla']] },
+  { id:'caverna', cap:'Caverna Maldita', jjk:'Poder', ic:'🕳️', min:3,
     sk:[['Qué puedo hacer','qué puedo hacer con termux'],['Bajar un video','cómo bajo un video']] },
-  { id:'voz', cap:'Santuario de Voz', jjk:'Técnica', ic:'🎙️', min:2, x:71, y:61,
+  { id:'voz', cap:'Santuario de Voz', jjk:'Técnica', ic:'🎙️', min:2,
     sk:[['Conversación','modo conversación'],['Radio','pon radio']] },
-  { id:'boveda', cap:'Bóveda de Memoria', jjk:'Resguardo', ic:'🗃️', min:3, x:85, y:46,
+  { id:'boveda', cap:'Bóveda de Memoria', jjk:'Resguardo', ic:'🗃️', min:3,
     sk:[['Tus pendientes','mis pendientes'],['En qué gastas más','en qué gasto más'],['Lo que sé de ti','qué sabes de mí']] },
-  { id:'aquelarre', cap:'Aquelarre', jjk:'Expansión', ic:'🤝', min:4, x:80, y:18,
+  { id:'aquelarre', cap:'Aquelarre', jjk:'Expansión', ic:'🤝', min:4,
     sk:[['Desplegar bots','despliega el enjambre'],['Modo manos','modo manos']] }
 ];
-var LINKS = [['dojo','mente'],['mente','biblio'],['biblio','herreria'],['herreria','portal'],['portal','vigia'],['vigia','voz'],['vigia','caverna'],['caverna','boveda'],['boveda','aquelarre'],['portal','caverna'],['mente','vigia']];
 var by = {}; Z.forEach(function (z) { by[z.id] = z; });
 
 var MIS = [
@@ -59,7 +58,6 @@ var BOSSES = [
   { name:'La Maldición del Olvido', cmd:'qué tengo pendiente', ic:'💀' },
   { name:'El Señor del Ruido', cmd:'resúmeme las noticias', ic:'🗣️' }
 ];
-// Tienda: se paga con esencia maldita. skin cambia el orbe; titulo se muestra junto al grado.
 var TIENDA = [
   { id:'dorado', nombre:'Orbe Dorado', costo:40, tipo:'skin' },
   { id:'vacio', nombre:'Orbe del Vacío', costo:90, tipo:'skin' },
@@ -73,21 +71,17 @@ function _hoy() { return new Date().toISOString().slice(0, 10); }
 function cargar() {
   try { var r = JSON.parse(localStorage.getItem('asagi-mundo-v2') || '{}'); if (r && typeof r === 'object') for (var k in S) if (k in r) S[k] = r[k]; } catch (e) {}
   var hoy = _hoy();
-  if (S.dia !== hoy) {                                  // nuevo día: racha, misiones y jefe
-    S.racha = _rachaNueva(S.ultDia, hoy, S.racha);
-    S.ultDia = hoy; S.dia = hoy; S.mis = []; S.botin = 0;
-  }
+  if (S.dia !== hoy) { S.racha = _rachaNueva(S.ultDia, hoy, S.racha); S.ultDia = hoy; S.dia = hoy; S.mis = []; S.botin = 0; }
   var sem = _semana();
-  if (S.bossSem !== sem) { S.bossSem = sem; S.bossHecho = false; }   // jefe nuevo cada semana
+  if (S.bossSem !== sem) { S.bossSem = sem; S.bossHecho = false; }
 }
 function guardar() { try { localStorage.setItem('asagi-mundo-v2', JSON.stringify(S)); } catch (e) {} }
 function bossActual() { return BOSSES[((S.bossSem % BOSSES.length) + BOSSES.length) % BOSSES.length]; }
-function _loot() { return 5 + Math.floor(Math.random() * 16); }   // cofre: 5..20 esencia
+function _loot() { return 5 + Math.floor(Math.random() * 16); }
 
 function nivelActual() { try { return (window.AsagiNiveles && window.AsagiNiveles.actual()) || { nivel:1, progreso:0, nombre:'' }; } catch (e) { return { nivel:1, progreso:0, nombre:'' }; } }
 function habilidades() { try { return (window.AsagiHabilidades && window.AsagiHabilidades.listar && window.AsagiHabilidades.listar()) || []; } catch (e) { return []; } }
 
-// Marca misiones/insignias/jefe al usar un comando (lo llama app.js en cada envío). Da esencia + botín.
 function visto(texto) {
   if (!texto) return; var cambio = false;
   MIS.forEach(function (m, i) { if (S.mis.indexOf(i) < 0 && _coincide(texto, m.cmd)) { S.mis.push(i); var l = _loot(); S.esencia += 15 + l; S.botin = l; cambio = true; } });
@@ -96,7 +90,7 @@ function visto(texto) {
   if (cambio) { guardar(); if (_abierto) render(); }
 }
 
-var _capa = null, _abierto = false, _sel = null, _vista = 'mapa';
+var _capa = null, _abierto = false, _sel = null, _vista = 'roster';
 function _run(cmd) { cerrar(); try { window._asagiReescribir = cmd; var f = document.getElementById('chat-form'); if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { cancelable:true, bubbles:true })); } catch (e) {} }
 function cerrar() { _abierto = false; if (_capa && _capa.parentNode) _capa.remove(); _capa = null; }
 function _esc(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
@@ -110,128 +104,137 @@ function comprar(id) {
   guardar(); render();
 }
 
+var SKINS = {
+  '': 'radial-gradient(circle at 38% 32%,#fff,#FFD700 35%,#DC143C 72%,#5a0817 100%)',
+  dorado: 'radial-gradient(circle at 38% 32%,#fff,#FFD700 55%,#b8860b 100%)',
+  vacio: 'radial-gradient(circle at 38% 32%,#fff,#fff 28%,#FFD700 55%,#DC143C 100%)',
+  sombra: 'radial-gradient(circle at 38% 32%,#DC143C,#4a0a16 60%,#0d0509 100%)'
+};
+
 function _css() {
   if (document.getElementById('mundo-css')) return;
   var s = document.createElement('style'); s.id = 'mundo-css';
   s.textContent =
-  '.mundo{position:fixed;inset:0;z-index:9997;background:radial-gradient(1000px 500px at 20% -10%,var(--msky,#1a0a14),transparent 60%),#080408;color:#F0F0F8;overflow-y:auto;font-family:system-ui,sans-serif;-webkit-overflow-scrolling:touch;transition:background .8s}'
-  + '.mundo .in{max-width:680px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:13px}'
-  + '.mundo .top{display:flex;align-items:center;gap:10px}.mundo .cr{font-weight:800;font-size:23px;letter-spacing:1px}.mundo .cr .k{color:#DC143C}.mundo .cr .n{color:#FFD700}'
-  + '.mundo .x{margin-left:auto;background:#1c0e16;border:1px solid #2a1820;color:#F0F0F8;border-radius:10px;padding:8px 12px;font-size:15px}'
-  + '.mundo .gr{font-weight:800;color:#FFD700;font-size:18px}.mundo .ti{font-size:11px;color:#DC143C;font-weight:700}.mundo .lv{font-size:12px;color:#6b5560}'
-  + '.mundo .xp{height:9px;border-radius:5px;background:#1c0e16;border:1px solid #2a1820;overflow:hidden}.mundo .xp>i{display:block;height:100%;background:linear-gradient(90deg,#DC143C,#FFD700);box-shadow:0 0 10px rgba(220,20,60,.5)}'
-  + '.mundo .chips{display:flex;gap:8px;flex-wrap:wrap}.mundo .chip{font-size:12px;border:1px solid #2a1820;background:#140810;border-radius:20px;padding:5px 11px;font-weight:600}.mundo .chip b{color:#FFD700}'
-  + '.mundo .tabs{display:flex;gap:7px;flex-wrap:wrap}.mundo .tab{font-size:12.5px;font-weight:700;border:1px solid #2a1820;background:#140810;color:#F0F0F8;border-radius:10px;padding:7px 12px}.mundo .tab.on{border-color:#FFD700;color:#FFD700}'
-  + '.mundo .map{position:relative;width:100%;aspect-ratio:5/4;border:1px solid #2a1820;border-radius:16px;background:radial-gradient(circle at 50% 50%,rgba(220,20,60,.05),transparent 70%),#110810;overflow:hidden}'
-  + '.mundo .map svg{position:absolute;inset:0;width:100%;height:100%}'
-  + '.mundo .nd{position:absolute;transform:translate(-50%,-50%);width:20%;max-width:120px;aspect-ratio:1;border:none;background:none;padding:0;color:#F0F0F8;display:grid;place-items:center;cursor:pointer}'
-  + '.mundo .nd .d{width:54%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(15px,4.4vw,22px);background:radial-gradient(circle at 35% 30%,#241019,#0d0509);border:2px solid #2a1820;box-shadow:0 5px 14px rgba(0,0,0,.6)}'
-  + '.mundo .nd .c{margin-top:3px;font-weight:700;font-size:clamp(9px,2.6vw,12px);text-align:center;text-shadow:0 1px 4px #000;max-width:160%}'
-  + '.mundo .nd[data-o="1"] .d{border-color:#FFD700;transform:scale(1.08);box-shadow:0 0 20px rgba(255,215,0,.45)}.mundo .nd.lk .d{filter:grayscale(.8) brightness(.45);border-style:dashed}.mundo .nd.lk .c{color:#6b5560}.mundo .nd.fog .c{visibility:hidden}'
-  + '.mundo .nd .r{position:absolute;top:2px;right:8%;font-size:9px;background:#080408;border:1px solid #DC143C;color:#DC143C;border-radius:20px;padding:1px 5px;font-weight:700}.mundo .nd .s{position:absolute;top:5px;left:12%;color:#FFD700;font-size:11px}'
-  + '.mundo #orb{position:absolute;width:28px;height:28px;transform:translate(-50%,-50%);pointer-events:none;z-index:5;transition:left .6s cubic-bezier(.5,.1,.3,1),top .6s}'
-  + '.mundo #orb::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--orb,radial-gradient(circle at 40% 35%,#fff,#FFD700 35%,#DC143C 70%,transparent 72%));box-shadow:0 0 15px 4px rgba(220,20,60,.6),0 0 26px 8px rgba(255,215,0,.22);animation:mpul 2.4s ease-in-out infinite}'
-  + '@keyframes mpul{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}'
-  + '.mundo h3{font-size:14px;margin:4px 0 0}.mundo h3 .k{color:#DC143C;margin-right:6px}'
-  + '.mundo .sk{border:1px solid #2a1820;border-radius:11px;background:#0f0610;padding:10px 12px;display:flex;align-items:center;gap:10px;width:100%;color:#F0F0F8;font:inherit;text-align:left;cursor:pointer}.mundo .sk b{flex:1;min-width:0;font-size:13.5px}.mundo .sk code{font-family:ui-monospace,monospace;font-size:11px;color:#FFD700}.mundo .sk .go{color:#FFD700}'
-  + '.mundo .mi{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid #2a1820;border-radius:11px;background:#140810;width:100%;color:#F0F0F8;font:inherit;text-align:left;cursor:pointer}.mundo .mi .b{width:19px;height:19px;border-radius:6px;border:2px solid #6b5560;flex:none;display:grid;place-items:center;font-weight:800;color:#080408;font-size:12px}.mundo .mi.ok{opacity:.6}.mundo .mi.ok .b{background:#7CFC9B;border-color:#7CFC9B}.mundo .mi .mt{flex:1;min-width:0}.mundo .mi .mt b{display:block;font-size:13px}.mundo .mi .mt code{font-size:11px;color:#FFD700;font-family:ui-monospace,monospace}'
-  + '.mundo .boss{border:1px solid rgba(220,20,60,.5);border-radius:14px;background:linear-gradient(180deg,#1c0610,#0f0610);padding:12px;display:flex;align-items:center;gap:12px;box-shadow:inset 0 0 26px rgba(220,20,60,.12)}.mundo .boss .bi{font-size:28px}.mundo .boss .bm{flex:1;min-width:0}.mundo .boss .bm b{display:block;font-size:14px}.mundo .boss .bm code{font-size:11px;color:#FFD700;font-family:ui-monospace,monospace}'
-  + '.mundo .btn{font-weight:700;border:1px solid #FFD700;border-radius:10px;padding:8px 12px;background:linear-gradient(180deg,#DC143C,#8c0d26);color:#F0F0F8;cursor:pointer;font:inherit}.mundo .btn:disabled{opacity:.5}'
-  + '.mundo .shop{display:grid;gap:8px}.mundo .it{display:flex;align-items:center;gap:10px;border:1px solid #2a1820;border-radius:11px;background:#140810;padding:9px 11px}.mundo .it b{flex:1;min-width:0;font-size:13px}.mundo .it .cost{color:#FFD700;font-weight:700;font-size:12px}.mundo .buy{border:1px solid #2a1820;background:#1c0e16;color:#FFD700;border-radius:9px;padding:6px 10px;font:inherit;font-weight:700;cursor:pointer}.mundo .buy.have{color:#7CFC9B;border-color:#7CFC9B}'
-  + '.mundo .tecs{display:flex;gap:7px;flex-wrap:wrap}.mundo .tec{border:1px solid #2a1820;background:#140810;border-radius:20px;padding:5px 11px;font-size:12px}.mundo .tec.on{border-color:#FFD700}'
-  + '.mundo .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}.mundo .ap{border:1px solid #2a1820;border-radius:12px;background:#140810;padding:9px 5px;display:grid;gap:3px;justify-items:center;color:#F0F0F8;font:inherit;cursor:pointer}.mundo .ap .i{font-size:21px}.mundo .ap .n{font-size:11px;font-weight:600}'
-  + '.mundo .foot{font-size:11px;color:#6b5560;text-align:center;line-height:1.5}'
-  + '@media (prefers-reduced-motion:reduce){.mundo #orb::before{animation:none}.mundo #orb{transition:none}}';
+  '.mundo{position:fixed;inset:0;z-index:9997;background:linear-gradient(135deg,#1a0510 0%,#080408 45%),repeating-linear-gradient(115deg,transparent 0 22px,rgba(220,20,60,.04) 22px 23px);color:#F0F0F8;overflow-y:auto;font-family:"Rajdhani",system-ui,sans-serif;-webkit-overflow-scrolling:touch}'
+  + '.mundo .in{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-left,0px)) 40px max(14px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}'
+  // HUD de combate
+  + '.mundo .hud{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#1c0712,#120510);border:1px solid #3a1522;border-left:4px solid #DC143C;padding:10px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)}'
+  + '.mundo .por{width:52px;height:52px;flex:none;border-radius:50%;background:var(--orb,radial-gradient(circle at 38% 32%,#fff,#FFD700 35%,#DC143C 72%,#5a0817 100%));box-shadow:0 0 14px rgba(220,20,60,.6),inset 0 0 8px rgba(0,0,0,.4);display:grid;place-items:center;font-size:24px}'
+  + '.mundo .who{flex:1;min-width:0}.mundo .who .nm{font-weight:700;font-size:20px;letter-spacing:2px;line-height:1;text-transform:uppercase}.mundo .who .nm b{color:#FFD700}'
+  + '.mundo .who .rk{font-size:12px;color:#DC143C;font-weight:700;letter-spacing:1px;margin-top:2px}.mundo .who .rk .ti{color:#FFD700}'
+  + '.mundo .x{background:#1c0e16;border:1px solid #3a1522;color:#F0F0F8;border-radius:8px;padding:8px 11px;font-size:15px;align-self:flex-start}'
+  // super meter
+  + '.mundo .sm{position:relative}.mundo .sm .lbl{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;color:#8a6b76;text-transform:uppercase;margin-bottom:3px}'
+  + '.mundo .sm .bar{height:12px;background:#15090f;border:1px solid #3a1522;transform:skewX(-20deg);overflow:hidden}.mundo .sm .bar>i{display:block;height:100%;background:linear-gradient(90deg,#DC143C,#FFD700);box-shadow:0 0 12px rgba(255,215,0,.5)}'
+  + '.mundo .chips{display:flex;gap:7px;flex-wrap:wrap}.mundo .chip{font-size:12px;font-weight:600;border:1px solid #3a1522;background:#160810;padding:4px 10px;letter-spacing:.5px;transform:skewX(-12deg)}.mundo .chip>span{display:inline-block;transform:skewX(12deg)}.mundo .chip b{color:#FFD700}'
+  // tabs
+  + '.mundo .tabs{display:flex;gap:6px;flex-wrap:wrap}.mundo .tab{font-weight:700;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;border:1px solid #3a1522;background:#160810;color:#b79aa4;padding:8px 13px;transform:skewX(-14deg)}.mundo .tab>span{display:inline-block;transform:skewX(14deg)}.mundo .tab.on{border-color:#FFD700;color:#FFD700;background:linear-gradient(180deg,#2a0c18,#160810);box-shadow:0 0 10px rgba(255,215,0,.25)}'
+  + '.mundo .ttl{font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:14px;color:#F0F0F8;border-bottom:2px solid #DC143C;padding-bottom:5px}.mundo .ttl b{color:#FFD700}'
+  // roster
+  + '.mundo .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:9px}'
+  + '.mundo .fg{position:relative;aspect-ratio:3/4;border:1px solid #3a1522;background:linear-gradient(165deg,#2a0f1a 0%,#120610 55%,#0a0409 100%);overflow:hidden;cursor:pointer;color:#F0F0F8;font:inherit;padding:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);transition:transform .12s}'
+  + '.mundo .fg::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,rgba(220,20,60,.30),transparent 62%);pointer-events:none}'
+  + '.mundo .fg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 9px,rgba(255,215,0,.04) 9px 10px);pointer-events:none}'
+  + '.mundo .fg .pic{position:absolute;top:0;left:0;right:0;bottom:28px;display:grid;place-items:center;font-size:40px;filter:drop-shadow(0 3px 6px #000)}'
+  + '.mundo .fg .fn{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#DC143C,#7a0b20);color:#fff;font-weight:700;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;text-align:center;padding:5px 4px;line-height:1.02;clip-path:polygon(0 0,100% 0,100% 100%,11px 100%,0 calc(100% - 7px))}'
+  + '.mundo .fg[data-o="1"]{border-color:#FFD700;box-shadow:0 0 20px rgba(255,215,0,.5);transform:translateY(-3px)}.mundo .fg[data-o="1"] .fn{background:linear-gradient(90deg,#FFD700,#b8860b);color:#1a0d04}'
+  + '.mundo .fg.lk{filter:grayscale(.9) brightness(.42)}'
+  + '.mundo .fg .nv{position:absolute;top:0;left:0;z-index:2;font-size:9px;font-weight:700;color:#fff;background:#DC143C;padding:1px 7px 2px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}'
+  + '.mundo .fg .st{position:absolute;top:4px;right:5px;z-index:2;color:#FFD700;font-size:12px;filter:drop-shadow(0 0 4px rgba(255,215,0,.9))}'
+  + '.mundo .splash{display:flex;align-items:center;gap:14px;border:1px solid #FFD700;background:linear-gradient(100deg,#2a0c18,#120510);padding:12px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%);position:relative;overflow:hidden}'
+  + '.mundo .splash::after{content:"";position:absolute;right:-20px;top:-40px;width:150px;height:210px;background:radial-gradient(circle,rgba(220,20,60,.4),transparent 70%);pointer-events:none}'
+  + '.mundo .splash .spp{width:64px;height:64px;flex:none;display:grid;place-items:center;font-size:36px;background:radial-gradient(circle at 40% 35%,#2a0f1a,#0d0509);border:2px solid #FFD700;border-radius:50%;box-shadow:0 0 18px rgba(255,215,0,.45);z-index:1}'
+  + '.mundo .splash .spi{z-index:1}.mundo .splash .spk{font-size:10px;color:#DC143C;letter-spacing:3px;font-weight:700;text-transform:uppercase}.mundo .splash h2{margin:2px 0 0;font-size:24px;font-weight:700;letter-spacing:1px;color:#FFD700;text-transform:uppercase;line-height:1}'
+  // featured
+  + '.mundo .feat{border:1px solid #3a1522;border-left:4px solid #FFD700;background:linear-gradient(100deg,#1c0712,#120510);padding:13px;display:flex;flex-direction:column;gap:9px}'
+  + '.mundo .feat .fh{display:flex;align-items:center;gap:12px}.mundo .feat .fp{width:58px;height:58px;flex:none;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 40% 35%,#2a0f1a,#0d0509);border:2px solid #DC143C;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}'
+  + '.mundo .feat .fi{flex:1;min-width:0}.mundo .feat .fi h2{margin:0;font-weight:700;font-size:20px;letter-spacing:1px;color:#FFD700;text-transform:uppercase}.mundo .feat .fi .sb{font-size:11px;color:#DC143C;letter-spacing:3px;text-transform:uppercase}'
+  + '.mundo .mv{display:flex;align-items:center;gap:9px;background:#0f0610;border:1px solid #2a1018;border-left:3px solid #DC143C;padding:9px 11px;width:100%;color:#F0F0F8;font:inherit;text-align:left;cursor:pointer}.mundo .mv b{flex:1;min-width:0;font-weight:600;font-size:13.5px}.mundo .mv code{font-family:ui-monospace,monospace;font-size:11px;color:#FFD700}.mundo .mv .go{color:#FFD700;font-weight:700}'
+  + '.mundo .lock{color:#DC143C;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:14px}'
+  // misiones / boss
+  + '.mundo .vs{display:flex;align-items:center;gap:10px;border:1px solid #DC143C;background:linear-gradient(100deg,#260811,#120510);padding:11px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}.mundo .vs .bi{font-size:30px;filter:drop-shadow(0 0 8px rgba(220,20,60,.7))}.mundo .vs .vn{flex:1;min-width:0}.mundo .vs .vn .k{font-size:10px;color:#FFD700;letter-spacing:3px;font-weight:700}.mundo .vs .vn b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.5px}.mundo .vs .vn code{font-size:11px;color:#FFD700;font-family:ui-monospace,monospace}'
+  + '.mundo .btn{font-weight:700;letter-spacing:1px;text-transform:uppercase;border:1px solid #FFD700;background:linear-gradient(180deg,#DC143C,#7a0b20);color:#F0F0F8;padding:9px 13px;cursor:pointer;font:inherit;transform:skewX(-10deg)}.mundo .btn>span{display:inline-block;transform:skewX(10deg)}.mundo .btn:disabled{opacity:.5}'
+  + '.mundo .mi{display:flex;align-items:center;gap:10px;border:1px solid #2a1018;background:#160810;border-left:3px solid #3a1522;padding:9px 11px;width:100%;color:#F0F0F8;font:inherit;text-align:left;cursor:pointer}.mundo .mi.ok{opacity:.55;border-left-color:#7CFC9B}.mundo .mi .b{width:19px;height:19px;border:2px solid #6b5560;flex:none;display:grid;place-items:center;font-weight:800;color:#080408;font-size:12px;transform:skewX(-10deg)}.mundo .mi.ok .b{background:#7CFC9B;border-color:#7CFC9B}.mundo .mi .mt{flex:1;min-width:0}.mundo .mi .mt b{display:block;font-size:13px}.mundo .mi .mt code{font-size:11px;color:#FFD700;font-family:ui-monospace,monospace}'
+  // tienda / tecnicas / apps
+  + '.mundo .it{display:flex;align-items:center;gap:10px;border:1px solid #2a1018;background:#160810;padding:9px 11px}.mundo .it b{flex:1;min-width:0;font-size:13px;font-weight:600}.mundo .it .cost{color:#FFD700;font-weight:700;font-size:12px}.mundo .buy{border:1px solid #3a1522;background:#1c0e16;color:#FFD700;padding:6px 11px;font:inherit;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:1px;font-size:11px;transform:skewX(-10deg)}.mundo .buy>span{display:inline-block;transform:skewX(10deg)}.mundo .buy.have{color:#7CFC9B;border-color:#7CFC9B}'
+  + '.mundo .tecs{display:flex;gap:7px;flex-wrap:wrap}.mundo .tec{border:1px solid #3a1522;background:#160810;padding:5px 11px;font-size:12px;font-weight:600;transform:skewX(-10deg)}.mundo .tec>span{display:inline-block;transform:skewX(10deg)}.mundo .tec.on{border-color:#FFD700;color:#FFD700}'
+  + '.mundo .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}.mundo .ap{border:1px solid #2a1018;background:linear-gradient(160deg,#241019,#0d0509);padding:9px 5px;display:grid;gap:3px;justify-items:center;color:#F0F0F8;font:inherit;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}.mundo .ap .i{font-size:22px}.mundo .ap .n{font-size:11px;font-weight:600}'
+  + '.mundo .foot{font-size:11px;color:#6b5560;text-align:center;line-height:1.5;letter-spacing:.5px}';
   document.head.appendChild(s);
 }
 
-var SKINS = {
-  '': 'radial-gradient(circle at 40% 35%,#fff,#FFD700 35%,#DC143C 70%,transparent 72%)',
-  dorado: 'radial-gradient(circle at 40% 35%,#fff,#FFD700 55%,#b8860b 75%,transparent 78%)',
-  vacio: 'radial-gradient(circle at 40% 35%,#fff,#fff 30%,#FFD700 55%,#DC143C 80%,transparent 82%)',
-  sombra: 'radial-gradient(circle at 40% 35%,#DC143C,#4a0a16 55%,#0d0509 78%,transparent 80%)'
-};
-
-function mapaHTML() {
+function rosterHTML() {
   var e = nivelActual(), nivel = e.nivel || 1, ab = function (z) { return nivel >= z.min; };
-  var H = ['<div class="map" id="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none">'];
-  LINKS.forEach(function (p) { var a = by[p[0]], b = by[p[1]]; H.push('<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="rgba(255,215,0,.17)" stroke-width=".6" stroke-dasharray="1.6 1.4"/>'); });
-  H.push('</svg><div id="orb"></div>');
+  var sel = (_sel && ab(by[_sel])) ? by[_sel] : null;
+  var H = ['<div class="ttl"><b>SELECCIONA</b> TU DOMINIO</div>'];
+  if (sel) H.push('<div class="splash"><div class="spp">' + sel.ic + '</div><div class="spi"><div class="spk">領域 · ' + sel.jjk + '</div><h2>' + sel.cap + '</h2></div></div>');
+  H.push('<div class="roster">');
   Z.forEach(function (z) {
-    var o = ab(z), tiene = S.badges.indexOf(z.id) >= 0, niebla = !o && (z.min - nivel >= 2);
-    H.push('<button class="nd' + (o?'':' lk') + (niebla?' fog':'') + '" data-dom="' + z.id + '" data-o="' + ((_sel===z.id&&o)?'1':'0') + '" style="left:'+z.x+'%;top:'+z.y+'%">'
-      + '<span class="d">' + (niebla?'❓':z.ic) + '</span><span class="c">' + z.cap + '</span>'
-      + (o?'':'<span class="r">N'+z.min+'</span>') + (tiene?'<span class="s">✦</span>':'') + '</button>');
+    var o = ab(z), tiene = S.badges.indexOf(z.id) >= 0;
+    H.push('<button class="fg' + (o ? '' : ' lk') + '" data-dom="' + z.id + '" data-o="' + ((sel && sel.id === z.id) ? '1' : '0') + '">'
+      + '<span class="pic">' + z.ic + '</span><span class="fn">' + z.cap + '</span>'
+      + (o ? '' : '<span class="nv">Nv' + z.min + '</span>') + (tiene ? '<span class="st">✦</span>' : '') + '</button>');
   });
   H.push('</div>');
-  if (_sel && ab(by[_sel])) { var z = by[_sel]; H.push('<h3>' + z.ic + ' ' + z.cap + '</h3>');
-    z.sk.forEach(function (sk) { H.push('<button class="sk" data-cmd="' + _esc(sk[1]) + '"><b>' + sk[0] + '</b><code>' + _esc(sk[1]) + '</code><span class="go">▶</span></button>'); }); }
+  if (sel) {
+    H.push('<div class="ttl">Técnicas de <b>' + sel.cap + '</b></div>');
+    sel.sk.forEach(function (sk) { H.push('<button class="mv" data-cmd="' + _esc(sk[1]) + '"><b>' + sk[0] + '</b><code>' + _esc(sk[1]) + '</code><span class="go">▶</span></button>'); });
+  }
   return H.join('');
 }
 
 function render() {
   if (!_capa) return;
   var e = nivelActual(), nivel = e.nivel || 1, prog = Math.round((e.progreso || 0) * 100);
-  var brain = window._asagiTermuxListo ? '🧠 cerebro local' : (window._asagiTermuxListo === false ? '☁️ nube' : '');
+  var brain = window._asagiTermuxListo ? '🧠' : '';
   var H = ['<div class="in">'];
-  H.push('<div class="top"><div class="cr"><span class="k">呼</span> <span class="n">MUNDO ASAGI</span></div><button class="x" data-act="cerrar">✕</button></div>');
-  H.push('<div><div class="gr">' + _grado(nivel) + (S.titulo?' <span class="ti">· '+_esc(S.titulo)+'</span>':'') + '</div><div class="lv">Nivel ' + nivel + (e.nombre?' · '+e.nombre:'') + (brain?' · '+brain:'') + '</div></div>');
-  H.push('<div class="xp"><i style="width:' + prog + '%"></i></div>');
-  H.push('<div class="chips"><span class="chip">🔥 racha <b>' + S.racha + '</b></span><span class="chip">✦ esencia <b>' + S.esencia + '</b></span><span class="chip">🎖️ insignias <b>' + S.badges.length + '/' + Z.length + '</b></span>'
-    + (S.botin > 0 ? '<span class="chip">🎁 cofre <b>+' + S.botin + '</b></span>' : (S.botin === -1 ? '<span class="chip">sin esencia</span>' : '')) + '</div>');
-  H.push('<div class="tabs">'
-    + '<button class="tab' + (_vista==='mapa'?' on':'') + '" data-tab="mapa">🗺️ Mapa</button>'
-    + '<button class="tab' + (_vista==='misiones'?' on':'') + '" data-tab="misiones">術 Misiones</button>'
-    + '<button class="tab' + (_vista==='tienda'?' on':'') + '" data-tab="tienda">🏪 Tienda</button>'
-    + '<button class="tab' + (_vista==='tecnicas'?' on':'') + '" data-tab="tecnicas">🌳 Técnicas</button>'
-    + '<button class="tab' + (_vista==='apps'?' on':'') + '" data-tab="apps">🧩 Apps</button></div>');
+  // HUD
+  H.push('<div class="hud"><div class="por"></div><div class="who"><div class="nm"><b>ASAGI</b></div>'
+    + '<div class="rk">' + _grado(nivel).toUpperCase() + (S.titulo ? ' <span class="ti">· ' + _esc(S.titulo) + '</span>' : '') + (brain ? ' ' + brain : '') + '</div></div>'
+    + '<button class="x" data-act="cerrar">✕</button></div>');
+  H.push('<div class="sm"><div class="lbl"><span>Súper · Nivel ' + nivel + (e.nombre ? ' · ' + e.nombre : '') + '</span><span>' + prog + '%</span></div><div class="bar"><i style="width:' + prog + '%"></i></div></div>');
+  H.push('<div class="chips"><span class="chip"><span>🔥 racha <b>' + S.racha + '</b></span></span><span class="chip"><span>✦ esencia <b>' + S.esencia + '</b></span></span><span class="chip"><span>🎖️ insignias <b>' + S.badges.length + '/' + Z.length + '</b></span></span>'
+    + (S.botin > 0 ? '<span class="chip"><span>🎁 cofre <b>+' + S.botin + '</b></span></span>' : (S.botin === -1 ? '<span class="chip"><span>sin esencia</span></span>' : '')) + '</div>');
+  // tabs
+  var tabs = [['roster','戦 Roster'], ['misiones','術 Misiones'], ['tienda','🏪 Tienda'], ['tecnicas','🌳 Técnicas'], ['apps','🧩 Apps']];
+  H.push('<div class="tabs">' + tabs.map(function (t) { return '<button class="tab' + (_vista === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '"><span>' + t[1] + '</span></button>'; }).join('') + '</div>');
 
-  if (_vista === 'mapa') { H.push(mapaHTML()); }
+  if (_vista === 'roster') { H.push(rosterHTML()); }
   else if (_vista === 'misiones') {
     var b = bossActual();
-    H.push('<div class="boss"><span class="bi">' + b.ic + '</span><div class="bm"><b>Jefe de la semana: ' + b.name + '</b><code>' + _esc(b.cmd) + '</code></div>'
-      + (S.bossHecho ? '<span class="btn" style="opacity:.6">✓ +50</span>' : '<button class="btn" data-cmd="' + _esc(b.cmd) + '">Derrotar</button>') + '</div>');
-    H.push('<h3><span class="k">術</span>Misiones del día</h3>');
-    MIS.forEach(function (m, i) { var ok = S.mis.indexOf(i) >= 0; H.push('<button class="mi' + (ok?' ok':'') + '" data-cmd="' + _esc(m.cmd) + '"><span class="b">' + (ok?'✓':'') + '</span><span class="mt"><b>' + m.t + '</b><code>' + _esc(m.cmd) + '</code></span></button>'); });
+    H.push('<div class="vs"><span class="bi">' + b.ic + '</span><div class="vn"><span class="k">JEFE DE LA SEMANA</span><b>' + b.name + '</b><code>' + _esc(b.cmd) + '</code></div>'
+      + (S.bossHecho ? '<span class="btn" style="opacity:.6"><span>✓ +50</span></span>' : '<button class="btn" data-cmd="' + _esc(b.cmd) + '"><span>Derrotar</span></button>') + '</div>');
+    H.push('<div class="ttl">Misiones del día</div>');
+    MIS.forEach(function (m, i) { var ok = S.mis.indexOf(i) >= 0; H.push('<button class="mi' + (ok ? ' ok' : '') + '" data-cmd="' + _esc(m.cmd) + '"><span class="b">' + (ok ? '✓' : '') + '</span><span class="mt"><b>' + m.t + '</b><code>' + _esc(m.cmd) + '</code></span></button>'); });
   }
   else if (_vista === 'tienda') {
-    H.push('<h3><span class="k">🏪</span>Tienda · paga con esencia (' + S.esencia + ')</h3><div class="shop">');
-    TIENDA.forEach(function (it) { var have = S.comprados.indexOf(it.id) >= 0, uso = (S.skin===it.id || S.titulo===it.texto);
-      H.push('<div class="it"><b>' + it.nombre + '</b>' + (have?'':'<span class="cost">✦ '+it.costo+'</span>') + '<button class="buy' + (have?' have':'') + '" data-buy="' + it.id + '">' + (have?(uso?'✓ en uso':'usar'):'comprar') + '</button></div>'); });
-    H.push('</div>');
+    H.push('<div class="ttl">Tienda · <b>✦ ' + S.esencia + '</b></div>');
+    TIENDA.forEach(function (it) { var have = S.comprados.indexOf(it.id) >= 0, uso = (S.skin === it.id || S.titulo === it.texto);
+      H.push('<div class="it"><b>' + it.nombre + '</b>' + (have ? '' : '<span class="cost">✦ ' + it.costo + '</span>') + '<button class="buy' + (have ? ' have' : '') + '" data-buy="' + it.id + '"><span>' + (have ? (uso ? '✓ en uso' : 'usar') : 'comprar') + '</span></button></div>'); });
   }
   else if (_vista === 'tecnicas') {
-    H.push('<h3><span class="k">🌳</span>Dominios conquistados</h3><div class="tecs">');
-    Z.forEach(function (z) { var on = S.badges.indexOf(z.id) >= 0; H.push('<span class="tec' + (on?' on':'') + '">' + z.ic + ' ' + z.cap + (on?' ✦':'') + '</span>'); });
-    H.push('</div>');
+    H.push('<div class="ttl">Dominios conquistados</div><div class="tecs">');
+    Z.forEach(function (z) { var on = S.badges.indexOf(z.id) >= 0; H.push('<span class="tec' + (on ? ' on' : '') + '"><span>' + z.ic + ' ' + z.cap + (on ? ' ✦' : '') + '</span></span>'); });
+    H.push('</div><div class="ttl">Técnicas que le enseñaste</div><div class="tecs">');
     var hs = habilidades();
-    H.push('<h3><span class="k">🧩</span>Técnicas que le enseñaste</h3><div class="tecs">');
-    H.push(hs.length ? hs.map(function (h) { return '<span class="tec on">✦ ' + _esc(h.nombre || h) + '</span>'; }).join('') : '<span class="tec">Aún ninguna · «aprende saludo: clima; mis pendientes»</span>');
+    H.push(hs.length ? hs.map(function (h) { return '<span class="tec on"><span>✦ ' + _esc(h.nombre || h) + '</span></span>'; }).join('') : '<span class="tec"><span>Aún ninguna · «aprende saludo: clima; mis pendientes»</span></span>');
     H.push('</div>');
   }
   else if (_vista === 'apps') {
-    H.push('<h3><span class="k">🧩</span>Apps del dispositivo · ASAGI las abre</h3><div class="apps">');
+    H.push('<div class="ttl">Apps del dispositivo</div><div class="apps">');
     APPS.forEach(function (a) { H.push('<button class="ap" data-cmd="' + _esc(a[2]) + '"><span class="i">' + a[1] + '</span><span class="n">' + a[0] + '</span></button>'); });
     H.push('</div>');
   }
-
   H.push('<div class="foot">Usa ASAGI y el mundo sube solo: cada comando entrena tu grado, gana esencia e insignias.</div></div>');
   _capa.innerHTML = H.join('');
-  // orbe: posición (dominio seleccionado o dojo) + skin
-  var orb = _capa.querySelector('#orb');
-  if (orb) { var z = by[_sel] || by.dojo; orb.style.left = z.x + '%'; orb.style.top = z.y + '%'; orb.style.setProperty('--orb', SKINS[S.skin] || SKINS['']); }
-}
-
-function diaNoche() {
-  try { var h = new Date().getHours(), dia = h >= 6 && h < 18;
-    document.documentElement.style.setProperty('--msky', dia ? '#241020' : '#100514'); } catch (e) {}
+  var por = _capa.querySelector('.por'); if (por) por.style.setProperty('--orb', SKINS[S.skin] || SKINS['']);
 }
 
 function abrir() {
-  cargar(); _css(); diaNoche();
+  cargar(); _css();
   if (_capa) cerrar();
   _capa = document.createElement('div'); _capa.className = 'mundo'; document.body.appendChild(_capa);
-  _abierto = true; _sel = null; _vista = 'mapa'; render();
+  _abierto = true; _sel = null; _vista = 'roster'; render();
   _capa.addEventListener('click', function (ev) {
     var t = ev.target.closest('[data-act],[data-tab],[data-dom],[data-cmd],[data-buy]'); if (!t) return;
     if (t.dataset.act === 'cerrar') { cerrar(); return; }

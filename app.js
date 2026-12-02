@@ -1385,6 +1385,14 @@ chatForm.addEventListener('submit', (event) => {
     window.AsagiMundo.abrir();
     return;
   }
+  // Modo Diseño (brainstorm estilo JARVIS: una pregunta a la vez, propone enfoques, eliges).
+  if (window.AsagiDiseno) {
+    const _di = window.AsagiDiseno, _it = _di.intencion(text);
+    if (_it === 'iniciar') { appendMessage('bot', _di.iniciar(_di.temaDe(text))); return; }
+    if (_it === 'cancelar') { _di.terminar(); appendMessage('bot', 'Salí del modo diseño. 👍'); return; }
+    if (_it && _it.indexOf('elegir:') === 0) { appendMessage('bot', _di.elegir(+_it.split(':')[1])); return; }
+    if (_it === 'responder') { appendMessage('bot', _di.responder(text)); return; }
+  }
   // Diagramas tipo terminal (flujo / mapa mental), en monoespaciado, sin librerías ni internet.
   if ((/^\s*(?:diagrama|diagram|esquema|flujo|mapa\s*mental)\b/i.test(text) ||
        /^\s*(?:haz(?:me)?|dibuja(?:me)?)\s+un\s+diagrama\b/i.test(text)) && window.AsagiDiagrama) {

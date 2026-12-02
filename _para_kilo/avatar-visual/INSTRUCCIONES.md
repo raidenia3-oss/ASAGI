@@ -31,4 +31,5 @@ que Daniel pase, con una nota de qué usar de cada uno. Kilo los toma y mejora e
   mejor lip-sync, etc. — manteniéndolo ligero y en la paleta.
 
 ## Por hacer (cuando lleguen referencias)
-- (vacío por ahora — esperando que Daniel pase repos/proyectos del avatar)
+- **Beyond Jump Ultimate Stars (MUGEN)** → `referencias/beyond-jump-ultimate-stars/QUE-USAR.md`
+  (estilo anime de pelea: expresiones, auras/efectos de energía para los estados del orbe).

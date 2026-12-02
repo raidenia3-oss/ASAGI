@@ -1385,12 +1385,26 @@ chatForm.addEventListener('submit', (event) => {
     window.AsagiMundo.abrir();
     return;
   }
+  // Modo Diseño (brainstorm estilo JARVIS: una pregunta a la vez, propone enfoques, eliges).
+  if (window.AsagiDiseno) {
+    const _di = window.AsagiDiseno, _it = _di.intencion(text);
+    if (_it === 'iniciar') { appendMessage('bot', _di.iniciar(_di.temaDe(text))); return; }
+    if (_it === 'cancelar') { _di.terminar(); appendMessage('bot', 'Salí del modo diseño. 👍'); return; }
+    if (_it && _it.indexOf('elegir:') === 0) { appendMessage('bot', _di.elegir(+_it.split(':')[1])); return; }
+    if (_it === 'responder') { appendMessage('bot', _di.responder(text)); return; }
+  }
   // Diagramas tipo terminal (flujo / mapa mental), en monoespaciado, sin librerías ni internet.
   if ((/^\s*(?:diagrama|diagram|esquema|flujo|mapa\s*mental)\b/i.test(text) ||
        /^\s*(?:haz(?:me)?|dibuja(?:me)?)\s+un\s+diagrama\b/i.test(text)) && window.AsagiDiagrama) {
     const d = window.AsagiDiagrama.diagrama(text);
     if (d) { window._asagiMono = 1; appendMessage('bot', d); }
     else appendMessage('bot', window.AsagiDiagrama.AYUDA);
+    return;
+  }
+  // Skills desde carpeta (~/asagi-skills): segundo cerebro estilo JARVIS.
+  if (window.AsagiSkillsCarpeta && window.AsagiSkillsCarpeta.puede(text)) {
+    let _skDi = null; const diSk = (m) => { if (!_skDi) _skDi = tareaDecir(); _skDi(m); };
+    window.AsagiSkillsCarpeta.importar(diSk);
     return;
   }
   // Acceso a todo el celular (Termux:API): batería, ubicación, contactos, mensajes, cámara, linterna…

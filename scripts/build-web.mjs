@@ -19,6 +19,8 @@ const files = [
   'enlace-qr.js',
   'mundo.js',
   'celular.js',
+  'diseno.js',
+  'skills-carpeta.js',
   'voz.js',
   'ads.js',
   'launcher.js',

@@ -90,6 +90,7 @@ const files = [
   'iniciativa.js',
   'creador.js',
   'recetas.js',
+  'series.js',
   'editor.js',
   'ojos.js',
   'tipeo.js',

@@ -1,4 +1,4 @@
-# Mapa del proyecto (generado el 2026-12-02)
+# Mapa del proyecto (generado el 2026-12-03)
 
 Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scripts/mapa-proyecto.mjs`.
 
@@ -21,7 +21,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `diagrama.js` | 93 | ASAGI - Diagramas estilo terminal (idea de diagram-design: dibujar diagramas propios, sin |
 | `enlace-qr.js` | 100 | ASAGI - Emparejar con ARIA por QR (respaldo del emparejamiento automático por WiFi). |
-| `mundo.js` | 242 | ASAGI - El Mundo: pantalla-juego estilo JUEGO DE PELEA ANIME (ref: Jump Ultimate Stars / MUGEN). |
+| `mundo.js` | 279 | ASAGI - El Mundo: pantalla-juego estilo JUEGO DE PELEA ANIME (ref: Jump Ultimate Stars / MUGEN). |
 | `celular.js` | 132 | ASAGI - Acceso a TODO el celular vía Termux:API (sin dependencias nuevas). Lee/actúa sobre el |
 | `diseno.js` | 79 | ASAGI - Modo Diseño (idea del JARVIS de Gemini Live: pregunta UNA cosa a la vez, propone |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
@@ -94,6 +94,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `iniciativa.js` | 107 | Iniciativa propia y creatividad: |
 | `creador.js` | 143 | Taller de ASAGI en el celular: ella CREA cosas nuevas para ti y quedan guardadas para abrirlas cuando quieras. |
 | `recetas.js` | 99 | Recetas: convierte cualquier página en un «dato que puedes pedir» (idea de site2cli / browser-to-api: una web → una API), |
+| `series.js` | 78 | Mis series y anime: en qué capítulo voy (idea de los «watchlist» offline como MovieMate / Kairo). |
 | `editor.js` | 224 | Editor de imágenes propio de ASAGI (sin librerías; todo en el celular, nada se sube): |
 | `ojos.js` | 194 | Ojos de ASAGI (idea de «Rose, highlight the pumpkin» y de TaxHacker): le muestras algo con la cámara y ella lo entiende. |
 | `tipeo.js` | 103 | Juego de tipeo «Defensa» (idea de Typing Attack, con la paleta de ASAGI): caen palabras, las escribes y la torreta las |
@@ -101,8 +102,8 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `utiles.js` | 232 | Lo cotidiano que una persona le pide a su asistente y que NO necesita cerebro (antes caía en |
 | `piensa.js` | 175 | ASAGI - Razonamiento mejorado. Antes de que cualquier cerebro (Gemini, Atria, Mistral, |
 | `discord.js` | 202 | ASAGI - Discord: ASAGI conversa en un canal (y puede hablar con ARIA, que ya |
-| `app.js` | 5265 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
-| `sw.js` | 132 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `app.js` | 5270 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `sw.js` | 133 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 
 **ARIA (`aria/`)**
 

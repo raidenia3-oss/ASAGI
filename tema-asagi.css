@@ -367,6 +367,7 @@ html, body { font-family: var(--sans); color: var(--papel); }
 .frase-tap { display: inline; position: relative; padding: 6px 2px; margin: 0; border: 0; border-radius: 5px; background: none; color: #FFD700; font: inherit; font-weight: 600; line-height: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1.5px; text-decoration-color: rgba(255, 215, 0, 0.5); text-underline-offset: 4px; box-shadow: none; vertical-align: baseline; }
 .frase-tap::before { content: ''; position: absolute; left: -4px; right: -4px; top: -6px; bottom: -6px; pointer-events: none; }
 .frase-tap:active { background: rgba(255, 215, 0, 0.18); border-radius: 5px; }
+.frase-tap .frase-punt { color: var(--text, #F0F0F8); font-weight: 400; text-decoration: none; display: inline-block; }
 .frase-tap:focus-visible { outline: 2px solid #FFD700; outline-offset: 1px; }
 #assistant.conversando:not(.escribiendo) .panel-header h2 { font-size: 1.2rem !important; }
 #assistant.conversando .nivel-chip span { letter-spacing: 0 !important; font-size: 0.64rem !important; }

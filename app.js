@@ -195,6 +195,9 @@ function pintarConFrases(el, texto) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'frase-tap'; b.dataset.f = m[1]; b.textContent = '«' + m[1] + '»';
       b.setAttribute('aria-label', 'Usar: ' + m[1]);
+      // el punto o la coma que siguen van pegados a la frase (antes caían solos en otra línea)
+      const pu = /^[.,;:!?)]+/.exec(t.slice(re.lastIndex));
+      if (pu) { const s = document.createElement('span'); s.className = 'frase-punt'; s.textContent = pu[0]; b.appendChild(s); re.lastIndex += pu[0].length; }
       el.appendChild(b);
     } else if (m[4]) {   // enlace: se toca, pasa por el escudo y se abre en Chrome
       const a = document.createElement('button');
@@ -785,11 +788,11 @@ async function startBotStreaming(userText) {
 
     // Modo local sin motor utilizable: aviso legible + respuestas de prueba.
     if (b.mode === 'local') {
-      let notice = 'El modelo local aún no está descargado (unos 400 MB). Te respondo con las respuestas de prueba mientras tanto.';
+      let notice = 'El modelo local aún no está descargado (unos 400 MB). Mientras tanto hago lo básico sin él.';
       if (brain && brain.stub) {
-        notice = 'El modelo local todavía no está activo en esta versión (motor nativo deshabilitado). Te respondo con las respuestas de prueba.';
+        notice = 'El modelo local todavía no está activo en esta versión (motor nativo deshabilitado). Mientras tanto hago lo básico.';
       } else if (brain && brain.error) {
-        notice = 'El modelo local no pudo cargarse: ' + brain.error + '. Te respondo con las respuestas de prueba.';
+        notice = 'El modelo local no pudo cargarse: ' + brain.error + '. Mientras tanto hago lo básico.';
       }
       appendMessage('bot', notice);
       appendMessage('bot', createBotReply(userText));
@@ -799,7 +802,7 @@ async function startBotStreaming(userText) {
     // Modo remoto: si falta URL, aviso + respuestas de prueba.
     if (b.mode === 'remote') {
       if (!b.remoteUrl) {
-        appendMessage('bot', 'El cerebro remoto no tiene URL configurada. Te respondo con las respuestas de prueba mientras lo configuras en Cerebro.');
+        appendMessage('bot', 'El cerebro remoto no tiene URL configurada. Mientras lo configuras en Cerebro, hago lo básico.');
         appendMessage('bot', createBotReply(userText));
         return;
       }
@@ -810,7 +813,7 @@ async function startBotStreaming(userText) {
   } catch (error) {
     // Nunca dejar sin respuesta ni cerrar la app.
     const reason = error && error.message ? error.message : String(error);
-    appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Te respondo con las respuestas de prueba.');
+    appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Mientras tanto hago lo básico.');
     appendMessage('bot', createBotReply(userText));
   }
 }
@@ -873,8 +876,8 @@ function streamLocalReply(userText, brain) {
         cancelled = true;
         if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
         const line = isStubText(message)
-          ? 'El modelo local todavía no está activo en esta versión. Te respondo con las respuestas de prueba.'
-          : 'El modelo local dio un error: ' + message + '. Te respondo con las respuestas de prueba.';
+          ? 'El modelo local todavía no está activo en esta versión. Mientras tanto hago lo básico.'
+          : 'El modelo local dio un error: ' + message + '. Mientras tanto hago lo básico.';
         appendMessage('bot', line);
         appendMessage('bot', createBotReply(userText));
         resolve();
@@ -1089,6 +1092,8 @@ chatForm.addEventListener('submit', (event) => {
   input.value = '';
   showReplyStatus('generando…');
   if (window.AsagiNiveles) window.AsagiNiveles.registrar('charla');
+  // Mis series y anime: en qué capítulo voy (local, sin internet ni cerebro)
+  { const SE = window.AsagiSeries, c = !reesc && SE && SE.parsear(text); if (c) { appendMessage('bot', SE.ejecutar(c)); return; } }
   // Modo autónomo: «hazlo tú: …», «objetivo: …», «detén el modo autónomo», «activa/apaga el vigilante».
   {
     const AG = window.AsagiAgente, c = !reesc && AG && AG.parsear(text);
@@ -2071,7 +2076,7 @@ chatForm.addEventListener('submit', (event) => {
   Promise.resolve(startBotStreaming(text))
     .catch((error) => {
       const reason = error && error.message ? error.message : String(error);
-      appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Te respondo con las respuestas de prueba.');
+      appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Mientras tanto hago lo básico.');
       appendMessage('bot', createBotReply(text));
     })
     .finally(() => {

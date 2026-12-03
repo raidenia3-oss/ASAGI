@@ -1,4 +1,4 @@
-# Mapa del proyecto (generado el 2026-12-02)
+# Mapa del proyecto (generado el 2026-12-03)
 
 Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scripts/mapa-proyecto.mjs`.
 
@@ -21,7 +21,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `diagrama.js` | 93 | ASAGI - Diagramas estilo terminal (idea de diagram-design: dibujar diagramas propios, sin |
 | `enlace-qr.js` | 100 | ASAGI - Emparejar con ARIA por QR (respaldo del emparejamiento automático por WiFi). |
-| `mundo.js` | 242 | ASAGI - El Mundo: pantalla-juego estilo JUEGO DE PELEA ANIME (ref: Jump Ultimate Stars / MUGEN). |
+| `mundo.js` | 279 | ASAGI - El Mundo: pantalla-juego estilo JUEGO DE PELEA ANIME (ref: Jump Ultimate Stars / MUGEN). |
 | `celular.js` | 132 | ASAGI - Acceso a TODO el celular vía Termux:API (sin dependencias nuevas). Lee/actúa sobre el |
 | `diseno.js` | 79 | ASAGI - Modo Diseño (idea del JARVIS de Gemini Live: pregunta UNA cosa a la vez, propone |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |

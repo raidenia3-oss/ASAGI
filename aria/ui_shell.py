@@ -1354,6 +1354,20 @@ if _QT:
             _th.Thread(target=_hilo, daemon=True).start()
             return True
 
+        def _cmd_mundo(self, t):
+            """«mundo» / «mapa»: abre el mapa-juego de ARIA (dominios + técnicas que se ejecutan)."""
+            import re as _re
+            if not _re.match(r"^(?:el\s+)?mundo(?:\s+de\s+aria)?$|^mapa(?:\s+del?\s+mundo)?$|^abre\s+el\s+mundo$", (t or "").strip(), _re.I):
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            try:
+                import mundo_aria
+                mundo_aria.abrir_mundo(self)
+                self._linea("Abrí el Mundo de ARIA — toca un dominio y sus técnicas.", "aria")
+            except Exception as exc:
+                self._linea("No pude abrir el Mundo: %s" % exc, "aria")
+            return True
+
         def _cmd_qr(self, t):
             """«muestra el qr» / «qr de enlace»: enseña un QR para que ASAGI se empareje escaneándolo."""
             import re as _re, unicodedata as _ud
@@ -2179,6 +2193,8 @@ if _QT:
             if self._cmd_fondo(t):
                 return
             if self._cmd_rollercoin(t):
+                return
+            if self._cmd_mundo(t):
                 return
             if self._cmd_qr(t):
                 return

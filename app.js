@@ -158,6 +158,8 @@ function setActiveSection(sectionName, _directo) {
   // registro corto (diagnóstico del emulador de CI): quién cambió de pantalla y desde dónde
   try { const st = (new Error().stack || '').split('\n').slice(2, 4).map((x) => x.trim().replace(/https?:\/\/[^/]+\//, '').slice(0, 60)).join(' < ');
     (window.__secciones = window.__secciones || []).push(Math.round(performance.now()) + 'ms ' + sectionName + ' ← ' + st); if (window.__secciones.length > 8) window.__secciones.shift(); } catch (e) {}
+  // la hoja de fondos (Openverse) es del chat: al cambiar de pantalla se cierra (antes quedaba encima de Ajustes y Pendientes)
+  try { if (state.activeSection !== sectionName && window.AsagiOpenverse) window.AsagiOpenverse.cerrar(); } catch (e) {}
   state.activeSection = sectionName;
   const overlays = document.querySelectorAll('.panel.overlay');
   const aCasa = !sectionName || sectionName === 'launcher' || sectionName === 'home';
@@ -171,6 +173,7 @@ function setActiveSection(sectionName, _directo) {
 window._asagiAtras = function () {
   const hoja = document.querySelector('.gg-fondo, .deshacer-chat');
   if (hoja) { hoja.remove(); return 'hoja'; }
+  if (document.querySelector('.ov-hoja') && window.AsagiOpenverse) { window.AsagiOpenverse.cerrar(); return 'fondos'; }
   if (window.AsagiMusica && window.AsagiMusica.cerrarHoja && window.AsagiMusica.cerrarHoja()) return 'musica';
   const ae = document.activeElement;
   if (ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName)) { ae.blur(); return 'teclado'; }
@@ -270,6 +273,9 @@ function renderMessages() {
     chat.scrollTop = Math.max(0, chat.scrollTop + ult.getBoundingClientRect().top - chat.getBoundingClientRect().top - 8);
   }
 }
+
+// «generando…» se quita apenas ASAGI responde algo (antes quedaba pegado tras respuestas rápidas/locales)
+function quitarGenerando() { if (botReplyEl && botReplyEl.textContent === 'generando…') showReplyStatus(null); }
 
 function showReplyStatus(text) {
   if (!botReplyEl) return;
@@ -551,6 +557,7 @@ function tareaDecir() {
     }
     if (/…\s*$/.test(t)) {
       const msg = { id: uid(), sender: 'bot', text: t, time: horaCorta(), prog: true };
+      quitarGenerando();
       id = msg.id; state.messages.push(msg); window._asagiUltimoMsg = Date.now(); saveState(); renderMessages();
       // regla de los 4 minutos: si la tarea se atasca, lo digo en vez de dejarte esperando
       const mio = msg.id, visto = () => { const x = state.messages.find((y) => y.id === mio); if (!x || !x.prog) return; if (Date.now() - (x.mov || 0) < 235000) { setTimeout(visto, 60000); return; } x.prog = false; x.text = String(x.text).replace(/…\s*$/, '') + '\n⌛ Esto se atascó. Pídemelo de nuevo (si era en la web, revisa tu internet).'; id = null; saveState(); renderMessages(); };
@@ -605,6 +612,7 @@ function appendMessage(sender, text) {
   if (sender === 'bot' && window._asagiMono > 0) { message.mono = true; window._asagiMono--; }
   if (sender === 'bot' && window._asagiImg) { message.img = window._asagiImg; window._asagiImg = null; }
 
+  if (sender === 'bot') quitarGenerando();
   state.messages.push(message);
   window._asagiUltimoMsg = Date.now();
   saveState();
@@ -1089,6 +1097,8 @@ chatForm.addEventListener('submit', (event) => {
   input.value = '';
   showReplyStatus('generando…');
   if (window.AsagiNiveles) window.AsagiNiveles.registrar('charla');
+  // Emergencias y primeros auxilios: fichas fijas, al instante y sin internet (nunca pasan por el cerebro ni llaman solas)
+  { const EM = window.AsagiEmergencia, c = !reesc && EM && EM.parsear(text); if (c) { appendMessage('bot', EM.texto(c)); return; } }
   // Modo autónomo: «hazlo tú: …», «objetivo: …», «detén el modo autónomo», «activa/apaga el vigilante».
   {
     const AG = window.AsagiAgente, c = !reesc && AG && AG.parsear(text);

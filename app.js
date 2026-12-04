@@ -1906,7 +1906,7 @@ renderBrainControls();
   const cv = document.getElementById('avatar-cv');
   const lbl = document.getElementById('avatar-estado');
   if (!cv) return;
-  const NOM = { reposo: 'en reposo', escuchando: 'te escucho', pensando: 'pensando…', hablando: 'hablando', feliz: 'listo', presumida: 'fácil', guino: 'hecho', seria: 'atenta' };
+  const NOM = { reposo: 'en reposo', escuchando: 'te escucho', pensando: 'pensando…', hablando: 'hablando', feliz: 'listo', presumida: 'fácil', guino: 'hecho', seria: 'atenta', sorpresa: 'sorprendida', confundida: 'confundida', enojada: 'enojada', sonrojada: 'sonrojada' };
   let av = null;
   try { av = window.AsagiAvatar.crearAvatar(cv); } catch (e) { return; }
   window._asagiAvatar = av;
@@ -4611,11 +4611,16 @@ if ('serviceWorker' in navigator) {
   document.addEventListener('visibilitychange', () => { if (document.hidden && sucio) guardar(); });
 })();
 
-// --- Modelo local: se descarga SOLO (Wi-Fi), con progreso y reintentos ---
+// --- Modelo local: se descarga SOLO (Wi-Fi), con progreso y reintentos. Si falla la
+// descarga nativa, se intenta por Termux (curl) al mismo destino. ---
 (function descargaAutomatica() {
   const cap = window.Capacitor;
   const plugin = cap && cap.Plugins ? cap.Plugins.AsagiBrain : null;
+  const control = cap && cap.Plugins ? cap.Plugins.AsagiControl : null;
   if (!plugin || typeof plugin.descargarModelo !== 'function') return;
+  const MODEL_URL = 'https://huggingface.co/mradermacher/Qwen2.5-0.5B-Instruct-abliterated-GGUF/resolve/2fc6c39fcfca22bf662cf44f5e563a6b2d3b8984/Qwen2.5-0.5B-Instruct-abliterated.Q4_K_M.gguf';
+  const MODEL_FILENAME = 'Qwen2.5-0.5B-Instruct-abliterated.Q4_K_M.gguf';
+  let termuxProbado = false;
   const refrescar = () => { try { refreshBrainStatus(); } catch (e) {} };
   let avisado = false;
   plugin.addListener('descarga', (ev) => {
@@ -4642,6 +4647,22 @@ if ('serviceWorker' in navigator) {
   function celular() {
     try { const c = navigator.connection; return !!(c && (c.type === 'cellular' || c.saveData)); } catch (e) { return false; }
   }
+  async function descargarModeloPorTermux() {
+    if (!control || typeof control.termuxRun !== 'function' || typeof control.termuxEstado !== 'function') return false;
+    if (!plugin.getModelPath) return false;
+    let est;
+    try { est = await control.termuxEstado(); } catch (e) { return false; }
+    if (!est || est.instalado === false) return false;
+    let pathInfo;
+    try { pathInfo = await plugin.getModelPath(); } catch (e) { return false; }
+    if (!pathInfo || !pathInfo.modelPath) return false;
+    const cmd = 'mkdir -p "$(dirname "' + pathInfo.modelPath + '")" && curl -L --retry 5 --retry-delay 5 --continue-at - -o "' + pathInfo.modelPath + '" ' + MODEL_URL;
+    try {
+      await control.termuxRun({ cmd: cmd, timeoutMs: 900000 });
+      const e2 = await plugin.estadoModelo();
+      return !!e2.listo;
+    } catch (e) { return false; }
+  }
   async function revisar() {
     try {
       const e = await plugin.estadoModelo();
@@ -4651,7 +4672,22 @@ if ('serviceWorker' in navigator) {
       }
       if (e.descargando) return;
       let fallos = 0; try { fallos = +localStorage.getItem('asagi-dl-fallos-' + new Date().toISOString().slice(0, 10)) || 0; } catch (e2) {}
-      if (fallos >= 3) { window._asagiModelo = { estado: 'error', bytes: e.parcial, total: e.total, error: 'falló 3 veces hoy; tócalo para intentar de nuevo' }; refrescar(); return; }
+      if (fallos >= 3) {
+        if (!termuxProbado) {
+          termuxProbado = true;
+          window._asagiModelo = { estado: 'descargando', bytes: e.parcial, total: e.total, error: '', descargarPorTermux: true };
+          refrescar();
+          const ok = await descargarModeloPorTermux();
+          termuxProbado = false;
+          if (ok) {
+            window._asagiModelo = { estado: 'listo', bytes: e.total, total: e.total, error: '' };
+            cargarMotor(); refrescar(); return;
+          }
+        }
+        window._asagiModelo = { estado: 'error', bytes: e.parcial, total: e.total, error: 'falló 3 veces hoy; tócalo para intentar de nuevo' };
+        refrescar();
+        return;
+      }
       if (celular()) {            // no gasta tus datos moviles sin que lo pidas
         window._asagiModelo = { estado: 'espera', bytes: e.parcial, total: e.total, error: '' };
         refrescar();

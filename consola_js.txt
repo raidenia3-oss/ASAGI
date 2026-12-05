@@ -1,0 +1,1206 @@
+12-05 04:29:39.966  2868  2868 D Capacitor: Starting BridgeActivity
+12-05 04:29:39.988  2868  2868 D Capacitor: Registering plugin instance: CapacitorCookies
+12-05 04:29:39.990  2868  2868 D Capacitor: Registering plugin instance: WebView
+12-05 04:29:39.995  2868  2868 D Capacitor: Registering plugin instance: CapacitorHttp
+12-05 04:29:39.998  2868  2868 D Capacitor: Registering plugin instance: LocalNotifications
+12-05 04:29:40.017  2868  2868 W Capacitor: Unable to read file at path public/plugins
+12-05 04:29:40.023  2868  2868 D Capacitor: Loading app at https://localhost
+12-05 04:29:40.085  2868  2868 D Capacitor/LN: LocalNotification received: null
+12-05 04:29:40.085  2868  2868 D Capacitor/LN: Activity started without notification attached
+12-05 04:29:40.089  2868  2868 D Capacitor: App started
+12-05 04:29:40.151  2868  2868 D Capacitor/LN: LocalNotification received: null
+12-05 04:29:40.151  2868  2868 D Capacitor/LN: Activity started without notification attached
+12-05 04:29:40.151  2868  2868 D Capacitor: App resumed
+12-05 04:29:40.210  2868  3053 D Capacitor: Handling local request: https://localhost/
+12-05 04:29:40.469  2868  3057 D Capacitor: Handling local request: https://localhost/styles.css
+12-05 04:29:40.478  2868  3054 D Capacitor: Handling local request: https://localhost/tema-asagi.css
+12-05 04:29:40.482  2868  3060 D Capacitor: Handling local request: https://localhost/sync-memoria.js
+12-05 04:29:40.484  2868  3073 D Capacitor: Handling local request: https://localhost/mapa_mundo.js
+12-05 04:29:40.534  2868  3058 D Capacitor: Handling local request: https://localhost/enlace.js
+12-05 04:29:41.392  2868  3058 D Capacitor: Handling local request: https://localhost/personalidad.js
+12-05 04:29:41.392  2868  3058 D Capacitor: Handling local request: https://localhost/razonamiento.js
+12-05 04:29:41.395  2868  3060 D Capacitor: Handling local request: https://localhost/memoria.js
+12-05 04:29:41.395  2868  3073 D Capacitor: Handling local request: https://localhost/voz.js
+12-05 04:29:41.395  2868  3073 D Capacitor: Handling local request: https://localhost/launcher.js
+12-05 04:29:41.396  2868  3073 D Capacitor: Handling local request: https://localhost/wallpaper.js
+12-05 04:29:41.396  2868  3073 D Capacitor: Handling local request: https://localhost/defensa.js
+12-05 04:29:41.396  2868  3073 D Capacitor: Handling local request: https://localhost/gestures.js
+12-05 04:29:41.396  2868  3073 D Capacitor: Handling local request: https://localhost/palette.js
+12-05 04:29:41.396  2868  3073 D Capacitor: Handling local request: https://localhost/conocimiento.js
+12-05 04:29:41.396  2868  3073 D Capacitor: Handling local request: https://localhost/enjambre.js
+12-05 04:29:41.397  2868  3073 D Capacitor: Handling local request: https://localhost/foto-ia.js
+12-05 04:29:41.397  2868  3073 D Capacitor: Handling local request: https://localhost/monitor.js
+12-05 04:29:41.397  2868  3073 D Capacitor: Handling local request: https://localhost/recon.js
+12-05 04:29:41.398  2868  3060 D Capacitor: Handling local request: https://localhost/rea.js
+12-05 04:29:41.400  2868  3058 D Capacitor: Handling local request: https://localhost/noticias.js
+12-05 04:29:41.401  2868  3058 D Capacitor: Handling local request: https://localhost/retro.js
+12-05 04:29:41.402  2868  3058 D Capacitor: Handling local request: https://localhost/ui-fx.js
+12-05 04:29:41.402  2868  3058 D Capacitor: Handling local request: https://localhost/dictado.js
+12-05 04:29:41.402  2868  3058 D Capacitor: Handling local request: https://localhost/pendientes.js
+12-05 04:29:41.403  2868  3058 D Capacitor: Handling local request: https://localhost/notificar.js
+12-05 04:29:41.403  2868  3058 D Capacitor: Handling local request: https://localhost/enlace-adb.js
+12-05 04:29:41.403  2868  3058 D Capacitor: Handling local request: https://localhost/herramientas.js
+12-05 04:29:41.403  2868  3058 D Capacitor: Handling local request: https://localhost/enlace-lan.js
+12-05 04:29:41.403  2868  3058 D Capacitor: Handling local request: https://localhost/workmanager.js
+12-05 04:29:41.406  2868  3054 D Capacitor: Handling local request: https://localhost/manos.js
+12-05 04:29:41.406  2868  3060 D Capacitor: Handling local request: https://localhost/vistas.js
+12-05 04:29:41.406  2868  3073 D Capacitor: Handling local request: https://localhost/niveles.js
+12-05 04:29:41.406  2868  3073 D Capacitor: Handling local request: https://localhost/estudia.js
+12-05 04:29:41.406  2868  3073 D Capacitor: Handling local request: https://localhost/citas.js
+12-05 04:29:41.406  2868  3073 D Capacitor: Handling local request: https://localhost/personajes.js
+12-05 04:29:41.406  2868  3073 D Capacitor: Handling local request: https://localhost/sin-cerebro.js
+12-05 04:29:41.407  2868  3073 D Capacitor: Handling local request: https://localhost/navegador-lector.js
+12-05 04:29:41.407  2868  3073 D Capacitor: Handling local request: https://localhost/navegador.js
+12-05 04:29:41.407  2868  3073 D Capacitor: Handling local request: https://localhost/openverse.js
+12-05 04:29:41.407  2868  3073 D Capacitor: Handling local request: https://localhost/wiki.js
+12-05 04:29:41.407  2868  3073 D Capacitor: Handling local request: https://localhost/notificaciones.js
+12-05 04:29:41.407  2868  3073 D Capacitor: Handling local request: https://localhost/habilidades.js
+12-05 04:29:41.407  2868  3073 D Capacitor: Handling local request: https://localhost/musica.js
+12-05 04:29:41.407  2868  3073 D Capacitor: Handling local request: https://localhost/resumen-dia.js
+12-05 04:29:41.407  2868  3073 D Capacitor: Handling local request: https://localhost/compras.js
+12-05 04:29:41.408  2868  3073 D Capacitor: Handling local request: https://localhost/sobre-mi.js
+12-05 04:29:41.408  2868  3073 D Capacitor: Handling local request: https://localhost/calculos.js
+12-05 04:29:41.408  2868  3073 D Capacitor: Handling local request: https://localhost/gemini-guia.js
+12-05 04:29:41.408  2868  3073 D Capacitor: Handling local request: https://localhost/memoria-ia.js
+12-05 04:29:41.408  2868  3073 D Capacitor: Handling local request: https://localhost/buscar-mis-cosas.js
+12-05 04:29:41.408  2868  3073 D Capacitor: Handling local request: https://localhost/conversacion.js
+12-05 04:29:41.408  2868  3073 D Capacitor: Handling local request: https://localhost/rutinas.js
+12-05 04:29:41.408  2868  3073 D Capacitor: Handling local request: https://localhost/redes.js
+12-05 04:29:41.409  2868  3073 D Capacitor: Handling local request: https://localhost/compartir.js
+12-05 04:29:41.409  2868  3073 D Capacitor: Handling local request: https://localhost/precios.js
+12-05 04:29:41.409  2868  3073 D Capacitor: Handling local request: https://localhost/vigia-web.js
+12-05 04:29:41.409  2868  3073 D Capacitor: Handling local request: https://localhost/explorar.js
+12-05 04:29:41.409  2868  3073 D Capacitor: Handling local request: https://localhost/efectos.js
+12-05 04:29:41.409  2868  3073 D Capacitor: Handling local request: https://localhost/centro.js
+12-05 04:29:41.409  2868  3073 D Capacitor: Handling local request: https://localhost/entrevista.js
+12-05 04:29:41.409  2868  3073 D Capacitor: Handling local request: https://localhost/instintos.js
+12-05 04:29:41.409  2868  3073 D Capacitor: Handling local request: https://localhost/traspaso.js
+12-05 04:29:41.415  2868  3054 D Capacitor: Handling local request: https://localhost/aprende.js
+12-05 04:29:41.416  2868  3054 D Capacitor: Handling local request: https://localhost/iniciativa.js
+12-05 04:29:41.416  2868  3054 D Capacitor: Handling local request: https://localhost/creador.js
+12-05 04:29:41.417  2868  3054 D Capacitor: Handling local request: https://localhost/recetas.js
+12-05 04:29:41.417  2868  3054 D Capacitor: Handling local request: https://localhost/rollercoin.js
+12-05 04:29:41.417  2868  3054 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:29:41.417  2868  3054 D Capacitor: Handling local request: https://localhost/editor.js
+12-05 04:29:41.417  2868  3054 D Capacitor: Handling local request: https://localhost/ojos.js
+12-05 04:29:41.417  2868  3054 D Capacitor: Handling local request: https://localhost/tipeo.js
+12-05 04:29:41.417  2868  3054 D Capacitor: Handling local request: https://localhost/youtube.js
+12-05 04:29:41.418  2868  3057 D Capacitor: Handling local request: https://localhost/google.js
+12-05 04:29:41.419  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:29:41.419  2868  3057 D Capacitor: Handling local request: https://localhost/escudo.js
+12-05 04:29:41.419  2868  3057 D Capacitor: Handling local request: https://localhost/agente.js
+12-05 04:29:41.419  2868  3057 D Capacitor: Handling local request: https://localhost/utiles.js
+12-05 04:29:41.419  2868  3057 D Capacitor: Handling local request: https://localhost/piensa.js
+12-05 04:29:41.419  2868  3057 D Capacitor: Handling local request: https://localhost/discord.js
+12-05 04:29:41.420  2868  3057 D Capacitor: Handling local request: https://localhost/radio.js
+12-05 04:29:41.421  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:29:41.421  2868  3057 D Capacitor: Handling local request: https://localhost/dispositivos.js
+12-05 04:29:41.421  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:29:41.422  2868  3060 D Capacitor: Handling local request: https://localhost/ui-adapt.js
+12-05 04:29:41.422  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:29:41.423  2868  3060 D Capacitor: Handling local request: https://localhost/progreso.js
+12-05 04:29:41.423  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:29:41.423  2868  3060 D Capacitor: Handling local request: https://localhost/avatar.js
+12-05 04:29:41.423  2868  3060 D Capacitor: Handling local request: https://localhost/app.js
+12-05 04:29:41.425  2868  3054 D Capacitor: Handling local request: https://localhost/chrome.js
+12-05 04:29:41.432  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:29:41.432  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:29:41.432  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:29:41.432  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:29:41.435  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:29:41.438  2868  3054 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:29:41.439  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:29:41.554  2868  3054 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:29:41.554  2868  3054 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:29:41.554  2868  3054 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:29:41.554  2868  3054 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:29:41.554  2868  3054 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:29:41.579  2868  3054 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:29:41.580  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:29:41.580  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:29:41.581  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:29:41.581  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:29:41.581  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:29:41.581  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:29:41.585  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:29:41.653  2868  3054 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:29:41.654  2868  3054 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:29:41.670  2868  3054 D Capacitor: Handling local request: https://localhost/assets/fonts/zen-kaku-gothic-new-latin-400-normal.woff2
+12-05 04:29:41.693  2868  3054 D Capacitor: Handling local request: https://localhost/assets/fonts/jetbrains-mono-latin-600-normal.woff2
+12-05 04:29:41.697  2868  3054 D Capacitor: Handling local request: https://localhost/assets/fonts/jetbrains-mono-latin-400-normal.woff2
+12-05 04:29:41.703  2868  3058 D Capacitor: Handling local request: https://localhost/assets/fonts/shippori-mincho-b1-latin-700-normal.woff2
+12-05 04:29:41.706  2868  3057 D Capacitor: Handling local request: https://localhost/assets/fonts/zen-kaku-gothic-new-latin-500-normal.woff2
+12-05 04:29:41.707  2868  3054 D Capacitor: Handling local request: https://localhost/assets/fonts/zen-kaku-gothic-new-latin-700-normal.woff2
+12-05 04:29:45.048  2868  3053 D Capacitor: Handling local request: https://localhost/personajes/indice.json
+12-05 04:29:45.060  2868  3053 D Capacitor: Handling local request: https://localhost/assets/fondo-asagi.jpg
+12-05 04:29:46.953  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:29:46.953  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 118 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:29:46.971  2868  2868 D Capacitor: onGeolocationPermissionsShowPrompt: DOING IT HERE FOR ORIGIN: https://localhost/
+12-05 04:29:46.974  2868  2868 D Capacitor: onGeolocationPermissionsShowPrompt: has required permission
+12-05 04:29:46.984  2868  3057 D Capacitor: Handling local request: https://localhost/personajes/patrick-jane.json
+12-05 04:29:46.993  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:29:46.994  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:29:47.096  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:29:47.097  2868  2868 E Capacitor/Console: File: https://localhost/avatar.js - Line 99 - Msg: Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:29:47.107  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":118,"col":11,"errorObject":"{}"}}
+12-05 04:29:47.111  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":530,"col":66,"errorObject":"{}"}}
+12-05 04:29:47.115  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.","url":"https://localhost/avatar.js","line":99,"col":17,"errorObject":"{}"}}
+12-05 04:29:47.115  2868  3058 D Capacitor: Handling local request: https://localhost/personajes/barney-stinson.json
+12-05 04:29:47.120  2868  3057 D Capacitor: Handling local request: https://localhost/assets/icon.svg
+12-05 04:29:47.130  2868  3057 D Capacitor: Handling local request: https://localhost/sw.js
+12-05 04:29:47.186  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:47.186  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:47.187  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:48.837  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:48.838  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:48.841  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:29:48.841  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:29:48.885  2868  3060 D Capacitor: Handling local request: https://localhost/
+12-05 04:29:48.888  2868  3060 D Capacitor: Handling local request: https://localhost/index.html
+12-05 04:29:48.974  2868  3054 D Capacitor: Handling local request: https://localhost/ui-adapt.js
+12-05 04:29:48.974  2868  3054 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:29:49.175  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.175  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.201  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:49.212  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:29:49.214  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":530,"col":66,"errorObject":"{}"}}
+12-05 04:29:49.221  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:29:49.221  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:29:49.229  2868  3053 D Capacitor: Handling local request: https://localhost/sync-memoria.js
+12-05 04:29:49.280  2868  3058 D Capacitor: Handling local request: https://localhost/mapa_mundo.js
+12-05 04:29:49.280  2868  3058 D Capacitor: Handling local request: https://localhost/enlace.js
+12-05 04:29:49.280  2868  3058 D Capacitor: Handling local request: https://localhost/personalidad.js
+12-05 04:29:49.280  2868  3058 D Capacitor: Handling local request: https://localhost/razonamiento.js
+12-05 04:29:49.280  2868  3058 D Capacitor: Handling local request: https://localhost/noticias.js
+12-05 04:29:49.281  2868  3058 D Capacitor: Handling local request: https://localhost/memoria.js
+12-05 04:29:49.281  2868  3058 D Capacitor: Handling local request: https://localhost/rea.js
+12-05 04:29:49.461  2868  3057 D Capacitor: Handling local request: https://localhost/voz.js
+12-05 04:29:49.462  2868  3057 D Capacitor: Handling local request: https://localhost/palette.js
+12-05 04:29:49.462  2868  3057 D Capacitor: Handling local request: https://localhost/conocimiento.js
+12-05 04:29:49.462  2868  3057 D Capacitor: Handling local request: https://localhost/enjambre.js
+12-05 04:29:49.464  2868  3057 D Capacitor: Handling local request: https://localhost/foto-ia.js
+12-05 04:29:49.464  2868  3057 D Capacitor: Handling local request: https://localhost/monitor.js
+12-05 04:29:49.464  2868  3057 D Capacitor: Handling local request: https://localhost/recon.js
+12-05 04:29:49.465  2868  3057 D Capacitor: Handling local request: https://localhost/retro.js
+12-05 04:29:49.465  2868  3057 D Capacitor: Handling local request: https://localhost/ui-fx.js
+12-05 04:29:49.465  2868  3057 D Capacitor: Handling local request: https://localhost/dictado.js
+12-05 04:29:49.465  2868  3057 D Capacitor: Handling local request: https://localhost/pendientes.js
+12-05 04:29:49.465  2868  3057 D Capacitor: Handling local request: https://localhost/notificar.js
+12-05 04:29:49.465  2868  3057 D Capacitor: Handling local request: https://localhost/enlace-adb.js
+12-05 04:29:49.465  2868  3057 D Capacitor: Handling local request: https://localhost/herramientas.js
+12-05 04:29:49.465  2868  3057 D Capacitor: Handling local request: https://localhost/enlace-lan.js
+12-05 04:29:49.466  2868  3057 D Capacitor: Handling local request: https://localhost/workmanager.js
+12-05 04:29:49.466  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:29:49.466  2868  3057 D Capacitor: Handling local request: https://localhost/niveles.js
+12-05 04:29:49.466  2868  3057 D Capacitor: Handling local request: https://localhost/manos.js
+12-05 04:29:49.502  2868  3057 D Capacitor: Handling local request: https://localhost/vistas.js
+12-05 04:29:49.502  2868  3058 D Capacitor: Handling local request: https://localhost/defensa.js
+12-05 04:29:49.502  2868  3058 D Capacitor: Handling local request: https://localhost/estudia.js
+12-05 04:29:49.503  2868  3058 D Capacitor: Handling local request: https://localhost/citas.js
+12-05 04:29:49.503  2868  3058 D Capacitor: Handling local request: https://localhost/personajes.js
+12-05 04:29:49.503  2868  3058 D Capacitor: Handling local request: https://localhost/sin-cerebro.js
+12-05 04:29:49.503  2868  3058 D Capacitor: Handling local request: https://localhost/navegador-lector.js
+12-05 04:29:49.503  2868  3058 D Capacitor: Handling local request: https://localhost/navegador.js
+12-05 04:29:49.508  2868  3058 D Capacitor: Handling local request: https://localhost/openverse.js
+12-05 04:29:49.510  2868  3073 D Capacitor: Handling local request: https://localhost/launcher.js
+12-05 04:29:49.514  2868  3073 D Capacitor: Handling local request: https://localhost/wiki.js
+12-05 04:29:49.514  2868  3073 D Capacitor: Handling local request: https://localhost/notificaciones.js
+12-05 04:29:49.514  2868  3073 D Capacitor: Handling local request: https://localhost/habilidades.js
+12-05 04:29:49.514  2868  3073 D Capacitor: Handling local request: https://localhost/musica.js
+12-05 04:29:49.514  2868  3073 D Capacitor: Handling local request: https://localhost/resumen-dia.js
+12-05 04:29:49.515  2868  3073 D Capacitor: Handling local request: https://localhost/compras.js
+12-05 04:29:49.515  2868  3073 D Capacitor: Handling local request: https://localhost/sobre-mi.js
+12-05 04:29:49.515  2868  3073 D Capacitor: Handling local request: https://localhost/calculos.js
+12-05 04:29:49.515  2868  3073 D Capacitor: Handling local request: https://localhost/gemini-guia.js
+12-05 04:29:49.515  2868  3073 D Capacitor: Handling local request: https://localhost/memoria-ia.js
+12-05 04:29:49.515  2868  3073 D Capacitor: Handling local request: https://localhost/buscar-mis-cosas.js
+12-05 04:29:49.515  2868  3073 D Capacitor: Handling local request: https://localhost/conversacion.js
+12-05 04:29:49.515  2868  3073 D Capacitor: Handling local request: https://localhost/rutinas.js
+12-05 04:29:49.515  2868  3073 D Capacitor: Handling local request: https://localhost/escudo.js
+12-05 04:29:49.516  2868  3073 D Capacitor: Handling local request: https://localhost/chrome.js
+12-05 04:29:49.516  2868  3073 D Capacitor: Handling local request: https://localhost/youtube.js
+12-05 04:29:49.560  2868  3060 D Capacitor: Handling local request: https://localhost/wallpaper.js
+12-05 04:29:49.560  2868  3060 D Capacitor: Handling local request: https://localhost/precios.js
+12-05 04:29:49.560  2868  3060 D Capacitor: Handling local request: https://localhost/vigia-web.js
+12-05 04:29:49.560  2868  3060 D Capacitor: Handling local request: https://localhost/explorar.js
+12-05 04:29:49.561  2868  3060 D Capacitor: Handling local request: https://localhost/efectos.js
+12-05 04:29:49.561  2868  3060 D Capacitor: Handling local request: https://localhost/centro.js
+12-05 04:29:49.561  2868  3060 D Capacitor: Handling local request: https://localhost/entrevista.js
+12-05 04:29:49.561  2868  3060 D Capacitor: Handling local request: https://localhost/instintos.js
+12-05 04:29:49.561  2868  3060 D Capacitor: Handling local request: https://localhost/traspaso.js
+12-05 04:29:49.561  2868  3060 D Capacitor: Handling local request: https://localhost/aprende.js
+12-05 04:29:49.561  2868  3060 D Capacitor: Handling local request: https://localhost/iniciativa.js
+12-05 04:29:49.561  2868  3060 D Capacitor: Handling local request: https://localhost/creador.js
+12-05 04:29:49.561  2868  3060 D Capacitor: Handling local request: https://localhost/recetas.js
+12-05 04:29:49.561  2868  3060 D Capacitor: Handling local request: https://localhost/rollercoin.js
+12-05 04:29:49.561  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:29:49.561  2868  3060 D Capacitor: Handling local request: https://localhost/editor.js
+12-05 04:29:49.577  2868  3060 D Capacitor: Handling local request: https://localhost/ojos.js
+12-05 04:29:49.577  2868  3060 D Capacitor: Handling local request: https://localhost/utiles.js
+12-05 04:29:49.579  2868  3060 D Capacitor: Handling local request: https://localhost/progreso.js
+12-05 04:29:49.579  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:29:49.580  2868  3053 D Capacitor: Handling local request: https://localhost/gestures.js
+12-05 04:29:49.580  2868  3053 D Capacitor: Handling local request: https://localhost/personajes/indice.json
+12-05 04:29:49.581  2868  3053 D Capacitor: Handling local request: https://localhost/personajes/patrick-jane.json
+12-05 04:29:49.581  2868  3053 D Capacitor: Handling local request: https://localhost/personajes/barney-stinson.json
+12-05 04:29:49.581  2868  3053 D Capacitor: Handling local request: https://localhost/piensa.js
+12-05 04:29:49.581  2868  3053 D Capacitor: Handling local request: https://localhost/discord.js
+12-05 04:29:49.581  2868  3053 D Capacitor: Handling local request: https://localhost/dispositivos.js
+12-05 04:29:49.581  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:29:49.581  2868  3053 D Capacitor: Handling local request: https://localhost/radio.js
+12-05 04:29:49.581  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:29:49.581  2868  3053 D Capacitor: Handling local request: https://localhost/styles.css
+12-05 04:29:49.581  2868  3053 D Capacitor: Handling local request: https://localhost/tema-asagi.css
+12-05 04:29:49.581  2868  3053 D Capacitor: Handling local request: https://localhost/avatar.js
+12-05 04:29:49.581  2868  3053 D Capacitor: Handling local request: https://localhost/app.js
+12-05 04:29:49.581  2868  3053 D Capacitor: Handling local request: https://localhost/manifest.webmanifest
+12-05 04:29:49.582  2868  3057 D Capacitor: Handling local request: https://localhost/redes.js
+12-05 04:29:49.586  2868  3058 D Capacitor: Handling local request: https://localhost/compartir.js
+12-05 04:29:49.586  2868  3054 D Capacitor: Handling local request: https://localhost/agente.js
+12-05 04:29:49.586  2868  3073 D Capacitor: Handling local request: https://localhost/tipeo.js
+12-05 04:29:49.706  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.707  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.708  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.708  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.738  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:49.739  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.739  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.153  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.153  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.153  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.158  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.158  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.159  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.193  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.193  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.193  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.248  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.248  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.248  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.395  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.395  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.396  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.710  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.710  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.711  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.943  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.944  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.944  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:51.253  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:51.253  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:51.254  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:51.420  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:51.421  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:51.421  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:51.903  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:51.904  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:51.904  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:54.864  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:29:54.864  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 118 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:29:54.864  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":118,"col":11,"errorObject":"{}"}}
+12-05 04:29:56.504  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.510  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:56.512  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.571  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.583  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.584  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:56.619  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.620  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.620  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:56.686  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.693  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.693  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:56.743  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.745  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:56.748  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.769  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.770  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:56.774  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:58.193  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:58.196  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:58.883  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:05.481  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:05.481  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:05.496  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:05.496  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:05.512  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:05.512  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:08.607  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:08.607  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:10.437  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:15.706  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:15.706  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:16.390  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:30:16.390  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 118 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:30:16.390  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:17.439  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:17.440  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:17.449  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":118,"col":11,"errorObject":"{}"}}
+12-05 04:30:18.360  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:18.360  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:18.372  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:19.118  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:21.821  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:21.821  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:21.821  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:21.853  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:21.855  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:21.859  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:21.869  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:21.871  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:21.874  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:22.002  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:22.002  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:22.003  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:22.038  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:22.046  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:22.047  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:29.467  2868  2868 D InputMethodManager: showSoftInput() view=com.getcapacitor.CapacitorWebView{499a04b VFEDHVC.. .F...... 0,0-1080,2400 #7f0800d2 app:id/webview aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+12-05 04:30:29.471  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:29.472  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:29.522  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:32.282  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:32.284  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:33.372  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:37.971  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:37.987  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:38.000  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:38.000  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:38.697  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:38.700  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:39.768  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:39.769  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:39.809  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:39.812  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:40.894  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:40.894  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:42.754  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:42.763  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:43.828  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:48.113  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:48.113  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:49.443  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:52.239  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:52.239  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:53.133  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:58.673  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:58.673  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:59.700  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:04.685  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:04.686  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:05.511  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:07.452  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:07.453  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:08.345  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:10.178  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:10.179  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:11.100  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:14.402  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:14.403  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:15.252  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:15.254  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:15.259  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:15.271  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:15.272  2868  2868 D Capacitor: App paused
+12-05 04:31:15.338  2868  2868 D Capacitor: Starting BridgeActivity
+12-05 04:31:15.357  2868  2868 D Capacitor: Registering plugin instance: CapacitorCookies
+12-05 04:31:15.357  2868  2868 D Capacitor: Registering plugin instance: WebView
+12-05 04:31:15.358  2868  2868 D Capacitor: Registering plugin instance: CapacitorHttp
+12-05 04:31:15.358  2868  2868 D Capacitor: Registering plugin instance: LocalNotifications
+12-05 04:31:15.372  2868  2868 W Capacitor: Unable to read file at path public/plugins
+12-05 04:31:15.374  2868  2868 D Capacitor: Loading app at https://localhost
+12-05 04:31:15.379  2868  2868 D Capacitor/LN: LocalNotification received: null
+12-05 04:31:15.379  2868  2868 D Capacitor/LN: Activity started without notification attached
+12-05 04:31:15.380  2868  3054 D Capacitor: Handling local request: https://localhost/
+12-05 04:31:15.383  2868  2868 D Capacitor: App started
+12-05 04:31:15.526  2868  2868 D Capacitor: App resumed
+12-05 04:31:17.113  2868  3058 D Capacitor: Handling local request: https://localhost/styles.css
+12-05 04:31:17.115  2868  3058 D Capacitor: Handling local request: https://localhost/tema-asagi.css
+12-05 04:31:17.115  2868  3058 D Capacitor: Handling local request: https://localhost/sync-memoria.js
+12-05 04:31:17.115  2868  3058 D Capacitor: Handling local request: https://localhost/mapa_mundo.js
+12-05 04:31:17.121  2868  3054 D Capacitor: Handling local request: https://localhost/enlace.js
+12-05 04:31:17.121  2868  3053 D Capacitor: Handling local request: https://localhost/personalidad.js
+12-05 04:31:17.121  2868  3054 D Capacitor: Handling local request: https://localhost/razonamiento.js
+12-05 04:31:17.121  2868  3053 D Capacitor: Handling local request: https://localhost/noticias.js
+12-05 04:31:17.121  2868  3054 D Capacitor: Handling local request: https://localhost/memoria.js
+12-05 04:31:17.136  2868  3053 D Capacitor: Handling local request: https://localhost/rea.js
+12-05 04:31:17.137  2868  3057 D Capacitor: Handling local request: https://localhost/defensa.js
+12-05 04:31:17.159  2868  3060 D Capacitor: Handling local request: https://localhost/launcher.js
+12-05 04:31:17.160  2868  3060 D Capacitor: Handling local request: https://localhost/conocimiento.js
+12-05 04:31:17.160  2868  3060 D Capacitor: Handling local request: https://localhost/enjambre.js
+12-05 04:31:17.160  2868  3060 D Capacitor: Handling local request: https://localhost/foto-ia.js
+12-05 04:31:17.160  2868  3060 D Capacitor: Handling local request: https://localhost/monitor.js
+12-05 04:31:17.160  2868  3060 D Capacitor: Handling local request: https://localhost/recon.js
+12-05 04:31:17.161  2868  3060 D Capacitor: Handling local request: https://localhost/retro.js
+12-05 04:31:17.161  2868  3060 D Capacitor: Handling local request: https://localhost/ui-fx.js
+12-05 04:31:17.161  2868  3060 D Capacitor: Handling local request: https://localhost/dictado.js
+12-05 04:31:17.161  2868  3060 D Capacitor: Handling local request: https://localhost/pendientes.js
+12-05 04:31:17.161  2868  3060 D Capacitor: Handling local request: https://localhost/notificar.js
+12-05 04:31:17.164  2868  3073 D Capacitor: Handling local request: https://localhost/wallpaper.js
+12-05 04:31:17.186  2868  3058 D Capacitor: Handling local request: https://localhost/gestures.js
+12-05 04:31:17.194  2868  3054 D Capacitor: Handling local request: https://localhost/voz.js
+12-05 04:31:17.238  2868  3057 D Capacitor: Handling local request: https://localhost/palette.js
+12-05 04:31:17.239  2868  3057 D Capacitor: Handling local request: https://localhost/herramientas.js
+12-05 04:31:17.239  2868  3057 D Capacitor: Handling local request: https://localhost/enlace-lan.js
+12-05 04:31:17.239  2868  3057 D Capacitor: Handling local request: https://localhost/workmanager.js
+12-05 04:31:17.239  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:17.239  2868  3057 D Capacitor: Handling local request: https://localhost/niveles.js
+12-05 04:31:17.239  2868  3057 D Capacitor: Handling local request: https://localhost/manos.js
+12-05 04:31:17.239  2868  3057 D Capacitor: Handling local request: https://localhost/vistas.js
+12-05 04:31:17.240  2868  3057 D Capacitor: Handling local request: https://localhost/estudia.js
+12-05 04:31:17.240  2868  3057 D Capacitor: Handling local request: https://localhost/citas.js
+12-05 04:31:17.240  2868  3057 D Capacitor: Handling local request: https://localhost/personajes.js
+12-05 04:31:17.246  2868  3058 D Capacitor: Handling local request: https://localhost/navegador-lector.js
+12-05 04:31:17.246  2868  3058 D Capacitor: Handling local request: https://localhost/navegador.js
+12-05 04:31:17.246  2868  3058 D Capacitor: Handling local request: https://localhost/openverse.js
+12-05 04:31:17.246  2868  3058 D Capacitor: Handling local request: https://localhost/wiki.js
+12-05 04:31:17.246  2868  3057 D Capacitor: Handling local request: https://localhost/sin-cerebro.js
+12-05 04:31:17.258  2868  3057 D Capacitor: Handling local request: https://localhost/notificaciones.js
+12-05 04:31:17.259  2868  3057 D Capacitor: Handling local request: https://localhost/habilidades.js
+12-05 04:31:17.261  2868  3058 D Capacitor: Handling local request: https://localhost/musica.js
+12-05 04:31:17.261  2868  3058 D Capacitor: Handling local request: https://localhost/resumen-dia.js
+12-05 04:31:17.262  2868  3057 D Capacitor: Handling local request: https://localhost/compras.js
+12-05 04:31:17.263  2868  3057 D Capacitor: Handling local request: https://localhost/sobre-mi.js
+12-05 04:31:17.263  2868  3058 D Capacitor: Handling local request: https://localhost/calculos.js
+12-05 04:31:17.264  2868  3058 D Capacitor: Handling local request: https://localhost/gemini-guia.js
+12-05 04:31:17.264  2868  3057 D Capacitor: Handling local request: https://localhost/memoria-ia.js
+12-05 04:31:17.265  2868  3057 D Capacitor: Handling local request: https://localhost/buscar-mis-cosas.js
+12-05 04:31:17.266  2868  3057 D Capacitor: Handling local request: https://localhost/conversacion.js
+12-05 04:31:17.267  2868  3057 D Capacitor: Handling local request: https://localhost/rutinas.js
+12-05 04:31:17.267  2868  3057 D Capacitor: Handling local request: https://localhost/redes.js
+12-05 04:31:17.267  2868  3057 D Capacitor: Handling local request: https://localhost/compartir.js
+12-05 04:31:17.268  2868  3057 D Capacitor: Handling local request: https://localhost/precios.js
+12-05 04:31:17.268  2868  3057 D Capacitor: Handling local request: https://localhost/vigia-web.js
+12-05 04:31:17.269  2868  3057 D Capacitor: Handling local request: https://localhost/explorar.js
+12-05 04:31:17.270  2868  3057 D Capacitor: Handling local request: https://localhost/efectos.js
+12-05 04:31:17.271  2868  3057 D Capacitor: Handling local request: https://localhost/centro.js
+12-05 04:31:17.272  2868  3058 D Capacitor: Handling local request: https://localhost/entrevista.js
+12-05 04:31:17.273  2868  3057 D Capacitor: Handling local request: https://localhost/instintos.js
+12-05 04:31:17.274  2868  3057 D Capacitor: Handling local request: https://localhost/traspaso.js
+12-05 04:31:17.274  2868  3057 D Capacitor: Handling local request: https://localhost/aprende.js
+12-05 04:31:17.275  2868  3057 D Capacitor: Handling local request: https://localhost/iniciativa.js
+12-05 04:31:17.275  2868  3057 D Capacitor: Handling local request: https://localhost/creador.js
+12-05 04:31:17.275  2868  3057 D Capacitor: Handling local request: https://localhost/recetas.js
+12-05 04:31:17.275  2868  3057 D Capacitor: Handling local request: https://localhost/rollercoin.js
+12-05 04:31:17.275  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:17.275  2868  3057 D Capacitor: Handling local request: https://localhost/editor.js
+12-05 04:31:17.275  2868  3057 D Capacitor: Handling local request: https://localhost/ojos.js
+12-05 04:31:17.276  2868  3058 D Capacitor: Handling local request: https://localhost/youtube.js
+12-05 04:31:17.277  2868  3058 D Capacitor: Handling local request: https://localhost/chrome.js
+12-05 04:31:17.277  2868  3058 D Capacitor: Handling local request: https://localhost/google.js
+12-05 04:31:17.277  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:31:17.277  2868  3058 D Capacitor: Handling local request: https://localhost/escudo.js
+12-05 04:31:17.277  2868  3058 D Capacitor: Handling local request: https://localhost/agente.js
+12-05 04:31:17.277  2868  3058 D Capacitor: Handling local request: https://localhost/utiles.js
+12-05 04:31:17.277  2868  3058 D Capacitor: Handling local request: https://localhost/piensa.js
+12-05 04:31:17.277  2868  3058 D Capacitor: Handling local request: https://localhost/discord.js
+12-05 04:31:17.277  2868  3058 D Capacitor: Handling local request: https://localhost/radio.js
+12-05 04:31:17.278  2868  3057 D Capacitor: Handling local request: https://localhost/tipeo.js
+12-05 04:31:17.278  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:17.278  2868  3057 D Capacitor: Handling local request: https://localhost/dispositivos.js
+12-05 04:31:17.278  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:17.278  2868  3058 D Capacitor: Handling local request: https://localhost/ui-adapt.js
+12-05 04:31:17.278  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:17.278  2868  3058 D Capacitor: Handling local request: https://localhost/progreso.js
+12-05 04:31:17.278  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:17.278  2868  3057 D Capacitor: Handling local request: https://localhost/avatar.js
+12-05 04:31:17.279  2868  3058 D Capacitor: Handling local request: https://localhost/app.js
+12-05 04:31:17.282  2868  3054 D Capacitor: Handling local request: https://localhost/enlace-adb.js
+12-05 04:31:17.539  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:17.539  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:17.540  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:31:17.540  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:17.540  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:17.558  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:17.558  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:17.598  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:17.598  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:17.713  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:17.721  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:17.754  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:31:17.754  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:31:17.755  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:17.755  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:17.755  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:17.755  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:17.762  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:17.762  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:17.762  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:17.762  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:18.155  2868  3054 D Capacitor: Handling local request: https://localhost/assets/fonts/zen-kaku-gothic-new-latin-400-normal.woff2
+12-05 04:31:18.164  2868  3053 D Capacitor: Handling local request: https://localhost/assets/fonts/jetbrains-mono-latin-600-normal.woff2
+12-05 04:31:18.184  2868  3057 D Capacitor: Handling local request: https://localhost/assets/fonts/jetbrains-mono-latin-400-normal.woff2
+12-05 04:31:18.190  2868  3057 D Capacitor: Handling local request: https://localhost/assets/fonts/shippori-mincho-b1-latin-700-normal.woff2
+12-05 04:31:18.190  2868  3057 D Capacitor: Handling local request: https://localhost/assets/fonts/zen-kaku-gothic-new-latin-500-normal.woff2
+12-05 04:31:18.191  2868  3053 D Capacitor: Handling local request: https://localhost/assets/fonts/zen-kaku-gothic-new-latin-700-normal.woff2
+12-05 04:31:19.013  2868  3053 D Capacitor: Handling local request: https://localhost/assets/fondo-asagi.jpg
+12-05 04:31:19.018  2868  3053 D Capacitor: Handling local request: https://localhost/personajes/indice.json
+12-05 04:31:19.068  2868  2868 D Capacitor: App stopped
+12-05 04:31:19.082  2868  2868 D Capacitor: App destroyed
+12-05 04:31:19.156  2868  2868 D Capacitor: onGeolocationPermissionsShowPrompt: DOING IT HERE FOR ORIGIN: https://localhost/
+12-05 04:31:19.157  2868  2868 D Capacitor: onGeolocationPermissionsShowPrompt: has required permission
+12-05 04:31:19.178  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:19.179  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:19.191  2868  3058 D Capacitor: Handling local request: https://localhost/personajes/patrick-jane.json
+12-05 04:31:19.397  2868  3054 D Capacitor: Handling local request: https://localhost/sw.js
+12-05 04:31:19.397  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:31:19.397  2868  2868 E Capacitor/Console: File: https://localhost/avatar.js - Line 99 - Msg: Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:31:19.398  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":530,"col":66,"errorObject":"{}"}}
+12-05 04:31:19.422  2868  3053 D Capacitor: Handling local request: https://localhost/assets/icon.svg
+12-05 04:31:19.474  2868  3053 D Capacitor: Handling local request: https://localhost/personajes/barney-stinson.json
+12-05 04:31:20.494  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:20.494  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:20.494  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:20.495  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:20.495  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:20.495  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 118 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:20.501  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.","url":"https://localhost/avatar.js","line":99,"col":17,"errorObject":"{}"}}
+12-05 04:31:20.513  2868  3058 D Capacitor: Handling local request: https://localhost/
+12-05 04:31:20.513  2868  3058 D Capacitor: Handling local request: https://localhost/index.html
+12-05 04:31:20.513  2868  3058 D Capacitor: Handling local request: https://localhost/ui-adapt.js
+12-05 04:31:20.513  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:20.543  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:20.544  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:20.548  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:20.564  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:20.564  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":530,"col":66,"errorObject":"{}"}}
+12-05 04:31:20.568  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":118,"col":11,"errorObject":"{}"}}
+12-05 04:31:20.575  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:20.575  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:20.582  2868  3054 D Capacitor: Handling local request: https://localhost/sync-memoria.js
+12-05 04:31:20.587  2868  3053 D Capacitor: Handling local request: https://localhost/mapa_mundo.js
+12-05 04:31:20.594  2868  3053 D Capacitor: Handling local request: https://localhost/enlace.js
+12-05 04:31:20.595  2868  3053 D Capacitor: Handling local request: https://localhost/personalidad.js
+12-05 04:31:20.595  2868  3053 D Capacitor: Handling local request: https://localhost/razonamiento.js
+12-05 04:31:20.596  2868  3058 D Capacitor: Handling local request: https://localhost/memoria.js
+12-05 04:31:20.596  2868  3054 D Capacitor: Handling local request: https://localhost/voz.js
+12-05 04:31:20.596  2868  3057 D Capacitor: Handling local request: https://localhost/noticias.js
+12-05 04:31:20.597  2868  3058 D Capacitor: Handling local request: https://localhost/launcher.js
+12-05 04:31:20.597  2868  3058 D Capacitor: Handling local request: https://localhost/wallpaper.js
+12-05 04:31:20.597  2868  3054 D Capacitor: Handling local request: https://localhost/defensa.js
+12-05 04:31:20.597  2868  3054 D Capacitor: Handling local request: https://localhost/palette.js
+12-05 04:31:20.597  2868  3054 D Capacitor: Handling local request: https://localhost/conocimiento.js
+12-05 04:31:20.597  2868  3054 D Capacitor: Handling local request: https://localhost/enjambre.js
+12-05 04:31:20.598  2868  3054 D Capacitor: Handling local request: https://localhost/foto-ia.js
+12-05 04:31:20.598  2868  3060 D Capacitor: Handling local request: https://localhost/gestures.js
+12-05 04:31:20.598  2868  3053 D Capacitor: Handling local request: https://localhost/rea.js
+12-05 04:31:20.599  2868  3058 D Capacitor: Handling local request: https://localhost/monitor.js
+12-05 04:31:20.599  2868  3058 D Capacitor: Handling local request: https://localhost/recon.js
+12-05 04:31:20.599  2868  3058 D Capacitor: Handling local request: https://localhost/retro.js
+12-05 04:31:20.599  2868  3058 D Capacitor: Handling local request: https://localhost/ui-fx.js
+12-05 04:31:20.600  2868  3073 D Capacitor: Handling local request: https://localhost/dictado.js
+12-05 04:31:20.600  2868  3058 D Capacitor: Handling local request: https://localhost/pendientes.js
+12-05 04:31:20.600  2868  3058 D Capacitor: Handling local request: https://localhost/notificar.js
+12-05 04:31:20.601  2868  3060 D Capacitor: Handling local request: https://localhost/enlace-adb.js
+12-05 04:31:20.601  2868  3073 D Capacitor: Handling local request: https://localhost/herramientas.js
+12-05 04:31:20.601  2868  3060 D Capacitor: Handling local request: https://localhost/enlace-lan.js
+12-05 04:31:20.601  2868  3060 D Capacitor: Handling local request: https://localhost/vistas.js
+12-05 04:31:20.601  2868  3060 D Capacitor: Handling local request: https://localhost/estudia.js
+12-05 04:31:20.602  2868  3057 D Capacitor: Handling local request: https://localhost/workmanager.js
+12-05 04:31:20.602  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:20.602  2868  3053 D Capacitor: Handling local request: https://localhost/niveles.js
+12-05 04:31:20.604  2868  3073 D Capacitor: Handling local request: https://localhost/manos.js
+12-05 04:31:20.604  2868  3054 D Capacitor: Handling local request: https://localhost/citas.js
+12-05 04:31:20.605  2868  3054 D Capacitor: Handling local request: https://localhost/personajes.js
+12-05 04:31:20.605  2868  3054 D Capacitor: Handling local request: https://localhost/sin-cerebro.js
+12-05 04:31:20.605  2868  3054 D Capacitor: Handling local request: https://localhost/navegador-lector.js
+12-05 04:31:20.611  2868  3054 D Capacitor: Handling local request: https://localhost/navegador.js
+12-05 04:31:20.612  2868  3054 D Capacitor: Handling local request: https://localhost/resumen-dia.js
+12-05 04:31:20.612  2868  3054 D Capacitor: Handling local request: https://localhost/compras.js
+12-05 04:31:20.612  2868  3054 D Capacitor: Handling local request: https://localhost/sobre-mi.js
+12-05 04:31:20.612  2868  3054 D Capacitor: Handling local request: https://localhost/calculos.js
+12-05 04:31:20.615  2868  3073 D Capacitor: Handling local request: https://localhost/musica.js
+12-05 04:31:20.617  2868  3073 D Capacitor: Handling local request: https://localhost/memoria-ia.js
+12-05 04:31:20.617  2868  3058 D Capacitor: Handling local request: https://localhost/habilidades.js
+12-05 04:31:20.617  2868  3058 D Capacitor: Handling local request: https://localhost/conversacion.js
+12-05 04:31:20.618  2868  3054 D Capacitor: Handling local request: https://localhost/gemini-guia.js
+12-05 04:31:20.618  2868  3054 D Capacitor: Handling local request: https://localhost/rutinas.js
+12-05 04:31:20.618  2868  3054 D Capacitor: Handling local request: https://localhost/escudo.js
+12-05 04:31:20.618  2868  3054 D Capacitor: Handling local request: https://localhost/chrome.js
+12-05 04:31:20.618  2868  3054 D Capacitor: Handling local request: https://localhost/youtube.js
+12-05 04:31:20.618  2868  3073 D Capacitor: Handling local request: https://localhost/buscar-mis-cosas.js
+12-05 04:31:20.619  2868  3054 D Capacitor: Handling local request: https://localhost/redes.js
+12-05 04:31:20.619  2868  3053 D Capacitor: Handling local request: https://localhost/notificaciones.js
+12-05 04:31:20.619  2868  3053 D Capacitor: Handling local request: https://localhost/vigia-web.js
+12-05 04:31:20.619  2868  3057 D Capacitor: Handling local request: https://localhost/wiki.js
+12-05 04:31:20.619  2868  3057 D Capacitor: Handling local request: https://localhost/explorar.js
+12-05 04:31:20.619  2868  3057 D Capacitor: Handling local request: https://localhost/efectos.js
+12-05 04:31:20.620  2868  3057 D Capacitor: Handling local request: https://localhost/centro.js
+12-05 04:31:20.620  2868  3057 D Capacitor: Handling local request: https://localhost/entrevista.js
+12-05 04:31:20.620  2868  3057 D Capacitor: Handling local request: https://localhost/instintos.js
+12-05 04:31:20.620  2868  3057 D Capacitor: Handling local request: https://localhost/traspaso.js
+12-05 04:31:20.621  2868  3057 D Capacitor: Handling local request: https://localhost/aprende.js
+12-05 04:31:20.623  2868  3060 D Capacitor: Handling local request: https://localhost/openverse.js
+12-05 04:31:20.624  2868  3073 D Capacitor: Handling local request: https://localhost/precios.js
+12-05 04:31:20.624  2868  3073 D Capacitor: Handling local request: https://localhost/recetas.js
+12-05 04:31:20.624  2868  3073 D Capacitor: Handling local request: https://localhost/rollercoin.js
+12-05 04:31:20.624  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:20.624  2868  3058 D Capacitor: Handling local request: https://localhost/compartir.js
+12-05 04:31:20.624  2868  3058 D Capacitor: Handling local request: https://localhost/editor.js
+12-05 04:31:20.624  2868  3058 D Capacitor: Handling local request: https://localhost/ojos.js
+12-05 04:31:20.624  2868  3058 D Capacitor: Handling local request: https://localhost/tipeo.js
+12-05 04:31:20.625  2868  3058 D Capacitor: Handling local request: https://localhost/agente.js
+12-05 04:31:20.625  2868  3058 D Capacitor: Handling local request: https://localhost/utiles.js
+12-05 04:31:20.625  2868  3058 D Capacitor: Handling local request: https://localhost/progreso.js
+12-05 04:31:20.625  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:20.626  2868  3058 D Capacitor: Handling local request: https://localhost/personajes/indice.json
+12-05 04:31:20.626  2868  3058 D Capacitor: Handling local request: https://localhost/personajes/patrick-jane.json
+12-05 04:31:20.626  2868  3058 D Capacitor: Handling local request: https://localhost/personajes/barney-stinson.json
+12-05 04:31:20.626  2868  3058 D Capacitor: Handling local request: https://localhost/piensa.js
+12-05 04:31:20.626  2868  3058 D Capacitor: Handling local request: https://localhost/discord.js
+12-05 04:31:20.626  2868  3058 D Capacitor: Handling local request: https://localhost/dispositivos.js
+12-05 04:31:20.626  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:20.626  2868  3053 D Capacitor: Handling local request: https://localhost/iniciativa.js
+12-05 04:31:20.626  2868  3053 D Capacitor: Handling local request: https://localhost/radio.js
+12-05 04:31:20.626  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:20.626  2868  3053 D Capacitor: Handling local request: https://localhost/styles.css
+12-05 04:31:20.627  2868  3053 D Capacitor: Handling local request: https://localhost/tema-asagi.css
+12-05 04:31:20.627  2868  3053 D Capacitor: Handling local request: https://localhost/avatar.js
+12-05 04:31:20.627  2868  3053 D Capacitor: Handling local request: https://localhost/app.js
+12-05 04:31:20.627  2868  3053 D Capacitor: Handling local request: https://localhost/manifest.webmanifest
+12-05 04:31:20.627  2868  3054 D Capacitor: Handling local request: https://localhost/creador.js
+12-05 04:31:21.708  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:22.855  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:22.856  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:22.857  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:27.900  2868  2868 E Capacitor/Console: File: https://localhost/ - Line 0 - Msg: Access to fetch at 'https://www.youtube.com/results?search_query=musica%20lofi%20para%20estudiar' from origin 'https://localhost' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.
+12-05 04:31:28.616  2868  2868 E Capacitor/Console: File: https://localhost/ - Line 0 - Msg: Access to fetch at 'https://www.youtube.com/results?search_query=Machu%20Picchu' from origin 'https://localhost' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.
+12-05 04:31:28.687  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:28.688  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:28.689  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:29.112  2868  2868 E Capacitor/Console: File: https://localhost/ - Line 0 - Msg: Access to fetch at 'https://news.google.com/rss/search?q=Machu%20Picchu&hl=es-419&gl=PE&ceid=PE:es-419' from origin 'https://localhost' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.
+12-05 04:31:29.544  2868  2868 E Capacitor/Console: File: https://localhost/ - Line 0 - Msg: Access to fetch at 'https://trends.google.com/trending/rss?geo=PE' from origin 'https://localhost' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.
+12-05 04:31:31.154  2868  2868 E Capacitor/Console: File: https://localhost/ - Line 0 - Msg: Access to fetch at 'https://example.com/' from origin 'https://localhost' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.
+12-05 04:31:31.671  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.671  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.671  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:31.704  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.704  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.704  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:31.737  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.737  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.738  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:31.787  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.787  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.788  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:31.837  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.837  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.838  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:31.855  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.855  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.856  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:31.887  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.887  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.888  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:33.763  2868  2868 E Capacitor/Console: File: https://localhost/ - Line 0 - Msg: Access to fetch at 'https://example.com/' from origin 'https://localhost' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.
+12-05 04:31:36.728  2868  2868 E Capacitor/Console: File: https://localhost/ - Line 0 - Msg: Access to fetch at 'https://html.duckduckgo.com/html/?q=capital%20del%20Per%C3%BA' from origin 'https://localhost' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.
+12-05 04:31:36.820  2868  2868 E Capacitor/Console: File: https://localhost/ - Line 0 - Msg: Access to fetch at 'https://lite.duckduckgo.com/lite/?q=capital%20del%20Per%C3%BA' from origin 'https://localhost' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.
+12-05 04:31:37.184  2868  2868 E Capacitor/Console: File: https://localhost/ - Line 0 - Msg: Access to fetch at 'https://www.bing.com/search?setlang=es&q=capital%20del%20Per%C3%BA' from origin 'https://localhost' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. If an opaque response serves your needs, set the request's mode to 'no-cors' to fetch the resource with CORS disabled.
+12-05 04:31:38.120  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.121  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.122  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.226  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.226  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.227  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.237  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.237  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.238  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.556  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.556  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.556  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.573  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.574  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.574  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.589  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.589  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.590  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.606  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.606  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.606  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.621  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.621  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.623  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.638  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.638  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.638  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.655  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.655  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.655  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.675  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.675  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.676  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.687  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.687  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.688  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.704  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.704  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.704  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.722  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.722  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.722  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.738  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.739  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.739  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.754  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.755  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.755  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.770  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.771  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.771  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.790  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.790  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.791  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.804  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.804  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.804  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.822  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.822  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.822  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.838  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.841  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.841  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.855  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.856  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.857  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.874  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.874  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.874  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.887  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.891  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.893  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.906  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.906  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.908  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.920  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.923  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.924  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:39.421  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:39.424  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:39.424  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:42.004  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:42.004  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:42.005  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:42.120  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:42.121  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:42.121  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:42.420  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:42.420  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:42.421  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:42.649  2868  2868 D Capacitor: App paused
+12-05 04:31:42.716  2868  2868 D Capacitor: Starting BridgeActivity
+12-05 04:31:42.722  2868  2868 D Capacitor: Registering plugin instance: CapacitorCookies
+12-05 04:31:42.723  2868  2868 D Capacitor: Registering plugin instance: WebView
+12-05 04:31:42.724  2868  2868 D Capacitor: Registering plugin instance: CapacitorHttp
+12-05 04:31:42.724  2868  2868 D Capacitor: Registering plugin instance: LocalNotifications
+12-05 04:31:42.730  2868  2868 W Capacitor: Unable to read file at path public/plugins
+12-05 04:31:42.731  2868  2868 D Capacitor: Loading app at https://localhost
+12-05 04:31:42.734  2868  2868 D Capacitor/LN: LocalNotification received: null
+12-05 04:31:42.734  2868  2868 D Capacitor/LN: Activity started without notification attached
+12-05 04:31:42.734  2868  3053 D Capacitor: Handling local request: https://localhost/
+12-05 04:31:42.735  2868  2868 D Capacitor: App started
+12-05 04:31:42.735  2868  2868 D Capacitor: App resumed
+12-05 04:31:42.853  2868  3060 D Capacitor: Handling local request: https://localhost/styles.css
+12-05 04:31:42.854  2868  3058 D Capacitor: Handling local request: https://localhost/tema-asagi.css
+12-05 04:31:42.855  2868  3058 D Capacitor: Handling local request: https://localhost/sync-memoria.js
+12-05 04:31:42.855  2868  3058 D Capacitor: Handling local request: https://localhost/mapa_mundo.js
+12-05 04:31:42.855  2868  3058 D Capacitor: Handling local request: https://localhost/enlace.js
+12-05 04:31:42.859  2868  3053 D Capacitor: Handling local request: https://localhost/personalidad.js
+12-05 04:31:42.864  2868  3073 D Capacitor: Handling local request: https://localhost/noticias.js
+12-05 04:31:42.864  2868  3073 D Capacitor: Handling local request: https://localhost/memoria.js
+12-05 04:31:42.865  2868  3073 D Capacitor: Handling local request: https://localhost/rea.js
+12-05 04:31:42.867  2868  3073 D Capacitor: Handling local request: https://localhost/voz.js
+12-05 04:31:42.867  2868  3073 D Capacitor: Handling local request: https://localhost/wallpaper.js
+12-05 04:31:42.872  2868  3053 D Capacitor: Handling local request: https://localhost/defensa.js
+12-05 04:31:42.873  2868  3053 D Capacitor: Handling local request: https://localhost/palette.js
+12-05 04:31:42.873  2868  3053 D Capacitor: Handling local request: https://localhost/conocimiento.js
+12-05 04:31:42.874  2868  3053 D Capacitor: Handling local request: https://localhost/enjambre.js
+12-05 04:31:42.874  2868  3054 D Capacitor: Handling local request: https://localhost/launcher.js
+12-05 04:31:42.875  2868  3054 D Capacitor: Handling local request: https://localhost/foto-ia.js
+12-05 04:31:42.875  2868  3054 D Capacitor: Handling local request: https://localhost/monitor.js
+12-05 04:31:42.876  2868  3057 D Capacitor: Handling local request: https://localhost/razonamiento.js
+12-05 04:31:42.876  2868  3057 D Capacitor: Handling local request: https://localhost/recon.js
+12-05 04:31:42.876  2868  3057 D Capacitor: Handling local request: https://localhost/retro.js
+12-05 04:31:42.876  2868  3060 D Capacitor: Handling local request: https://localhost/gestures.js
+12-05 04:31:42.877  2868  3060 D Capacitor: Handling local request: https://localhost/ui-fx.js
+12-05 04:31:42.877  2868  3060 D Capacitor: Handling local request: https://localhost/dictado.js
+12-05 04:31:42.877  2868  3060 D Capacitor: Handling local request: https://localhost/pendientes.js
+12-05 04:31:42.894  2868  3053 D Capacitor: Handling local request: https://localhost/notificar.js
+12-05 04:31:42.895  2868  3054 D Capacitor: Handling local request: https://localhost/enlace-adb.js
+12-05 04:31:42.895  2868  3057 D Capacitor: Handling local request: https://localhost/herramientas.js
+12-05 04:31:42.895  2868  3057 D Capacitor: Handling local request: https://localhost/enlace-lan.js
+12-05 04:31:42.896  2868  3057 D Capacitor: Handling local request: https://localhost/workmanager.js
+12-05 04:31:42.896  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:42.896  2868  3057 D Capacitor: Handling local request: https://localhost/niveles.js
+12-05 04:31:42.916  2868  3058 D Capacitor: Handling local request: https://localhost/manos.js
+12-05 04:31:42.917  2868  2868 D Capacitor: App stopped
+12-05 04:31:42.918  2868  2868 D Capacitor: App destroyed
+12-05 04:31:42.922  2868  3053 D Capacitor: Handling local request: https://localhost/vistas.js
+12-05 04:31:42.923  2868  3053 D Capacitor: Handling local request: https://localhost/estudia.js
+12-05 04:31:42.923  2868  3053 D Capacitor: Handling local request: https://localhost/citas.js
+12-05 04:31:42.923  2868  3053 D Capacitor: Handling local request: https://localhost/personajes.js
+12-05 04:31:42.923  2868  3053 D Capacitor: Handling local request: https://localhost/sin-cerebro.js
+12-05 04:31:42.923  2868  3053 D Capacitor: Handling local request: https://localhost/navegador-lector.js
+12-05 04:31:42.924  2868  3053 D Capacitor: Handling local request: https://localhost/navegador.js
+12-05 04:31:42.924  2868  3053 D Capacitor: Handling local request: https://localhost/openverse.js
+12-05 04:31:42.925  2868  3073 D Capacitor: Handling local request: https://localhost/notificaciones.js
+12-05 04:31:42.925  2868  3073 D Capacitor: Handling local request: https://localhost/habilidades.js
+12-05 04:31:42.926  2868  3073 D Capacitor: Handling local request: https://localhost/musica.js
+12-05 04:31:42.926  2868  3073 D Capacitor: Handling local request: https://localhost/resumen-dia.js
+12-05 04:31:42.926  2868  3073 D Capacitor: Handling local request: https://localhost/compras.js
+12-05 04:31:42.926  2868  3073 D Capacitor: Handling local request: https://localhost/sobre-mi.js
+12-05 04:31:42.927  2868  3073 D Capacitor: Handling local request: https://localhost/calculos.js
+12-05 04:31:42.927  2868  3073 D Capacitor: Handling local request: https://localhost/gemini-guia.js
+12-05 04:31:42.927  2868  3073 D Capacitor: Handling local request: https://localhost/memoria-ia.js
+12-05 04:31:42.927  2868  3073 D Capacitor: Handling local request: https://localhost/buscar-mis-cosas.js
+12-05 04:31:42.927  2868  3073 D Capacitor: Handling local request: https://localhost/conversacion.js
+12-05 04:31:42.928  2868  3073 D Capacitor: Handling local request: https://localhost/rutinas.js
+12-05 04:31:42.928  2868  3073 D Capacitor: Handling local request: https://localhost/redes.js
+12-05 04:31:42.930  2868  3060 D Capacitor: Handling local request: https://localhost/compartir.js
+12-05 04:31:42.930  2868  3058 D Capacitor: Handling local request: https://localhost/precios.js
+12-05 04:31:42.930  2868  3057 D Capacitor: Handling local request: https://localhost/explorar.js
+12-05 04:31:42.930  2868  3053 D Capacitor: Handling local request: https://localhost/wiki.js
+12-05 04:31:42.930  2868  3054 D Capacitor: Handling local request: https://localhost/vigia-web.js
+12-05 04:31:42.931  2868  3060 D Capacitor: Handling local request: https://localhost/efectos.js
+12-05 04:31:42.931  2868  3060 D Capacitor: Handling local request: https://localhost/centro.js
+12-05 04:31:42.931  2868  3060 D Capacitor: Handling local request: https://localhost/entrevista.js
+12-05 04:31:42.934  2868  3058 D Capacitor: Handling local request: https://localhost/instintos.js
+12-05 04:31:42.935  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:42.938  2868  3053 D Capacitor: Handling local request: https://localhost/traspaso.js
+12-05 04:31:42.939  2868  3053 D Capacitor: Handling local request: https://localhost/aprende.js
+12-05 04:31:42.943  2868  3053 D Capacitor: Handling local request: https://localhost/iniciativa.js
+12-05 04:31:42.943  2868  3053 D Capacitor: Handling local request: https://localhost/creador.js
+12-05 04:31:42.944  2868  3053 D Capacitor: Handling local request: https://localhost/rollercoin.js
+12-05 04:31:42.945  2868  3060 D Capacitor: Handling local request: https://localhost/recetas.js
+12-05 04:31:42.945  2868  3060 D Capacitor: Handling local request: https://localhost/ojos.js
+12-05 04:31:42.945  2868  3060 D Capacitor: Handling local request: https://localhost/tipeo.js
+12-05 04:31:42.946  2868  3060 D Capacitor: Handling local request: https://localhost/youtube.js
+12-05 04:31:42.947  2868  3060 D Capacitor: Handling local request: https://localhost/google.js
+12-05 04:31:42.947  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:31:42.947  2868  3060 D Capacitor: Handling local request: https://localhost/escudo.js
+12-05 04:31:42.953  2868  3060 D Capacitor: Handling local request: https://localhost/piensa.js
+12-05 04:31:42.954  2868  3054 D Capacitor: Handling local request: https://localhost/editor.js
+12-05 04:31:42.954  2868  3054 D Capacitor: Handling local request: https://localhost/discord.js
+12-05 04:31:42.954  2868  3060 D Capacitor: Handling local request: https://localhost/radio.js
+12-05 04:31:42.954  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:42.964  2868  3058 D Capacitor: Handling local request: https://localhost/agente.js
+12-05 04:31:42.965  2868  3058 D Capacitor: Handling local request: https://localhost/ui-adapt.js
+12-05 04:31:42.965  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:42.965  2868  3073 D Capacitor: Handling local request: https://localhost/utiles.js
+12-05 04:31:42.965  2868  3057 D Capacitor: Handling local request: https://localhost/chrome.js
+12-05 04:31:42.965  2868  3054 D Capacitor: Handling local request: https://localhost/dispositivos.js
+12-05 04:31:42.965  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:42.968  2868  3058 D Capacitor: Handling local request: https://localhost/avatar.js
+12-05 04:31:42.969  2868  3058 D Capacitor: Handling local request: https://localhost/app.js
+12-05 04:31:42.969  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:42.969  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:42.970  2868  3054 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:42.980  2868  3060 D Capacitor: Handling local request: https://localhost/progreso.js
+12-05 04:31:42.981  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:42.999  2868  3054 D Capacitor: Handling local request: https://localhost/assets/fonts/zen-kaku-gothic-new-latin-400-normal.woff2
+12-05 04:31:43.021  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:43.021  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:31:43.021  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:43.022  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:43.022  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:43.022  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:43.037  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:43.053  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:43.053  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:43.054  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:31:43.054  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:31:43.058  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:43.060  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:43.063  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:43.063  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:43.063  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:43.063  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:43.063  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:43.063  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:43.086  2868  3053 D Capacitor: Handling local request: https://localhost/assets/fonts/jetbrains-mono-latin-600-normal.woff2
+12-05 04:31:43.097  2868  3054 D Capacitor: Handling local request: https://localhost/assets/fonts/jetbrains-mono-latin-400-normal.woff2
+12-05 04:31:43.097  2868  3054 D Capacitor: Handling local request: https://localhost/assets/fonts/zen-kaku-gothic-new-latin-500-normal.woff2
+12-05 04:31:43.101  2868  3058 D Capacitor: Handling local request: https://localhost/assets/fonts/shippori-mincho-b1-latin-700-normal.woff2
+12-05 04:31:43.102  2868  3053 D Capacitor: Handling local request: https://localhost/assets/fonts/zen-kaku-gothic-new-latin-700-normal.woff2
+12-05 04:31:43.329  2868  3053 D Capacitor: Handling local request: https://localhost/assets/fondo-asagi.jpg
+12-05 04:31:43.332  2868  3053 D Capacitor: Handling local request: https://localhost/personajes/indice.json
+12-05 04:31:44.273  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:44.274  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 118 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:44.289  2868  2868 D Capacitor: onGeolocationPermissionsShowPrompt: DOING IT HERE FOR ORIGIN: https://localhost/
+12-05 04:31:44.289  2868  2868 D Capacitor: onGeolocationPermissionsShowPrompt: has required permission
+12-05 04:31:44.304  2868  3057 D Capacitor: Handling local request: https://localhost/personajes/patrick-jane.json
+12-05 04:31:44.489  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:44.489  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:44.491  2868  3054 D Capacitor: Handling local request: https://localhost/assets/icon.svg
+12-05 04:31:44.493  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:31:44.493  2868  2868 E Capacitor/Console: File: https://localhost/avatar.js - Line 99 - Msg: Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:31:44.513  2868  3053 D Capacitor: Handling local request: https://localhost/personajes/barney-stinson.json
+12-05 04:31:44.513  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:44.514  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:44.526  2868  2868 D Capacitor: App paused
+12-05 04:31:44.527  2868  2868 D Capacitor: App resumed
+12-05 04:31:44.528  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":118,"col":11,"errorObject":"{}"}}
+12-05 04:31:44.528  2868  3057 D Capacitor: Handling local request: https://localhost/sw.js
+12-05 04:31:45.472  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":530,"col":66,"errorObject":"{}"}}
+12-05 04:31:45.473  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.","url":"https://localhost/avatar.js","line":99,"col":17,"errorObject":"{}"}}
+12-05 04:31:45.474  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":530,"col":66,"errorObject":"{}"}}
+12-05 04:31:46.158  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:46.158  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:46.915  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:46.916  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:46.932  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:46.961  2868  3057 D Capacitor: Handling local request: https://localhost/index.html
+12-05 04:31:46.961  2868  3057 D Capacitor: Handling local request: https://localhost/ui-adapt.js
+12-05 04:31:46.961  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:46.961  2868  3054 D Capacitor: Handling local request: https://localhost/
+12-05 04:31:46.975  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:46.982  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:46.983  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:46.988  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:47.067  2868  3058 D Capacitor: Handling local request: https://localhost/sync-memoria.js
+12-05 04:31:47.070  2868  3054 D Capacitor: Handling local request: https://localhost/mapa_mundo.js
+12-05 04:31:47.070  2868  3054 D Capacitor: Handling local request: https://localhost/razonamiento.js
+12-05 04:31:47.071  2868  3054 D Capacitor: Handling local request: https://localhost/noticias.js
+12-05 04:31:47.071  2868  3054 D Capacitor: Handling local request: https://localhost/memoria.js
+12-05 04:31:47.074  2868  3053 D Capacitor: Handling local request: https://localhost/enlace.js
+12-05 04:31:47.074  2868  3057 D Capacitor: Handling local request: https://localhost/personalidad.js
+12-05 04:31:47.090  2868  3058 D Capacitor: Handling local request: https://localhost/rea.js
+12-05 04:31:47.102  2868  3053 D Capacitor: Handling local request: https://localhost/voz.js
+12-05 04:31:47.102  2868  3053 D Capacitor: Handling local request: https://localhost/launcher.js
+12-05 04:31:47.103  2868  3053 D Capacitor: Handling local request: https://localhost/wallpaper.js
+12-05 04:31:47.103  2868  3053 D Capacitor: Handling local request: https://localhost/defensa.js
+12-05 04:31:47.103  2868  3053 D Capacitor: Handling local request: https://localhost/gestures.js
+12-05 04:31:47.103  2868  3053 D Capacitor: Handling local request: https://localhost/palette.js
+12-05 04:31:47.103  2868  3053 D Capacitor: Handling local request: https://localhost/conocimiento.js
+12-05 04:31:47.103  2868  3053 D Capacitor: Handling local request: https://localhost/enjambre.js
+12-05 04:31:47.103  2868  3053 D Capacitor: Handling local request: https://localhost/foto-ia.js
+12-05 04:31:47.104  2868  3060 D Capacitor: Handling local request: https://localhost/monitor.js
+12-05 04:31:47.104  2868  3060 D Capacitor: Handling local request: https://localhost/recon.js
+12-05 04:31:47.104  2868  3060 D Capacitor: Handling local request: https://localhost/retro.js
+12-05 04:31:47.105  2868  3060 D Capacitor: Handling local request: https://localhost/dictado.js
+12-05 04:31:47.106  2868  3073 D Capacitor: Handling local request: https://localhost/ui-fx.js
+12-05 04:31:47.143  2868  3054 D Capacitor: Handling local request: https://localhost/pendientes.js
+12-05 04:31:47.154  2868  3073 D Capacitor: Handling local request: https://localhost/notificar.js
+12-05 04:31:47.154  2868  3073 D Capacitor: Handling local request: https://localhost/enlace-adb.js
+12-05 04:31:47.155  2868  3073 D Capacitor: Handling local request: https://localhost/herramientas.js
+12-05 04:31:47.155  2868  3073 D Capacitor: Handling local request: https://localhost/enlace-lan.js
+12-05 04:31:47.169  2868  3060 D Capacitor: Handling local request: https://localhost/workmanager.js
+12-05 04:31:47.169  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:47.170  2868  3060 D Capacitor: Handling local request: https://localhost/niveles.js
+12-05 04:31:47.187  2868  3060 D Capacitor: Handling local request: https://localhost/citas.js
+12-05 04:31:47.187  2868  3060 D Capacitor: Handling local request: https://localhost/personajes.js
+12-05 04:31:47.188  2868  3060 D Capacitor: Handling local request: https://localhost/sin-cerebro.js
+12-05 04:31:47.188  2868  3060 D Capacitor: Handling local request: https://localhost/navegador-lector.js
+12-05 04:31:47.188  2868  3060 D Capacitor: Handling local request: https://localhost/navegador.js
+12-05 04:31:47.188  2868  3060 D Capacitor: Handling local request: https://localhost/openverse.js
+12-05 04:31:47.188  2868  3060 D Capacitor: Handling local request: https://localhost/wiki.js
+12-05 04:31:47.189  2868  3060 D Capacitor: Handling local request: https://localhost/notificaciones.js
+12-05 04:31:47.189  2868  3060 D Capacitor: Handling local request: https://localhost/habilidades.js
+12-05 04:31:47.190  2868  3060 D Capacitor: Handling local request: https://localhost/musica.js
+12-05 04:31:47.190  2868  3060 D Capacitor: Handling local request: https://localhost/resumen-dia.js
+12-05 04:31:47.190  2868  3060 D Capacitor: Handling local request: https://localhost/compras.js
+12-05 04:31:47.190  2868  3060 D Capacitor: Handling local request: https://localhost/sobre-mi.js
+12-05 04:31:47.190  2868  3060 D Capacitor: Handling local request: https://localhost/calculos.js
+12-05 04:31:47.191  2868  3054 D Capacitor: Handling local request: https://localhost/estudia.js
+12-05 04:31:47.192  2868  3054 D Capacitor: Handling local request: https://localhost/gemini-guia.js
+12-05 04:31:47.192  2868  3058 D Capacitor: Handling local request: https://localhost/vistas.js
+12-05 04:31:47.192  2868  3053 D Capacitor: Handling local request: https://localhost/manos.js
+12-05 04:31:47.270  2868  3057 D Capacitor: Handling local request: https://localhost/memoria-ia.js
+12-05 04:31:47.275  2868  3073 D Capacitor: Handling local request: https://localhost/buscar-mis-cosas.js
+12-05 04:31:47.275  2868  3073 D Capacitor: Handling local request: https://localhost/conversacion.js
+12-05 04:31:47.275  2868  3073 D Capacitor: Handling local request: https://localhost/rutinas.js
+12-05 04:31:47.276  2868  3073 D Capacitor: Handling local request: https://localhost/escudo.js
+12-05 04:31:47.276  2868  3073 D Capacitor: Handling local request: https://localhost/chrome.js
+12-05 04:31:47.276  2868  3073 D Capacitor: Handling local request: https://localhost/youtube.js
+12-05 04:31:47.276  2868  3073 D Capacitor: Handling local request: https://localhost/redes.js
+12-05 04:31:47.279  2868  3073 D Capacitor: Handling local request: https://localhost/centro.js
+12-05 04:31:47.279  2868  3073 D Capacitor: Handling local request: https://localhost/entrevista.js
+12-05 04:31:47.282  2868  3057 D Capacitor: Handling local request: https://localhost/vigia-web.js
+12-05 04:31:47.282  2868  3057 D Capacitor: Handling local request: https://localhost/instintos.js
+12-05 04:31:47.282  2868  3057 D Capacitor: Handling local request: https://localhost/traspaso.js
+12-05 04:31:47.282  2868  3058 D Capacitor: Handling local request: https://localhost/compartir.js
+12-05 04:31:47.283  2868  3058 D Capacitor: Handling local request: https://localhost/aprende.js
+12-05 04:31:47.283  2868  3058 D Capacitor: Handling local request: https://localhost/iniciativa.js
+12-05 04:31:47.283  2868  3058 D Capacitor: Handling local request: https://localhost/creador.js
+12-05 04:31:47.283  2868  3058 D Capacitor: Handling local request: https://localhost/recetas.js
+12-05 04:31:47.283  2868  3058 D Capacitor: Handling local request: https://localhost/rollercoin.js
+12-05 04:31:47.283  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:47.286  2868  3058 D Capacitor: Handling local request: https://localhost/editor.js
+12-05 04:31:47.286  2868  3058 D Capacitor: Handling local request: https://localhost/ojos.js
+12-05 04:31:47.286  2868  3058 D Capacitor: Handling local request: https://localhost/tipeo.js
+12-05 04:31:47.286  2868  3058 D Capacitor: Handling local request: https://localhost/agente.js
+12-05 04:31:47.286  2868  3058 D Capacitor: Handling local request: https://localhost/utiles.js
+12-05 04:31:47.286  2868  3058 D Capacitor: Handling local request: https://localhost/progreso.js
+12-05 04:31:47.286  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:47.286  2868  3058 D Capacitor: Handling local request: https://localhost/personajes/indice.json
+12-05 04:31:47.287  2868  3058 D Capacitor: Handling local request: https://localhost/personajes/patrick-jane.json
+12-05 04:31:47.314  2868  2868 D Capacitor: App paused
+12-05 04:31:47.317  2868  3054 D Capacitor: Handling local request: https://localhost/precios.js
+12-05 04:31:47.317  2868  3054 D Capacitor: Handling local request: https://localhost/discord.js
+12-05 04:31:47.317  2868  3054 D Capacitor: Handling local request: https://localhost/dispositivos.js
+12-05 04:31:47.318  2868  3054 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:47.318  2868  3053 D Capacitor: Handling local request: https://localhost/efectos.js
+12-05 04:31:47.318  2868  3060 D Capacitor: Handling local request: https://localhost/explorar.js
+12-05 04:31:47.318  2868  3057 D Capacitor: Handling local request: https://localhost/personajes/barney-stinson.json
+12-05 04:31:47.319  2868  3073 D Capacitor: Handling local request: https://localhost/piensa.js
+12-05 04:31:47.325  2868  3053 D Capacitor: Handling local request: https://localhost/radio.js
+12-05 04:31:47.325  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:47.325  2868  3053 D Capacitor: Handling local request: https://localhost/styles.css
+12-05 04:31:47.325  2868  3053 D Capacitor: Handling local request: https://localhost/tema-asagi.css
+12-05 04:31:47.325  2868  3053 D Capacitor: Handling local request: https://localhost/avatar.js
+12-05 04:31:47.329  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:47.341  2868  3053 D Capacitor: Handling local request: https://localhost/app.js
+12-05 04:31:47.416  2868  3060 D Capacitor: Handling local request: https://localhost/manifest.webmanifest
+12-05 04:31:47.422  2868  2868 D Capacitor: Starting BridgeActivity
+12-05 04:31:47.425  2868  2868 D Capacitor: Registering plugin instance: CapacitorCookies
+12-05 04:31:47.426  2868  2868 D Capacitor: Registering plugin instance: WebView
+12-05 04:31:47.426  2868  2868 D Capacitor: Registering plugin instance: CapacitorHttp
+12-05 04:31:47.427  2868  2868 D Capacitor: Registering plugin instance: LocalNotifications
+12-05 04:31:47.434  2868  2868 W Capacitor: Unable to read file at path public/plugins
+12-05 04:31:47.435  2868  2868 D Capacitor: Loading app at https://localhost
+12-05 04:31:47.439  2868  2868 D Capacitor/LN: LocalNotification received: null
+12-05 04:31:47.439  2868  2868 D Capacitor/LN: Activity started without notification attached
+12-05 04:31:47.440  2868  2868 D Capacitor: App started
+12-05 04:31:47.441  2868  2868 D Capacitor: App resumed
+12-05 04:31:47.449  2868  3053 D Capacitor: Handling local request: https://localhost/
+12-05 04:31:47.982  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:47.982  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:47.989  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:48.086  2868  2868 D Capacitor: App stopped
+12-05 04:31:48.087  2868  2868 D Capacitor: App destroyed
+12-05 04:31:48.091  2868  3073 D Capacitor: Handling local request: https://localhost/enlace.js
+12-05 04:31:48.091  2868  3053 D Capacitor: Handling local request: https://localhost/personalidad.js
+12-05 04:31:48.091  2868  3060 D Capacitor: Handling local request: https://localhost/sync-memoria.js
+12-05 04:31:48.091  2868  3053 D Capacitor: Handling local request: https://localhost/noticias.js
+12-05 04:31:48.091  2868  3058 D Capacitor: Handling local request: https://localhost/mapa_mundo.js
+12-05 04:31:48.092  2868  3057 D Capacitor: Handling local request: https://localhost/tema-asagi.css
+12-05 04:31:48.092  2868  3073 D Capacitor: Handling local request: https://localhost/razonamiento.js
+12-05 04:31:48.092  2868  3054 D Capacitor: Handling local request: https://localhost/styles.css
+12-05 04:31:48.098  2868  3053 D Capacitor: Handling local request: https://localhost/memoria.js
+12-05 04:31:48.101  2868  3053 D Capacitor: Handling local request: https://localhost/launcher.js
+12-05 04:31:48.101  2868  3053 D Capacitor: Handling local request: https://localhost/wallpaper.js
+12-05 04:31:48.101  2868  3053 D Capacitor: Handling local request: https://localhost/defensa.js
+12-05 04:31:48.106  2868  3053 D Capacitor: Handling local request: https://localhost/conocimiento.js
+12-05 04:31:48.107  2868  3053 D Capacitor: Handling local request: https://localhost/foto-ia.js
+12-05 04:31:48.107  2868  3053 D Capacitor: Handling local request: https://localhost/monitor.js
+12-05 04:31:48.109  2868  3058 D Capacitor: Handling local request: https://localhost/gestures.js
+12-05 04:31:48.109  2868  3058 D Capacitor: Handling local request: https://localhost/recon.js
+12-05 04:31:48.109  2868  3058 D Capacitor: Handling local request: https://localhost/retro.js
+12-05 04:31:48.110  2868  3060 D Capacitor: Handling local request: https://localhost/rea.js
+12-05 04:31:48.114  2868  3053 D Capacitor: Handling local request: https://localhost/ui-fx.js
+12-05 04:31:48.114  2868  3053 D Capacitor: Handling local request: https://localhost/dictado.js
+12-05 04:31:48.114  2868  3053 D Capacitor: Handling local request: https://localhost/pendientes.js
+12-05 04:31:48.114  2868  3053 D Capacitor: Handling local request: https://localhost/notificar.js
+12-05 04:31:48.114  2868  3053 D Capacitor: Handling local request: https://localhost/enlace-adb.js
+12-05 04:31:48.114  2868  3053 D Capacitor: Handling local request: https://localhost/herramientas.js
+12-05 04:31:48.115  2868  3060 D Capacitor: Handling local request: https://localhost/enlace-lan.js
+12-05 04:31:48.117  2868  3057 D Capacitor: Handling local request: https://localhost/palette.js
+12-05 04:31:48.117  2868  3073 D Capacitor: Handling local request: https://localhost/voz.js
+12-05 04:31:48.118  2868  3073 D Capacitor: Handling local request: https://localhost/workmanager.js
+12-05 04:31:48.118  2868  3073 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:48.118  2868  3073 D Capacitor: Handling local request: https://localhost/niveles.js
+12-05 04:31:48.118  2868  3073 D Capacitor: Handling local request: https://localhost/manos.js
+12-05 04:31:48.118  2868  3073 D Capacitor: Handling local request: https://localhost/vistas.js
+12-05 04:31:48.118  2868  3073 D Capacitor: Handling local request: https://localhost/estudia.js
+12-05 04:31:48.118  2868  3054 D Capacitor: Handling local request: https://localhost/enjambre.js
+12-05 04:31:48.123  2868  3058 D Capacitor: Handling local request: https://localhost/citas.js
+12-05 04:31:48.123  2868  3058 D Capacitor: Handling local request: https://localhost/personajes.js
+12-05 04:31:48.124  2868  3058 D Capacitor: Handling local request: https://localhost/sin-cerebro.js
+12-05 04:31:48.125  2868  3054 D Capacitor: Handling local request: https://localhost/navegador-lector.js
+12-05 04:31:48.126  2868  3054 D Capacitor: Handling local request: https://localhost/navegador.js
+12-05 04:31:48.126  2868  3060 D Capacitor: Handling local request: https://localhost/openverse.js
+12-05 04:31:48.126  2868  3054 D Capacitor: Handling local request: https://localhost/wiki.js
+12-05 04:31:48.126  2868  3060 D Capacitor: Handling local request: https://localhost/notificaciones.js
+12-05 04:31:48.126  2868  3054 D Capacitor: Handling local request: https://localhost/habilidades.js
+12-05 04:31:48.126  2868  3060 D Capacitor: Handling local request: https://localhost/musica.js
+12-05 04:31:48.126  2868  3054 D Capacitor: Handling local request: https://localhost/resumen-dia.js
+12-05 04:31:48.131  2868  3054 D Capacitor: Handling local request: https://localhost/compras.js
+12-05 04:31:48.132  2868  3060 D Capacitor: Handling local request: https://localhost/sobre-mi.js
+12-05 04:31:48.132  2868  3073 D Capacitor: Handling local request: https://localhost/calculos.js
+12-05 04:31:48.132  2868  3060 D Capacitor: Handling local request: https://localhost/buscar-mis-cosas.js
+12-05 04:31:48.132  2868  3057 D Capacitor: Handling local request: https://localhost/gemini-guia.js
+12-05 04:31:48.132  2868  3073 D Capacitor: Handling local request: https://localhost/conversacion.js
+12-05 04:31:48.132  2868  3058 D Capacitor: Handling local request: https://localhost/memoria-ia.js
+12-05 04:31:48.134  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:48.137  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:48.137  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/workmanager.js
+12-05 04:31:48.141  2868  3073 D Capacitor: Handling local request: https://localhost/rutinas.js
+12-05 04:31:48.142  2868  3073 D Capacitor: Handling local request: https://localhost/redes.js
+12-05 04:31:48.143  2868  3073 D Capacitor: Handling local request: https://localhost/compartir.js
+12-05 04:31:48.143  2868  3073 D Capacitor: Handling local request: https://localhost/precios.js
+12-05 04:31:48.146  2868  3073 D Capacitor: Handling local request: https://localhost/vigia-web.js
+12-05 04:31:48.147  2868  3060 D Capacitor: Handling local request: https://localhost/explorar.js
+12-05 04:31:48.147  2868  3053 D Capacitor: Handling local request: https://localhost/efectos.js
+12-05 04:31:48.147  2868  3057 D Capacitor: Handling local request: https://localhost/centro.js
+12-05 04:31:48.147  2868  3057 D Capacitor: Handling local request: https://localhost/entrevista.js
+12-05 04:31:48.147  2868  3057 D Capacitor: Handling local request: https://localhost/instintos.js
+12-05 04:31:48.151  2868  3057 D Capacitor: Handling local request: https://localhost/traspaso.js
+12-05 04:31:48.151  2868  3057 D Capacitor: Handling local request: https://localhost/creador.js
+12-05 04:31:48.151  2868  3057 D Capacitor: Handling local request: https://localhost/recetas.js
+12-05 04:31:48.151  2868  3057 D Capacitor: Handling local request: https://localhost/rollercoin.js
+12-05 04:31:48.151  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:48.151  2868  3057 D Capacitor: Handling local request: https://localhost/editor.js
+12-05 04:31:48.151  2868  3057 D Capacitor: Handling local request: https://localhost/ojos.js
+12-05 04:31:48.152  2868  3057 D Capacitor: Handling local request: https://localhost/tipeo.js
+12-05 04:31:48.152  2868  3057 D Capacitor: Handling local request: https://localhost/youtube.js
+12-05 04:31:48.152  2868  3057 D Capacitor: Handling local request: https://localhost/chrome.js
+12-05 04:31:48.152  2868  3057 D Capacitor: Handling local request: https://localhost/google.js
+12-05 04:31:48.152  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:31:48.153  2868  3053 D Capacitor: Handling local request: https://localhost/agente.js
+12-05 04:31:48.153  2868  3053 D Capacitor: Handling local request: https://localhost/utiles.js
+12-05 04:31:48.154  2868  3073 D Capacitor: Handling local request: https://localhost/aprende.js
+12-05 04:31:48.154  2868  3058 D Capacitor: Handling local request: https://localhost/iniciativa.js
+12-05 04:31:48.155  2868  3053 D Capacitor: Handling local request: https://localhost/piensa.js
+12-05 04:31:48.157  2868  3060 D Capacitor: Handling local request: https://localhost/discord.js
+12-05 04:31:48.157  2868  3060 D Capacitor: Handling local request: https://localhost/radio.js
+12-05 04:31:48.157  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:48.158  2868  3060 D Capacitor: Handling local request: https://localhost/dispositivos.js
+12-05 04:31:48.158  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:48.158  2868  3060 D Capacitor: Handling local request: https://localhost/ui-adapt.js
+12-05 04:31:48.158  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:48.158  2868  3060 D Capacitor: Handling local request: https://localhost/progreso.js
+12-05 04:31:48.158  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:48.175  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:48.175  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:48.175  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:48.180  2868  3054 D Capacitor: Handling local request: https://localhost/avatar.js
+12-05 04:31:48.187  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:48.187  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/radio.js
+12-05 04:31:48.187  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:48.187  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/dispositivos.js
+12-05 04:31:48.187  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:48.187  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/ui-adapt.js
+12-05 04:31:48.187  2868  3060 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:48.187  2868  3073 D Capacitor: Handling local request: https://localhost/app.js
+12-05 04:31:48.188  2868  3053 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:48.188  2868  3058 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:31:48.188  2868  3057 D Capacitor: Handling local request: https://localhost/escudo.js
+12-05 04:31:48.189  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:48.189  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/progreso.js
+12-05 04:31:48.190  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:48.191  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/rollercoin.js
+12-05 04:31:48.191  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:31:48.191  2868  3057 E Capacitor: Unable to open asset URL: https://localhost/google.js
+12-05 04:31:48.245  2868  3053 D Capacitor: Handling local request: https://localhost/assets/fonts/zen-kaku-gothic-new-latin-400-normal.woff2
+12-05 04:31:48.246  2868  3053 D Capacitor: Handling local request: https://localhost/assets/fonts/jetbrains-mono-latin-600-normal.woff2
+12-05 04:31:48.251  2868  3058 D Capacitor: Handling local request: https://localhost/assets/fonts/jetbrains-mono-latin-400-normal.woff2
+12-05 04:31:48.251  2868  3073 D Capacitor: Handling local request: https://localhost/assets/fonts/shippori-mincho-b1-latin-700-normal.woff2
+12-05 04:31:48.252  2868  3073 D Capacitor: Handling local request: https://localhost/assets/fonts/zen-kaku-gothic-new-latin-700-normal.woff2
+12-05 04:31:48.252  2868  3058 D Capacitor: Handling local request: https://localhost/assets/fonts/zen-kaku-gothic-new-latin-500-normal.woff2
+12-05 04:31:48.356  2868  3053 D Capacitor: Handling local request: https://localhost/assets/fondo-asagi.jpg
+12-05 04:31:48.358  2868  3053 D Capacitor: Handling local request: https://localhost/personajes/indice.json
+12-05 04:31:49.280  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:31:49.280  2868  2868 E Capacitor/Console: File: https://localhost/avatar.js - Line 99 - Msg: Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:31:49.280  2868  3053 D Capacitor: Handling local request: https://localhost/personajes/patrick-jane.json
+12-05 04:31:49.282  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:49.282  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 118 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:49.287  2868  2868 D Capacitor: onGeolocationPermissionsShowPrompt: DOING IT HERE FOR ORIGIN: https://localhost/
+12-05 04:31:49.293  2868  2868 D Capacitor: onGeolocationPermissionsShowPrompt: has required permission
+12-05 04:31:49.468  2868  3054 D Capacitor: Handling local request: https://localhost/personajes/barney-stinson.json
+12-05 04:31:49.496  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:49.496  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:49.497  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:49.497  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:49.518  2868  3053 D Capacitor: Handling local request: https://localhost/assets/icon.svg
+12-05 04:31:49.529  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.","url":"https://localhost/avatar.js","line":99,"col":17,"errorObject":"{}"}}
+12-05 04:31:49.536  2868  3054 D Capacitor: Handling local request: https://localhost/sw.js
+12-05 04:31:49.542  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":118,"col":11,"errorObject":"{}"}}

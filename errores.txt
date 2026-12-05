@@ -1,0 +1,334 @@
+12-05 04:29:46.953  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:29:46.953  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 118 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:29:46.993  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:29:46.994  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:29:47.096  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:29:47.097  2868  2868 E Capacitor/Console: File: https://localhost/avatar.js - Line 99 - Msg: Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:29:47.107  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":118,"col":11,"errorObject":"{}"}}
+12-05 04:29:47.111  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":530,"col":66,"errorObject":"{}"}}
+12-05 04:29:47.115  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.","url":"https://localhost/avatar.js","line":99,"col":17,"errorObject":"{}"}}
+12-05 04:29:47.186  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:47.186  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:47.187  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:48.837  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:48.838  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:48.841  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:29:48.841  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:29:49.175  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.175  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.201  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:49.214  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":530,"col":66,"errorObject":"{}"}}
+12-05 04:29:49.661  2868  2868 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to execute 'addAll' on 'Cache': Request failed", source: https://localhost/sw.js (0)
+12-05 04:29:49.706  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.707  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.708  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.708  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.738  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:49.739  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:49.739  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.153  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.153  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.153  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.158  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.158  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.159  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.193  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.193  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.193  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.248  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.248  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.248  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.395  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.395  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.396  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.710  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.710  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.711  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:50.943  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.944  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:50.944  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:51.253  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:51.253  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:51.254  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:51.420  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:51.421  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:51.421  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:51.903  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:51.904  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:51.904  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:54.864  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:29:54.864  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 118 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:29:54.864  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":118,"col":11,"errorObject":"{}"}}
+12-05 04:29:56.504  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.510  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:56.512  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.571  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.583  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.584  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:56.619  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.620  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.620  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:56.686  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.693  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.693  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:56.743  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.745  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:56.748  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.769  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:56.770  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:29:56.774  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:58.193  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:29:58.196  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:29:58.883  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:05.481  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:05.481  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:05.496  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:05.496  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:05.512  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:05.512  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:08.607  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:08.607  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:10.437  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:15.706  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:15.706  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:16.390  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:30:16.390  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 118 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:30:16.390  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:17.439  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:17.440  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:17.449  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":118,"col":11,"errorObject":"{}"}}
+12-05 04:30:18.360  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:18.360  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:18.372  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:19.118  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:21.821  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:21.821  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:21.821  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:21.853  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:21.855  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:21.859  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:21.869  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:21.871  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:21.874  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:22.002  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:22.002  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:22.003  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:22.038  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:22.046  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:22.047  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:29.471  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:29.472  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:29.522  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:32.282  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:32.284  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:33.372  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:37.971  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:37.987  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:38.000  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:38.000  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:38.697  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:38.700  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:39.768  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:39.769  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:39.809  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:39.812  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:40.894  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:40.894  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:42.754  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:42.763  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:43.828  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:48.113  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:48.113  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:49.443  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:52.239  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:52.239  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:53.133  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:30:58.673  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:30:58.673  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:30:59.700  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:04.685  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:04.686  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:05.511  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:07.452  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:07.453  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:08.345  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:10.178  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:10.179  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:11.100  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:14.402  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:14.403  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:15.252  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:15.254  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:15.259  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:15.271  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:19.178  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:19.179  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:19.397  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:31:19.397  2868  2868 E Capacitor/Console: File: https://localhost/avatar.js - Line 99 - Msg: Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:31:19.398  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":530,"col":66,"errorObject":"{}"}}
+12-05 04:31:20.494  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:20.494  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:20.494  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:20.495  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:20.495  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:20.495  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 118 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:20.501  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.","url":"https://localhost/avatar.js","line":99,"col":17,"errorObject":"{}"}}
+12-05 04:31:20.543  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:20.544  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:20.564  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:20.564  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":530,"col":66,"errorObject":"{}"}}
+12-05 04:31:20.568  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":118,"col":11,"errorObject":"{}"}}
+12-05 04:31:21.699  2868  2868 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to execute 'addAll' on 'Cache': Request failed", source: https://localhost/sw.js (0)
+12-05 04:31:21.708  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:22.855  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:22.856  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:22.857  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:28.687  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:28.688  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:28.689  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:31.671  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.671  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.671  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:31.704  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.704  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.704  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:31.737  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.737  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.738  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:31.787  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.787  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.788  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:31.837  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.837  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.838  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:31.855  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.855  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.856  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:31.887  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.887  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:31.888  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.120  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.121  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.122  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.226  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.226  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.227  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.237  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.237  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.238  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.556  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.556  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.556  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.573  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.574  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.574  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.589  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.589  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.590  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.606  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.606  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.606  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.621  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.621  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.623  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.638  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.638  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.638  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.655  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.655  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.655  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.675  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.675  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.676  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.687  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.687  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.688  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.704  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.704  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.704  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.722  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.722  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.722  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.738  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.739  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.739  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.754  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.755  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.755  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.770  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.771  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.771  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.790  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.790  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.791  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.804  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.804  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.804  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.822  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.822  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.822  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.838  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.841  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.841  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.855  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.856  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.857  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.874  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.874  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.874  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.887  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.891  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.893  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.906  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.906  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:38.908  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.920  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.923  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:38.924  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:39.421  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:39.424  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:39.424  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:42.004  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:42.004  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:42.005  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:42.120  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:42.121  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:42.121  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:42.420  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:42.420  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:42.421  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:43.006  2868  2868 I chromium: [INFO:CONSOLE(821)] "ReferenceError: ultimoTilt is not defined", source:  (821)
+12-05 04:31:43.007  2868  2868 I chromium: [INFO:CONSOLE(553)] "Uncaught ReferenceError: ultimoTilt is not defined", source: https://localhost/wallpaper.js (553)
+12-05 04:31:43.037  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:44.273  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:44.274  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 118 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:44.489  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:44.489  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:44.493  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:31:44.493  2868  2868 E Capacitor/Console: File: https://localhost/avatar.js - Line 99 - Msg: Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:31:44.513  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:44.514  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:44.528  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":118,"col":11,"errorObject":"{}"}}
+12-05 04:31:45.472  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":530,"col":66,"errorObject":"{}"}}
+12-05 04:31:45.473  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.","url":"https://localhost/avatar.js","line":99,"col":17,"errorObject":"{}"}}
+12-05 04:31:45.474  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":530,"col":66,"errorObject":"{}"}}
+12-05 04:31:46.158  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:46.158  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:46.915  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:46.916  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:46.932  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:46.975  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:47.246  2868  2868 I chromium: [INFO:CONSOLE(0)] "Uncaught (in promise) TypeError: Failed to execute 'addAll' on 'Cache': Request failed", source: https://localhost/sw.js (0)
+12-05 04:31:47.982  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: ultimoTilt is not defined
+12-05 04:31:47.982  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 553 - Msg: Uncaught ReferenceError: ultimoTilt is not defined
+12-05 04:31:47.989  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: ultimoTilt is not defined","url":"https://localhost/wallpaper.js","line":553,"col":16,"errorObject":"{}"}}
+12-05 04:31:49.280  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:31:49.280  2868  2868 E Capacitor/Console: File: https://localhost/avatar.js - Line 99 - Msg: Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.
+12-05 04:31:49.282  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:49.282  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 118 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:49.496  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:49.496  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:49.497  2868  2868 E Capacitor/Console: File:  - Line 821 - Msg: ReferenceError: bgImg is not defined
+12-05 04:31:49.497  2868  2868 E Capacitor/Console: File: https://localhost/wallpaper.js - Line 530 - Msg: Uncaught ReferenceError: bgImg is not defined
+12-05 04:31:49.529  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught TypeError: Failed to execute 'createRadialGradient' on 'CanvasRenderingContext2D': 6 arguments required, but only 5 present.","url":"https://localhost/avatar.js","line":99,"col":17,"errorObject":"{}"}}
+12-05 04:31:49.542  2868  2868 E Capacitor: JavaScript Error: {"type":"js.error","error":{"message":"Uncaught ReferenceError: bgImg is not defined","url":"https://localhost/wallpaper.js","line":118,"col":11,"errorObject":"{}"}}

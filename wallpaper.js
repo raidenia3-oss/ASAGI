@@ -74,7 +74,7 @@ function crearWallpaper(canvas, opts) {
       setModo: function () {}, setTema: function () {}, setVideo: function () {}, getModo: function () { return 'tinta'; }, getTema: function () { return 'cian'; } };
   }
   const ctx = canvas.getContext('2d');
-  let W = 1, H = 1, dpr = 1;
+  let W = 1, H = 1, dpr = 1, bgImg = null;
   let parts = [];
   let stars = [];                         // starfield de profundidad
   let fugaces = [];                       // estrellas fugaces (constelacion)

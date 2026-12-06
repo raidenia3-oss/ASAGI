@@ -591,7 +591,10 @@ function proactivo(texto, icono) {
     try { const c = JSON.parse(localStorage.getItem('asagi-avisos-cola') || '[]'); c.push({ t: String(texto).slice(0, 600), ts: Date.now() }); localStorage.setItem('asagi-avisos-cola', JSON.stringify(c.slice(-20))); } catch (e) {}
     return;
   }
-  appendMessage('bot', texto);
+  // No interrumpir si Daniel está escribiendo: solo aviso arriba (banner), sin mensaje de chat.
+  const inp = document.getElementById('message-input');
+  const escribiendo = inp && (document.activeElement === inp || String(inp.value || '').trim().length > 0);
+  if (!escribiendo) appendMessage('bot', texto);
   if (window._asagiAviso) window._asagiAviso(String(texto).split('\n')[0].replace(/^\S+\s/, '').slice(0, 140), false, icono || '🔔');
 }
 function soltarAvisos() {
@@ -1384,17 +1387,17 @@ chatForm.addEventListener('submit', (event) => {
       if (o.accion === 'ir') { dn('🌐 Abriendo ' + o.url + '…'); NV.ir(o.url).then(mostrar).catch(fallo); return; }
       if (o.accion === 'leer') { NV.leer().then(mostrar).catch(fallo); return; }
       if (o.accion === 'clic') {
-        NV.clic(o.n).then((r) => r.ok ? (appendMessage('bot', '👆 Toqué [' + o.n + ']' + (r.el ? ' «' + r.el.texto + '»' : '')), mostrar(r.pagina)) : appendMessage('bot', '⚠ ' + r.error)).catch(fallo);
+        NV.clic(o.n).then((r) => r.ok ? (dn('👆 Toqué [' + o.n + ']' + (r.el ? ' «' + r.el.texto + '»' : '')), mostrar(r.pagina)) : dn('⚠ ' + r.error)).catch(fallo);
         return;
       }
       if (o.accion === 'escribir') {
-        NV.escribir(o.n, o.texto, o.enviar).then((r) => r.ok ? (appendMessage('bot', '⌨ Escribí en [' + o.n + ']' + (o.enviar ? ' y envié.' : '. Di «clic N» en el botón para enviar.')), o.enviar && mostrar(r.pagina)) : appendMessage('bot', '⚠ ' + r.error)).catch(fallo);
+        NV.escribir(o.n, o.texto, o.enviar).then((r) => r.ok ? (dn('⌨ Escribí en [' + o.n + ']' + (o.enviar ? ' y envié.' : '. Di «clic N» en el botón para enviar.')), o.enviar && mostrar(r.pagina)) : dn('⚠ ' + r.error)).catch(fallo);
         return;
       }
-      if (o.accion === 'volver') { NV.volver().then((p) => p ? mostrar(p) : appendMessage('bot', 'No hay página anterior.')).catch(fallo); return; }
-      if (o.accion === 'cerrar') { NV.cerrar().then(() => appendMessage('bot', '🌐 Cerré mi navegador.')); return; }
+      if (o.accion === 'volver') { NV.volver().then((p) => p ? mostrar(p) : dn('No hay página anterior.')).catch(fallo); return; }
+      if (o.accion === 'cerrar') { NV.cerrar().then(() => dn('🌐 Cerré mi navegador.')); return; }
       if (o.accion === 'youtube') {
-        NV.youtube(o.url, tareaDecir()).then((r) => appendMessage('bot', '📺 ' + (r.titulo || 'Video') + '\n\n' + r.texto)).catch(fallo);
+        NV.youtube(o.url, dn).then((r) => dn('📺 ' + (r.titulo || 'Video') + '\n\n' + r.texto)).catch(fallo);
         return;
       }
       if (o.accion === 'investigar') {
@@ -1412,11 +1415,12 @@ chatForm.addEventListener('submit', (event) => {
     const SC = window.AsagiSinCerebro, o = SC && SC.entender(text);
     const DIRECTO = { hora: 1, fecha: 1, cuenta: 1, alarma: 1, temporizador: 1, enfoque: 1, marcar: 1, abrir: 1, bateria: 1, hoy: 1, reescribir: 1, uni: 1, panel: 1, ruta: 1 };
     if (o && DIRECTO[o.tipo]) {
+      const decir = tareaDecir();
       SC.responder(text, ctxSinCerebro()).then((r) => {
         if (r && r.reescribir) { window._asagiReescribir = r.reescribir; chatForm.requestSubmit(); return; }
-        if (r && r.texto) appendMessage('bot', r.texto);
+        if (r && r.texto) decir(r.texto);
         else startBotStreaming(text);
-      }).catch((e) => appendMessage('bot', '⚠ ' + ((e && e.message) || e)));
+      }).catch((e) => decir('⚠ ' + ((e && e.message) || e)));
       return;
     }
   }
@@ -1615,21 +1619,24 @@ chatForm.addEventListener('submit', (event) => {
   {
     const W = window.AsagiWiki, c = W && W.parsear(text);
     if (c && c.accion === 'buscar') {
-      W.buscar(c.q).then((rs) => appendMessage('bot', rs.length ? W.resumen(rs[0]) + (rs.length > 1 ? '\n\nTambién: ' + rs.slice(1).map((r) => r.titulo).join(', ') : '')
+      const decir = tareaDecir();
+      W.buscar(c.q).then((rs) => decir(rs.length ? W.resumen(rs[0]) + (rs.length > 1 ? '\n\nTambién: ' + rs.slice(1).map((r) => r.titulo).join(', ') : '')
         : 'No la encontré en tu Wikipedia sin internet' + (window._asagiWikiLista ? '.' : ' (¿ya la preparaste? Di «prepara wikipedia» con ARIA en el mismo WiFi).')));
       return;
     }
     if (c && c.accion === 'preparar') {
+      const decir = tareaDecir();
       W.preparar().then((r) => {
-        if (!r.ok) { appendMessage('bot', '⚠ ' + (r.error || 'no pude')); return; }
+        if (!r.ok) { decir('⚠ ' + (r.error || 'no pude')); return; }
         const w = r.wiki || {};
         if (w.fase === 'listo' || w.en_pc) { window._asagiWikiTraer && window._asagiWikiTraer(true); return; }
-        appendMessage('bot', '📚 ARIA ya la está preparando en la PC (' + (w.fase || 'empezando') + (w.pct ? ' ' + w.pct + '%' : '') + '). Son ~2 GB: ella la baja y la convierte; cuando esté, me la traigo sola por WiFi a tu SD.');
+        decir('📚 ARIA ya la está preparando en la PC (' + (w.fase || 'empezando') + (w.pct ? ' ' + w.pct + '%' : '') + '). Son ~2 GB: ella la baja y la convierte; cuando esté, me la traigo sola por WiFi a tu SD.');
       });
       return;
     }
     if (c && c.accion === 'espacio') {
-      W.estado().then((e) => appendMessage('bot', !e ? 'No puedo ver el almacenamiento aquí.' :
+      const decir = tareaDecir();
+      W.estado().then((e) => decir(!e ? 'No puedo ver el almacenamiento aquí.' :
         '💾 Memoria interna libre: ' + e.internaLibreGB + ' GB\n' + (e.sd ? '💳 Tarjeta SD libre: ' + e.sdLibreGB + ' GB (ahí guardo el modelo y la Wikipedia)' : 'No veo tarjeta SD.') +
         '\n📚 Wikipedia sin internet: ' + (e.wiki ? 'sí (' + e.wikiGB + ' GB' + (e.wikiEnSd ? ', en la SD' : '') + ')' : 'no; di «prepara wikipedia»')));
       return;
@@ -1641,24 +1648,26 @@ chatForm.addEventListener('submit', (event) => {
     const OV = window.AsagiOpenverse, c = OV && OV.parsear(text);
     if (c && c.accion === 'parar') { OV.parar(); appendMessage('bot', '🔇 Listo, sonido apagado.'); return; }
     if (c && c.accion === 'fondos') {
-      appendMessage('bot', '🔎 Busco fondos libres de «' + c.q + '»…');
+      const decir = tareaDecir();
+      decir('🔎 Busco fondos libres de «' + c.q + '»…');
       OV.imagenes(c.q).then((rs) => {
-        if (!rs.length) { appendMessage('bot', 'No encontré fondos de «' + c.q + '». Prueba con otra palabra (en inglés suele haber más).'); return; }
+        if (!rs.length) { decir('No encontré fondos de «' + c.q + '». Prueba con otra palabra (en inglés suele haber más).'); return; }
         OV.mostrarFondos(c.q, rs, async (r) => {
           const blob = await OV.blobDe(r);
           window._asagiFondoListo = (ok) => { window._asagiFondoListo = null; setActiveSection('launcher');
-            appendMessage('bot', '🖼 Fondo puesto: ' + OV.credito(r) + (ok ? '.' : '. Ojo: no hay espacio para guardarlo.')); };
+            decir('🖼 Fondo puesto: ' + OV.credito(r) + (ok ? '.' : '. Ojo: no hay espacio para guardarlo.')); };
           if (window._asagiImportarFoto) window._asagiImportarFoto(blob);
         });
-      }).catch(() => appendMessage('bot', 'No pude conectar con Openverse (¿sin internet?).'));
+      }).catch(() => decir('No pude conectar con Openverse (¿sin internet?).'));
       return;
     }
     if (c && c.accion === 'sonido') {
+      const decir = tareaDecir();
       OV.sonidos(c.q).then((rs) => {
         const r = rs.find((x) => x.url);
-        if (!r) { appendMessage('bot', 'No encontré sonidos de «' + c.q + '».'); return; }
-        return OV.sonar(r).then(() => appendMessage('bot', '🔊 Sonando: ' + OV.credito(r) + '. Para apagarlo: «para el sonido».'));
-      }).catch(() => appendMessage('bot', 'No pude poner el sonido (¿sin internet?).'));
+        if (!r) { decir('No encontré sonidos de «' + c.q + '».'); return; }
+        return OV.sonar(r).then(() => decir('🔊 Sonando: ' + OV.credito(r) + '. Para apagarlo: «para el sonido».'));
+      }).catch(() => decir('No pude poner el sonido (¿sin internet?).'));
       return;
     }
   }

@@ -96,7 +96,7 @@ function crearAvatar(canvas, opts) {
 
     // halo dorado
     var pulso = (escucha || habla) ? 0.5 + 0.5 * Math.sin(t / 180) : 0;
-    var g = ctx.createRadialGradient(0, 0, R * 0.3, 0, R * 1.75);
+    var g = ctx.createRadialGradient(0, 0, R * 0.3, 0, 0, R * 1.75);
     g.addColorStop(0, al(P.dorado, 0.18 + pulso * 0.1)); g.addColorStop(1, al(P.dorado, 0));
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R * 1.75, 0, 7); ctx.fill();
 

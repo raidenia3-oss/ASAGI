@@ -88,7 +88,7 @@ function crearWallpaper(canvas, opts) {
   let tema = (opts.tema === 'auto' || TEMAS[opts.tema]) ? opts.tema : 'cian';
   const DIST = opts.dist || 118;
   const touch = { x: -999, y: -999, on: false };
-  const tilt = { x: 0, y: 0 };            // parallax por inclinación (giroscopio)
+  const tilt = { x: 0, y: 0 }; let ultimoTilt = 0;            // parallax por inclinación (giroscopio)
   let cfgImg = { ajuste: 'cover', x: 50, y: 50 };   // encaje y posición para modo imagen
 
   // Paleta según la hora (tema 'auto', estilo iOS: cambia con el día).

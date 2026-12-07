@@ -246,4 +246,57 @@
     5
   );
 
+  // Google: «conecta google», «estado google», «verificar google», «limpiar google»
+  if (window.AsagiGoogle) {
+    window.AsagiIntenciones.registrar(
+      function (t, reesc) { return reesc ? null : window.AsagiGoogle.parsear(t); },
+      function (c, decir) {
+        if (c.accion === 'conectar') { window.AsagiGoogle.conectar(c.servicio, decir); return true; }
+        if (c.accion === 'estado') { window.AsagiGoogle.estado(decir); return true; }
+        if (c.accion === 'verificar') { window.AsagiGoogle.verificar(decir); return true; }
+        if (c.accion === 'limpiar') { decir('🧹 Sesión de Google borrada (local).'); return true; }
+        return undefined;
+      },
+      30
+    );
+  }
+
+  // OSINT: «email: x@y.com», «ip: 1.2.3.4», «usuario: nombre»
+  if (window.asagiOsint) {
+    window.AsagiIntenciones.registrar(
+      function (t, reesc) {
+        if (reesc) return null;
+        var n = t.trim().toLowerCase();
+        var m = n.match(/^\s*(?:email|correo)\s*[:]\s*(\S+@\S+)\s*$/i);
+        if (m) return { accion: 'osint-email', valor: m[1] };
+        m = n.match(/^\s*ip\s*[:]\s*([\d.]+)\s*$/i);
+        if (m && m[1] !== '127.0.0.1' && m[1] !== 'localhost') return { accion: 'osint-ip', valor: m[1] };
+        m = n.match(/^\s*(?:usuario|user|username)\s*[:]\s*(\S+)\s*$/i);
+        if (m) return { accion: 'osint-user', valor: m[1] };
+        return null;
+      },
+      function (c, decir) {
+        if (c.accion === 'osint-email') { decir(JSON.stringify(window.asagiOsint.email(c.valor))); return true; }
+        if (c.accion === 'osint-ip') { window.asagiOsint.ip(c.valor).then(function(r){ decir(JSON.stringify(r)); }); return true; }
+        if (c.accion === 'osint-user') { decir(JSON.stringify(window.asagiOsint.username(c.valor))); return true; }
+        return undefined;
+      },
+      25
+    );
+  }
+
+  // RollerCoin: «rollercoin», «cómo va rollercoin», «mi poder en rollercoin», «conecta rollercoin»
+  if (window.AsagiRollerCoin) {
+    window.AsagiIntenciones.registrar(
+      function (t, reesc) { return reesc ? null : window.AsagiRollerCoin.parsear(t); },
+      function (c, decir) {
+        if (c.accion === 'tablero') { window.AsagiRollerCoin.ejecutar(c, decir).catch((e) => decir('🪙 No pude: ' + ((e && e.message) || e))); return true; }
+        if (c.accion === 'estado') { window.AsagiRollerCoin.ejecutar(c, decir).catch((e) => decir('🪙 No pude: ' + ((e && e.message) || e))); return true; }
+        if (c.accion === 'conectar') { window.AsagiRollerCoin.ejecutar(c, decir).catch((e) => decir('🪙 No pude: ' + ((e && e.message) || e))); return true; }
+        return undefined;
+      },
+      20
+    );
+  }
+
 })();

@@ -1115,7 +1115,7 @@ if (brainModeRemote) {
 
 
 
-chatForm.addEventListener('submit', (event) => {
+chatForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const reesc = window._asagiReescribir; window._asagiReescribir = null;
   const text = reesc || input.value.trim();
@@ -1873,6 +1873,17 @@ chatForm.addEventListener('submit', (event) => {
   if (window.AsagiSoma && window.AsagiSoma.esComando(text)) {
     const r = window.AsagiSoma.ejecutar(text);
     if (r) { appendMessage('bot', r); return; }
+  }
+
+  // Sistema de intenciones (módulos registrados en intenciones-registro.js).
+  // Si alguna intención coincide, se responde aquí y no se cae al cerebro local.
+  if (window.AsagiIntenciones) {
+    const res = await window.AsagiIntenciones.procesar(text, false, function(t){ if (t) appendMessage('bot', t); }, state);
+    if (res !== false) {
+      showReplyStatus(null);
+      if (window._asagiAvatarEstado) { const _gp = window.AsagiNiveles ? window.AsagiNiveles.gestosPermitidos(window.AsagiNiveles.actual().nivel) : ['feliz']; const _gesto = _gp[Math.floor(Math.random() * _gp.length)]; window._asagiAvatarEstado(_gesto); setTimeout(() => { if (window._asagiAvatar && window._asagiAvatar.estado === _gesto) window._asagiAvatarEstado('reposo'); }, 2400); }
+      return;
+    }
   }
 
   if (window._asagiAvatarEstado) window._asagiAvatarEstado('pensando');

@@ -304,7 +304,7 @@ function setBrainMode(mode) {
   refreshBrainStatus();
 }
 
-window._asagiDecir = (t) => appendMessage('bot', t);
+window._asagiDecir = null;
 // «Compartir con ASAGI» (lo llama MainActivity con lo que compartiste desde otra app)
 window._asagiCompartido = (texto, asunto) => {
   try { setActiveSection('assistant'); } catch (e) {}
@@ -568,6 +568,7 @@ function tareaDecir() {
   };
 }
 window._asagiTareaDecir = tareaDecir;
+window._asagiDecir = tareaDecir();
 // Avisos por iniciativa propia (idea del «heartbeat» de OpenClaw: revisar en silencio y hablar solo si vale la pena, en horas activas).
 // De 11 p. m. a 7 a. m. no interrumpo: los guardo y te los doy juntos al despertar. Los de seguridad (estafas) no pasan por aquí.
 // Capa 4 del Jarvis: el resumen de la mañana SIN pedirlo (la primera vez que abres ASAGI cada día, de 5 a 12)
@@ -2499,6 +2500,16 @@ if ('serviceWorker' in navigator) {
       }
       refreshBrainStatus();
       return bridge.engineState.loaded;
+    },
+
+    async unload() {
+      if (!plugin || typeof plugin.unload !== 'function') return { ok: false, error: 'sin plugin' };
+      try {
+        const r = await plugin.unload();
+        bridge.engineState = { loaded: false, error: '' };
+        refreshBrainStatus();
+        return { ok: true, ...r };
+      } catch (e) { return { ok: false, error: String(e && e.message ? e.message : e) }; }
     },
 
     streamReply(userText, handlers) {

@@ -169,7 +169,7 @@
       if (m && window._asagiDesplegar) return { accion: 'equipo', texto: m[1] };
       return null;
     },
-    function (c, decir) { if (c.accion === 'equipo') { appendMessage('bot', '🤖 Despliego al equipo… (míralo en vivo en la Sala de control)'); window._asagiDesplegar(c.texto, { alChat: true }); return true; } return undefined; },
+    function (c, decir) { if (c.accion === 'equipo') { decir('🤖 Despliego al equipo… (míralo en vivo en la Sala de control)'); window._asagiDesplegar(c.texto, { alChat: true }); return true; } return undefined; },
     5
   );
 

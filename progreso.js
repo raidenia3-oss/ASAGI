@@ -95,7 +95,7 @@
       }
 
       // Mensaje final sin progreso previo -> append normal
-      appendMessage('bot', texto);
+      window._asagiDecir(texto);
       return null;
     },
 

@@ -20,6 +20,7 @@ function parsear(t, nombres) {
   if ((m = n.match(/^(?:borra|elimina|quita) (?:la )?receta (.{2,30})$/))) return { accion: 'borrar', nombre: m[1].trim() };
   if ((m = s.match(/^(?:crea|guarda|haz|nueva)\s+(?:una\s+)?receta\s+(?:llamada\s+|de\s+)?([\wáéíóúñ -]{2,30}?)\s*:\s*(?:de\s+|en\s+)?(https?:\/\/\S+)\s+(?:saca|extrae|dame|trae|lee)\s+(.{2,200})$/i))) return { accion: 'crear', nombre: norm(m[1]), url: m[2], campos: campos(m[3]) };
   if ((m = s.match(/^(?:saca|extrae)\s+de\s+(https?:\/\/\S+?)\s*:?\s+(?:el |la |los |las )?(.{2,200})$/i))) return { accion: 'una', url: m[1].replace(/:$/, ''), campos: campos(m[2]) };
+  if ((m = s.match(/^(?:lee en chrome|lee con sesi[oó]n|usa sesi[oó]n)\s+(https?:\/\/\S+?)\s*:?\s+(?:el |la |los |las )?(.{2,200})$/i))) return { accion: 'sesion', url: m[1].replace(/:$/, ''), campos: campos(m[2]) };
   if ((m = n.match(/^(?:receta|usa la receta|corre la receta) (.{2,30})$/))) return { accion: 'usar', nombre: m[1].trim() };
   if (nombres && nombres.indexOf(n) >= 0) return { accion: 'usar', nombre: n };
   return null;
@@ -74,6 +75,14 @@ async function extraer(url, cs) {
   var out = {}; Object.keys(datos).forEach(function (c) { out[c] = datos[c] ? { v: datos[c], visto: aparece(datos[c], txt) } : null; });
   return { ok: true, datos: out, url: url };
 }
+
+// Extrae datos usando la sesión de Chrome en la PC (vía ARIA + Playwright)
+async function extraerSesion(url, cs) {
+  var cli = window._asagiLan;
+  if (!cli || !cli.enviar) return { ok: false, error: 'ARIA no está conectada por LAN. Conecta el celular a la misma WiFi.' };
+  var r = await cli.enviar({ t: 'receta', url: url, campos: cs });
+  return r && r.ok ? { ok: true, datos: r.datos, url: r.url } : { ok: false, error: (r && r.error) || 'ARIA no respondió' };
+}
 function pintar(titulo, r) {
   var l = Object.keys(r.datos).map(function (c) { var d = r.datos[c]; return '• ' + c + ': ' + (d ? d.v + (d.visto ? '' : ' ⚠ (no lo vi tal cual en la página: confírmalo)') : 'no aparece'); });
   return '🧪 ' + titulo + '\n' + l.join('\n') + '\n' + r.url;
@@ -86,14 +95,19 @@ async function ejecutar(c, decir) {
   if (c.accion === 'usar') { rc = l.filter(function (x) { return x.nombre === norm(c.nombre); })[0]; if (!rc) { decir('🧪 No tengo la receta «' + c.nombre + '». Di «mis recetas».'); return; } }
   if (!rc.campos || !rc.campos.length) { decir('🧪 Dime qué sacar: «… saca precio y stock».'); return; }
   decir('🧪 Leo la página y saco ' + rc.campos.join(', ') + '…');
-  var r = await extraer(rc.url, rc.campos);
+  var r;
+  if (c.accion === 'sesion') {
+    r = await extraerSesion(rc.url, rc.campos);
+  } else {
+    r = await extraer(rc.url, rc.campos);
+  }
   if (!r.ok) { decir('🧪 ' + r.error); return; }
   if (c.accion === 'crear') { l = l.filter(function (x) { return x.nombre !== c.nombre; }); l.push({ nombre: c.nombre, url: r.url, campos: c.campos, ts: Date.now() }); guardar(l); }
   decir(pintar(c.accion === 'una' ? 'De la página:' : '«' + rc.nombre + '»' + (c.accion === 'crear' ? ' (receta guardada: di «' + c.nombre + '» cuando quieras)' : ''), r));
 }
 function nombres() { return leer().map(function (x) { return x.nombre; }); }
 
-var API = { parsear: parsear, campos: campos, texto: texto, prompt: prompt, leerCampos: leerCampos, aparece: aparece, extraer: extraer, ejecutar: ejecutar, nombres: nombres };
+var API = { parsear: parsear, campos: campos, texto: texto, prompt: prompt, leerCampos: leerCampos, aparece: aparece, extraer: extraer, extraerSesion: extraerSesion, ejecutar: ejecutar, nombres: nombres };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.AsagiRecetas = API;
 })();

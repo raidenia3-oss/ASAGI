@@ -327,6 +327,18 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(/2 h en total/.test(s) && /estudiar: 1 h 30 min/.test(s) && /trabajar en la tesis: 30 min/.test(s), 'tiempo: resumen del día');
   ok(/1 h 30 min/.test(TI.aplicar(r.estado, TI.parsear('cuánto estudié hoy'), t0 + 150 * 6e4).texto), 'tiempo: por actividad');
   ok(/No tengo tiempo/.test(TI.aplicar(r.estado, TI.parsear('cuánto estudié ayer'), t0 + 150 * 6e4).texto), 'tiempo: ayer vacío'); }
+{ const HW = require('../herramientas-web.js');
+  ok(/diseñador/.test(HW.mejorarPrompt('hazme un logo')) && /Tarea: hazme un logo/.test(HW.mejorarPrompt('hazme un logo')) && /Formato:/.test(HW.mejorarPrompt('x')) && HW.mejorarPrompt('') === '' &&
+     HW.revisarURL('http://192.168.1.1/login').riesgo === 'alto' &&
+     HW.revisarURL('https://www.google.com').riesgo === 'bajo' &&
+     HW.revisarURL('https://paypal.seguro-login.tk/x').riesgo === 'alto' &&
+     HW.fuerzaClave('123456').nivel === 'débil' && HW.fuerzaClave('Tr0ub4dor&3xtra').nivel === 'fuerte' &&
+     HW.hibpPrep('ABCDE1234567890').prefix === 'ABCDE' && HW.hibpPrep('ABCDE1234567890').suffix === '1234567890' &&
+     HW.parsear('herramientas').accion === 'abrir' && !HW.parsear('herramientas').id &&
+     HW.parsear('mejora este prompt: un logo').arg === 'un logo' &&
+     HW.parsear('revisa este enlace: http://x.co').accion === 'phishing' &&
+     HW.parsear('revisa la contraseña abc123').accion === 'clave' &&
+     HW.parsear('hola') === null, 'herramientas web: prompt, phishing, clave y ruteo'); }
 
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

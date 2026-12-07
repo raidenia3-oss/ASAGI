@@ -160,6 +160,7 @@ function setActiveSection(sectionName, _directo) {
   try { const st = (new Error().stack || '').split('\n').slice(2, 4).map((x) => x.trim().replace(/https?:\/\/[^/]+\//, '').slice(0, 60)).join(' < ');
     (window.__secciones = window.__secciones || []).push(Math.round(performance.now()) + 'ms ' + sectionName + ' ← ' + st); if (window.__secciones.length > 8) window.__secciones.shift(); } catch (e) {}
   state.activeSection = sectionName;
+  try { if (window.AsagiOpenverse && window.AsagiOpenverse.cerrar) window.AsagiOpenverse.cerrar(); } catch (e) {}   // la hoja de fondos no se queda encima de otra pantalla
   const overlays = document.querySelectorAll('.panel.overlay');
   const aCasa = !sectionName || sectionName === 'launcher' || sectionName === 'home';
   overlays.forEach((o) => o.classList.toggle('open', !aCasa && o.dataset.panel === sectionName));
@@ -172,6 +173,7 @@ function setActiveSection(sectionName, _directo) {
 window._asagiAtras = function () {
   const hoja = document.querySelector('.gg-fondo, .deshacer-chat');
   if (hoja) { hoja.remove(); return 'hoja'; }
+  if (document.querySelector('.ov-hoja') && window.AsagiOpenverse) { window.AsagiOpenverse.cerrar(); return 'fondos'; }
   if (window.AsagiMusica && window.AsagiMusica.cerrarHoja && window.AsagiMusica.cerrarHoja()) return 'musica';
   const ae = document.activeElement;
   if (ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName)) { ae.blur(); return 'teclado'; }
@@ -197,6 +199,9 @@ function pintarConFrases(el, texto) {
       b.type = 'button'; b.className = 'frase-tap'; b.dataset.f = m[1]; b.textContent = '«' + m[1] + '»';
       b.setAttribute('aria-label', 'Usar: ' + m[1]);
       el.appendChild(b);
+      // el punto/coma que cierra la frase caía solo en otra línea: si no sigue nada más en esa línea, sobra
+      const pu = /^[.,;:]+(?=[ \t]*(?:\n|$))/.exec(t.slice(re.lastIndex));
+      if (pu) re.lastIndex += pu[0].length;
     } else if (m[4]) {   // enlace: se toca, pasa por el escudo y se abre en Chrome
       const a = document.createElement('button');
       a.type = 'button'; a.className = 'enlace-tap'; a.dataset.url = m[4].replace(/[.,;:]+$/, '');
@@ -627,6 +632,7 @@ function appendMessage(sender, text) {
   if (sender === 'bot' && window._asagiImg) { message.img = window._asagiImg; window._asagiImg = null; }
 
   state.messages.push(message);
+  if (sender === 'bot') showReplyStatus(null);   // ya respondió: «generando…» no se queda pegado
   try { if (window.AsagiUso) window.AsagiUso.anota(sender === 'user' ? 'user' : 'bot', !!window._asagiEnVoz); } catch (e) {}
   window._asagiUltimoMsg = Date.now();
   saveState();
@@ -1445,6 +1451,12 @@ chatForm.addEventListener('submit', async (event) => {
       else { decir('🌐 Lo abro en tu Chrome y lo leo (vuelvo sola)…'); CH.leer(cc.url).then((r) => decir(!r.ok ? r.error : r.login ? '🔐 Esa página pide iniciar sesión: hazlo tú en Chrome y vuelve a pedírmelo.' : '🌐 Leí:\n' + r.textos.slice(0, 15).map((t) => '• ' + t).join('\n'))); }
       return;
     }
+  }
+
+  // En qué se te va el tiempo: «empiezo a estudiar» · «terminé» · «cuánto estudié esta semana».
+  {
+    const TI = window.AsagiTiempo, c = TI && TI.parsear(text, TI.contando());
+    if (c) { appendMessage('bot', TI.ejecutar(c)); return; }
   }
 
   // Cálculos de todos los días: conversiones, moneda/dado, dividir la cuenta, fechas.
@@ -2711,7 +2723,7 @@ renderBrainControls();
   function mostrarAviso(texto, sono, icono) {
     if (!aviso || !avisoTxt) return;
     avisoTxt.textContent = (icono || '⏰') + ' ' + texto;
-    if (avisoModo) avisoModo.textContent = sono ? '🎧' : 'en silencio';
+    if (avisoModo) avisoModo.textContent = sono ? '🎧' : (!icono || icono === '⏰') ? 'en silencio' : '';   // «en silencio» solo en recordatorios
     aviso.hidden = false;
     clearTimeout(avisoTimer);
     avisoTimer = setTimeout(() => { aviso.hidden = true; }, 12000);

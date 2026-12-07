@@ -312,5 +312,21 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(CX.catalogo().length === 8 && cl.filter((c) => c.conectado).length === 1 && cl.filter((c) => c.id === 'celular')[0].conectado === true &&
      CX.resumen(cl) === '1 de 8 conectadas' && CX.parsear('conexiones') && CX.parsear('que esta conectado') && !CX.parsear('hola'), 'conexiones: estado y resumen'); }
 
+// tiempo por actividad («empiezo a estudiar» … «terminé» … «cuánto estudié esta semana»)
+{ const TI = R('tiempo.js');
+  ok(TI.parsear('Empiezo a estudiar física').que === 'estudiar fisica' && !TI.parsear('empiezo a sentirme mal'), 'tiempo: empezar');
+  ok(TI.parsear('terminé', true).accion === 'terminar' && TI.parsear('terminé', false) === null && TI.parsear('ya terminé de estudiar', false) === null, 'tiempo: terminar solo si cuenta');
+  ok(TI.parsear('cuánto gasté esta semana') === null && TI.parsear('cuánto pagué') === null, 'tiempo: no roba los gastos');
+  const c = TI.parsear('¿cuánto estudié esta semana?'); ok(c.accion === 'resumen' && c.periodo === 'semana' && c.raiz === 'estudi', 'tiempo: resumen');
+  const t0 = new Date(2026, 11, 7, 9, 0).getTime();
+  let r = TI.aplicar({}, TI.parsear('empiezo a estudiar'), t0);
+  r = TI.aplicar(r.estado, TI.parsear('terminé', true), t0 + 90 * 6e4);
+  ok(/1 h 30 min/.test(r.texto), 'tiempo: duración');
+  r = TI.aplicar(r.estado, TI.parsear('me pongo a trabajar en la tesis'), t0 + 120 * 6e4);
+  const s = TI.aplicar(r.estado, TI.parsear('mi tiempo hoy'), t0 + 150 * 6e4).texto;
+  ok(/2 h en total/.test(s) && /estudiar: 1 h 30 min/.test(s) && /trabajar en la tesis: 30 min/.test(s), 'tiempo: resumen del día');
+  ok(/1 h 30 min/.test(TI.aplicar(r.estado, TI.parsear('cuánto estudié hoy'), t0 + 150 * 6e4).texto), 'tiempo: por actividad');
+  ok(/No tengo tiempo/.test(TI.aplicar(r.estado, TI.parsear('cuánto estudié ayer'), t0 + 150 * 6e4).texto), 'tiempo: ayer vacío'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

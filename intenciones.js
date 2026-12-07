@@ -15,8 +15,8 @@
       const comando = fnParsear(texto, reesc);
       if (comando) {
         const resultado = fnEjecutar(comando, decir, estado, texto, extras);
-        if (resultado !== undefined) return resultado;
-        return true; // consumido
+        if (resultado === undefined || resultado === false) continue; // no manejado, probar siguiente
+        return resultado; // consumido con resultado
       }
     }
     return false; // ninguna intención coincidió
@@ -24,3 +24,5 @@
 
   window.AsagiIntenciones = { registrar, procesar };
 })();
+
+

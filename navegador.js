@@ -156,7 +156,15 @@ async function _trabajoARIA(carga, aviso, progreso) {
   }
   throw new Error('ARIA tardó demasiado');
 }
-function youtube(url, progreso) { return _trabajoARIA({ accion: 'youtube', url: url }, '📺 ARIA está viendo el video (lee sus subtítulos en la PC)…', progreso); }
+function youtube(url, progreso) {
+  return _trabajoARIA({ accion: 'youtube', url: url }, '📺 ARIA está viendo el video (lee sus subtítulos en la PC)…', progreso).then((r) => {
+    if (r && r.texto) {
+      var VM = window.AsagiVideoMemoria;
+      if (VM) VM.guardar(window.localStorage, { url: url, titulo: r.titulo, texto: r.texto });
+    }
+    return r;
+  });
+}
 // «crea una web de …»: ARIA la arma en la PC (su cerebro escribe, plantilla probada) y la abre allá.
 // «claude: …»: ARIA le pasa el trabajo a Claude Code en la PC.
 function claude(texto, progreso) { return _trabajoARIA({ accion: 'claude', texto: texto }, '🤖 ARIA le pasó el trabajo a Claude Code en la PC (puede tardar unos minutos)…', progreso); }

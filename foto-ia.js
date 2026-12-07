@@ -21,6 +21,32 @@ const PRINCIPIOS = [
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function r2(v) { return Math.round(v * 100) / 100; }
 
+// Detecta una foto corrupta o inutilizable: demasiado pequeña, toda negra/blanca,
+// o sin variación de píxeles. Devuelve { corrupto, razon }.
+function detectarCorrupcion(im) {
+  const w = im.width, h = im.height;
+  if (w < 50 || h < 50) return { corrupto: true, razon: 'La imagen es demasiado pequeña para editarla.' };
+  const cv = document.createElement('canvas');
+  cv.width = Math.min(w, 64); cv.height = Math.min(h, 64);
+  const g = cv.getContext('2d');
+  try { g.drawImage(im, 0, 0, cv.width, cv.height); } catch (e) {
+    return { corrupto: true, razon: 'No se pudo leer la imagen (está dañada o el formato no es válido).' };
+  }
+  const d = g.getImageData(0, 0, cv.width, cv.height).data;
+  let negro = 0, blanco = 0, total = 0;
+  for (let i = 0; i < d.length; i += 4) {
+    const r = d[i], gg = d[i + 1], b = d[i + 2];
+    const l = (r + gg + b) / 3;
+    total++;
+    if (l < 20) negro++;
+    if (l > 235) blanco++;
+  }
+  const pNegro = negro / total, pBlanco = blanco / total;
+  if (pNegro > 0.95) return { corrupto: true, razon: 'La imagen aparece toda negra (probablemente corrupta).' };
+  if (pBlanco > 0.95) return { corrupto: true, razon: 'La imagen aparece toda blanca (probablemente corrupta).' };
+  return { corrupto: false, razon: '' };
+}
+
 // Analiza stats del histograma y devuelve ajustes (listos para CSS) + explicación.
 // stats: { brillo, desv, rMean, gMean, bMean, sombra, alta }  (todo 0..1)
 function analizar(stats) {
@@ -77,7 +103,7 @@ const FILTROS = {
   suave: { exposicion: 1.05, contraste: 0.92, saturacion: 1.02, calidez: 0.08, vineta: 0.08, gris: 0 },
 };
 
-const API = { PRINCIPIOS, analizar, FILTROS, clamp };
+const API = { PRINCIPIOS, analizar, FILTROS, clamp, detectarCorrupcion };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.AsagiFotoIA = API;
 

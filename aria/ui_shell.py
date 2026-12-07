@@ -1431,6 +1431,53 @@ if _QT:
                 self._linea("No pude con el flujo: %s" % exc, "aria")
             return True
 
+        def _cmd_herramientas(self, t):
+            """Caja de herramientas web: «herramientas», «mejora este prompt: X», «revisa este enlace: X», «revisa la contraseña X»."""
+            try:
+                import herramientas_web as _HW
+            except Exception:
+                return False
+            r = _HW.parsear(t or "")
+            if not r:
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            try:
+                if r["accion"] == "abrir" and not r.get("id"):
+                    _HW.abrir(self); self._linea("Abrí la caja de herramientas.", "aria")
+                elif r["accion"] == "abrir" and r.get("id"):
+                    it = next((x for x in _HW.catalogo() if x["id"] == r["id"]), None)
+                    if it and it["modo"] == "abrir":
+                        self.entrada.setText("ve a " + it["url"]); self._enviar()
+                    elif it:
+                        self._linea("Escribe: " + it["como"], "aria")
+                elif r["accion"] == "prompt":
+                    if not r["arg"]:
+                        self._linea("Dime la idea: «mejora este prompt: <idea>».", "aria")
+                    else:
+                        self._linea("🪄 Prompt mejorado:\n\n" + _HW.mejorar_prompt(r["arg"]), "aria")
+                elif r["accion"] == "phishing":
+                    v = _HW.revisar_url(r["arg"])
+                    em = {"alto": "🔴 RIESGO ALTO", "medio": "🟡 Ojo", "bajo": "🟢 Se ve bien"}[v["riesgo"]]
+                    self._linea("🛡️ " + em + "\n• " + "\n• ".join(v["senales"]), "aria")
+                elif r["accion"] == "clave":
+                    if not r["arg"]:
+                        self._linea("Escribe: «revisa la contraseña <clave>». No la guardo ni la envío entera.", "aria")
+                    else:
+                        f = _HW.fuerza_clave(r["arg"])
+                        em = {"fuerte": "🟢 fuerte", "media": "🟡 media", "débil": "🔴 débil"}.get(f["nivel"], f["nivel"])
+                        linea = "🔐 Contraseña " + em + (("\n• " + "\n• ".join(f["consejos"])) if f["consejos"] else "")
+                        h = _HW.hibp_clave(r["arg"])
+                        if not h.get("ok"):
+                            linea += "\n(No pude consultar filtraciones ahora.)"
+                        elif h["filtrada"]:
+                            linea += "\n⚠️ Apareció en %s filtraciones. Cámbiala y no la reutilices." % format(h["veces"], ",d").replace(",", " ")
+                        else:
+                            linea += "\n✅ No apareció en filtraciones conocidas."
+                        self._linea(linea, "aria")
+            except Exception as exc:
+                self._linea("No pude con la herramienta: %s" % exc, "aria")
+            return True
+
         def _cmd_qr(self, t):
             """«muestra el qr» / «qr de enlace»: enseña un QR para que ASAGI se empareje escaneándolo."""
             import re as _re, unicodedata as _ud
@@ -2271,6 +2318,8 @@ if _QT:
             if self._cmd_conexiones(t):
                 return
             if self._cmd_flujos(t):
+                return
+            if self._cmd_herramientas(t):
                 return
             if self._cmd_qr(t):
                 return

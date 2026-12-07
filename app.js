@@ -606,6 +606,7 @@ function appendMessage(sender, text) {
   if (sender === 'bot' && window._asagiImg) { message.img = window._asagiImg; window._asagiImg = null; }
 
   state.messages.push(message);
+  try { if (window.AsagiUso) window.AsagiUso.anota(sender === 'user' ? 'user' : 'bot', !!window._asagiEnVoz); } catch (e) {}
   window._asagiUltimoMsg = Date.now();
   saveState();
   renderMessages();
@@ -1058,6 +1059,12 @@ chatForm.addEventListener('submit', (event) => {
   if (window.AsagiMundo && window.AsagiMundo.visto) { try { window.AsagiMundo.visto(text); } catch (e) {} }
 
   if (!reesc) appendMessage('user', text);
+  // Vista previa de acciones / flujo con aprobación: un «confirmo / descarta / salta» pendiente manda.
+  {
+    const VP = window.AsagiVistaPrevia, FL = window.AsagiFlujos;
+    if (!reesc && VP && VP.pendiente && VP.pendiente() && VP.parsear(text)) { input.value = ''; Promise.resolve(VP.resolver(text, tareaDecir())); return; }
+    if (!reesc && FL && FL.flujoActivo && FL.flujoActivo()) { if (FL.responder(text, tareaDecir())) { input.value = ''; return; } }
+  }
   // Entrevista «conóceme» (capa 1 del Jarvis): mientras está activa, cada mensaje es la respuesta a su pregunta
   {
     const EN = window.AsagiEntrevista;
@@ -1386,6 +1393,28 @@ chatForm.addEventListener('submit', (event) => {
   if (/^\s*(mundo|abre el mundo|mapa del mundo|mundo asagi|el mundo|abrir mundo)\s*$/i.test(text) && window.AsagiMundo) {
     window.AsagiMundo.abrir();
     return;
+  }
+  // Panel de uso (dashboard estilo JARVIS: conversaciones, mensajes, % por voz, últimos 7 días).
+  if (window.AsagiUso && window.AsagiUso.parsear(text)) { window.AsagiUso.abrir(); return; }
+  // Hub de conexiones (lo conectado en color, lo que falta en gris).
+  if (window.AsagiConexiones && window.AsagiConexiones.parsear(text)) { window.AsagiConexiones.abrir(); return; }
+  // Constructor de flujos (encadena pasos; plantillas; por flujo: autónomo o con aprobación).
+  if (window.AsagiFlujos) {
+    const _fl = window.AsagiFlujos;
+    const correr = (cmd) => setTimeout(() => { window._asagiReescribir = cmd; if (chatForm.requestSubmit) chatForm.requestSubmit(); else chatForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); }, 0);
+    const _c = _fl.parsear(text);
+    if (_c) {
+      if (_c.accion === 'abrir') { _fl.abrir(); return; }
+      if (_c.accion === 'crear') { const l = _fl.leer(); l.push(_fl.crear(_c.nombre)); _fl.guardar(l); appendMessage('bot', '🧩 Creé el flujo «' + _c.nombre + '». Agrégale pasos con «agrega a ' + _c.nombre + ': <comando>» o ábrelo con «flujos».'); return; }
+      if (_c.accion === 'correr') { const l = _fl.leer(); const f = l.filter((x) => x.nombre.toLowerCase() === _c.cual.toLowerCase())[0]; if (f) { _fl.correrFlujo(f, correr, tareaDecir()); return; } appendMessage('bot', 'No encontré un flujo «' + _c.cual + '». Escribe «flujos» para verlos.'); return; }
+    }
+    if (/^usa (la )?plantilla /i.test(text)) {
+      const nombre = text.replace(/^usa (la )?plantilla /i, '').trim();
+      const pl = _fl.PLANTILLAS.filter((p) => p.nombre.toLowerCase() === nombre.toLowerCase())[0];
+      if (pl) { const l = _fl.leer(); l.push(_fl.plantilla(pl.id)); _fl.guardar(l); appendMessage('bot', '🧩 Agregué la plantilla «' + pl.nombre + '» a tus flujos. Córrela con «corre flujo ' + pl.nombre + '».'); return; }
+    }
+    const ma = text.match(/^agrega a (.+?):\s*(.+)$/i);
+    if (ma) { const l = _fl.leer(); const i = l.findIndex((x) => x.nombre.toLowerCase() === ma[1].trim().toLowerCase()); if (i >= 0) { l[i] = _fl.agregarPaso(l[i], ma[2].trim()); _fl.guardar(l); appendMessage('bot', '➕ «' + ma[2].trim() + '» agregado al flujo «' + ma[1].trim() + '».'); return; } appendMessage('bot', 'No tengo un flujo «' + ma[1].trim() + '». Créalo con «crea un flujo ' + ma[1].trim() + '».'); return; }
   }
   // Modo Diseño (brainstorm estilo JARVIS: una pregunta a la vez, propone enfoques, eliges).
   if (window.AsagiDiseno) {

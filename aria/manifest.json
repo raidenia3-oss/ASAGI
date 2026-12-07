@@ -91,6 +91,10 @@
    ],
    "sha256": "ddedd55def47fe589cd24a3022db725ea39bf6936c7d0ea1e705dfe0f23f1f48"
   },
+  "conexiones_aria.py": {
+   "previos": [],
+   "sha256": "b49cd0c179184548618e8a32b016001e6fa15200657ce82e84a97b2694efba79"
+  },
   "cookies_pc.py": {
    "previos": [
     "6dd60df6c3cbe613ff89b0395ad938fe309600359580d4f2352be28500b1fbfc"
@@ -143,6 +147,10 @@
     "e825308e6c66fca6e262ecd3db8df880ba2c457a0fc43ba8552cf67acd31f9d2"
    ],
    "sha256": "dc054a74c122ec098004ad4afbb0f355946ae873423e1b7cbb5ac584c10f1d75"
+  },
+  "flujos_aria.py": {
+   "previos": [],
+   "sha256": "d260a2e544c09921045682618d4e6792e6738da79f279a1db4de2d9e143a9b6d"
   },
   "fondo_foto.py": {
    "previos": [],
@@ -247,6 +255,10 @@
    "previos": [],
    "sha256": "5f87e6bba4401271aadc86f96456dfbb56a543fc39aca638016a9dadfc7bd708"
   },
+  "reintentar.py": {
+   "previos": [],
+   "sha256": "2cea5b18e990bb0b78550da73c2f5e701ff1895d5e30c4e9acad33aa1a68da12"
+  },
   "rollercoin_google.py": {
    "previos": [
     "e20ad0c550ac0860887ed85e72ccf2566c9b32eec00e834f6d053f711c375ec5"
@@ -286,7 +298,6 @@
   },
   "ui_shell.py": {
    "previos": [
-    "95a101f7aed511a395d737b28c46fceff4e6a978dac12d43ad58231e6330fabd",
     "1a30c02a37ef498f9e8367f752a6c44d0fe76b73529b584d77bf4fb8ea269f73",
     "09f58a625fc8f3790517f799aa16ea952da29717acfd3d0aa5800ca95569ddae",
     "8b4c2808ee8d17459664a9c53358183d0a57db399d669a8736280652c2c46664",
@@ -305,9 +316,18 @@
     "f1d8c774db5dacd4dba1c5b77c213dbe7a56be6544b18feba54bfd089eb087e7",
     "10d8dbedfe09ab42540d4f689d9582e4dca9d99f4c866507dd27565d93016f33",
     "6a4473e046fb838289d8e77e88c1808ffd09cdba667a7390a21dcbe62e039034",
-    "1ad85e245ac7110d1dfe7f1a99e9a7eb62645463d734c054f558dee561494180"
+    "1ad85e245ac7110d1dfe7f1a99e9a7eb62645463d734c054f558dee561494180",
+    "3b2c3cfb6388751a76c1189c75f56484ff20147dd99eb950d2e2237fa67995dc"
    ],
-   "sha256": "3b2c3cfb6388751a76c1189c75f56484ff20147dd99eb950d2e2237fa67995dc"
+   "sha256": "7dbccffb70318e76d7f297c8f4a344ca7a9efa06b3cc02c4666171b03d6d64c0"
+  },
+  "uso_aria.py": {
+   "previos": [],
+   "sha256": "340abf300fbd6909fc7a25e49151b68a8aa087c58617d57098086c15b5839931"
+  },
+  "vista_previa_aria.py": {
+   "previos": [],
+   "sha256": "163490d909bc39439f9a291b38dd33476fbbecd1bbc88faccf1edc5a5a6f3505"
   },
   "voz_local.py": {
    "previos": [

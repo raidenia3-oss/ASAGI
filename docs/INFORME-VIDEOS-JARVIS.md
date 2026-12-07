@@ -28,5 +28,12 @@ Leídos completos (YouTube ya no bloquea). Estado: ASAGI 109/109 pruebas OK, web
 - **Legal**: clonar apps de pago para vender = problema; uso propio o código libre = ok (solo nota).
 - **fou.ai**: modelos 3D para juegos con Unity (~$0.65/modelo). Nota por si algún día el mundo/avatar quiere 3D.
 
-## Siguiente
-Las 3 primeras (reintento inteligente, panel de uso, vista previa) son las de mejor valor/esfuerzo. Esperar a que Daniel elija o diga "todas".
+## Estado: las 5 HECHAS (7-dic-2026)
+Daniel dijo "todas". Construidas en ASAGI (JS) y ARIA (PyQt), probadas (115/115) y compilando:
+1. **Reintento inteligente** — `reintento.js` / `aria/reintentar.py` (diagnóstico de motivo + reintento según red/permiso/formato).
+2. **Panel de uso** — `uso.js` (overlay) / `aria/uso_aria.py` (diálogo). Comando: «panel de uso».
+3. **Vista previa de acciones** — `vista-previa.js` / `aria/vista_previa_aria.py` (confirmar/descartar antes de ejecutar).
+4. **Constructor de flujos** — `flujos.js` / `aria/flujos_aria.py`. Comandos: «flujos», «crea un flujo X», «agrega a X: cmd», «corre flujo X», plantillas. Modo autónomo o con aprobación por flujo.
+5. **Hub de conexiones** — `conexiones.js` / `aria/conexiones_aria.py`. Comando: «conexiones».
+
+Nota del Craft Anything (ahorro de tokens al elegir modelo según tamaño) queda como mejora futura de `aria/claude_pc.py` — no entró en esta tanda.

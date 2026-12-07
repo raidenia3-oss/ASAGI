@@ -283,5 +283,43 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(PIm.racha(o, f3) === 3 && PIm.hechos(o) === 3 && PIm.cerebro(3).nivel >= 1, 'piloto: racha 3 y cerebro crece');
   ok(PIm.racha({ dias: { '2026-11-20': {} } }, f3) === 0, 'piloto: racha cortada si no es hoy/ayer'); }
 
+{ const RT = require('../reintento.js');
+  ok(RT.diagnostico('Request timeout').estrategia === 'esperar' && RT.diagnostico('permission denied').estrategia === 'permiso' &&
+     RT.diagnostico('').estrategia === 'reformular' && RT.diagnostico('ECONNREFUSED network').estrategia === 'esperar' &&
+     RT.diagnostico('command not found').estrategia === 'reformular' &&
+     RT.debeReintentar({ estrategia: 'esperar' }, 0, 2) === true && RT.debeReintentar({ estrategia: 'permiso' }, 0, 2) === false &&
+     RT.debeReintentar({ estrategia: 'esperar' }, 2, 2) === false && RT.espera(0) === 400 && RT.espera(10) === 8000, 'reintento: diagnóstico y política');
+  let n = 0; const rr = await RT.conReintento(async () => (++n < 3 ? { error: 'network' } : { dato: 1 }), { dormir: async () => {} });
+  const rp = await RT.conReintento(async () => ({ error: 'permission denied' }), { dormir: async () => {} });
+  ok(rr.ok && rr.intentos === 3 && !rp.ok && rp.intentos === 1, 'reintento: reintenta red, no insiste en permiso'); }
+
+{ const U2 = require('../uso.js');
+  let e = U2.registrar(U2.vacio(), { tipo: 'user', voz: true, ts: 1000 });
+  e = U2.registrar(e, { tipo: 'bot', ts: 2000 });
+  e = U2.registrar(e, { tipo: 'user', ts: 3000 });
+  e = U2.registrar(e, { tipo: 'user', ts: 3000 + 40 * 60000 });
+  const r = U2.resumen(e, 3000 + 40 * 60000);
+  ok(r.conv === 2 && r.mensajes === 4 && r.user === 3 && r.pctVoz === 33 && U2.barra(5, 10, 10) === '█████░░░░░' &&
+     U2.parsear('panel de uso') && U2.parsear('estadisticas') && !U2.parsear('hola'), 'uso: cuenta, %voz, barra y frases'); }
+
+{ const VP = require('../vista-previa.js');
+  ok(VP.parsear('confirmo') === 'confirmo' && VP.parsear('descarta') === 'descarta' && VP.parsear('hola') === null &&
+     /VISTA PREVIA/.test(VP.tarjeta({ tipo: 'correo', titulo: 'Hola', cuerpo: 'cuerpo', destino: 'Ana' })) &&
+     /Para: Ana/.test(VP.tarjeta({ tipo: 'correo', destino: 'Ana' })) &&
+     /A  B/.test(VP.tarjeta({ tipo: 'tabla', filas: [['A', 'B'], ['1', '2']] })), 'vista previa: parsea y arma tarjeta'); }
+
+{ const FL = require('../flujos.js');
+  const f = FL.agregarPaso(FL.agregarPaso(FL.crear('x'), 'a'), 'b');
+  ok(FL.crear('x', 'aprobacion').modo === 'aprobacion' && FL.crear('x').modo === 'auto' && f.pasos.length === 2 &&
+     FL.quitarPaso(f, 0).pasos.join() === 'b' && FL.mover(f, 0, 1).pasos[0] === 'b' &&
+     !FL.validar(FL.crear('x')) && FL.validar(f) && FL.plantilla('manana').pasos.length === 3 && FL.plantilla('zzz') === null &&
+     FL.parsear('flujos').accion === 'abrir' && FL.parsear('crea un flujo matutino').nombre === 'matutino' &&
+     FL.parsear('corre flujo matutino').cual === 'matutino' && !FL.parsear('hola'), 'flujos: construir, plantillas y frases'); }
+
+{ const CX = require('../conexiones.js');
+  const cl = CX.estado(CX.catalogo(), { celular: true });
+  ok(CX.catalogo().length === 8 && cl.filter((c) => c.conectado).length === 1 && cl.filter((c) => c.id === 'celular')[0].conectado === true &&
+     CX.resumen(cl) === '1 de 8 conectadas' && CX.parsear('conexiones') && CX.parsear('que esta conectado') && !CX.parsear('hola'), 'conexiones: estado y resumen'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

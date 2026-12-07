@@ -659,7 +659,27 @@ class LocalAIBrain:
         """Carga el LLM local (llama.cpp via brain_engine) en segundo plano. Sin servidores."""
         here = os.path.dirname(os.path.abspath(__file__))
         default_model = os.path.join(here, "models", "qwen2.5-1.5b-instruct-q4.gguf")
-        model_path = os.environ.get("ARIA_LLM_MODEL", default_model)
+        model_path = os.environ.get("ARIA_LLM_MODEL", "")
+        if not model_path or not os.path.isfile(model_path):
+            candidatos = [
+                default_model,
+                os.path.join(here, "..", "..", "ARIA_APP", "models", "qwen2.5-1.5b-instruct-q4.gguf"),
+                os.path.join(os.path.expanduser("~"), ".aria", "models", "qwen2.5-1.5b-instruct-q4.gguf"),
+            ]
+            try:
+                import usb_brain as _ub
+                _root = _ub.find_usb()
+                if _root:
+                    for m in _ub.list_models(_root):
+                        candidatos.append(m)
+            except Exception:
+                pass
+            for c in candidatos:
+                if c and os.path.isfile(c):
+                    model_path = c
+                    break
+            if not model_path:
+                model_path = default_model
 
         def _bg():
             try:
@@ -818,6 +838,12 @@ class LocalAIBrain:
                     if r.get("ok") and r.get("nuevos"):
                         for n in r["nuevos"]:
                             self._enlace_nuevos.append(n)
+                            try:
+                                if str(n.get("tipo")) == "bitacora":
+                                    import bitacora as _bt
+                                    _bt.guardar(str(n.get("cuerpo") or ""))
+                            except Exception:
+                                pass
                         if len(self._enlace_nuevos) > 50:
                             self._enlace_nuevos = self._enlace_nuevos[-50:]
                         cb = getattr(self, "_enlace_cb", None)
@@ -887,12 +913,6 @@ class LocalAIBrain:
                     if paq:
                         os.replace(_f, _f + ".entregado")
                     return {"ok": True, "paquete": paq}
-                except Exception as exc:
-                    return {"ok": False, "error": str(exc)}
-            if c.get("t") == "bitacora_traer":   # ASAGI pide lo que ARIA aprendió/hizo (para el resumen de la mañana)
-                try:
-                    import bitacora as _bi
-                    return {"ok": True, "paquete": _bi.para_celular(c.get("desde") or 0)}
                 except Exception as exc:
                     return {"ok": False, "error": str(exc)}
             if c.get("t") == "instintos":        # hábitos que ASAGI aprendió de Daniel: ARIA los guarda, los usa y devuelve los suyos
@@ -968,12 +988,6 @@ class LocalAIBrain:
                         _j.dump({"ts": int(time.time()), "bateria": c.get("bateria"), "cargando": bool(c.get("cargando")), "pendientes": pend, "total": c.get("total")}, f, ensure_ascii=False)
                 except Exception:
                     pass
-                if c.get("bitacora"):               # el celular dejó su resumen del día (hábitos/pendientes nuevos)
-                    try:
-                        import bitacora as _bi
-                        _bi.guardar_asagi(c.get("bitacora"))
-                    except Exception:
-                        pass
                 try:
                     import bots_agenda as _ba
                     e = _ba.resumen_estado(_ba.Agenda().bots())

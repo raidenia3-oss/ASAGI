@@ -28,7 +28,6 @@
   },
   "aria_va_core.py": {
    "previos": [
-    "27b28b8b62408111d31ba1e87c9575c4b622034f121ee6829471c6f414ca07ef",
     "548293595403469ca35fa5761f929ab9743a11e097f89f1ca1f0b032ecb31a34",
     "8ade0578d26ad33b9818eafa593fc46667d012739bd8b68ab0fbaa6b2ca00848",
     "b5e71375b240e31604cb1e03ac576f896de05d5e9f9668d352fe7821e8df0ae9",
@@ -47,9 +46,10 @@
     "2b579217de80aa79cc626a0f2d3eafe39ac2a2def0a6568b1c53b5a04ad7356b",
     "4428495ff840a854d8e6d33f13c4a5492363ffad2a773decde463e50eac10887",
     "ccdfc2778e8a85a2c6c9a05670dd8058a76a54f98a0bce26fb07c1b33a6cba9e",
-    "33b1040d6daf017eedd470a323b1e824f370b4257bd4cfa945a54cde887ce624"
+    "33b1040d6daf017eedd470a323b1e824f370b4257bd4cfa945a54cde887ce624",
+    "1945a1aeb7d80da041b1903ca6d57e8d033af25807e970b33f877cdb7355ebbf"
    ],
-   "sha256": "1945a1aeb7d80da041b1903ca6d57e8d033af25807e970b33f877cdb7355ebbf"
+   "sha256": "4e84b6a13396e1a3a453f109521ed6f7f423b6e306d25f33f058f2011148aae8"
   },
   "arranque_pc.py": {
    "previos": [
@@ -90,6 +90,10 @@
     "265bbcbc7fb95349b34b2b75c9ee80f8031ef39930c12e9aaf7f9ab829ad3d52"
    ],
    "sha256": "ddedd55def47fe589cd24a3022db725ea39bf6936c7d0ea1e705dfe0f23f1f48"
+  },
+  "conexiones_aria.py": {
+   "previos": [],
+   "sha256": "b49cd0c179184548618e8a32b016001e6fa15200657ce82e84a97b2694efba79"
   },
   "cookies_pc.py": {
    "previos": [
@@ -144,6 +148,10 @@
    ],
    "sha256": "dc054a74c122ec098004ad4afbb0f355946ae873423e1b7cbb5ac584c10f1d75"
   },
+  "flujos_aria.py": {
+   "previos": [],
+   "sha256": "d260a2e544c09921045682618d4e6792e6738da79f279a1db4de2d9e143a9b6d"
+  },
   "fondo_foto.py": {
    "previos": [],
    "sha256": "4695a125591f9646ca0af709f6e7dedaf6ee41b654176f8b7d99bbc0cb0b43c9"
@@ -167,6 +175,10 @@
   "mapa.py": {
    "previos": [],
    "sha256": "3426f07e7947a57a2946bccb55d18376f928464d59ab22a36870608bb3ef72ab"
+  },
+  "mundo_aria.py": {
+   "previos": [],
+   "sha256": "002c096fea83fc5b8ebdb4aaa00ba0ebd1650ae93a171c2a25138f4356927969"
   },
   "musa.py": {
    "previos": [
@@ -243,6 +255,10 @@
    "previos": [],
    "sha256": "5f87e6bba4401271aadc86f96456dfbb56a543fc39aca638016a9dadfc7bd708"
   },
+  "reintentar.py": {
+   "previos": [],
+   "sha256": "2cea5b18e990bb0b78550da73c2f5e701ff1895d5e30c4e9acad33aa1a68da12"
+  },
   "rollercoin_google.py": {
    "previos": [
     "e20ad0c550ac0860887ed85e72ccf2566c9b32eec00e834f6d053f711c375ec5"
@@ -282,8 +298,6 @@
   },
   "ui_shell.py": {
    "previos": [
-    "0b39b99c48a679f37c52a2ecaeaacc3991aa71378b3886582494ccfcfa7f5730",
-    "95a101f7aed511a395d737b28c46fceff4e6a978dac12d43ad58231e6330fabd",
     "1a30c02a37ef498f9e8367f752a6c44d0fe76b73529b584d77bf4fb8ea269f73",
     "09f58a625fc8f3790517f799aa16ea952da29717acfd3d0aa5800ca95569ddae",
     "8b4c2808ee8d17459664a9c53358183d0a57db399d669a8736280652c2c46664",
@@ -301,9 +315,19 @@
     "df11ac29564e39aaea20c4a69a108fb690171fa145ee46b0a9f2ea2ec3ac4c34",
     "f1d8c774db5dacd4dba1c5b77c213dbe7a56be6544b18feba54bfd089eb087e7",
     "10d8dbedfe09ab42540d4f689d9582e4dca9d99f4c866507dd27565d93016f33",
-    "6a4473e046fb838289d8e77e88c1808ffd09cdba667a7390a21dcbe62e039034"
+    "6a4473e046fb838289d8e77e88c1808ffd09cdba667a7390a21dcbe62e039034",
+    "1ad85e245ac7110d1dfe7f1a99e9a7eb62645463d734c054f558dee561494180",
+    "3b2c3cfb6388751a76c1189c75f56484ff20147dd99eb950d2e2237fa67995dc"
    ],
-   "sha256": "1ad85e245ac7110d1dfe7f1a99e9a7eb62645463d734c054f558dee561494180"
+   "sha256": "7dbccffb70318e76d7f297c8f4a344ca7a9efa06b3cc02c4666171b03d6d64c0"
+  },
+  "uso_aria.py": {
+   "previos": [],
+   "sha256": "340abf300fbd6909fc7a25e49151b68a8aa087c58617d57098086c15b5839931"
+  },
+  "vista_previa_aria.py": {
+   "previos": [],
+   "sha256": "163490d909bc39439f9a291b38dd33476fbbecd1bbc88faccf1edc5a5a6f3505"
   },
   "voz_local.py": {
    "previos": [

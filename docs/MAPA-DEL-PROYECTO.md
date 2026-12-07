@@ -121,6 +121,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 
 | Archivo | Líneas | Qué hace |
 |---|---|---|
+| `aria/ambiente.py` | 80 | ARIA - Sonido ambiente (idea de A Soft Murmur): toca de VERDAD un fondo para concentrarte |
 | `aria/app_automator.py` | 193 | Automatizacion de apps de escritorio para ARIA (Windows, ctypes). Sin servidores. |
 | `aria/aria_actualizador.py` | 140 | ARIA - Se actualiza sola desde GitHub (sin que nadie copie archivos). |
 | `aria/aria_browser.py` | 144 | ARIA - Navegador propio (perfil dedicado de Chromium). |
@@ -161,7 +162,8 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/orquestador.py` | 116 | Orquestador de ARIA (parte BENIGNA de la idea de REA): un agente que coordina las herramientas |
 | `aria/personajes.py` | 266 | ARIA - Aprender de personajes (carpeta personajes/): sus tácticas y cómo trabajan. |
 | `aria/publicar_web.py` | 112 | ARIA - Publicar una web del taller en internet (GitHub Pages de tu cuenta), solo si lo confirmas. |
-| `aria/radio.py` | 175 | Radio de ARIA: estaciones sin anuncios de SomaFM (streams públicos, sin claves). |
+| `aria/radio.py` | 213 | Radio de ARIA: estaciones sin anuncios de SomaFM (streams públicos, sin claves). |
+| `aria/radio_garden.py` | 97 | ARIA - Radio del mundo (Radio Garden): toca de VERDAD una emisora local de cualquier ciudad del |
 | `aria/recuerdos.py` | 143 | ARIA - Memoria como ciclo: después de cada mensaje decide QUÉ vale la pena recordar. |
 | `aria/reintentar.py` | 96 | ARIA - Reintento inteligente (idea del JARVIS del video: si un paso falla, ve el MOTIVO y |
 | `aria/rollercoin_google.py` | 223 | ARIA - RollerCoin con «Log in With Google»: ARIA nunca ve ni guarda contraseñas. |
@@ -171,7 +173,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/ui/isla.py` | 105 | ARIA - Isla (idea de «Dynamic Island for Windows»): pastilla arriba al centro de la pantalla, siempre encima. |
 | `aria/ui/mascota.py` | 194 | ARIA - Mascota de escritorio: su rostro flotando sobre el escritorio, sin ventana. |
 | `aria/ui/rostro_aria.py` | 241 | ARIA - Rostro (cuerpo 'rostro'): cara original de ARIA en QPainter, sin dependencias. |
-| `aria/ui_shell.py` | 2765 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
+| `aria/ui_shell.py` | 2820 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
 | `aria/uso_aria.py` | 133 | ARIA - Panel de uso (equivalente al de ASAGI; idea del dashboard del JARVIS del video): |
 | `aria/vista_previa_aria.py` | 45 | ARIA - Vista previa de acciones (idea del JARVIS del video: antes de dar algo por hecho, te |
 | `aria/voz_local.py` | 256 | ARIA - Voz local con pyttsx3 (SAPI de Windows, offline, sin deps nuevas). |

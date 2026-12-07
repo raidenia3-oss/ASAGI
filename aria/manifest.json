@@ -1,5 +1,9 @@
 {
  "archivos": {
+  "ambiente.py": {
+   "previos": [],
+   "sha256": "d9e97907da7564c27d824e39998b7d2243254be4acd8b2225ff50fcc5af336de"
+  },
   "app_automator.py": {
    "previos": [
     "a0ca51e7eab828295e4f110031d7c5cb2d39433edaa975b971b2136746f54e7f"
@@ -252,8 +256,14 @@
    "sha256": "b9a2f4f92ea3ea1cefe6c965d73b61c4e659245ee7c8ffd32ad8bd3e9f37b8b9"
   },
   "radio.py": {
+   "previos": [
+    "3e3134bb45411e45836961b8d6d9f7d7858535f3cdf5aae57ddc397a2767c1db"
+   ],
+   "sha256": "7fd9fabbc07351622ac9b59324547801b7b6f3f34a17625f8b70c17dd6b51453"
+  },
+  "radio_garden.py": {
    "previos": [],
-   "sha256": "3e3134bb45411e45836961b8d6d9f7d7858535f3cdf5aae57ddc397a2767c1db"
+   "sha256": "30ad78c5210a16074d9f4255c3c68d87cf16c066c00f88fcb652e682c4c08eeb"
   },
   "recuerdos.py": {
    "previos": [],
@@ -302,7 +312,6 @@
   },
   "ui_shell.py": {
    "previos": [
-    "09f58a625fc8f3790517f799aa16ea952da29717acfd3d0aa5800ca95569ddae",
     "8b4c2808ee8d17459664a9c53358183d0a57db399d669a8736280652c2c46664",
     "4c41f146244035afc908cac4ca2c3610f942b602343faf4b255da8a364609133",
     "f8b6d5e2bff0f1994e7ff860598ea2b2bec3b35dd3372f8713d4a2fe10ac662c",
@@ -321,9 +330,10 @@
     "6a4473e046fb838289d8e77e88c1808ffd09cdba667a7390a21dcbe62e039034",
     "1ad85e245ac7110d1dfe7f1a99e9a7eb62645463d734c054f558dee561494180",
     "3b2c3cfb6388751a76c1189c75f56484ff20147dd99eb950d2e2237fa67995dc",
-    "7dbccffb70318e76d7f297c8f4a344ca7a9efa06b3cc02c4666171b03d6d64c0"
+    "7dbccffb70318e76d7f297c8f4a344ca7a9efa06b3cc02c4666171b03d6d64c0",
+    "535f58a382da3975a89b8720a987c2da14638b402dad5a925b2a79875a8b5aaf"
    ],
-   "sha256": "535f58a382da3975a89b8720a987c2da14638b402dad5a925b2a79875a8b5aaf"
+   "sha256": "f6cde1097604f7cb579ef944cb01a2340ce52af59c001e01dbca66bc519b3004"
   },
   "uso_aria.py": {
    "previos": [],

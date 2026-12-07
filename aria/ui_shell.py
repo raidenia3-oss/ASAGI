@@ -2101,6 +2101,57 @@ if _QT:
             self._linea("\n\n".join(partes), "aria")
             return True
 
+        def _cmd_radio_mundo(self, t):
+            """Radio del mundo (Radio Garden): «radio del mundo», «pon radio de Tokio», «radio de Japón». Suena de verdad."""
+            try:
+                import radio_garden as _rg, radio as _radio
+            except Exception:
+                return False
+            r = _rg.parsear(t)
+            if not r:
+                return False
+            lugar = r.get("lugar") or ""
+            if lugar and _radio.buscar_canal(lugar):   # es un género de SomaFM → lo maneja la radio normal
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            self._linea("🌍 Buscando una emisora" + ((" de " + lugar) if lugar else " del mundo") + "…", "aria")
+            try:
+                canal = _rg.poner(self, lugar)
+                if canal:
+                    self._linea("📻 " + canal["titulo"] + (" · " + canal["lugar"] if canal.get("lugar") else "") + ".", "aria")
+                else:
+                    self._linea("📻 No encontré/pude poner esa emisora ahora. Si falta ffmpeg, di «instala ffmpeg».", "aria")
+            except Exception as exc:
+                self._linea("📻 No pude con la radio del mundo: %s" % exc, "aria")
+            return True
+
+        def _cmd_ambiente(self, t):
+            """Sonido ambiente generado (A Soft Murmur): «sonido de lluvia», «ruido blanco», «pon viento», «apaga el ambiente»."""
+            try:
+                import ambiente as _amb, radio as _radio
+            except Exception:
+                return False
+            plan = _amb.parsear(t)
+            if not plan:
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            accion, sonido = plan
+            rep = getattr(self, "_radio", None)
+            if rep is None:
+                rep = _radio.Reproductor(); self._radio = rep
+            if accion == "apagar":
+                self._linea("🌧️ Ambiente apagado." if rep.suena() else "🌧️ No hay ambiente sonando.", "aria")
+                rep.apagar(); return True
+            if not sonido:
+                self._linea("🌧️ ¿Cuál? Tengo: lluvia, mar, viento, ventilador, ruido blanco, ruido rosa, ruido marrón. Di «sonido de lluvia».", "aria")
+                return True
+            try:
+                et = _amb.poner(self, sonido)
+                self._linea(("🌧️ " + et + " — fondo para concentrarte. Di «apaga el ambiente» para parar.") if et else "🌧️ No pude generarlo. Si falta ffmpeg, di «instala ffmpeg».", "aria")
+            except Exception as exc:
+                self._linea("🌧️ No pude con el ambiente: %s" % exc, "aria")
+            return True
+
         def _cmd_radio(self, t):
             """Radio en vivo (SomaFM): «pon radio», «pon radio hacker», «qué radio suena», «apaga la radio»."""
             try:
@@ -2336,6 +2387,10 @@ if _QT:
             if self._cmd_traspaso(t):
                 return
             if self._cmd_bitacora_celular(t):
+                return
+            if self._cmd_radio_mundo(t):
+                return
+            if self._cmd_ambiente(t):
                 return
             if self._cmd_radio(t):
                 return

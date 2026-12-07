@@ -1401,6 +1401,20 @@ chatForm.addEventListener('submit', async (event) => {
         NV.youtube(o.url, dn).then((r) => dn('📺 ' + (r.titulo || 'Video') + '\n\n' + r.texto)).catch(fallo);
         return;
       }
+      if (o.accion === 'videos') {
+        const VM = window.AsagiVideoMemoria;
+        const lista = VM ? VM.todos(window.localStorage) : [];
+        if (!lista.length) { dn('📺 Aún no tengo videos registrados. Pásame un link de YouTube y lo veo.'); return; }
+        dn('📺 Videos registrados (' + lista.length + '):\n' + lista.map((v, i) => (i + 1) + '. ' + (v.titulo || v.url) + ' — ' + v.url).join('\n') + '\n\nDi «ver video <título o URL>» para ver el contenido completo.');
+        return;
+      }
+      if (o.accion === 'ver_video') {
+        const VM = window.AsagiVideoMemoria;
+        const res = VM ? VM.buscar(window.localStorage, o.q, 1) : [];
+        if (!res.length) { dn('📺 No encontré un video registrado con «' + o.q + '». Di «videos» para ver la lista.'); return; }
+        dn(VM.formato(res[0]));
+        return;
+      }
       if (o.accion === 'investigar') {
         const di = tareaDecir(); di(o.profundo ? '🔬 Investigo «' + o.pregunta + '» a fondo: varias búsquedas y 6 páginas (1-3 min)…' : '🔎 Busco «' + o.pregunta + '» en la web…');
         const pensarNav = async (p) => { if (!window._asagiPensar) return null; const r = await window._asagiPensar(p); return r && String(r).trim() ? String(r).trim() : null; };

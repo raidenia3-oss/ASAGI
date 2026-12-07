@@ -56,7 +56,11 @@
 
               <button id="brain-apply" class="chip" type="button" hidden>Aplicar</button>
 
-              <div class="brain-fields" id="brain-fields" hidden>
+              <!-- Claves de IA (nube): se muestra una sola vez, con "Más tarde" -->
+              <div id="brain-claves-wrap" class="acordeon">
+                <div class="acordeon-header" id="brain-claves-hdr">Claves de IA (nube)</div>
+                <div class="acordeon-body" id="brain-claves-body">
+                  <div class="brain-fields" id="brain-fields" hidden>
                 <input
                   id="brain-url"
                   type="url"
@@ -102,6 +106,11 @@
                   autocomplete="off"
                   placeholder="Más keys gratis, una por línea (si una se agota, salta a la otra):&#10;groq: gsk_…&#10;openrouter: sk-or-…&#10;cerebras: csk-…"
                 ></textarea>
+                  </div>
+                  <div class="acordeon-pie">
+                    <button id="brain-claves-mas-tarde" type="button">Más tarde</button>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -112,6 +121,7 @@
           <button id="brain-dl" class="secondary" type="button" hidden>Descargar modelo ahora (~400 MB)</button>
 
           <div id="chat" class="chat" aria-live="polite" aria-label="Conversación con el asistente"></div>
+          <div id="typing" class="typing typing-oculto"><span class="lbl">ASAGI escribe…</span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
 
           <div id="bot-reply-status" class="bot-reply-status hidden" aria-live="polite"></div>
 
@@ -183,56 +193,88 @@
           <div id="wall-sheet" class="wall-sheet" hidden>
             <div class="wall-sheet-in">
               <div class="wall-grab"></div>
-              <div class="wall-sheet-h">Estilo de fondo</div>
-              <div class="wall-row" id="wall-modos"></div>
-              <div class="wall-sheet-h">Color</div>
-              <div class="wall-row" id="wall-temas"></div>
 
-              <div class="wall-sheet-h">Foto de fondo</div>
-              <input type="file" id="wall-foto-file" accept="image/*" hidden>
-              <div class="wall-row">
-                <button id="wall-foto-pick" class="wall-chip" type="button">Elegir foto…</button>
-                <button id="wall-foto-quitar" class="wall-chip" type="button" hidden>Quitar foto</button>
+              <!-- Sección 1: Modo y color (esenciales, siempre visibles) -->
+              <div class="acordeon">
+                <div class="acordeon-header" id="wall-sec-modo-hdr">Modo y color</div>
+                <div class="acordeon-body" id="wall-sec-modo-body">
+                  <div class="wall-sheet-h">Estilo de fondo</div>
+                  <div class="wall-row" id="wall-modos"></div>
+                  <div class="wall-sheet-h">Color</div>
+                  <div class="wall-row" id="wall-temas"></div>
+                </div>
               </div>
-              <div id="wall-foto-edit" class="wall-foto-edit" hidden>
-                <button id="wf-auto" class="wf-auto" type="button">✨ Auto · que ASAGI la edite</button>
-                <div class="wall-row wf-acc">
-                  <button id="wf-critica" class="wall-chip" type="button">👁 Crítica IA</button>
-                  <button id="wf-exportar" class="wall-chip" type="button">⬇ Exportar</button>
-                  <button id="wf-guardar-lib" class="wall-chip" type="button">➕ Guardar</button>
+
+              <!-- Sección 2: Foto de fondo -->
+              <div class="acordeon">
+                <div class="acordeon-header" id="wall-sec-foto-hdr">Foto de fondo</div>
+                <div class="acordeon-body" id="wall-sec-foto-body">
+                  <input type="file" id="wall-foto-file" accept="image/*" hidden>
+                  <div class="wall-row">
+                    <button id="wall-foto-pick" class="wall-chip" type="button">Elegir foto…</button>
+                    <button id="wall-foto-quitar" class="wall-chip" type="button" hidden>Quitar foto</button>
+                  </div>
+                  <div id="wall-foto-edit" class="wall-foto-edit" hidden>
+                    <button id="wf-auto" class="wf-auto" type="button">✨ Auto · que ASAGI la edite</button>
+                    <div class="wall-row wf-acc">
+                      <button id="wf-critica" class="wall-chip" type="button">👁 Crítica IA</button>
+                      <button id="wf-exportar" class="wall-chip" type="button">⬇ Exportar</button>
+                      <button id="wf-guardar-lib" class="wall-chip" type="button">➕ Guardar</button>
+                    </div>
+                    <div id="wf-notas" class="wf-notas" hidden></div>
+                  </div>
                 </div>
-                <div id="wf-notas" class="wf-notas" hidden></div>
-                <div class="wall-sheet-h" id="wf-lib-h" hidden>Mis fondos</div>
-                <div id="wf-lib" class="wf-lib"></div>
+              </div>
 
-                <div class="wall-sheet-h">Filtros</div>
-                <div class="wall-row" id="wf-filtros"></div>
-
-                <div class="wall-sheet-h">Retro · dither</div>
-                <div class="wall-row" id="wf-retro"></div>
-                <div class="wall-row wf-acc">
-                  <button id="wf-ascii-btn" class="wall-chip" type="button"># Imagen → ASCII</button>
-                  <button id="wf-ascii-off" class="wall-chip" type="button" hidden>Ver foto</button>
+              <!-- Sección 3: Encuadre y zoom -->
+              <div class="acordeon">
+                <div class="acordeon-header" id="wall-sec-encuadre-hdr">Encuadre y zoom</div>
+                <div class="acordeon-body" id="wall-sec-encuadre-body">
+                  <div class="wf-fit wall-row">
+                    <button data-fit="cover" class="wall-chip on" type="button">Cubrir</button>
+                    <button data-fit="contain" class="wall-chip" type="button">Contener</button>
+                  </div>
+                  <label class="wf-lab">Zoom <input type="range" id="wf-zoom" min="100" max="300" value="100"></label>
+                  <label class="wf-lab">Horizontal <input type="range" id="wf-x" min="0" max="100" value="50"></label>
+                  <label class="wf-lab">Vertical <input type="range" id="wf-y" min="0" max="100" value="50"></label>
                 </div>
-                <pre id="wf-ascii" class="wf-ascii" hidden></pre>
+              </div>
 
-                <div class="wall-sheet-h">Encuadre</div>
-                <div class="wf-fit wall-row">
-                  <button data-fit="cover" class="wall-chip on" type="button">Cubrir</button>
-                  <button data-fit="contain" class="wall-chip" type="button">Contener</button>
+              <!-- Sección 4: Filtros y tono -->
+              <div class="acordeon">
+                <div class="acordeon-header" id="wall-sec-filtros-hdr">Filtros y tono</div>
+                <div class="acordeon-body" id="wall-sec-filtros-body">
+                  <div class="wall-row" id="wf-filtros"></div>
+                  <label class="wf-lab">Exposición <input type="range" id="wf-exposicion" min="50" max="160" value="100"></label>
+                  <label class="wf-lab">Contraste <input type="range" id="wf-contraste" min="60" max="160" value="100"></label>
+                  <label class="wf-lab">Saturación <input type="range" id="wf-saturacion" min="0" max="200" value="100"></label>
+                  <label class="wf-lab">Calidez <input type="range" id="wf-calidez" min="-50" max="50" value="0"></label>
+                  <label class="wf-lab">Viñeta <input type="range" id="wf-vineta" min="0" max="70" value="0"></label>
+                  <label class="wf-lab">Oscurecer <input type="range" id="wf-dim" min="0" max="80" value="32"></label>
+                  <label class="wf-lab">Desenfoque <input type="range" id="wf-blur" min="0" max="18" value="0"></label>
                 </div>
-                <label class="wf-lab">Zoom <input type="range" id="wf-zoom" min="100" max="300" value="100"></label>
-                <label class="wf-lab">Horizontal <input type="range" id="wf-x" min="0" max="100" value="50"></label>
-                <label class="wf-lab">Vertical <input type="range" id="wf-y" min="0" max="100" value="50"></label>
+              </div>
 
-                <div class="wall-sheet-h">Tono</div>
-                <label class="wf-lab">Exposición <input type="range" id="wf-exposicion" min="50" max="160" value="100"></label>
-                <label class="wf-lab">Contraste <input type="range" id="wf-contraste" min="60" max="160" value="100"></label>
-                <label class="wf-lab">Saturación <input type="range" id="wf-saturacion" min="0" max="200" value="100"></label>
-                <label class="wf-lab">Calidez <input type="range" id="wf-calidez" min="-50" max="50" value="0"></label>
-                <label class="wf-lab">Viñeta <input type="range" id="wf-vineta" min="0" max="70" value="0"></label>
-                <label class="wf-lab">Oscurecer <input type="range" id="wf-dim" min="0" max="80" value="32"></label>
-                <label class="wf-lab">Desenfoque <input type="range" id="wf-blur" min="0" max="18" value="0"></label>
+              <!-- Sección 5: Retro · ASCII -->
+              <div class="acordeon">
+                <div class="acordeon-header" id="wall-sec-retro-hdr">Retro · dither</div>
+                <div class="acordeon-body" id="wall-sec-retro-body">
+                  <div class="wall-row" id="wf-retro"></div>
+                  <div class="wall-row wf-acc">
+                    <button id="wf-ascii-btn" class="wall-chip" type="button"># Imagen → ASCII</button>
+                    <button id="wf-ascii-off" class="wall-chip" type="button" hidden>Ver foto</button>
+                  </div>
+                  <pre id="wf-ascii" class="wf-ascii" hidden></pre>
+                </div>
+              </div>
+
+              <!-- Sección 6: Mis fondos -->
+              <div class="acordeon">
+                <div class="acordeon-header" id="wall-sec-lib-hdr">Mis fondos</div>
+                <div class="acordeon-body" id="wall-sec-lib-body">
+                  <div class="wall-sheet-h" id="wf-lib-h">Mis fondos</div>
+                  <div id="wf-lib" class="wf-lib"></div>
+                </div>
               </div>
 
               <button id="wall-cerrar" class="wall-listo" type="button">Listo</button>
@@ -459,6 +501,7 @@
     <script src="razonamiento.js"></script>
     <script src="noticias.js"></script>
     <script src="memoria.js"></script>
+    <script src="video-memoria.js"></script>
     <script src="rea.js"></script>
     <script src="piloto.js"></script>
     <script src="termux-saber.js"></script>
@@ -469,6 +512,11 @@
     <script src="diseno.js"></script>
     <script src="skills-carpeta.js"></script>
     <script src="pantalla.js"></script>
+    <script src="reintento.js"></script>
+    <script src="uso.js"></script>
+    <script src="vista-previa.js"></script>
+    <script src="flujos.js"></script>
+    <script src="conexiones.js"></script>
     <script src="voz.js"></script>
     <script src="launcher.js"></script>
     <script src="wallpaper.js"></script>
@@ -477,6 +525,7 @@
     <script src="palette.js"></script>
     <script src="conocimiento.js"></script>
     <script src="enjambre.js"></script>
+    <script src="intenciones.js"></script>
   <div id="crt-overlay" class="crt-overlay" aria-hidden="true">
     <div class="crt-scan"></div>
     <div class="crt-glow"></div>
@@ -505,6 +554,7 @@
     <script src="navegador-lector.js"></script>
     <script src="navegador.js"></script>
     <script src="openverse.js"></script>
+    <script src="osint.js"></script>
     <script src="wiki.js"></script>
     <script src="notificaciones.js"></script>
     <script src="habilidades.js"></script>
@@ -537,6 +587,7 @@
     <script src="tipeo.js"></script>
     <script src="youtube.js"></script>
     <script src="chrome.js"></script>
+    <script src="google.js"></script>
     <script src="escudo.js"></script>
     <script src="agente.js"></script>
     <script src="utiles.js"></script>
@@ -545,6 +596,9 @@
     <script src="radio.js"></script>
     <script src="dispositivos.js"></script>
     <script src="ui-adapt.js"></script>
+    <script src="progreso.js"></script>
+    <script src="avatar.js"></script>
+    <script src="intenciones-registro.js"></script>
     <script src="donde.js"></script>
     <script src="./app.js"></script>
   </body>

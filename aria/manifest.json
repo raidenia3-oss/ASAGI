@@ -165,8 +165,10 @@
    "sha256": "a76d048690b4697b63c36b63dd632d59bae404ca15237af14e4e7ea025676f57"
   },
   "herramientas_web.py": {
-   "previos": [],
-   "sha256": "f549ab6733c6936bcbeeb24dfbe764900771a7716c975a7bbf80bedca708ca6b"
+   "previos": [
+    "f549ab6733c6936bcbeeb24dfbe764900771a7716c975a7bbf80bedca708ca6b"
+   ],
+   "sha256": "a2c069f35dc468e665c48c3ff96e82978167b1bf7a03c54f9061f7ea93dcd083"
   },
   "informe.py": {
    "previos": [],

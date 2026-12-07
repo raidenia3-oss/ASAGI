@@ -22,6 +22,7 @@ function catalogo() {
     { id:'reparar', nombre:'Cómo reparar', icono:'🔧', modo:'abrir', url:'https://es.ifixit.com', desc:'Guías para reparar casi cualquier aparato.', como:'cómo reparar ...' },
     { id:'tabla', nombre:'Tabla periódica', icono:'⚗️', modo:'abrir', url:'https://ptable.com/?lang=es', desc:'Tabla periódica interactiva para estudiar.', como:'tabla periódica' },
     { id:'cuerpo', nombre:'Cuerpo 3D', icono:'🫀', modo:'abrir', url:'https://human.biodigital.com', desc:'Cuerpo humano 3D para explorar por capas.', como:'cuerpo humano 3d' },
+    { id:'camaras', nombre:'Cámaras del mundo', icono:'📹', modo:'abrir', url:'https://worldcam.io', desc:'Cámaras públicas de ciudades y lugares en un globo 3D.', como:'cámaras del mundo' },
     { id:'pdf', nombre:'Web a PDF limpio', icono:'🖨️', modo:'abrir', url:'https://www.printfriendly.com', desc:'Quita anuncios y guarda una página como PDF.', como:'guarda esta web en pdf' }
   ];
 }

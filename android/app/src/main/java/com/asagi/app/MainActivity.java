@@ -1,23 +1,11 @@
 package com.asagi.app;
 
-import android.content.Intent;
-import android.graphics.Color;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Bundle;
-import android.view.ViewGroup;
-import android.webkit.WebView;
-
-import androidx.activity.OnBackPressedCallback;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
-
+import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.Plugin;
 import com.asagi.brain.AsagiBrainPlugin;
 import com.asagi.brain.AsagiControlPlugin;
-import com.getcapacitor.BridgeActivity;
+import com.asagi.brain.AsagiNavegadorPlugin;
+import java.util.ArrayList;
 
 public class MainActivity extends BridgeActivity {
 

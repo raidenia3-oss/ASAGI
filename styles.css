@@ -2,22 +2,24 @@
    clases e IDs se conservan (app.js depende de ellos). Layout sin scroll de pagina:
    solo .chat desborda. */
 :root {
-  --bg: #12060c;
-  --bg-2: #18080f;
-  --panel: rgba(27, 9, 16, 0.72);
-  --panel-solid: #1b0910;
-  --line: rgba(219, 20, 60, 0.14);
-  --line-soft: rgba(169, 165, 172, 0.12);
-  --text: #f6d7df;
-  --muted: #979299;
-  --cyan: #db143c;
-  --teal: #e42449;
-  --violet: #ffdb1b;
-  --success: #ffd700;
-  --danger: #ff5c76;
-  --warn: #ffd700;
-  --glow: rgba(219, 20, 60, 0.35);
+  --bg: #0a0e1a;
+  --bg-2: #111827;
+  --panel: rgba(17, 24, 39, 0.55);
+  --panel-solid: #111827;
+  --line: rgba(99, 102, 241, 0.18);
+  --line-soft: rgba(148, 163, 184, 0.12);
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --cyan: #6366f1;
+  --teal: #818cf8;
+  --violet: #a78bfa;
+  --success: #34d399;
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --glow: rgba(99, 102, 241, 0.35);
   --mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+  --radius: 16px;
+  --glass-blur: 12px;
 }
 
 * { box-sizing: border-box; }
@@ -30,9 +32,9 @@ html, body {
   color: var(--text);
   overflow: hidden;
   background:
-    radial-gradient(1200px 700px at 78% -8%, rgba(219, 20, 60, 0.10), transparent 60%),
-    radial-gradient(900px 600px at 10% 108%, rgba(255, 219, 27, 0.10), transparent 60%),
-    linear-gradient(160deg, #12060c 0%, #18080f 55%, #13070d 100%);
+    radial-gradient(1200px 700px at 80% -10%, rgba(99, 102, 241, 0.12), transparent 60%),
+    radial-gradient(900px 600px at 10% 110%, rgba(167, 139, 250, 0.08), transparent 60%),
+    linear-gradient(160deg, #0a0e1a 0%, #111827 55%, #0f172a 100%);
 }
 
 /* malla tenue tipo "terminal" de fondo */

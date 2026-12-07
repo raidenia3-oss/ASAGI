@@ -6,6 +6,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 
+import com.getcapacitor.JSObject;
+
 public class BridgeEventReceiver extends BroadcastReceiver {
 
     private static final String TAG = "BridgeEventReceiver";
@@ -18,7 +20,7 @@ public class BridgeEventReceiver extends BroadcastReceiver {
         String evento = intent.getStringExtra("evento");
         Bundle extras = intent.getExtras();
         if (evento != null) {
-            reenviarAJS(context, evento, extras);
+            reenviarAJS(evento, extras);
         }
     }
 
@@ -30,15 +32,17 @@ public class BridgeEventReceiver extends BroadcastReceiver {
         context.sendBroadcast(i);
     }
 
-    private void reenviarAJS(Context context, String evento, Bundle extras) {
+    private void reenviarAJS(String evento, Bundle extras) {
         try {
-            // El plugin AsagiWorkManager es quien expone addListener('workEvent') en JS.
-            AsagiWorkManagerPlugin plugin = AsagiWorkManagerPlugin.INSTANCE;
-            if (plugin != null) {
-                plugin.emitirWorkEvent(evento, extras);
+            JSObject data = new JSObject();
+            data.put("evento", evento);
+            if (extras != null) {
+                for (String key : extras.keySet()) {
+                    Object val = extras.get(key);
+                    if (val != null) data.put(key, val);
+                }
             }
-            // Si el plugin no está vivo (app cerrada), el evento se pierde: el JS lo recupera
-            // al abrir, revisando el estado de los workers. No es un error.
+            AsagiControlPlugin.notifyWorkEvent(evento, data);
         } catch (Throwable e) {
             Log.e(TAG, "Error reenviando evento a JS: " + evento, e);
         }

@@ -157,4 +157,18 @@ var API = { franja: franja, estiloDe: estiloDe, reforzar: reforzar, efectiva: ef
   lista: lista, observar: observar, ejecutar: ejecutar };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.AsagiInstintos = API;
+// Registrar en el núcleo de intenciones
+if (typeof window !== 'undefined' && window.AsagiIntenciones) {
+  window.AsagiIntenciones.registrar(
+    function (t, reesc) { return reesc ? null : parsear(t); },
+    function (c, decir) { return ejecutar(c, decir); },
+    80
+  );
+  // Observar hábitos en cada mensaje (se ejecuta aunque no haya comando)
+  window.AsagiIntenciones.registrar(
+    function (t, reesc) { return reesc ? null : { accion: 'observar', texto: t }; },
+    function (c, decir) { if (c.accion === 'observar') { var d = observar(c.texto); if (d) appendMessage('bot', d); } return undefined; },
+    10
+  );
+}
 })();

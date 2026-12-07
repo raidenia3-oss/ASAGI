@@ -106,7 +106,7 @@ function avisoProactivo(nivel, fecha, vistos, abriendoChat) {
   if (nivel >= 2 && abriendoChat && libre('urgente')) return { tipo: 'urgente', hoy: hoy };
   return null;
 }
-function gestosPermitidos(nivel) { return nivel >= 4 ? ['feliz', 'presumida', 'guino'] : ['feliz']; }
+function gestosPermitidos(nivel) { return nivel >= 4 ? ['feliz', 'presumida', 'guino', 'sorpresa', 'sonrojada'] : ['feliz']; }
 
 var API = { avisoProactivo: avisoProactivo, gestosPermitidos: gestosPermitidos, ETAPAS: ETAPAS, puntaje: puntaje, etapa: etapa, recoger: recoger, registrar: registrar, actual: actual, formato: formato };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

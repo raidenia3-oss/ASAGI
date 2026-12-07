@@ -1354,6 +1354,83 @@ if _QT:
             _th.Thread(target=_hilo, daemon=True).start()
             return True
 
+        def _cmd_mundo(self, t):
+            """«mundo» / «mapa»: abre el mapa-juego de ARIA (dominios + técnicas que se ejecutan)."""
+            import re as _re
+            if not _re.match(r"^(?:el\s+)?mundo(?:\s+de\s+aria)?$|^mapa(?:\s+del?\s+mundo)?$|^abre\s+el\s+mundo$", (t or "").strip(), _re.I):
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            try:
+                import mundo_aria
+                mundo_aria.abrir_mundo(self)
+                self._linea("Abrí el Mundo de ARIA — toca un dominio y sus técnicas.", "aria")
+            except Exception as exc:
+                self._linea("No pude abrir el Mundo: %s" % exc, "aria")
+            return True
+
+        def _cmd_uso(self, t):
+            """«panel de uso» / «estadísticas»: dashboard de uso de ARIA (conversaciones, mensajes, 7 días)."""
+            import re as _re
+            if not _re.match(r"^(panel de uso|mis? estad[ií]sticas|estad[ií]sticas|mi uso|uso de aria)$", (t or "").strip(), _re.I):
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            try:
+                import uso_aria; uso_aria.abrir(self)
+                self._linea("Abrí tu panel de uso.", "aria")
+            except Exception as exc:
+                self._linea("No pude abrir el panel de uso: %s" % exc, "aria")
+            return True
+
+        def _cmd_conexiones(self, t):
+            """«conexiones» / «qué está conectado»: panel con lo conectado (color) y lo que falta (gris)."""
+            import re as _re, unicodedata as _ud
+            n = "".join(c for c in _ud.normalize("NFD", (t or "").lower()) if _ud.category(c) != "Mn").strip()
+            if not _re.match(r"^(conexiones|hub|hub de conexiones|que (esta|tengo) conectado|que hay conectado|mis conexiones)$", n):
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            try:
+                import conexiones_aria; conexiones_aria.abrir(self)
+                self._linea("Abrí el hub de conexiones.", "aria")
+            except Exception as exc:
+                self._linea("No pude abrir conexiones: %s" % exc, "aria")
+            return True
+
+        def _cmd_flujos(self, t):
+            """«flujos» / «crea un flujo X» / «corre flujo X» / «agrega a X: cmd»: constructor de flujos."""
+            import re as _re
+            try:
+                import flujos_aria as _F
+            except Exception:
+                return False
+            raw = (t or "").strip()
+            c = _F.parsear(raw)
+            ma = _re.match(r"^agrega a (.+?):\s*(.+)$", raw, _re.I)
+            if not c and not ma:
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            try:
+                if ma:
+                    l = _F.leer(); idx = next((i for i, x in enumerate(l) if x["nombre"].lower() == ma.group(1).strip().lower()), -1)
+                    if idx >= 0:
+                        l[idx] = _F.agregar_paso(l[idx], ma.group(2).strip()); _F.guardar(l)
+                        self._linea("➕ «%s» agregado al flujo «%s»." % (ma.group(2).strip(), ma.group(1).strip()), "aria")
+                    else:
+                        self._linea("No tengo un flujo «%s». Créalo con «crea un flujo %s»." % (ma.group(1).strip(), ma.group(1).strip()), "aria")
+                elif c["accion"] == "abrir":
+                    _F.abrir(self); self._linea("Abrí el constructor de flujos.", "aria")
+                elif c["accion"] == "crear":
+                    l = _F.leer(); l.append(_F.crear(c["nombre"])); _F.guardar(l)
+                    self._linea("🧩 Creé el flujo «%s». Agrégale pasos con «agrega a %s: <comando>»." % (c["nombre"], c["nombre"]), "aria")
+                elif c["accion"] == "correr":
+                    l = _F.leer(); f = next((x for x in l if x["nombre"].lower() == c["cual"].lower()), None)
+                    if f:
+                        _F.correr_flujo(self, f)
+                    else:
+                        self._linea("No encontré un flujo «%s». Escribe «flujos» para verlos." % c["cual"], "aria")
+            except Exception as exc:
+                self._linea("No pude con el flujo: %s" % exc, "aria")
+            return True
+
         def _cmd_qr(self, t):
             """«muestra el qr» / «qr de enlace»: enseña un QR para que ASAGI se empareje escaneándolo."""
             import re as _re, unicodedata as _ud
@@ -2139,6 +2216,13 @@ if _QT:
 
         def _linea(self, texto, quien="aria"):
             self._hist.append(self._fmt(texto, quien))
+            try:
+                if quien == "user":
+                    import uso_aria; uso_aria.anota("user")
+                elif quien == "aria" and str(texto) not in ("está pensando…", "procesando…"):
+                    import uso_aria; uso_aria.anota("bot")
+            except Exception:
+                pass
             if quien == "user" or (quien == "aria" and str(texto) not in ("está pensando…", "procesando…")):
                 self._charla = (getattr(self, "_charla", []) + [("Daniel" if quien == "user" else "ARIA", str(texto)[:400])])[-16:]
             self._render()
@@ -2179,6 +2263,14 @@ if _QT:
             if self._cmd_fondo(t):
                 return
             if self._cmd_rollercoin(t):
+                return
+            if self._cmd_mundo(t):
+                return
+            if self._cmd_uso(t):
+                return
+            if self._cmd_conexiones(t):
+                return
+            if self._cmd_flujos(t):
                 return
             if self._cmd_qr(t):
                 return

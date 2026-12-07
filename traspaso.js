@@ -55,4 +55,12 @@ function ejecutar(c, decir, mensajes) {
 var API = { parsear: parsear, armar: armar, mostrar: mostrar, ejecutar: ejecutar };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.AsagiTraspaso = API;
+// Registrar en el núcleo de intenciones
+if (typeof window !== 'undefined' && window.AsagiIntenciones) {
+  window.AsagiIntenciones.registrar(
+    function (t, reesc) { return reesc ? null : parsear(t); },
+    function (c, decir, estado, texto, extras) { return ejecutar(c, decir, extras.mensajes || []); },
+    90
+  );
+}
 })();

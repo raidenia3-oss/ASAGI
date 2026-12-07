@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080408" />
+    <meta
+      name="description"
+      content="ASAGI: asistente personal con navegación por secciones y memoria local."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon.svg" />
+    <title>ASAGI</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./tema-asagi.css" />
+  </head>
+  <body>
+    <!-- Boot de arranque (estilo BrowOS). CSS puro: se desvanece solo. -->
+    <div id="boot" aria-hidden="true">
+      <div class="boot-orb"></div>
+      <div class="boot-name">ASAGI</div>
+      <div class="boot-bar"><span></span></div>
+    </div>
+    <div class="app-shell">
+      <main class="main-panel">
+        <section id="assistant" class="panel overlay from-bottom" data-panel="assistant">
+          <button class="ov-back" type="button" data-close aria-label="Volver al inicio">⌄</button>
+          <div id="avatar-wrap" class="avatar-wrap">
+            <canvas id="avatar-cv" aria-hidden="true"></canvas>
+            <span id="avatar-estado" class="avatar-estado">en reposo</span>
+          </div>
+          <header class="panel-header">
+            <div class="panel-header-text">
+              <p class="eyebrow">浅葱 · tu asistente</p>
+              <h2>Asagi</h2>
+              <button id="nivel-chip" class="nivel-chip" type="button" aria-label="Ver nivel de aprendizaje"><span id="nivel-txt">NV 1 · SEMILLA</span><i><b id="nivel-bar"></b></i></button>
+              <p id="brain-hint" class="brain-hint" hidden></p>
+            </div>
+
+            <div id="panel-brain" class="panel-brain" role="group" aria-label="Cerebro">
+              <fieldset class="radio-group">
+                <legend class="sr-only">Modo de cerebro</legend>
+                <label>
+                  <input type="radio" id="brain-mode-local" name="brain-mode" value="local" />
+                  <span>Local</span>
+                </label>
+                <label>
+                  <input type="radio" id="brain-mode-remote" name="brain-mode" value="remote" />
+                  <span>Remoto</span>
+                </label>
+              </fieldset>
+
+              <button id="brain-apply" class="chip" type="button" hidden>Aplicar</button>
+
+              <!-- Claves de IA (nube): se muestra una sola vez, con "Más tarde" -->
+              <div id="brain-claves-wrap" class="acordeon">
+                <div class="acordeon-header" id="brain-claves-hdr">Claves de IA (nube)</div>
+                <div class="acordeon-body" id="brain-claves-body">
+                  <div class="brain-fields" id="brain-fields" hidden>
+                <input
+                  id="brain-url"
+                  type="url"
+                  placeholder="http://10.0.0.2:8000"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <input
+                  id="brain-model"
+                  type="text"
+                  placeholder="asagi-local"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <input
+                  id="brain-key"
+                  type="password"
+                  placeholder="clave opcional"
+                  autocomplete="off"
+                />
+                <input
+                  id="brain-gemini-key"
+                  type="password"
+                  placeholder="gemini key"
+                  autocomplete="off"
+                />
+                <input
+                  id="brain-atria-key"
+                  type="password"
+                  placeholder="atria key"
+                  autocomplete="off"
+                />
+                <input
+                  id="brain-mistral-key"
+                  type="password"
+                  placeholder="mistral key (código)"
+                  autocomplete="off"
+                />
+                <textarea
+                  id="brain-claves-extra"
+                  rows="3"
+                  spellcheck="false"
+                  autocomplete="off"
+                  placeholder="Más keys gratis, una por línea (si una se agota, salta a la otra):&#10;groq: gsk_…&#10;openrouter: sk-or-…&#10;cerebras: csk-…"
+                ></textarea>
+                  </div>
+                  <div class="acordeon-pie">
+                    <button id="brain-claves-mas-tarde" type="button">Más tarde</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button id="reset-chat" class="secondary" type="button">Nuevo chat</button>
+          </header>
+
+          <p id="brain-alert" class="brain-alert" role="status" aria-live="polite" hidden></p>
+          <button id="brain-dl" class="secondary" type="button" hidden>Descargar modelo ahora (~400 MB)</button>
+
+          <div id="chat" class="chat" aria-live="polite" aria-label="Conversación con el asistente"></div>
+          <div id="typing" class="typing typing-oculto"><span class="lbl">ASAGI escribe…</span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+
+          <div id="bot-reply-status" class="bot-reply-status hidden" aria-live="polite"></div>
+
+          <div id="sugerencias" class="sugerencias" aria-label="Ideas para empezar">
+            <button type="button" data-di="resumen del día">Mi día</button>
+            <button type="button" data-di="qué puedes hacer">¿Qué puedes hacer?</button>
+            <button type="button" data-di="qué notificaciones tengo">Mis notificaciones</button>
+            <button type="button" data-di="cuánto gasté esta semana">Mis gastos</button>
+            <button type="button" data-di="mi música">Mi música</button>
+            <button type="button" data-di="mis habilidades">Mis habilidades</button>
+          </div>
+          <form id="chat-form" class="composer" autocomplete="off">
+            <label class="sr-only" for="message-input">Escribe un mensaje</label>
+            <input
+              id="message-input"
+              name="message"
+              type="text"
+              placeholder="Escribe o toca 🎤 para hablar…"
+              maxlength="300"
+            />
+            <button id="mic-btn" type="button" class="mic-btn" hidden aria-label="Dictar por voz">🎤</button>
+            <button type="submit">Enviar</button>
+          </form>
+        </section>
+
+        <section id="launcher" class="home active" data-panel="launcher">
+          <canvas id="launcher-wall"></canvas>
+          <div id="launcher-photo" class="launcher-photo"><img id="launcher-photo-img" alt=""><div id="wf-tint" class="wf-tint"></div><div id="wf-vig" class="wf-vig"></div></div>
+          <button id="enjambre-btn" class="corner-btn corner-left" type="button" aria-label="Enjambre de bots" data-txt="Bots">⟐</button>
+          <button id="wall-cfg" class="wall-cfg corner-btn corner-right" type="button" aria-label="Personalizar fondo" data-txt="Fondo">✶</button>
+          <div class="home-hint home-hint-top" aria-hidden="true">⌄ Control y ajustes</div>
+          <div class="launcher-top">
+            <div id="launcher-clock" class="launcher-clock">--:--</div>
+            <div id="launcher-date" class="launcher-date"></div>
+            <div id="launcher-pila" class="lpila" hidden><span class="lpila-num"></span><span class="lpila-frase"></span><span class="lpila-firma" aria-hidden="true">asagi</span><i class="lpila-barra" aria-hidden="true"></i></div>
+            <div id="launcher-chips" class="launcher-chips" aria-label="Estado"></div>
+            <input id="launcher-search" class="launcher-search" type="text" placeholder="Busca una app o pregúntale a ASAGI" autocomplete="off">
+            <button id="launcher-ask" class="launcher-ask" type="button" hidden>Preguntar a ASAGI</button>
+            <button id="pend-open" class="pend-chip" type="button">✓ Pendientes <span id="pend-count" class="pend-count" hidden>0</span></button>
+          </div>
+          <div id="launcher-fav-wrap" class="launcher-fav-wrap" hidden>
+
+            <div id="launcher-fav" class="launcher-fav"></div>
+          </div>
+          <div id="launcher-grid" class="launcher-grid">
+            <div class="launcher-empty">Toca para cargar tus apps…<br><small>(requiere el plugin nativo)</small></div>
+          </div>
+          <div id="home-atajos" class="home-atajos" aria-label="Atajos">
+            <button type="button" data-atajo="#pendientes">✓ Pendientes<span id="atajo-pend" class="atajo-n" hidden></span></button>
+            <button type="button" data-atajo="mi día">☀ Mi día</button>
+            <button type="button" data-atajo="qué veo hoy">📺 Qué veo</button>
+            <button type="button" data-atajo="sorpréndeme">✨ Sorpréndeme</button>
+            <button type="button" data-atajo="mis creaciones">🛠 Taller</button>
+            <button type="button" data-atajo="editor">🎨 Editor</button>
+          </div>
+          <div class="home-hint home-hint-bottom" aria-hidden="true">⌃ desliza para hablar con ASAGI</div>
+
+          <div id="learn-sheet" class="wall-sheet" hidden>
+            <div class="wall-sheet-in">
+              <div class="wall-grab"></div>
+              <div class="wall-sheet-h">Aprender de un texto</div>
+              <input id="learn-fuente" class="learn-in" type="text" placeholder="Fuente (canal, web…)" autocomplete="off">
+              <textarea id="learn-texto" class="learn-area" placeholder="Pega aquí la transcripción del video o el artículo…"></textarea>
+              <div id="learn-estado" class="learn-estado"></div>
+              <button id="learn-go" class="wall-listo" type="button">Aprender</button>
+            </div>
+          </div>
+
+          <div id="wall-sheet" class="wall-sheet" hidden>
+            <div class="wall-sheet-in">
+              <div class="wall-grab"></div>
+
+              <!-- Sección 1: Modo y color (esenciales, siempre visibles) -->
+              <div class="acordeon">
+                <div class="acordeon-header" id="wall-sec-modo-hdr">Modo y color</div>
+                <div class="acordeon-body" id="wall-sec-modo-body">
+                  <div class="wall-sheet-h">Estilo de fondo</div>
+                  <div class="wall-row" id="wall-modos"></div>
+                  <div class="wall-sheet-h">Color</div>
+                  <div class="wall-row" id="wall-temas"></div>
+                </div>
+              </div>
+
+              <!-- Sección 2: Foto de fondo -->
+              <div class="acordeon">
+                <div class="acordeon-header" id="wall-sec-foto-hdr">Foto de fondo</div>
+                <div class="acordeon-body" id="wall-sec-foto-body">
+                  <input type="file" id="wall-foto-file" accept="image/*" hidden>
+                  <div class="wall-row">
+                    <button id="wall-foto-pick" class="wall-chip" type="button">Elegir foto…</button>
+                    <button id="wall-foto-quitar" class="wall-chip" type="button" hidden>Quitar foto</button>
+                  </div>
+                  <div id="wall-foto-edit" class="wall-foto-edit" hidden>
+                    <button id="wf-auto" class="wf-auto" type="button">✨ Auto · que ASAGI la edite</button>
+                    <div class="wall-row wf-acc">
+                      <button id="wf-critica" class="wall-chip" type="button">👁 Crítica IA</button>
+                      <button id="wf-exportar" class="wall-chip" type="button">⬇ Exportar</button>
+                      <button id="wf-guardar-lib" class="wall-chip" type="button">➕ Guardar</button>
+                    </div>
+                    <div id="wf-notas" class="wf-notas" hidden></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sección 3: Encuadre y zoom -->
+              <div class="acordeon">
+                <div class="acordeon-header" id="wall-sec-encuadre-hdr">Encuadre y zoom</div>
+                <div class="acordeon-body" id="wall-sec-encuadre-body">
+                  <div class="wf-fit wall-row">
+                    <button data-fit="cover" class="wall-chip on" type="button">Cubrir</button>
+                    <button data-fit="contain" class="wall-chip" type="button">Contener</button>
+                  </div>
+                  <label class="wf-lab">Zoom <input type="range" id="wf-zoom" min="100" max="300" value="100"></label>
+                  <label class="wf-lab">Horizontal <input type="range" id="wf-x" min="0" max="100" value="50"></label>
+                  <label class="wf-lab">Vertical <input type="range" id="wf-y" min="0" max="100" value="50"></label>
+                </div>
+              </div>
+
+              <!-- Sección 4: Filtros y tono -->
+              <div class="acordeon">
+                <div class="acordeon-header" id="wall-sec-filtros-hdr">Filtros y tono</div>
+                <div class="acordeon-body" id="wall-sec-filtros-body">
+                  <div class="wall-row" id="wf-filtros"></div>
+                  <label class="wf-lab">Exposición <input type="range" id="wf-exposicion" min="50" max="160" value="100"></label>
+                  <label class="wf-lab">Contraste <input type="range" id="wf-contraste" min="60" max="160" value="100"></label>
+                  <label class="wf-lab">Saturación <input type="range" id="wf-saturacion" min="0" max="200" value="100"></label>
+                  <label class="wf-lab">Calidez <input type="range" id="wf-calidez" min="-50" max="50" value="0"></label>
+                  <label class="wf-lab">Viñeta <input type="range" id="wf-vineta" min="0" max="70" value="0"></label>
+                  <label class="wf-lab">Oscurecer <input type="range" id="wf-dim" min="0" max="80" value="32"></label>
+                  <label class="wf-lab">Desenfoque <input type="range" id="wf-blur" min="0" max="18" value="0"></label>
+                </div>
+              </div>
+
+              <!-- Sección 5: Retro · ASCII -->
+              <div class="acordeon">
+                <div class="acordeon-header" id="wall-sec-retro-hdr">Retro · dither</div>
+                <div class="acordeon-body" id="wall-sec-retro-body">
+                  <div class="wall-row" id="wf-retro"></div>
+                  <div class="wall-row wf-acc">
+                    <button id="wf-ascii-btn" class="wall-chip" type="button"># Imagen → ASCII</button>
+                    <button id="wf-ascii-off" class="wall-chip" type="button" hidden>Ver foto</button>
+                  </div>
+                  <pre id="wf-ascii" class="wf-ascii" hidden></pre>
+                </div>
+              </div>
+
+              <!-- Sección 6: Mis fondos -->
+              <div class="acordeon">
+                <div class="acordeon-header" id="wall-sec-lib-hdr">Mis fondos</div>
+                <div class="acordeon-body" id="wall-sec-lib-body">
+                  <div class="wall-sheet-h" id="wf-lib-h">Mis fondos</div>
+                  <div id="wf-lib" class="wf-lib"></div>
+                </div>
+              </div>
+
+              <button id="wall-cerrar" class="wall-listo" type="button">Listo</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="status" class="panel overlay from-top" data-panel="status">
+          <button class="ov-back ov-back-top" type="button" data-close aria-label="Volver al inicio">⌃</button>
+          <header class="panel-header">
+            <div class="panel-header-text">
+              <p class="eyebrow">ASAGI · ajustes rápidos</p>
+              <h2>Ajustes</h2>
+            </div>
+          </header>
+          <div class="placeholder-box">
+            <p>🧠 Cerebro</p>
+            <small id="aj-cerebro-estado">Comprobando…</small>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <button id="aj-gemini" class="secondary" type="button" style="width:auto;">🔑 Usar Gemini gratis</button>
+              <button id="aj-modelo" class="secondary" type="button" style="width:auto;" hidden>Descargar modelo (~400 MB)</button>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
+            <p>🪞 Cómo soy</p>
+            <small>Dime con tus palabras cómo quieres que te hable. Lo tengo presente en cada respuesta.</small>
+            <textarea id="aj-alma" maxlength="300" rows="3" placeholder="Ej.: háblame directo y con humor; explícame como a un estudiante de ingeniería."></textarea>
+            <div style="display:flex;justify-content:center;margin-top:8px;"><button id="aj-alma-ok" class="secondary" type="button" style="width:auto;">Guardar</button></div>
+            <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
+            <p>🧠 Lo que sé de ti</p>
+            <small>Solo vive en tu celular. Toca ✕ para que lo olvide.</small>
+            <div id="aj-memoria" class="aj-memoria"></div>
+            <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
+            <p>Inicio</p>
+            <div style="display:flex;justify-content:center;margin-bottom:6px;">
+              <button id="launcher-home" class="secondary" type="button" style="width:auto;">Hacer ASAGI mi inicio</button>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
+            <p>Control del teléfono</p>
+            <small id="acc-status">Accesibilidad: comprobando…</small>
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <button id="acc-toggle" class="secondary" type="button" style="width:auto;">Activar accesibilidad</button>
+              <button id="acc-check" class="secondary" type="button" style="width:auto;" title="Revisa si el permiso de accesibilidad quedó activo">Probar que funciona</button>
+            </div>
+            <small style="display:block;margin-top:12px;opacity:.8;">
+              Leer pantalla y abrir apps = automático. Tocar/escribir en otras apps pide tu aprobación.
+            </small>
+            <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;">
+            <p>Anuncios y voz</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <button id="ads-dns" class="secondary" type="button" style="width:auto;">Bloquear anuncios (DNS)</button>
+              <button id="voz-sigilo" class="secondary" type="button" style="width:auto;">🔇 Voz: apagada</button>
+              <label class="pill" style="width:auto;">
+                <input type="checkbox" id="crt-toggle">
+                <span class="pill-track"><span class="pill-knob"></span></span>
+                <span class="pill-label">Pantalla retro</span>
+              </label>
+            </div>
+            <small id="voz-estado" style="display:block;margin-top:10px;opacity:.8;">Voz: desactivada</small>
+            <small style="display:block;margin-top:8px;opacity:.7;">
+              DNS anti-anuncios system-wide: pega <b>dns.adguard-dns.com</b> en "Nombre de host del proveedor".
+            </small>
+            <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;">
+            <p>Defensa · auditor de seguridad</p>
+            <div style="display:flex;justify-content:center;">
+              <button id="def-scan" class="secondary" type="button" style="width:auto;">Escanear mis apps</button>
+            </div>
+            <div id="def-resultado" class="def-resultado"></div>
+            <small style="display:block;margin-top:8px;opacity:.7;">
+              Revisa permisos y origen de tus apps (defensa real). No es un antivirus con firmas.
+            </small>
+
+            <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;">
+            <p>Monitor · tus servicios</p>
+            <div class="mon-add">
+              <input id="mon-url" type="text" placeholder="sitio o servicio (ej. github.com)" autocomplete="off" spellcheck="false">
+              <button id="mon-add-btn" class="secondary" type="button" style="width:auto;">Vigilar</button>
+            </div>
+            <div id="mon-stats" class="mon-stats"></div>
+            <div id="mon-lista" class="mon-lista"></div>
+            <small style="display:block;margin-top:8px;opacity:.7;">
+              Comprueba si tus sitios responden, con latencia e historial. Local, sin servidor.
+            </small>
+
+            <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;">
+            <p>Análisis de dominio · recon pasivo</p>
+            <div class="mon-add">
+              <input id="recon-dom" type="text" placeholder="dominio (ej. github.com)" autocomplete="off" spellcheck="false">
+              <button id="recon-btn" class="secondary" type="button" style="width:auto;">Analizar</button>
+            </div>
+            <div id="recon-out" class="recon-out"></div>
+            <small style="display:block;margin-top:8px;opacity:.7;">
+              Ve a qué resuelve un dominio (IPs, correo, nameservers, TXT) por DNS-over-HTTPS.
+              100% pasivo: solo información pública, no escanea ni ataca.
+            </small>
+
+            <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;">
+            <p>Enlace con ARIA · conexión propia</p>
+            <div id="enl-off">
+              <div class="mon-add">
+                <input id="enl-token" type="password" placeholder="token de GitHub (solo permiso gist)" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="mon-add">
+                <button id="enl-crear" class="secondary" type="button">Crear enlace nuevo</button>
+              </div>
+              <div class="mon-add">
+                <input id="enl-codigo" type="text" placeholder="o pega el código ENL1-… que te dio ARIA" autocomplete="off" spellcheck="false">
+                <button id="enl-unir" class="secondary" type="button" style="width:auto;">Unirme</button>
+              </div>
+            </div>
+            <div id="enl-on" hidden>
+              <div id="enl-estado" class="enl-estado"></div>
+              <div class="mon-add">
+                <input id="enl-msg" type="text" placeholder="nota para ARIA" autocomplete="off">
+                <button id="enl-enviar" class="secondary" type="button" style="width:auto;">Enviar</button>
+              </div>
+              <div id="enl-lista" class="enl-lista"></div>
+              <div class="mon-add">
+                <button id="enl-copiar" class="secondary" type="button">Ver código para ARIA</button>
+                <button id="enl-quitar" class="secondary" type="button">Desvincular</button>
+              </div>
+              <div id="enl-codigo-ver" class="enl-codigo" hidden></div>
+            </div>
+            <div id="enl-info" class="recon-msg"></div>
+            <small style="display:block;margin-top:8px;opacity:.7;">
+              ASAGI y ARIA se hablan sin cable ni estar en el mismo Wi-Fi: las dos solo salen a internet y
+              se encuentran en un buzón privado tuyo. Todo viaja cifrado de extremo a extremo; GitHub solo ve bytes.
+            </small>
+
+            <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;">
+            <p>Herramientas del celular · WiFi · Bluetooth · Termux · Nix</p>
+            <div class="mon-add">
+              <button id="herr-permisos" class="secondary" type="button">Dar permisos (WiFi, Bluetooth, Termux)</button>
+            </div>
+            <small style="display:block;opacity:.75;">
+              Escríbele a ASAGI en el chat: <b>wifi</b>, <b>wifi cerca</b>, <b>bluetooth</b>, <b>bluetooth cerca</b>,
+              <b>termux: ls</b>, <b>nix: cowsay hola</b>. Termux y Nix solo se ejecutan por órdenes tuyas escritas aquí.
+            </small>
+            <div class="mon-add">
+              <input id="herr-setup" type="text" readonly value="curl -fsSL https://raw.githubusercontent.com/raidenia3-oss/ASAGI/main/scripts/termux-setup.sh | bash">
+              <button id="herr-copiar" class="secondary" type="button" style="width:auto;">Copiar</button>
+            </div>
+            <small style="display:block;opacity:.7;">Pega esa línea UNA vez en Termux: activa el permiso externo e instala Nix.</small>
+
+            <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;">
+            <p>Discord · ASAGI conversa en un canal</p>
+            <div class="mon-add"><input id="dc-token" type="password" placeholder="token del bot de Discord" autocomplete="off" spellcheck="false"></div>
+            <div class="mon-add"><input id="dc-canal" type="text" inputmode="numeric" placeholder="ID del canal" autocomplete="off"></div>
+            <div class="mon-add"><input id="dc-permitidos" type="text" placeholder="IDs de usuarios permitidos (opcional, separados por coma)" autocomplete="off"></div>
+            <div class="mon-add"><button id="dc-probar" class="secondary" type="button">Probar conexión</button></div>
+            <div id="dc-estado" class="recon-msg"></div>
+            <small style="display:block;margin-top:8px;opacity:.7;">
+              Se guarda solo al escribir. ASAGI contesta lo que empiece con <b>asagi …</b> o lo que mencione al bot.
+              ARIA usa el mismo canal (aria_discord.py). Discord nunca puede ejecutar herramientas.
+            </small>
+          </div>
+        </section>
+
+        <section id="pendientes" class="panel overlay from-bottom" data-panel="pendientes">
+          <button class="ov-back" type="button" data-close aria-label="Volver al inicio">⌄</button>
+          <header class="panel-header">
+            <div class="panel-header-text">
+              <p class="eyebrow">ASAGI · tu día</p>
+              <h2>Pendientes</h2>
+            </div>
+          </header>
+          <div class="pend-add">
+            <input id="pend-input" type="text" placeholder="Ej: pagar la luz mañana" autocomplete="off">
+            <button id="pend-mic" class="mic-btn" type="button" hidden aria-label="Dictar pendiente">🎤</button>
+            <button id="pend-go" type="button">Añadir</button>
+          </div>
+          <ul id="pend-list" class="pend-list"></ul>
+          <div id="pend-vacio" class="pend-vacio">Nada pendiente. Escríbelo arriba o dile a ASAGI «recuérdame…».
+            <div class="pend-ejemplos"><button type="button" data-ej="Llamar a mamá hoy 7 pm">Llamar a mamá hoy 7 pm</button><button type="button" data-ej="Estudiar para la UNI mañana 4 pm">Estudiar mañana 4 pm</button><button type="button" data-ej="Pagar internet el viernes">Pagar internet el viernes</button></div></div>
+          <div class="pend-foot">
+            <button id="pend-limpiar" class="secondary" type="button" style="width:auto;">Limpiar hechos</button>
+          </div>
+          <div id="compras-panel" class="co-panel">
+            <div class="co-head"><h3>🛒 Compras</h3><span class="co-cnt"></span></div>
+            <div class="co-form"><input class="co-input" type="text" placeholder="Ej: pan, leche y huevos" autocomplete="off" aria-label="Añadir a compras"><button class="co-add" type="button">Añadir</button></div>
+            <ul class="co-lista"></ul>
+            <button class="co-limpiar secondary" type="button" hidden>Borrar lo comprado</button>
+          </div>
+        </section>
+
+        <section id="grok" class="panel overlay from-bottom" data-panel="grok">
+          <button class="ov-back" type="button" data-close aria-label="Volver al inicio">⌄</button>
+          <header class="panel-header">
+            <div class="panel-header-text">
+              <p class="eyebrow">ASAGI · Enjambre</p>
+              <h2>Sala de control</h2>
+            </div>
+          </header>
+          <div class="enj-stats">
+            <div class="enj-stat"><b id="enj-trabajando">0</b><small>trabajando</small></div>
+            <div class="enj-stat"><b id="enj-listos">0</b><small>listos</small></div>
+            <div class="enj-stat"><b id="enj-total">6</b><small>bots</small></div>
+          </div>
+          <canvas id="enj-graph" class="enj-graph"></canvas>
+          <div id="enj-bots" class="enj-grid">
+            <div class="launcher-empty">Escribe una tarea y despliego a los bots adecuados.<div class="pend-ejemplos enj-ejemplos"><button type="button" data-enj="Investiga las mejores laptops para estudiar por menos de S/ 3000">Investigar laptops</button><button type="button" data-enj="Hazme un plan de estudio de 2 semanas para matemáticas">Plan de estudio</button><button type="button" data-enj="Compara ventajas y riesgos de comprar una PC armada o por partes">Comparar opciones</button></div></div>
+          </div>
+          <div id="enj-final" class="enj-final" hidden></div>
+          <div class="enj-feed-wrap">
+            <div class="enj-feed-h"><span class="enj-live">◉</span> actividad del enjambre</div>
+            <div id="enj-feed" class="enj-feed" data-vacio="Aquí verás, paso a paso, lo que hace cada bot."></div>
+          </div>
+          <div class="composer">
+            <input id="grok-input" type="text" placeholder="¿Qué necesitas que hagan?" autocomplete="off">
+            <button id="grok-go" type="button">Desplegar</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="aviso" class="aviso" hidden role="status" aria-live="polite">
+      <span id="aviso-txt" class="aviso-txt"></span>
+      <span id="aviso-modo" class="aviso-modo"></span>
+      <button id="aviso-x" class="aviso-x" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <script src="sync-memoria.js"></script>
+    <script src="mapa_mundo.js"></script>
+    <script src="enlace.js"></script>
+    <script src="personalidad.js"></script>
+    <script src="razonamiento.js"></script>
+    <script src="noticias.js"></script>
+    <script src="memoria.js"></script>
+    <script src="rea.js"></script>
+    <script src="voz.js"></script>
+    <script src="launcher.js"></script>
+    <script src="wallpaper.js"></script>
+    <script src="defensa.js"></script>
+    <script src="gestures.js"></script>
+    <script src="palette.js"></script>
+    <script src="conocimiento.js"></script>
+    <script src="enjambre.js"></script>
+  <div id="crt-overlay" class="crt-overlay" aria-hidden="true">
+    <div class="crt-scan"></div>
+    <div class="crt-glow"></div>
+    <div class="crt-vig"></div>
+  </div>
+
+    <script src="foto-ia.js"></script>
+    <script src="monitor.js"></script>
+    <script src="recon.js"></script>
+    <script src="retro.js"></script>
+    <script src="ui-fx.js"></script>
+    <script src="dictado.js"></script>
+    <script src="pendientes.js"></script>
+    <script src="notificar.js"></script>
+    <script src="enlace-adb.js"></script>
+    <script src="herramientas.js"></script>
+    <script src="enlace-lan.js"></script>
+    <script src="workmanager.js"></script>
+    <script src="niveles.js"></script>
+    <script src="manos.js"></script>
+    <script src="vistas.js"></script>
+    <script src="estudia.js"></script>
+    <script src="citas.js"></script>
+    <script src="personajes.js"></script>
+    <script src="sin-cerebro.js"></script>
+    <script src="navegador-lector.js"></script>
+    <script src="navegador.js"></script>
+    <script src="openverse.js"></script>
+    <script src="osint.js"></script>
+    <script src="wiki.js"></script>
+    <script src="notificaciones.js"></script>
+    <script src="habilidades.js"></script>
+    <script src="musica.js"></script>
+    <script src="resumen-dia.js"></script>
+    <script src="compras.js"></script>
+    <script src="sobre-mi.js"></script>
+    <script src="calculos.js"></script>
+    <script src="gemini-guia.js"></script>
+    <script src="memoria-ia.js"></script>
+    <script src="buscar-mis-cosas.js"></script>
+    <script src="conversacion.js"></script>
+    <script src="rutinas.js"></script>
+    <script src="redes.js"></script>
+    <script src="compartir.js"></script>
+    <script src="precios.js"></script>
+    <script src="vigia-web.js"></script>
+    <script src="explorar.js"></script>
+    <script src="efectos.js"></script>
+    <script src="centro.js"></script>
+    <script src="entrevista.js"></script>
+    <script src="instintos.js"></script>
+    <script src="traspaso.js"></script>
+    <script src="aprende.js"></script>
+    <script src="iniciativa.js"></script>
+    <script src="creador.js"></script>
+    <script src="recetas.js"></script>
+    <script src="rollercoin.js"></script>
+    <script src="editor.js"></script>
+    <script src="ojos.js"></script>
+    <script src="tipeo.js"></script>
+    <script src="youtube.js"></script>
+    <script src="chrome.js"></script>
+    <script src="google.js"></script>
+    <script src="escudo.js"></script>
+    <script src="agente.js"></script>
+    <script src="utiles.js"></script>
+    <script src="piensa.js"></script>
+    <script src="discord.js"></script>
+    <script src="radio.js"></script>
+    <script src="dispositivos.js"></script>
+    <script src="ui-adapt.js"></script>
+    <script src="progreso.js"></script>
+    <script src="avatar.js"></script>
+    <script src="intenciones-registro.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

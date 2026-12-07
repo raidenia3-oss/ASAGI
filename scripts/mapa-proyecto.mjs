@@ -41,10 +41,8 @@ function descPY(src) {
 
 function fila(nombre, src, desc) { return `| \`${nombre}\` | ${nLineas(src)} | ${desc.replace(/\|/g, '/')} |`; }
 
-// --- ASAGI: lista real de módulos .js publicados (de build-web.mjs) ---
-const bw = lee('scripts/build-web.mjs') || '';
-const bloque = (bw.match(/const files = \[([\s\S]*?)\];/) || [, ''])[1];
-const jsFiles = [...bloque.matchAll(/'([^']+\.js)'/g)].map((m) => m[1]).filter((f, i, a) => a.indexOf(f) === i);
+// --- ASAGI: módulos .js publicados (igual que build-web.mjs: auto-descubre los .js de la raíz) ---
+const jsFiles = readdirSync(RAIZ).filter((f) => f.endsWith('.js') && !f.startsWith('.')).sort();
 
 const filasAsagi = [];
 for (const f of jsFiles) { const s = lee(f); if (s != null) filasAsagi.push(fila(f, s, descJS(s))); }

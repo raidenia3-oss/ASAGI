@@ -564,6 +564,14 @@ public class AsagiBrainPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void getModelPath(PluginCall call) {
+        JSObject d = new JSObject();
+        d.put("modelPath", modelPath());
+        d.put("modelFilename", MODEL_FILENAME);
+        call.resolve(d);
+    }
+
+    @PluginMethod
     public void descargarModelo(PluginCall call) {
         final File dest = resolveModelFile();
         if (dest.exists() && dest.length() == MODEL_EXPECTED_BYTES) {

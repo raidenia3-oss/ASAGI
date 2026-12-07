@@ -69,6 +69,7 @@ const brainMistralKey = document.getElementById('brain-mistral-key');
 
 const botReplyEl = document.getElementById('bot-reply-status');
 const brainAlert = document.getElementById('brain-alert');
+const typingEl = document.getElementById('typing');
 
 function loadState() {
   try {
@@ -282,6 +283,17 @@ function showReplyStatus(text) {
   botReplyEl.textContent = text;
 }
 
+// Indicador de escritura: ASAGI está pensando / generando respuesta.
+function mostrarEscribiendo() {
+  if (!typingEl) return;
+  typingEl.classList.remove('typing-oculto');
+  chat.scrollTop = chat.scrollHeight;
+}
+function ocultarEscribiendo() {
+  if (!typingEl) return;
+  typingEl.classList.add('typing-oculto');
+}
+
 function setBrainMode(mode) {
   state.brain.mode = mode;
   // guardar keys si existen
@@ -297,12 +309,13 @@ function setBrainMode(mode) {
   refreshBrainStatus();
 }
 
-window._asagiDecir = (t) => appendMessage('bot', t);
+window._asagiDecir = null;
 // «Compartir con ASAGI» (lo llama MainActivity con lo que compartiste desde otra app)
 window._asagiCompartido = (texto, asunto) => {
   try { setActiveSection('assistant'); } catch (e) {}
   const CP = window.AsagiCompartir; if (!CP) return;
-  CP.recibir(String(texto || ''), String(asunto || ''), tareaDecir()).catch((e) => appendMessage('bot', '📤 No pude: ' + ((e && e.message) || e)));
+  const decir = tareaDecir();
+  CP.recibir(String(texto || ''), String(asunto || ''), decir).catch((e) => decir('📤 No pude: ' + ((e && e.message) || e)));
 };
 // keys de Gemini (para resumir videos de YouTube con Gemini); nunca se muestran
 window._asagiClavesGemini = () => String((readBrainControls() || {}).geminiKey || '').split(/[\s,]+/).filter(Boolean);
@@ -415,6 +428,10 @@ function describeBrain() {
   if (b.mode === 'local') {
     if (brain && brain.loaded) {
       return { detail: 'Local · modelo listo', alert: '' };
+    }
+    // Modelo ya en disco (descargado) pero aún no cargado en memoria: se puede cargar ahora.
+    if (dl && dl.estado === 'listo') {
+      return { detail: 'Local · modelo en disco, cargando…', alert: '', cargar: true };
     }
     if (dl && dl.estado === 'descargando') {
       const pct = dl.total ? Math.min(99, Math.floor(dl.bytes * 100 / dl.total)) : 0;
@@ -561,6 +578,7 @@ function tareaDecir() {
   };
 }
 window._asagiTareaDecir = tareaDecir;
+window._asagiDecir = tareaDecir();
 // Avisos por iniciativa propia (idea del «heartbeat» de OpenClaw: revisar en silencio y hablar solo si vale la pena, en horas activas).
 // De 11 p. m. a 7 a. m. no interrumpo: los guardo y te los doy juntos al despertar. Los de seguridad (estafas) no pasan por aquí.
 // Capa 4 del Jarvis: el resumen de la mañana SIN pedirlo (la primera vez que abres ASAGI cada día, de 5 a 12)
@@ -584,7 +602,10 @@ function proactivo(texto, icono) {
     try { const c = JSON.parse(localStorage.getItem('asagi-avisos-cola') || '[]'); c.push({ t: String(texto).slice(0, 600), ts: Date.now() }); localStorage.setItem('asagi-avisos-cola', JSON.stringify(c.slice(-20))); } catch (e) {}
     return;
   }
-  appendMessage('bot', texto);
+  // No interrumpir si Daniel está escribiendo: solo aviso arriba (banner), sin mensaje de chat.
+  const inp = document.getElementById('message-input');
+  const escribiendo = inp && (document.activeElement === inp || String(inp.value || '').trim().length > 0);
+  if (!escribiendo) appendMessage('bot', texto);
   if (window._asagiAviso) window._asagiAviso(String(texto).split('\n')[0].replace(/^\S+\s/, '').slice(0, 140), false, icono || '🔔');
 }
 function soltarAvisos() {
@@ -697,6 +718,7 @@ async function startBotStreaming(userText) {
   saveState();
   const brain = getBrainBridge();
 
+  mostrarEscribiendo();
   try {
     // Usar router si disponible
     if (typeof window !== 'undefined' && window.AsagiBrainRouter && typeof window.AsagiBrainRouter.BrainRouter === 'function') {
@@ -784,6 +806,24 @@ async function startBotStreaming(userText) {
       return await streamLocalReply(userText, brain);
     }
 
+    // Modo local: modelo ya en disco pero no cargado en memoria -> cargarlo ahora y reintentar.
+    if (b.mode === 'local' && window._asagiModelo && window._asagiModelo.estado === 'listo' && !brain.loaded) {
+      const cap = window.Capacitor;
+      const plugin = cap && cap.Plugins ? cap.Plugins.AsagiBrain : null;
+      if (plugin && typeof plugin.load === 'function') {
+        try {
+          await plugin.load();
+          const brain2 = getBrainBridge();
+          if (brain2 && brain2.loaded) {
+            return await streamLocalReply(userText, brain2);
+          }
+        } catch (e) {}
+      }
+      appendMessage('bot', 'El modelo está en el celular pero no pude cargarlo en memoria. Lo intento de nuevo en unos segundos.');
+      appendMessage('bot', createBotReply(userText));
+      return;
+    }
+
     // Modo local sin motor utilizable: aviso legible + respuestas de prueba.
     if (b.mode === 'local') {
       let notice = 'El modelo local aún no está descargado (unos 400 MB). Te respondo con las respuestas de prueba mientras tanto.';
@@ -813,6 +853,8 @@ async function startBotStreaming(userText) {
     const reason = error && error.message ? error.message : String(error);
     appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Te respondo con las respuestas de prueba.');
     appendMessage('bot', createBotReply(userText));
+  } finally {
+    ocultarEscribiendo();
   }
 }
 
@@ -1045,9 +1087,49 @@ if (brainModeRemote) {
   });
 }
 
+// ---------- Claves de IA: se muestra una sola vez, con "Más tarde" ----------
+(function () {
+  const wrap = document.getElementById('brain-claves-wrap');
+  const btnMasTarde = document.getElementById('brain-claves-mas-tarde');
+  const hdr = document.getElementById('brain-claves-hdr');
+  const body = document.getElementById('brain-claves-body');
+  if (!wrap || !btnMasTarde || !hdr || !body) return;
+
+  // Si ya se mostró antes, dejar el acordeón cerrado (el usuario ya decidió)
+  const yaMostradas = localStorage.getItem('asagi-claves-mostradas') === '1';
+  if (yaMostradas) { wrap.hidden = true; }
+
+  btnMasTarde.addEventListener('click', function () {
+    wrap.hidden = true;
+    try { localStorage.setItem('asagi-claves-mostradas', '1'); } catch (e) {}
+    renderBrainControls();
+  });
+
+  // Click en el header abre/cierra el acordeón
+  hdr.addEventListener('click', function () {
+    const abierto = body.classList.toggle('abierto');
+    hdr.classList.toggle('abierto', abierto);
+  });
+})();
+
+// ---------- Acordeones del wall-sheet ----------
+(function () {
+  const sheet = document.getElementById('wall-sheet');
+  if (!sheet) return;
+  sheet.addEventListener('click', function (e) {
+    const hdr = e.target.closest('.acordeon-header');
+    if (!hdr) return;
+    const wrap = hdr.parentElement;
+    const body = wrap.querySelector('.acordeon-body');
+    if (!body) return;
+    const abierto = body.classList.toggle('abierto');
+    hdr.classList.toggle('abierto', abierto);
+  });
+})();
 
 
-chatForm.addEventListener('submit', (event) => {
+
+chatForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const reesc = window._asagiReescribir; window._asagiReescribir = null;
   const text = reesc || input.value.trim();
@@ -1192,18 +1274,21 @@ chatForm.addEventListener('submit', (event) => {
       }
     }
     const RC = window.AsagiRecetas, cr = !reesc && RC && RC.parsear(text, RC.nombres());
-    if (cr) { RC.ejecutar(cr, tareaDecir()).catch((e) => appendMessage('bot', '🧪 No pude: ' + ((e && e.message) || e))); return; }
+    const decir = tareaDecir();
+    if (cr) { RC.ejecutar(cr, decir).catch((e) => decir('🧪 No pude: ' + ((e && e.message) || e))); return; }
+    const RL = window.AsagiRollerCoin, rl = !reesc && RL && RL.parsear(text);
+    if (rl) { RL.ejecutar(rl, decir).catch((e) => decir('🪙 No pude: ' + ((e && e.message) || e))); return; }
     if (!reesc && /^(?:editor de videos?|edita(?:r)? (?:un |mi |este |el )?video|quiero editar un video)$/i.test(text.trim().replace(/[.!]+$/, ''))) {
       appendMessage('bot', '🎬 Los videos los edita ARIA en tu PC (así no gasto la RAM del celular). En ARIA di: «edita el último video: recorta de 0:05 a 0:20, vertical, estilo noir, texto \"HOLA\"». Para fotos: «editor».'); return;
     }
     const OJ = window.AsagiOjos, co = !reesc && OJ && OJ.parsear(text);
-    if (co) { OJ.ejecutar(co, tareaDecir()).catch((e) => appendMessage('bot', '👁 No pude: ' + ((e && e.message) || e))); return; }
+    if (co) { OJ.ejecutar(co, decir).catch((e) => decir('👁 No pude: ' + ((e && e.message) || e))); return; }
     if (!reesc && window.AsagiTipeo && window.AsagiTipeo.parsear(text)) { appendMessage('bot', '⌨ ¡Defensa! Escribe cada palabra antes de que cruce la línea roja.'); window._asagiJuegoTipeo = window.AsagiTipeo.abrir(tareaDecir()); return; }
     if (!reesc && window.AsagiEditor && window.AsagiEditor.parsear(text)) { window.AsagiEditor.abrir(tareaDecir()); return; }
     const CR = window.AsagiCreador, cc = !reesc && CR && CR.parsear(text);
-    if (cc) { CR.ejecutar(cc, tareaDecir()).catch((e) => appendMessage('bot', '🛠 No pude: ' + ((e && e.message) || e))); return; }
+    if (cc) { CR.ejecutar(cc, decir).catch((e) => decir('🛠 No pude: ' + ((e && e.message) || e))); return; }
     const ci = !reesc && IN && IN.parsear(text);
-    if (ci) { IN.ejecutar(ci, tareaDecir()).catch((e) => appendMessage('bot', '📦 No pude: ' + ((e && e.message) || e))); return; }
+    if (ci) { IN.ejecutar(ci, decir).catch((e) => decir('📦 No pude: ' + ((e && e.message) || e))); return; }
   }
   // La PC como extensión del celular: «abre spotify en la pc» · «qué tengo abierto en la pc» (lo hace ARIA; nunca cierra nada)
   {
@@ -1301,18 +1386,21 @@ chatForm.addEventListener('submit', (event) => {
   // Vigía de páginas y precios: «vigila esta página https://…», «avísame si baja el precio de …»
   {
     const VG = window.AsagiVigia, c = !reesc && VG && VG.parsear(text);
-    if (c) { VG.ejecutar(c, tareaDecir()).catch((e) => appendMessage('bot', '👁 No pude: ' + ((e && e.message) || e))); return; }
+    const decir = tareaDecir();
+    if (c) { VG.ejecutar(c, decir).catch((e) => decir('👁 No pude: ' + ((e && e.message) || e))); return; }
   }
   // Modo explorador: «explora …» (Wikipedia + noticias + videos, sin abrir navegador)
   {
     const EX = window.AsagiExplorar, c = !reesc && EX && EX.parsear(text);
-    if (c && c.tendencias) { EX.tendencias(tareaDecir()).catch(() => {}); return; }
-    if (c) { EX.explorar(c.q, tareaDecir()).catch((e) => appendMessage('bot', '🧭 No pude: ' + ((e && e.message) || e))); return; }
+    const decir = tareaDecir();
+    if (c && c.tendencias) { EX.tendencias(decir).catch(() => {}); return; }
+    if (c) { EX.explorar(c.q, decir).catch((e) => decir('🧭 No pude: ' + ((e && e.message) || e))); return; }
   }
   // «compara precios de …» en tiendas del Perú
   {
     const PR = window.AsagiPrecios, c = !reesc && PR && PR.parsear(text);
-    if (c) { PR.comparar(c.q, tareaDecir()).catch((e) => appendMessage('bot', '🛒 No pude: ' + ((e && e.message) || e))); return; }
+    const decir = tareaDecir();
+    if (c) { PR.comparar(c.q, decir).catch((e) => decir('🛒 No pude: ' + ((e && e.message) || e))); return; }
   }
   // «resume este enlace https://…» (lee la página con el escudo y la resume)
   {
@@ -1568,17 +1656,31 @@ chatForm.addEventListener('submit', (event) => {
       if (o.accion === 'ir') { dn('🌐 Abriendo ' + o.url + '…'); NV.ir(o.url).then(mostrar).catch(fallo); return; }
       if (o.accion === 'leer') { NV.leer().then(mostrar).catch(fallo); return; }
       if (o.accion === 'clic') {
-        NV.clic(o.n).then((r) => r.ok ? (appendMessage('bot', '👆 Toqué [' + o.n + ']' + (r.el ? ' «' + r.el.texto + '»' : '')), mostrar(r.pagina)) : appendMessage('bot', '⚠ ' + r.error)).catch(fallo);
+        NV.clic(o.n).then((r) => r.ok ? (dn('👆 Toqué [' + o.n + ']' + (r.el ? ' «' + r.el.texto + '»' : '')), mostrar(r.pagina)) : dn('⚠ ' + r.error)).catch(fallo);
         return;
       }
       if (o.accion === 'escribir') {
-        NV.escribir(o.n, o.texto, o.enviar).then((r) => r.ok ? (appendMessage('bot', '⌨ Escribí en [' + o.n + ']' + (o.enviar ? ' y envié.' : '. Di «clic N» en el botón para enviar.')), o.enviar && mostrar(r.pagina)) : appendMessage('bot', '⚠ ' + r.error)).catch(fallo);
+        NV.escribir(o.n, o.texto, o.enviar).then((r) => r.ok ? (dn('⌨ Escribí en [' + o.n + ']' + (o.enviar ? ' y envié.' : '. Di «clic N» en el botón para enviar.')), o.enviar && mostrar(r.pagina)) : dn('⚠ ' + r.error)).catch(fallo);
         return;
       }
-      if (o.accion === 'volver') { NV.volver().then((p) => p ? mostrar(p) : appendMessage('bot', 'No hay página anterior.')).catch(fallo); return; }
-      if (o.accion === 'cerrar') { NV.cerrar().then(() => appendMessage('bot', '🌐 Cerré mi navegador.')); return; }
+      if (o.accion === 'volver') { NV.volver().then((p) => p ? mostrar(p) : dn('No hay página anterior.')).catch(fallo); return; }
+      if (o.accion === 'cerrar') { NV.cerrar().then(() => dn('🌐 Cerré mi navegador.')); return; }
       if (o.accion === 'youtube') {
-        NV.youtube(o.url, tareaDecir()).then((r) => appendMessage('bot', '📺 ' + (r.titulo || 'Video') + '\n\n' + r.texto)).catch(fallo);
+        NV.youtube(o.url, dn).then((r) => dn('📺 ' + (r.titulo || 'Video') + '\n\n' + r.texto)).catch(fallo);
+        return;
+      }
+      if (o.accion === 'videos') {
+        const VM = window.AsagiVideoMemoria;
+        const lista = VM ? VM.todos(window.localStorage) : [];
+        if (!lista.length) { dn('📺 Aún no tengo videos registrados. Pásame un link de YouTube y lo veo.'); return; }
+        dn('📺 Videos registrados (' + lista.length + '):\n' + lista.map((v, i) => (i + 1) + '. ' + (v.titulo || v.url) + ' — ' + v.url).join('\n') + '\n\nDi «ver video <título o URL>» para ver el contenido completo.');
+        return;
+      }
+      if (o.accion === 'ver_video') {
+        const VM = window.AsagiVideoMemoria;
+        const res = VM ? VM.buscar(window.localStorage, o.q, 1) : [];
+        if (!res.length) { dn('📺 No encontré un video registrado con «' + o.q + '». Di «videos» para ver la lista.'); return; }
+        dn(VM.formato(res[0]));
         return;
       }
       if (o.accion === 'investigar') {
@@ -1596,11 +1698,12 @@ chatForm.addEventListener('submit', (event) => {
     const SC = window.AsagiSinCerebro, o = SC && SC.entender(text);
     const DIRECTO = { hora: 1, fecha: 1, cuenta: 1, alarma: 1, temporizador: 1, enfoque: 1, marcar: 1, abrir: 1, bateria: 1, hoy: 1, reescribir: 1, uni: 1, panel: 1, ruta: 1 };
     if (o && DIRECTO[o.tipo]) {
+      const decir = tareaDecir();
       SC.responder(text, ctxSinCerebro()).then((r) => {
         if (r && r.reescribir) { window._asagiReescribir = r.reescribir; chatForm.requestSubmit(); return; }
-        if (r && r.texto) appendMessage('bot', r.texto);
+        if (r && r.texto) decir(r.texto);
         else startBotStreaming(text);
-      }).catch((e) => appendMessage('bot', '⚠ ' + ((e && e.message) || e)));
+      }).catch((e) => decir('⚠ ' + ((e && e.message) || e)));
       return;
     }
   }
@@ -1770,8 +1873,9 @@ chatForm.addEventListener('submit', (event) => {
 
   // Claude Code en la PC: «claude: arregla …», «conecta claude», «activa revisión de claude», «deshaz claude».
   if (/^(?:claude(?: code)?\s*[:,]\s*\S|p[ií]dele a claude\b|conecta claude\b|instala claude\b|activa (?:la )?revisi[oó]n de claude\b|deshaz claude\b)/i.test(text.trim()) && window.AsagiNavegador && window.AsagiNavegador.claude) {
-    window.AsagiNavegador.claude(text.trim(), tareaDecir()).then((r) => appendMessage('bot', r.texto))
-      .catch((e) => appendMessage('bot', '⚠ ' + ((e && e.message) || e)));
+    const decir = tareaDecir();
+    window.AsagiNavegador.claude(text.trim(), decir).then((r) => decir(r.texto))
+      .catch((e) => decir('⚠ ' + ((e && e.message) || e)));
     return;
   }
 
@@ -1793,8 +1897,9 @@ chatForm.addEventListener('submit', (event) => {
   // Lo cotidiano sin cerebro: clima, cambio de moneda, cuánto falta para…, volumen.
   {
     const U = window.AsagiUtiles, c = U && U.parsear(text);
+    const decir = tareaDecir();
     if (c && ['clima', 'cambio', 'falta', 'volumen', 'traducir', 'horaen', 'hecho', 'borrarpend', 'nombre', 'minombre'].includes(c.accion)) {
-      U.ejecutar(c, tareaDecir()).catch(() => appendMessage('bot', c.accion === 'volumen' ? 'No pude cambiar el volumen.' : 'No pude consultarlo (¿sin internet?).'));
+      U.ejecutar(c, decir).catch(() => decir(c.accion === 'volumen' ? 'No pude cambiar el volumen.' : 'No pude consultarlo (¿sin internet?).'));
       return;
     }
   }
@@ -1816,7 +1921,8 @@ chatForm.addEventListener('submit', (event) => {
   // Música del celular: «pon música», «pon canciones de …», «pausa», «siguiente», «mi música».
   {
     const MU = window.AsagiMusica, c = MU && MU.parsear(text, MU.activo());
-    if (c) { MU.ejecutar(c, tareaDecir()).catch((e) => appendMessage('bot', '⚠ ' + ((e && e.message) || e))); return; }
+    const decir = tareaDecir();
+    if (c) { MU.ejecutar(c, decir).catch((e) => decir('⚠ ' + ((e && e.message) || e))); return; }
   }
 
   // Taller web: «crea una web de pollería en Breña» -> la arma ARIA en la PC.
@@ -1824,9 +1930,10 @@ chatForm.addEventListener('submit', (event) => {
     const m = text.replace(/[¿?¡!]/g, '').trim().match(/^(?:crea(?:me)?|haz(?:me)?|arma(?:me)?|genera(?:me)?|dise[nñ]a(?:me)?)\s+(?:una?\s+)?(?:p[aá]gina(?:\s+web)?|web|sitio(?:\s+web)?|landing(?:\s+page)?)\s+(?:de|para|sobre|del|de la)\s+(.{3,200})$/i);
     // también editar/publicar: «edita la web pollería: …», «cambia el color de la web …», «publica la web …», «confirmo publicar …», «mis webs»
     const ed = !m && /^(?:mis (?:webs|paginas|páginas|sitios)|confirmo publicar\b.*|(?:edita|cambia|modifica|mejora|corrige|agrega a|añade a|anade a|pon en|publica|sube|deshaz|revierte)\b.*\b(?:web|pagina|página|sitio)\b.*)$/i.test(text.trim());
+    const decir = tareaDecir();
     if ((m || ed) && window.AsagiNavegador && window.AsagiNavegador.crearSitio) {
-      window.AsagiNavegador.crearSitio(m ? m[1] : text.trim(), tareaDecir()).then((r) => appendMessage('bot', r.texto))
-        .catch((e) => appendMessage('bot', '⚠ ' + ((e && e.message) || e)));
+      window.AsagiNavegador.crearSitio(m ? m[1] : text.trim(), decir).then((r) => decir(r.texto))
+        .catch((e) => decir('⚠ ' + ((e && e.message) || e)));
       return;
     }
   }
@@ -1845,21 +1952,24 @@ chatForm.addEventListener('submit', (event) => {
   {
     const W = window.AsagiWiki, c = W && W.parsear(text);
     if (c && c.accion === 'buscar') {
-      W.buscar(c.q).then((rs) => appendMessage('bot', rs.length ? W.resumen(rs[0]) + (rs.length > 1 ? '\n\nTambién: ' + rs.slice(1).map((r) => r.titulo).join(', ') : '')
+      const decir = tareaDecir();
+      W.buscar(c.q).then((rs) => decir(rs.length ? W.resumen(rs[0]) + (rs.length > 1 ? '\n\nTambién: ' + rs.slice(1).map((r) => r.titulo).join(', ') : '')
         : 'No la encontré en tu Wikipedia sin internet' + (window._asagiWikiLista ? '.' : ' (¿ya la preparaste? Di «prepara wikipedia» con ARIA en el mismo WiFi).')));
       return;
     }
     if (c && c.accion === 'preparar') {
+      const decir = tareaDecir();
       W.preparar().then((r) => {
-        if (!r.ok) { appendMessage('bot', '⚠ ' + (r.error || 'no pude')); return; }
+        if (!r.ok) { decir('⚠ ' + (r.error || 'no pude')); return; }
         const w = r.wiki || {};
         if (w.fase === 'listo' || w.en_pc) { window._asagiWikiTraer && window._asagiWikiTraer(true); return; }
-        appendMessage('bot', '📚 ARIA ya la está preparando en la PC (' + (w.fase || 'empezando') + (w.pct ? ' ' + w.pct + '%' : '') + '). Son ~2 GB: ella la baja y la convierte; cuando esté, me la traigo sola por WiFi a tu SD.');
+        decir('📚 ARIA ya la está preparando en la PC (' + (w.fase || 'empezando') + (w.pct ? ' ' + w.pct + '%' : '') + '). Son ~2 GB: ella la baja y la convierte; cuando esté, me la traigo sola por WiFi a tu SD.');
       });
       return;
     }
     if (c && c.accion === 'espacio') {
-      W.estado().then((e) => appendMessage('bot', !e ? 'No puedo ver el almacenamiento aquí.' :
+      const decir = tareaDecir();
+      W.estado().then((e) => decir(!e ? 'No puedo ver el almacenamiento aquí.' :
         '💾 Memoria interna libre: ' + e.internaLibreGB + ' GB\n' + (e.sd ? '💳 Tarjeta SD libre: ' + e.sdLibreGB + ' GB (ahí guardo el modelo y la Wikipedia)' : 'No veo tarjeta SD.') +
         '\n📚 Wikipedia sin internet: ' + (e.wiki ? 'sí (' + e.wikiGB + ' GB' + (e.wikiEnSd ? ', en la SD' : '') + ')' : 'no; di «prepara wikipedia»')));
       return;
@@ -1871,24 +1981,26 @@ chatForm.addEventListener('submit', (event) => {
     const OV = window.AsagiOpenverse, c = OV && OV.parsear(text);
     if (c && c.accion === 'parar') { OV.parar(); appendMessage('bot', '🔇 Listo, sonido apagado.'); return; }
     if (c && c.accion === 'fondos') {
-      appendMessage('bot', '🔎 Busco fondos libres de «' + c.q + '»…');
+      const decir = tareaDecir();
+      decir('🔎 Busco fondos libres de «' + c.q + '»…');
       OV.imagenes(c.q).then((rs) => {
-        if (!rs.length) { appendMessage('bot', 'No encontré fondos de «' + c.q + '». Prueba con otra palabra (en inglés suele haber más).'); return; }
+        if (!rs.length) { decir('No encontré fondos de «' + c.q + '». Prueba con otra palabra (en inglés suele haber más).'); return; }
         OV.mostrarFondos(c.q, rs, async (r) => {
           const blob = await OV.blobDe(r);
           window._asagiFondoListo = (ok) => { window._asagiFondoListo = null; setActiveSection('launcher');
-            appendMessage('bot', '🖼 Fondo puesto: ' + OV.credito(r) + (ok ? '.' : '. Ojo: no hay espacio para guardarlo.')); };
+            decir('🖼 Fondo puesto: ' + OV.credito(r) + (ok ? '.' : '. Ojo: no hay espacio para guardarlo.')); };
           if (window._asagiImportarFoto) window._asagiImportarFoto(blob);
         });
-      }).catch(() => appendMessage('bot', 'No pude conectar con Openverse (¿sin internet?).'));
+      }).catch(() => decir('No pude conectar con Openverse (¿sin internet?).'));
       return;
     }
     if (c && c.accion === 'sonido') {
+      const decir = tareaDecir();
       OV.sonidos(c.q).then((rs) => {
         const r = rs.find((x) => x.url);
-        if (!r) { appendMessage('bot', 'No encontré sonidos de «' + c.q + '».'); return; }
-        return OV.sonar(r).then(() => appendMessage('bot', '🔊 Sonando: ' + OV.credito(r) + '. Para apagarlo: «para el sonido».'));
-      }).catch(() => appendMessage('bot', 'No pude poner el sonido (¿sin internet?).'));
+        if (!r) { decir('No encontré sonidos de «' + c.q + '».'); return; }
+        return OV.sonar(r).then(() => decir('🔊 Sonando: ' + OV.credito(r) + '. Para apagarlo: «para el sonido».'));
+      }).catch(() => decir('No pude poner el sonido (¿sin internet?).'));
       return;
     }
   }
@@ -2096,6 +2208,17 @@ chatForm.addEventListener('submit', (event) => {
     if (r) { appendMessage('bot', r); return; }
   }
 
+  // Sistema de intenciones (módulos registrados en intenciones-registro.js).
+  // Si alguna intención coincide, se responde aquí y no se cae al cerebro local.
+  if (window.AsagiIntenciones) {
+    const res = await window.AsagiIntenciones.procesar(text, false, function(t){ if (t) appendMessage('bot', t); }, state);
+    if (res !== false) {
+      showReplyStatus(null);
+      if (window._asagiAvatarEstado) { const _gp = window.AsagiNiveles ? window.AsagiNiveles.gestosPermitidos(window.AsagiNiveles.actual().nivel) : ['feliz']; const _gesto = _gp[Math.floor(Math.random() * _gp.length)]; window._asagiAvatarEstado(_gesto); setTimeout(() => { if (window._asagiAvatar && window._asagiAvatar.estado === _gesto) window._asagiAvatarEstado('reposo'); }, 2400); }
+      return;
+    }
+  }
+
   if (window._asagiAvatarEstado) window._asagiAvatarEstado('pensando');
   Promise.resolve(startBotStreaming(text))
     .catch((error) => {
@@ -2136,7 +2259,7 @@ renderBrainControls();
   const cv = document.getElementById('avatar-cv');
   const lbl = document.getElementById('avatar-estado');
   if (!cv) return;
-  const NOM = { reposo: 'en reposo', escuchando: 'te escucho', pensando: 'pensando…', hablando: 'hablando', feliz: 'listo', presumida: 'fácil', guino: 'hecho', seria: 'atenta' };
+  const NOM = { reposo: 'en reposo', escuchando: 'te escucho', pensando: 'pensando…', hablando: 'hablando', feliz: 'listo', presumida: 'fácil', guino: 'hecho', seria: 'atenta', sorpresa: 'sorprendida', confundida: 'confundida', enojada: 'enojada', sonrojada: 'sonrojada' };
   let av = null;
   try { av = window.AsagiAvatar.crearAvatar(cv); } catch (e) { return; }
   window._asagiAvatar = av;
@@ -2348,8 +2471,48 @@ renderBrainControls();
       return k || '';
     } catch (e) { return ''; }
   }
-  const cli = L.crearCliente({ plugin: plugin, clave: clave });
+  const cli = L.crearCliente({
+    plugin: plugin,
+    clave: clave,
+    onPush: (pushes) => {
+      for (const p of pushes) {
+        if (p.t === 'aviso') {
+          appendMessage('bot', '🔔 ' + (p.texto || 'ARIA te avisa'));
+        } else if (p.t === 'bot') {
+          appendMessage('bot', '🤖 ' + (p.respuesta || 'Bot completado'));
+        } else if (p.t === 'web') {
+          appendMessage('bot', '🌐 ' + (p.resp || 'Web lista'));
+        } else if (p.t === 'wiki') {
+          appendMessage('bot', '📚 ' + (p.resp || 'Wiki lista'));
+        } else if (p.t === 'correo') {
+          appendMessage('bot', '📧 ' + (p.resp || 'Correo nuevo'));
+        } else if (p.t === 'personaje') {
+          appendMessage('bot', '🎭 ' + (p.resp || 'Personaje actualizado'));
+        } else if (p.t === 'nivel') {
+          appendMessage('bot', '📊 ' + (p.resp || 'Nivel actualizado'));
+        } else if (p.t === 'estado') {
+          appendMessage('bot', '📈 ' + (p.resp || 'Estado actualizado'));
+        } else {
+          appendMessage('bot', '📡 Push ARIA: ' + JSON.stringify(p));
+        }
+      }
+    }
+  });
   window._asagiLan = cli;
+  // Poll periódico para recibir pushes proactivos de ARIA (protocolo v2)
+  let pollTimer = null;
+  function iniciarPoll() {
+    if (pollTimer) return;
+    pollTimer = setInterval(async () => {
+      if (document.hidden) return;
+      try { await cli.poll(); } catch (e) {}
+    }, 15000);
+  }
+  function pararPoll() {
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pararPoll(); else iniciarPoll(); });
+  iniciarPoll();
   // Wikipedia sin internet: si ARIA ya la tiene lista y aquí falta, me la traigo sola por WiFi
   // (al abrir la app y cada 20 min con la app a la vista; reanuda si se corta).
   window._asagiWikiTraer = async (avisar) => {
@@ -2668,6 +2831,16 @@ if ('serviceWorker' in navigator) {
       }
       refreshBrainStatus();
       return bridge.engineState.loaded;
+    },
+
+    async unload() {
+      if (!plugin || typeof plugin.unload !== 'function') return { ok: false, error: 'sin plugin' };
+      try {
+        const r = await plugin.unload();
+        bridge.engineState = { loaded: false, error: '' };
+        refreshBrainStatus();
+        return { ok: true, ...r };
+      } catch (e) { return { ok: false, error: String(e && e.message ? e.message : e) }; }
     },
 
     streamReply(userText, handlers) {
@@ -3637,7 +3810,7 @@ if ('serviceWorker' in navigator) {
     if (!data) return;
     try { IDB.poner('img', data); } catch (e) {}           // nítida, persiste (IndexedDB)
     try { localStorage.removeItem('asagi-wall-img'); } catch (e) {}  // la foto va en IndexedDB, no en localStorage
-    if (window._asagiWall) { window._asagiWall.setImagen(data); window._asagiWall.setModo('imagen'); }
+    if (window._asagiWall) { window._asagiWall.setImagen(data); window._asagiWall.setModo('imagen'); window._asagiWall.setConfigImg({ ajuste: cfg.ajuste, x: cfg.x, y: cfg.y }); }
     try { localStorage.setItem('asagi-wall-modo', 'imagen'); } catch (e) {}
     try { if (window.UIAdapt) window.UIAdapt.integrarWallpaper(data); } catch (e) {}   // la UI toma el ambiente de la foto (marca fija)
     pintar();
@@ -3812,6 +3985,8 @@ if ('serviceWorker' in navigator) {
       else { tint.style.opacity = 0; }
     }
     if (vig) vig.style.opacity = (cfg.vineta / 100).toFixed(2);
+    // También se lo pasa al wallpaper canvas (modo 'imagen') para que cover/contain y posición coincidan.
+    try { if (window._asagiWall) window._asagiWall.setConfigImg({ ajuste: cfg.ajuste, x: cfg.x, y: cfg.y }); } catch (e) {}
   }
   function mostrarFoto(on) {
     capa.classList.toggle('on', on);
@@ -3848,6 +4023,9 @@ if ('serviceWorker' in navigator) {
   function auto() {
     if (!window.AsagiFotoIA) return;
     const st = histograma(); if (!st) { if (notas) { notas.hidden = false; notas.textContent = 'No pude leer la imagen.'; } return; }
+    // Detección de foto corrupta o inutilizable antes de editar.
+    const cor = window.AsagiFotoIA.detectarCorrupcion(img);
+    if (cor.corrupto) { if (notas) { notas.hidden = false; notas.innerHTML = '<b>Foto no válida:</b> ' + cor.razon; } return; }
     const res = window.AsagiFotoIA.analizar(st);
     const a = res.ajustes;
     cfg.exposicion = Math.round(window.AsagiFotoIA.clamp(a.exposicion * 100, 50, 160));
@@ -4830,11 +5008,16 @@ if ('serviceWorker' in navigator) {
   document.addEventListener('visibilitychange', () => { if (document.hidden && sucio) guardar(); });
 })();
 
-// --- Modelo local: se descarga SOLO (Wi-Fi), con progreso y reintentos ---
+// --- Modelo local: se descarga SOLO (Wi-Fi), con progreso y reintentos. Si falla la
+// descarga nativa, se intenta por Termux (curl) al mismo destino. ---
 (function descargaAutomatica() {
   const cap = window.Capacitor;
   const plugin = cap && cap.Plugins ? cap.Plugins.AsagiBrain : null;
+  const control = cap && cap.Plugins ? cap.Plugins.AsagiControl : null;
   if (!plugin || typeof plugin.descargarModelo !== 'function') return;
+  const MODEL_URL = 'https://huggingface.co/mradermacher/Qwen2.5-0.5B-Instruct-abliterated-GGUF/resolve/2fc6c39fcfca22bf662cf44f5e563a6b2d3b8984/Qwen2.5-0.5B-Instruct-abliterated.Q4_K_M.gguf';
+  const MODEL_FILENAME = 'Qwen2.5-0.5B-Instruct-abliterated.Q4_K_M.gguf';
+  let termuxProbado = false;
   const refrescar = () => { try { refreshBrainStatus(); } catch (e) {} };
   const decirChat = (m) => { try { appendMessage('bot', m); } catch (e) { try { if (window._asagiAviso) window._asagiAviso(m, false, '🧠'); } catch (_) {} } };
   let avisado = false, ultimoError = '';
@@ -4864,6 +5047,22 @@ if ('serviceWorker' in navigator) {
   function celular() {
     try { const c = navigator.connection; return !!(c && (c.type === 'cellular' || c.saveData)); } catch (e) { return false; }
   }
+  async function descargarModeloPorTermux() {
+    if (!control || typeof control.termuxRun !== 'function' || typeof control.termuxEstado !== 'function') return false;
+    if (!plugin.getModelPath) return false;
+    let est;
+    try { est = await control.termuxEstado(); } catch (e) { return false; }
+    if (!est || est.instalado === false) return false;
+    let pathInfo;
+    try { pathInfo = await plugin.getModelPath(); } catch (e) { return false; }
+    if (!pathInfo || !pathInfo.modelPath) return false;
+    const cmd = 'mkdir -p "$(dirname "' + pathInfo.modelPath + '")" && curl -L --retry 5 --retry-delay 5 --continue-at - -o "' + pathInfo.modelPath + '" ' + MODEL_URL;
+    try {
+      await control.termuxRun({ cmd: cmd, timeoutMs: 900000 });
+      const e2 = await plugin.estadoModelo();
+      return !!e2.listo;
+    } catch (e) { return false; }
+  }
   async function revisar() {
     try {
       const e = await plugin.estadoModelo();
@@ -4873,7 +5072,22 @@ if ('serviceWorker' in navigator) {
       }
       if (e.descargando) return;
       let fallos = 0; try { fallos = +localStorage.getItem('asagi-dl-fallos-' + new Date().toISOString().slice(0, 10)) || 0; } catch (e2) {}
-      if (fallos >= 3) { window._asagiModelo = { estado: 'error', bytes: e.parcial, total: e.total, error: 'falló 3 veces hoy; tócalo para intentar de nuevo' }; refrescar(); return; }
+      if (fallos >= 3) {
+        if (!termuxProbado) {
+          termuxProbado = true;
+          window._asagiModelo = { estado: 'descargando', bytes: e.parcial, total: e.total, error: '', descargarPorTermux: true };
+          refrescar();
+          const ok = await descargarModeloPorTermux();
+          termuxProbado = false;
+          if (ok) {
+            window._asagiModelo = { estado: 'listo', bytes: e.total, total: e.total, error: '' };
+            cargarMotor(); refrescar(); return;
+          }
+        }
+        window._asagiModelo = { estado: 'error', bytes: e.parcial, total: e.total, error: 'falló 3 veces hoy; tócalo para intentar de nuevo' };
+        refrescar();
+        return;
+      }
       if (celular()) {            // no gasta tus datos moviles sin que lo pidas
         window._asagiModelo = { estado: 'espera', bytes: e.parcial, total: e.total, error: '' };
         refrescar();
@@ -5275,6 +5489,7 @@ setTimeout(() => {
 }, 1000);
 
 // Atajos de la casa: un toque abre el chat y lo pide por ti. Si ASAGI preparó algo sola, aparece primero «📦 Nuevo».
+// También muestra tus temas recurrentes (de la iniciativa) como sugerencias dinámicas.
 (function atajosCasa() {
   const c = document.getElementById('home-atajos'); if (!c) return;
   function nuevo() {
@@ -5282,6 +5497,23 @@ setTimeout(() => {
     let b = c.querySelector('[data-nuevo]');
     if (t && !b) { b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-nuevo', '1'); b.setAttribute('data-atajo', 'qué hiciste sola'); b.className = 'atajo-nuevo'; c.insertBefore(b, c.firstChild); }
     if (b) { if (t) b.textContent = '📦 Nuevo: ' + t.slice(0, 22); else b.remove(); }
+    sugerencias();
+  }
+  function sugerencias() {
+    let ints = []; try { ints = JSON.parse(localStorage.getItem('asagi-intereses') || '[]'); } catch (e) {}
+    if (!ints.length) return;
+    ints = ints.filter(i => i.n >= 2).sort((a, b) => b.n - a.n).slice(0, 3);
+    c.querySelectorAll('[data-sugerencia]').forEach(el => el.remove());
+    ints.forEach(i => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-sugerencia', '1');
+      btn.setAttribute('data-atajo', 'explora ' + i.tema);
+      btn.textContent = '🔍 ' + i.tema.slice(0, 18);
+      btn.style.borderColor = 'rgba(220,20,60,.4)';
+      btn.style.background = 'rgba(220,20,60,.1)';
+      c.appendChild(btn);
+    });
   }
   c.addEventListener('click', (e) => {
     const b = e.target.closest('[data-atajo]'); if (!b) return;
@@ -5291,4 +5523,23 @@ setTimeout(() => {
     setTimeout(() => { try { chatForm.requestSubmit(); } catch (err) {} setTimeout(nuevo, 800); }, 250);
   });
   nuevo(); setInterval(nuevo, 60000); document.addEventListener('visibilitychange', nuevo);
+})();
+
+// WorkManager events: disparados por workers nativos (vigilante, YouTube, Musa)
+// Reemplazan setInterval que no corren con app cerrada.
+(function initWorkManager() {
+  if (!window.AsagiWorkManager) return;
+  window.AsagiWorkManager.addListener((event) => {
+    const ev = event && event.evento;
+    if (!ev) return;
+    if (ev === 'vigilante_tick' && window.AsagiVigia) {
+      window.AsagiVigia.vigilar((t) => proactivo(t, '👁')).catch(() => {});
+    } else if (ev === 'youtube_tick' && window.AsagiYouTube) {
+      window.AsagiYouTube.vigilar((t) => proactivo(t, '📺')).catch(() => {});
+    } else if (ev === 'musa_tick' && window.AsagiMusica) {
+      // Musa: sincronizar cache, limpiar descargas antiguas, etc.
+      // Por ahora solo log; se puede expandir según necesidad.
+      console.log('[WorkManager] musa_tick recibido');
+    }
+  });
 })();

@@ -105,4 +105,18 @@ var API = { parsear: parsear, tipoRespuesta: tipoRespuesta, documento: documento
   ejecutar: ejecutar, responder: responder, activa: activa, perfil: perfil, sinCerebroTexto: sinCerebroTexto, PREGUNTAS: PREGUNTAS };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.AsagiEntrevista = API;
+// Registrar en el núcleo de intenciones
+if (typeof window !== 'undefined' && window.AsagiIntenciones) {
+  window.AsagiIntenciones.registrar(
+    function (t, reesc) { return reesc ? null : parsear(t); },
+    function (c, decir) { return ejecutar(c, decir); },
+    100  // alta prioridad: entrevista activa bloquea todo
+  );
+  // Responder durante entrevista activa (se llama desde app.js si no hubo comando)
+  window.AsagiIntenciones.registrar(
+    function (t, reesc) { return reesc ? null : (activa() ? { accion: 'responder', texto: t } : null); },
+    function (c, decir) { return c.accion === 'responder' ? responder(c.texto, decir) : undefined; },
+    99
+  );
+}
 })();

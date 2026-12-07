@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asagi-pwa-v216';
+const CACHE_NAME = 'asagi-pwa-v217';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const APP_SHELL = [
   './razonamiento.js',
   './noticias.js',
   './memoria.js',
+  './video-memoria.js',
   './rea.js',
   './piloto.js',
   './termux-saber.js',
@@ -55,6 +56,7 @@ const APP_SHELL = [
   './navegador-lector.js',
   './navegador.js',
   './openverse.js',
+  './osint.js',
   './wiki.js',
   './notificaciones.js',
   './habilidades.js',
@@ -64,6 +66,7 @@ const APP_SHELL = [
   './sobre-mi.js',
   './calculos.js',
   './gemini-guia.js',
+  './google.js',
   './memoria-ia.js',
   './buscar-mis-cosas.js',
   './conversacion.js',
@@ -80,6 +83,8 @@ const APP_SHELL = [
   './centro.js',
   './entrevista.js',
   './instintos.js',
+  './intenciones.js',
+  './intenciones-registro.js',
   './traspaso.js',
   './aprende.js',
   './iniciativa.js',
@@ -99,6 +104,10 @@ const APP_SHELL = [
   './radio.js',
   './styles.css',
   './tema-asagi.css',
+  './avatar.js',
+  './progreso.js',
+  './rollercoin.js',
+  './assets/icon.svg',
   './app.js',
   './manifest.webmanifest'
 ];

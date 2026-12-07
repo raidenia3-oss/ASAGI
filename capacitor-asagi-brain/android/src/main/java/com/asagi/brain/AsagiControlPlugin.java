@@ -49,6 +49,22 @@ import java.util.List;
 @CapacitorPlugin(name = "AsagiControl")
 public class AsagiControlPlugin extends Plugin {
 
+    private static AsagiControlPlugin instance;
+
+    {
+        instance = this;
+    }
+
+    public static AsagiControlPlugin getInstance() {
+        return instance;
+    }
+
+    public static void notifyWorkEvent(String evento, JSObject data) {
+        if (instance != null) {
+            instance.notifyListeners("workEvent", data);
+        }
+    }
+
     @PluginMethod
     public void isEnabled(PluginCall call) {
         JSObject r = new JSObject();

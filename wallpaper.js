@@ -74,7 +74,7 @@ function crearWallpaper(canvas, opts) {
       setModo: function () {}, setTema: function () {}, setVideo: function () {}, getModo: function () { return 'tinta'; }, getTema: function () { return 'cian'; } };
   }
   const ctx = canvas.getContext('2d');
-  let W = 1, H = 1, dpr = 1;
+  let W = 1, H = 1, dpr = 1, bgImg = null;
   let parts = [];
   let stars = [];                         // starfield de profundidad
   let fugaces = [];                       // estrellas fugaces (constelacion)
@@ -88,7 +88,8 @@ function crearWallpaper(canvas, opts) {
   let tema = (opts.tema === 'auto' || TEMAS[opts.tema]) ? opts.tema : 'cian';
   const DIST = opts.dist || 118;
   const touch = { x: -999, y: -999, on: false };
-  const tilt = { x: 0, y: 0 };            // parallax por inclinación (giroscopio)
+  const tilt = { x: 0, y: 0 }; let ultimoTilt = 0;            // parallax por inclinación (giroscopio)
+  let cfgImg = { ajuste: 'cover', x: 50, y: 50 };   // encaje y posición para modo imagen
 
   // Paleta según la hora (tema 'auto', estilo iOS: cambia con el día).
   function autoPal() {
@@ -416,73 +417,28 @@ function crearWallpaper(canvas, opts) {
     }
   }
 
-  // ---- MODO imagen INMERSIVO (tu propia foto con profundidad y vida) ----
-  // Capas: fondo borroso ampliado (se mueve mas) + foto (respira y se mueve menos) +
-  // bokeh flotante con los colores de la foto + brillo que barre. Si el telefono no da
-  // giroscopio, se mueve solo con una deriva suave. Sin recortar sujetos (no segmenta).
-  let bgImg = null, avg = [120, 140, 200], bokeh = [], ultimoTilt = 0;
-  function prepararImagen() {
-    if (!imgEl || !imgLista || W < 2) return;
-    try {
-      const ch = document.createElement('canvas'); ch.width = 24; ch.height = Math.max(8, Math.round(24 * H / W));
-      const cx = ch.getContext('2d'); cx.drawImage(imgEl, 0, 0, ch.width, ch.height);   // reducir = desenfoque barato
-      bgImg = ch;
-      const d = cx.getImageData(0, 0, ch.width, ch.height).data; let r = 0, g = 0, b = 0, n = 0;
-      for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
-      avg = [Math.min(255, (r / n) * 1.25 + 30), Math.min(255, (g / n) * 1.25 + 30), Math.min(255, (b / n) * 1.25 + 30)];
-    } catch (e) { bgImg = null; }
-    bokeh = [];
-    for (let i = 0; i < 16; i++) bokeh.push({ x: Math.random() * W, y: Math.random() * H, r: 6 + Math.random() * 22, v: 0.15 + Math.random() * 0.4, f: Math.random() * 6.28, a: 0.05 + Math.random() * 0.12 });
-  }
+  // ---- MODO imagen: tu foto como fondo, simple y sin efectos ----
   function dibImagen() {
-    ctx.fillStyle = '#0f060b'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#080408'; ctx.fillRect(0, 0, W, H);
     if (imgEl && imgLista) {
-      if (!bgImg) prepararImagen();
-      // sin giroscopio -> deriva suave propia
-      const sinGiro = (Date.now() - ultimoTilt) > 2500;
-      const tx = sinGiro ? Math.sin(t * 0.35) * 0.8 : tilt.x, ty = sinGiro ? Math.cos(t * 0.28) * 0.6 : tilt.y;
-      // 1) fondo borroso, grande, parallax fuerte
-      if (bgImg) {
-        try { ctx.imageSmoothingEnabled = true; ctx.drawImage(bgImg, -W * 0.12 + tx * 26, -H * 0.12 + ty * 26, W * 1.24, H * 1.24); } catch (e) {}
-        ctx.fillStyle = 'rgba(15, 6, 11, 0.35)'; ctx.fillRect(0, 0, W, H);
-      }
-      // 2) la foto, respirando y con parallax suave
       const ir = imgEl.width / imgEl.height, cr = W / H;
-      let dw, dh;
-      if (ir > cr) { dh = H; dw = H * ir; } else { dw = W; dh = W / ir; }
-      const z = 1.07 + Math.sin(t * 0.3) * 0.025;
-      dw *= z; dh *= z;
-      const dx = (W - dw) / 2 + tx * 12, dy = (H - dh) / 2 + ty * 12;
-      try { ctx.drawImage(imgEl, dx, dy, dw, dh); } catch (e) {}
-      // 3) brillo que barre en diagonal
-      const bx = ((t * 0.06) % 1.6 - 0.3) * W;
-      const gl = ctx.createLinearGradient(bx - W * 0.25, 0, bx + W * 0.25, H * 0.6);
-      gl.addColorStop(0, 'rgba(240, 240, 248, 0)'); gl.addColorStop(0.5, 'rgba(240, 240, 248, 0.07)'); gl.addColorStop(1, 'rgba(240, 240, 248, 0)');
-      ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
-      // 4) bokeh con los colores de la foto
-      ctx.globalCompositeOperation = 'lighter';
-      for (const q of bokeh) {
-        q.y -= q.v; q.f += 0.02; if (q.y < -q.r) { q.y = H + q.r; q.x = Math.random() * W; }
-        const px = q.x + Math.sin(q.f) * 10 + tx * (q.r * 0.8), al = q.a * (0.6 + 0.4 * Math.sin(q.f * 1.7));
-        const g2 = ctx.createRadialGradient(px, q.y, 0, px, q.y, q.r);
-        g2.addColorStop(0, 'rgba(' + (avg[0] | 0) + ',' + (avg[1] | 0) + ',' + (avg[2] | 0) + ',' + al + ')');
-        g2.addColorStop(1, 'rgba(' + (avg[0] | 0) + ',' + (avg[1] | 0) + ',' + (avg[2] | 0) + ',0)');
-        ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(px, q.y, q.r, 0, 6.2832); ctx.fill();
+      let dw, dh, dx, dy;
+      if (cfgImg.ajuste === 'contain') {
+        if (ir > cr) { dw = W; dh = W / ir; } else { dh = H; dw = H * ir; }
+      } else {
+        if (ir > cr) { dh = H; dw = H * ir; } else { dw = W; dh = W / ir; }
       }
-      ctx.globalCompositeOperation = 'source-over';
-      // velo para legibilidad del reloj/apps
+      // posición: x,y en 0..100, mapeada al sobrante de espacio
+      dx = (W - dw) * (cfgImg.x / 100);
+      dy = (H - dh) * (cfgImg.y / 100);
+      try { ctx.drawImage(imgEl, dx, dy, dw, dh); } catch (e) {}
+      // velo suave para legibilidad del reloj/apps
       const v = ctx.createLinearGradient(0, 0, 0, H);
-      v.addColorStop(0, 'rgba(15, 6, 11, 0.45)'); v.addColorStop(0.5, 'rgba(15, 6, 11, 0.10)'); v.addColorStop(1, 'rgba(15, 6, 11, 0.55)');
+      v.addColorStop(0, 'rgba(8, 4, 8, 0.35)'); v.addColorStop(0.5, 'rgba(8, 4, 8, 0.10)'); v.addColorStop(1, 'rgba(8, 4, 8, 0.45)');
       ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
     } else {
-      ctx.fillStyle = 'rgba(245, 72, 102, 0.5)'; ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('Elige una imagen en ✶ → Imagen propia', W / 2, H / 2);
-    }
-    // sakura sutil encima (toque anime opcional)
-    for (const p of petalos) {
-      p.sway += p.swaySp; p.y += p.vy * 0.8; p.x += Math.sin(p.sway) * 0.5; p.rot += p.rotV;
-      if (p.dp < 0.5) { const old = p.x; p.x = p.x + tilt.x * 8; petalo(p); p.x = old; }
-      if (p.y > H + 12) { Object.assign(p, nuevoPetalo()); p.y = -12; }
+      ctx.fillStyle = '#080408'; ctx.font = '14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#F0F0F8'; ctx.fillText('Elige una imagen en ✶ → Imagen propia', W / 2, H / 2);
     }
   }
 
@@ -575,6 +531,9 @@ function crearWallpaper(canvas, opts) {
     im.onerror = function () { imgEl = null; imgLista = false; };
     try { im.src = src; } catch (e) {}
   }
+  // Configura encaje (cover/contain) y posición (x,y en 0..100) para modo imagen.
+  function setConfigImg(c) { if (c) { if (c.ajuste) cfgImg.ajuste = c.ajuste; if (c.x != null) cfgImg.x = c.x; if (c.y != null) cfgImg.y = c.y; } }
+  function getConfigImg() { return Object.assign({}, cfgImg); }
   if (opts.imagen) setImagen(opts.imagen);
 
   function onTouch(e) {
@@ -605,6 +564,7 @@ function crearWallpaper(canvas, opts) {
   return {
     start: start, stop: stop, resize: resize,
     setModo: setModo, setTema: setTema, setImagen: setImagen, setVideo: setVideo,
+    setConfigImg: setConfigImg, getConfigImg: getConfigImg,
     getModo: function () { return modo; }, getTema: function () { return tema; },
   };
 }

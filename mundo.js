@@ -159,6 +159,18 @@ function _css() {
   + '.mundo .it{display:flex;align-items:center;gap:10px;border:1px solid #2a1018;background:#160810;padding:9px 11px}.mundo .it b{flex:1;min-width:0;font-size:13px;font-weight:600}.mundo .it .cost{color:#FFD700;font-weight:700;font-size:12px}.mundo .buy{border:1px solid #3a1522;background:#1c0e16;color:#FFD700;padding:6px 11px;font:inherit;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:1px;font-size:11px;transform:skewX(-10deg)}.mundo .buy>span{display:inline-block;transform:skewX(10deg)}.mundo .buy.have{color:#7CFC9B;border-color:#7CFC9B}'
   + '.mundo .tecs{display:flex;gap:7px;flex-wrap:wrap}.mundo .tec{border:1px solid #3a1522;background:#160810;padding:5px 11px;font-size:12px;font-weight:600;transform:skewX(-10deg)}.mundo .tec>span{display:inline-block;transform:skewX(10deg)}.mundo .tec.on{border-color:#FFD700;color:#FFD700}'
   + '.mundo .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}.mundo .ap{border:1px solid #2a1018;background:linear-gradient(160deg,#241019,#0d0509);padding:9px 5px;display:grid;gap:3px;justify-items:center;color:#F0F0F8;font:inherit;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}.mundo .ap .i{font-size:22px}.mundo .ap .n{font-size:11px;font-weight:600}'
+  + '.m-intro{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#080408;animation:mi-out .4s ease .78s forwards}'
+  + '.m-intro .mi-k{position:absolute;font-size:46vw;color:#DC143C;opacity:.12;font-weight:700;line-height:1}'
+  + '.m-intro .mi-t{font-family:"Rajdhani",system-ui,sans-serif;font-weight:700;font-size:min(13vw,60px);letter-spacing:4px;color:#FFD700;text-transform:uppercase;-webkit-text-stroke:1px #DC143C;transform:skewX(-8deg) scale(0);animation:mi-slam .5s cubic-bezier(.2,1.6,.3,1) forwards;text-shadow:0 0 30px rgba(220,20,60,.7)}'
+  + '@keyframes mi-slam{0%{transform:skewX(-8deg) scale(0);opacity:0}60%{transform:skewX(-8deg) scale(1.12);opacity:1}100%{transform:skewX(-8deg) scale(1)}}'
+  + '@keyframes mi-out{to{opacity:0;visibility:hidden}}'
+  + '.mundo .hp{position:absolute;left:5px;right:5px;bottom:29px;height:5px;background:#15090f;border:1px solid #3a1522;z-index:2;transform:skewX(-18deg);overflow:hidden}.mundo .hp>i{display:block;height:100%;background:linear-gradient(90deg,#DC143C,#FFD700)}.mundo .fg.lk .hp>i{background:#3a1522}'
+  + '.mundo .vsfull{display:flex;align-items:stretch;border:1px solid #DC143C;background:linear-gradient(100deg,#260811,#120510 55%,#1a0610);position:relative;overflow:hidden}'
+  + '.mundo .vsf{flex:1;min-width:0;padding:11px;display:flex;flex-direction:column;gap:6px}.mundo .vsf.r{align-items:flex-end;text-align:right}'
+  + '.mundo .vsf .vp{font-size:32px;filter:drop-shadow(0 0 8px rgba(220,20,60,.6))}.mundo .vsf .vnm{font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:13.5px;line-height:1}.mundo .vsf .vk{font-size:9px;color:#FFD700;letter-spacing:2px;font-weight:700}'
+  + '.mundo .vsf .hpb{width:100%;height:9px;background:#15090f;border:1px solid #3a1522;transform:skewX(-18deg);overflow:hidden}.mundo .vsf .hpb>i{display:block;height:100%}'
+  + '.mundo .vsmid{align-self:center;font-family:"Rajdhani",system-ui;font-weight:700;font-size:24px;color:#FFD700;-webkit-text-stroke:1px #DC143C;padding:0 2px;z-index:2;transform:skewX(-8deg)}'
+  + '.mundo .vsact{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mundo .vsact code{font-family:ui-monospace,monospace;font-size:11px;color:#FFD700}'
   + '.mundo .foot{font-size:11px;color:#6b5560;text-align:center;line-height:1.5;letter-spacing:.5px}';
   document.head.appendChild(s);
 }
@@ -171,8 +183,9 @@ function rosterHTML() {
   H.push('<div class="roster">');
   Z.forEach(function (z) {
     var o = ab(z), tiene = S.badges.indexOf(z.id) >= 0;
+    var hp = tiene ? 100 : (o ? Math.max(35, Math.min(85, Math.round((nivel / (z.min + 2)) * 100))) : 0);
     H.push('<button class="fg' + (o ? '' : ' lk') + '" data-dom="' + z.id + '" data-o="' + ((sel && sel.id === z.id) ? '1' : '0') + '">'
-      + '<span class="pic">' + z.ic + '</span><span class="fn">' + z.cap + '</span>'
+      + '<span class="pic">' + z.ic + '</span><span class="hp"><i style="width:' + hp + '%"></i></span><span class="fn">' + z.cap + '</span>'
       + (o ? '' : '<span class="nv">Nv' + z.min + '</span>') + (tiene ? '<span class="st">✦</span>' : '') + '</button>');
   });
   H.push('</div>');
@@ -201,9 +214,14 @@ function render() {
 
   if (_vista === 'roster') { H.push(rosterHTML()); }
   else if (_vista === 'misiones') {
-    var b = bossActual();
-    H.push('<div class="vs"><span class="bi">' + b.ic + '</span><div class="vn"><span class="k">JEFE DE LA SEMANA</span><b>' + b.name + '</b><code>' + _esc(b.cmd) + '</code></div>'
-      + (S.bossHecho ? '<span class="btn" style="opacity:.6"><span>✓ +50</span></span>' : '<button class="btn" data-cmd="' + _esc(b.cmd) + '"><span>Derrotar</span></button>') + '</div>');
+    var b = bossActual(), asHP = prog, boHP = S.bossHecho ? 0 : 100;
+    H.push('<div class="ttl">Jefe de la <b>semana</b></div>');
+    H.push('<div class="vsfull">'
+      + '<div class="vsf"><span class="vk">' + _grado(nivel).toUpperCase() + '</span><span class="vp">🗡️</span><span class="vnm">ASAGI</span><div class="hpb"><i style="width:' + asHP + '%;background:linear-gradient(90deg,#DC143C,#FFD700)"></i></div></div>'
+      + '<div class="vsmid">VS</div>'
+      + '<div class="vsf r"><span class="vk">JEFE</span><span class="vp">' + b.ic + '</span><span class="vnm">' + b.name + '</span><div class="hpb"><i style="width:' + boHP + '%;background:linear-gradient(90deg,#7a0b20,#DC143C)"></i></div></div>'
+      + '</div>');
+    H.push('<div class="vsact">' + (S.bossHecho ? '<span class="btn" style="opacity:.6"><span>✓ Derrotado +50</span></span>' : '<button class="btn" data-cmd="' + _esc(b.cmd) + '"><span>⚔ Derrotar</span></button>') + '<code>' + _esc(b.cmd) + '</code></div>');
     H.push('<div class="ttl">Misiones del día</div>');
     MIS.forEach(function (m, i) { var ok = S.mis.indexOf(i) >= 0; H.push('<button class="mi' + (ok ? ' ok' : '') + '" data-cmd="' + _esc(m.cmd) + '"><span class="b">' + (ok ? '✓' : '') + '</span><span class="mt"><b>' + m.t + '</b><code>' + _esc(m.cmd) + '</code></span></button>'); });
   }
@@ -230,11 +248,20 @@ function render() {
   var por = _capa.querySelector('.por'); if (por) por.style.setProperty('--orb', SKINS[S.skin] || SKINS['']);
 }
 
+function _intro() {
+  try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+  if (!_capa) return;
+  var d = document.createElement('div'); d.className = 'm-intro';
+  d.innerHTML = '<div class="mi-k">呼</div><div class="mi-t">MUNDO ASAGI</div>';
+  _capa.appendChild(d);
+  setTimeout(function () { if (d.parentNode) d.remove(); }, 1200);
+}
+
 function abrir() {
   cargar(); _css();
   if (_capa) cerrar();
   _capa = document.createElement('div'); _capa.className = 'mundo'; document.body.appendChild(_capa);
-  _abierto = true; _sel = null; _vista = 'roster'; render();
+  _abierto = true; _sel = null; _vista = 'roster'; render(); _intro();
   _capa.addEventListener('click', function (ev) {
     var t = ev.target.closest('[data-act],[data-tab],[data-dom],[data-cmd],[data-buy]'); if (!t) return;
     if (t.dataset.act === 'cerrar') { cerrar(); return; }

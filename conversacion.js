@@ -2,6 +2,7 @@
 //   «hablemos» · «modo conversación» · «modo llamada»  -> ASAGI escucha, responde en voz alta y vuelve a escuchar.
 //   Para terminar: di «basta», «chau» o «termina», toca la barra, o quédate callado dos veces.
 // Usa el dictado y la voz que ya trae el celular (sin dependencias). Lo que responde es lo mismo que en el chat.
+// Si ARIA está conectada por LAN, usa su voz natural (Piper) en vez de la del celular.
 (function () {
 'use strict';
 function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[¿?¡!.,]+/g, '').replace(/\s+/g, ' ').trim(); }
@@ -20,20 +21,36 @@ function paraVoz(t) {
   return String(t || '').replace(/https?:\/\/\S+/g, 'el enlace').replace(/[*#_`|•«»]+/g, '').replace(/\s+/g, ' ').trim();
 }
 
-var activo = null;
-function barra(texto) {
-  var b = document.getElementById('conv-barra');
-  if (!b) {
-    b = document.createElement('button'); b.id = 'conv-barra'; b.type = 'button'; b.className = 'conv-barra';
-    b.setAttribute('aria-live', 'polite');
-    b.addEventListener('click', function () { terminar('Conversación terminada.'); });
-    document.body.appendChild(b);
-  }
-  b.textContent = texto + '  ·  toca para terminar';
+// Envía a ARIA para que hable con voz natural (Piper) vía LAN
+function decirEnVozAria(texto) {
+  return new Promise(function (ok) {
+    var cli = window._asagiLan;
+    if (!cli || !cli.enviar) { ok(false); return; }
+    // Usa el tipo 'voz' que ARIA entiende (protocolo v2)
+    cli.enviar({ t: 'voz', texto: texto, personaje: 'aria', rol: 'default' }).then(function (r) {
+      ok(r && r.ok);
+    }).catch(function () { ok(false); });
+  });
 }
-function quitarBarra() { var b = document.getElementById('conv-barra'); if (b) b.remove(); }
 
 function decirEnVoz(texto) {
+  // Primero intenta con ARIA si está conectada
+  var cli = window._asagiLan;
+  if (cli && cli.enviar) {
+    var promesaAria = decirEnVozAria(texto);
+    // Fallback a voz local si ARIA no responde en 3s
+    var timeout = new Promise(function (ok) { setTimeout(function () { ok(false); }, 3000); });
+    Promise.race([promesaAria, timeout]).then(function (ariaOk) {
+      if (ariaOk) return; // ARIA lo dijo
+      // Fallback a voz local del celular
+      _decirEnVozLocal(texto);
+    });
+    return;
+  }
+  _decirEnVozLocal(texto);
+}
+
+function _decirEnVozLocal(texto) {
   var N = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiHablar;
   if (N && texto) {   // espera a que termine (con tope, por si el teléfono no avisa)
     var tope = new Promise(function (ok) { setTimeout(ok, 4000 + paraVoz(texto).length * 110); });

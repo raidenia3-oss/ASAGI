@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asagi-pwa-v181';
+const CACHE_NAME = 'asagi-pwa-v182';
 const APP_SHELL = [
   './',
   './index.html',
@@ -41,6 +41,7 @@ const APP_SHELL = [
   './navegador-lector.js',
   './navegador.js',
   './openverse.js',
+  './osint.js',
   './wiki.js',
   './notificaciones.js',
   './habilidades.js',
@@ -50,6 +51,7 @@ const APP_SHELL = [
   './sobre-mi.js',
   './calculos.js',
   './gemini-guia.js',
+  './google.js',
   './memoria-ia.js',
   './buscar-mis-cosas.js',
   './conversacion.js',
@@ -66,6 +68,8 @@ const APP_SHELL = [
   './centro.js',
   './entrevista.js',
   './instintos.js',
+  './intenciones.js',
+  './intenciones-registro.js',
   './traspaso.js',
   './aprende.js',
   './iniciativa.js',

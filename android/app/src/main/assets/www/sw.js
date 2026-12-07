@@ -1,0 +1,131 @@
+const CACHE_NAME = 'asagi-pwa-v182';
+const APP_SHELL = [
+  './',
+  './index.html',
+  './ui-adapt.js',
+  './sync-memoria.js',
+  './mapa_mundo.js',
+  './enlace.js',
+  './personalidad.js',
+  './razonamiento.js',
+  './noticias.js',
+  './memoria.js',
+  './rea.js',
+  './voz.js',
+  './launcher.js',
+  './wallpaper.js',
+  './defensa.js',
+  './gestures.js',
+  './palette.js',
+  './conocimiento.js',
+  './enjambre.js',
+  './foto-ia.js',
+  './monitor.js',
+  './recon.js',
+  './retro.js',
+  './ui-fx.js',
+  './dictado.js',
+  './pendientes.js',
+  './notificar.js',
+  './enlace-adb.js',
+  './herramientas.js',
+  './enlace-lan.js',
+  './workmanager.js',
+  './niveles.js',
+  './manos.js',
+  './vistas.js',
+  './estudia.js',
+  './citas.js',
+  './personajes.js',
+  './sin-cerebro.js',
+  './navegador-lector.js',
+  './navegador.js',
+  './openverse.js',
+  './osint.js',
+  './wiki.js',
+  './notificaciones.js',
+  './habilidades.js',
+  './musica.js',
+  './resumen-dia.js',
+  './compras.js',
+  './sobre-mi.js',
+  './calculos.js',
+  './gemini-guia.js',
+  './google.js',
+  './memoria-ia.js',
+  './buscar-mis-cosas.js',
+  './conversacion.js',
+  './rutinas.js',
+  './escudo.js',
+  './chrome.js',
+  './youtube.js',
+  './redes.js',
+  './compartir.js',
+  './precios.js',
+  './vigia-web.js',
+  './explorar.js',
+  './efectos.js',
+  './centro.js',
+  './entrevista.js',
+  './instintos.js',
+  './intenciones.js',
+  './intenciones-registro.js',
+  './traspaso.js',
+  './aprende.js',
+  './iniciativa.js',
+  './creador.js',
+  './recetas.js',
+  './rollercoin.js',
+  './editor.js',
+  './ojos.js',
+  './tipeo.js',
+  './agente.js',
+  './utiles.js',
+  './progreso.js',
+  './personajes/indice.json',
+  './personajes/patrick-jane.json',
+  './personajes/barney-stinson.json',
+  './piensa.js',
+  './discord.js',
+  './dispositivos.js',
+  './radio.js',
+  './styles.css',
+  './tema-asagi.css',
+  './avatar.js',
+  './assets/icon.svg',
+  './app.js',
+  './manifest.webmanifest'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  // Solo la propia app (mismo origen) pasa por la cache. Todo lo externo
+  // (GitHub del enlace, DNS, monitor, noticias, IA) va SIEMPRE directo a la red:
+  // cachearlo devolvia respuestas viejas para siempre.
+  if (new URL(event.request.url).origin !== self.location.origin) return;
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((response) => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return response;
+      }).catch(() => caches.match('./index.html'));
+    })
+  );
+});

@@ -19,6 +19,7 @@ PLANTILLAS = [
     {"id": "manana", "nombre": "Buenos dias", "modo": "auto", "pasos": ["revisa mi correo", "que hizo el celular", "pon radio"]},
     {"id": "trabajo", "nombre": "A trabajar", "modo": "aprobacion", "pasos": ["conecta claude", "activa revision de claude"]},
     {"id": "redes", "nombre": "Revisar redes", "modo": "auto", "pasos": ["revisa mi correo", "que aprendio aria"]},
+    {"id": "repaso", "nombre": "Repaso con expertos", "modo": "auto", "pasos": ["mesa de expertos: lo que estudie esta semana", "preguntale a mis notas: pendientes"]},
 ]
 
 

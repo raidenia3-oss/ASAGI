@@ -1431,6 +1431,162 @@ if _QT:
                 self._linea("No pude con el flujo: %s" % exc, "aria")
             return True
 
+        def _cmd_herramientas(self, t):
+            """Caja de herramientas web: «herramientas», «mejora este prompt: X», «revisa este enlace: X», «revisa la contraseña X»."""
+            try:
+                import herramientas_web as _HW
+            except Exception:
+                return False
+            r = _HW.parsear(t or "")
+            if not r:
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            try:
+                if r["accion"] == "abrir" and not r.get("id"):
+                    _HW.abrir(self); self._linea("Abrí la caja de herramientas.", "aria")
+                elif r["accion"] == "abrir" and r.get("id"):
+                    it = next((x for x in _HW.catalogo() if x["id"] == r["id"]), None)
+                    if it and it["modo"] == "abrir":
+                        self.entrada.setText("ve a " + it["url"]); self._enviar()
+                    elif it:
+                        self._linea("Escribe: " + it["como"], "aria")
+                elif r["accion"] == "prompt":
+                    if not r["arg"]:
+                        self._linea("Dime la idea: «mejora este prompt: <idea>».", "aria")
+                    else:
+                        self._linea("🪄 Prompt mejorado:\n\n" + _HW.mejorar_prompt(r["arg"]), "aria")
+                elif r["accion"] == "phishing":
+                    v = _HW.revisar_url(r["arg"])
+                    em = {"alto": "🔴 RIESGO ALTO", "medio": "🟡 Ojo", "bajo": "🟢 Se ve bien"}[v["riesgo"]]
+                    self._linea("🛡️ " + em + "\n• " + "\n• ".join(v["senales"]), "aria")
+                elif r["accion"] == "clave":
+                    if not r["arg"]:
+                        self._linea("Escribe: «revisa la contraseña <clave>». No la guardo ni la envío entera.", "aria")
+                    else:
+                        f = _HW.fuerza_clave(r["arg"])
+                        em = {"fuerte": "🟢 fuerte", "media": "🟡 media", "débil": "🔴 débil"}.get(f["nivel"], f["nivel"])
+                        linea = "🔐 Contraseña " + em + (("\n• " + "\n• ".join(f["consejos"])) if f["consejos"] else "")
+                        h = _HW.hibp_clave(r["arg"])
+                        if not h.get("ok"):
+                            linea += "\n(No pude consultar filtraciones ahora.)"
+                        elif h["filtrada"]:
+                            linea += "\n⚠️ Apareció en %s filtraciones. Cámbiala y no la reutilices." % format(h["veces"], ",d").replace(",", " ")
+                        else:
+                            linea += "\n✅ No apareció en filtraciones conocidas."
+                        self._linea(linea, "aria")
+            except Exception as exc:
+                self._linea("No pude con la herramienta: %s" % exc, "aria")
+            return True
+
+        def _cmd_video_explicativo(self, t):
+            """Video explicativo (beatreel): «crea un video explicativo de X». Rótulos + voz, con ffmpeg."""
+            try:
+                import video_explicativo as _VE
+            except Exception:
+                return False
+            r = _VE.parsear(t or "")
+            if not r:
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            tema = r["tema"]
+            self._linea("🎬 Armando un video explicativo de «%s»… puede tardar unos segundos." % tema, "aria")
+            holder = {"done": False, "res": None}
+
+            def trabajo():
+                try:
+                    guion = ""
+                    if callable(getattr(self, "responder", None)):
+                        try:
+                            guion = str(self.responder("Escribe un guion MUY corto para un video explicativo de '%s': primera línea = título (máx 6 palabras); luego 4 viñetas de UNA frase corta cada una. Solo el título y las viñetas, nada más." % tema) or "")
+                        except Exception:
+                            guion = ""
+                    escenas = _VE.escenas_desde_texto(guion) if guion.strip() else _VE.escenas_desde_texto(tema + "\n- Un vistazo rápido")
+                    import os as _os
+                    dest = _os.path.join(_os.path.expanduser("~"), "Videos")
+                    if not _os.path.isdir(dest):
+                        dest = _os.path.join(_os.path.dirname(_os.path.abspath(_VE.__file__)), "data")
+                    holder["res"] = _VE.render(escenas, carpeta=dest, con_voz=True)
+                except Exception as exc:
+                    holder["res"] = {"ok": False, "error": str(exc)}
+                holder["done"] = True
+
+            import threading as _thv
+            _thv.Thread(target=trabajo, daemon=True).start()
+            tmr = QTimer(self)
+
+            def revisar():
+                if not holder["done"]:
+                    return
+                tmr.stop()
+                res = holder["res"] or {"ok": False, "error": "sin resultado"}
+                if res.get("ok"):
+                    self._linea("🎬 Listo: %s (%d escenas)." % (res["ruta"], res.get("escenas", 0)), "aria")
+                    try:
+                        import os as _os
+                        if hasattr(_os, "startfile"):
+                            _os.startfile(_os.path.dirname(res["ruta"]))
+                    except Exception:
+                        pass
+                else:
+                    self._linea("🎬 No pude crear el video: %s" % res.get("error", ""), "aria")
+            tmr.timeout.connect(revisar); tmr.start(600)
+            return True
+
+        def _cmd_tutor(self, t):
+            """Tutor de idiomas: «tutor de ruso», «flashcards de viaje», «desglosa: <frase>», «nivel intermedio»."""
+            try:
+                import tutor_idiomas as _TU
+            except Exception:
+                return False
+            q = _TU.parsear(t or "")
+            if not q:
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            c = _TU.cfg()
+            if q["accion"] == "estado":
+                if c.get("idioma"):
+                    self._linea("📚 Tutor de %s (nivel %s). Háblame en ese idioma y te corrijo. Prueba «flashcards de viaje», «desglosa: <frase>», «nivel intermedio»." % (c["idioma"], c.get("nivel", "principiante")), "aria")
+                else:
+                    self._linea("📚 ¿Qué idioma quieres aprender? Di «tutor de ruso» o «enséñame japonés».", "aria")
+                return True
+            if q["accion"] == "nivel":
+                c["nivel"] = q["nivel"]; _TU.guardar(c); self._linea("📚 Nivel ajustado a %s." % q["nivel"], "aria"); return True
+            if q["accion"] == "empezar":
+                c["idioma"] = q["idioma"]; c.setdefault("nivel", "principiante"); _TU.guardar(c)
+                self._linea("📚 ¡Listo! Soy tu tutor de %s (nivel %s). Empecemos…" % (q["idioma"], c["nivel"]), "aria")
+                prompt = _TU.instruccion(c)
+            elif q["accion"] == "flashcards":
+                if not c.get("idioma"):
+                    self._linea("Primero dime el idioma: «tutor de <idioma>».", "aria"); return True
+                prompt = _TU.flashcards_prompt(q["tema"], c)
+            elif q["accion"] == "desglose":
+                if not c.get("idioma"):
+                    self._linea("Primero dime el idioma: «tutor de <idioma>».", "aria"); return True
+                prompt = _TU.desglose_prompt(q["frase"], c)
+            else:
+                return True
+            if not callable(getattr(self, "responder", None)):
+                self._linea("(No tengo cerebro conectado para responder ahora.)", "aria"); return True
+            holder = {"done": False, "r": None}
+
+            def trabajo():
+                try:
+                    holder["r"] = str(self.responder(prompt) or "")
+                except Exception as exc:
+                    holder["r"] = "(no pude: %s)" % exc
+                holder["done"] = True
+
+            import threading as _tht
+            _tht.Thread(target=trabajo, daemon=True).start()
+            tmr = QTimer(self)
+
+            def revisar():
+                if not holder["done"]:
+                    return
+                tmr.stop(); self._linea(holder["r"] or "(sin respuesta)", "aria")
+            tmr.timeout.connect(revisar); tmr.start(500)
+            return True
+
         def _cmd_qr(self, t):
             """«muestra el qr» / «qr de enlace»: enseña un QR para que ASAGI se empareje escaneándolo."""
             import re as _re, unicodedata as _ud
@@ -2054,6 +2210,57 @@ if _QT:
             self._linea("\n\n".join(partes), "aria")
             return True
 
+        def _cmd_radio_mundo(self, t):
+            """Radio del mundo (Radio Garden): «radio del mundo», «pon radio de Tokio», «radio de Japón». Suena de verdad."""
+            try:
+                import radio_garden as _rg, radio as _radio
+            except Exception:
+                return False
+            r = _rg.parsear(t)
+            if not r:
+                return False
+            lugar = r.get("lugar") or ""
+            if lugar and _radio.buscar_canal(lugar):   # es un género de SomaFM → lo maneja la radio normal
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            self._linea("🌍 Buscando una emisora" + ((" de " + lugar) if lugar else " del mundo") + "…", "aria")
+            try:
+                canal = _rg.poner(self, lugar)
+                if canal:
+                    self._linea("📻 " + canal["titulo"] + (" · " + canal["lugar"] if canal.get("lugar") else "") + ".", "aria")
+                else:
+                    self._linea("📻 No encontré/pude poner esa emisora ahora. Si falta ffmpeg, di «instala ffmpeg».", "aria")
+            except Exception as exc:
+                self._linea("📻 No pude con la radio del mundo: %s" % exc, "aria")
+            return True
+
+        def _cmd_ambiente(self, t):
+            """Sonido ambiente generado (A Soft Murmur): «sonido de lluvia», «ruido blanco», «pon viento», «apaga el ambiente»."""
+            try:
+                import ambiente as _amb, radio as _radio
+            except Exception:
+                return False
+            plan = _amb.parsear(t)
+            if not plan:
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            accion, sonido = plan
+            rep = getattr(self, "_radio", None)
+            if rep is None:
+                rep = _radio.Reproductor(); self._radio = rep
+            if accion == "apagar":
+                self._linea("🌧️ Ambiente apagado." if rep.suena() else "🌧️ No hay ambiente sonando.", "aria")
+                rep.apagar(); return True
+            if not sonido:
+                self._linea("🌧️ ¿Cuál? Tengo: lluvia, mar, viento, ventilador, ruido blanco, ruido rosa, ruido marrón. Di «sonido de lluvia».", "aria")
+                return True
+            try:
+                et = _amb.poner(self, sonido)
+                self._linea(("🌧️ " + et + " — fondo para concentrarte. Di «apaga el ambiente» para parar.") if et else "🌧️ No pude generarlo. Si falta ffmpeg, di «instala ffmpeg».", "aria")
+            except Exception as exc:
+                self._linea("🌧️ No pude con el ambiente: %s" % exc, "aria")
+            return True
+
         def _cmd_radio(self, t):
             """Radio en vivo (SomaFM): «pon radio», «pon radio hacker», «qué radio suena», «apaga la radio»."""
             try:
@@ -2272,6 +2479,12 @@ if _QT:
                 return
             if self._cmd_flujos(t):
                 return
+            if self._cmd_herramientas(t):
+                return
+            if self._cmd_video_explicativo(t):
+                return
+            if self._cmd_tutor(t):
+                return
             if self._cmd_qr(t):
                 return
             if self._cmd_sesiones(t):
@@ -2287,6 +2500,10 @@ if _QT:
             if self._cmd_traspaso(t):
                 return
             if self._cmd_bitacora_celular(t):
+                return
+            if self._cmd_radio_mundo(t):
+                return
+            if self._cmd_ambiente(t):
                 return
             if self._cmd_radio(t):
                 return

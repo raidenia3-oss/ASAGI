@@ -173,3 +173,41 @@ class Reproductor:
     def siguiente(self):
         i = CANALES.index(self._actual) if self._actual in CANALES else -1
         return CANALES[(i + 1) % len(CANALES)]
+
+    def _ffplay_args(self, args, titulo, url):
+        """Lanza ffplay con args ya armados. Reusa el mismo mecanismo (un stream a la vez)."""
+        self.apagar()
+        self._actual = {"id": "", "titulo": titulo, "nota": "", "url": url, "pls": url}
+        ff = _ffplay()
+        if ff:
+            try:
+                flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
+                self._proc = subprocess.Popen([ff] + args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                              stdin=subprocess.DEVNULL, creationflags=flags)
+                return "ffplay"
+            except Exception:
+                self._proc = None
+        return None
+
+    def poner_url(self, url, titulo="Radio"):
+        """Toca un stream cualquiera por URL (p.ej. una estación de Radio Garden). ffplay, o Qt de respaldo."""
+        if not url:
+            return None
+        modo = self._ffplay_args(["-nodisp", "-autoexit", "-loglevel", "quiet", url], titulo, url)
+        if modo:
+            return modo
+        try:
+            from PyQt5.QtMultimedia import QMediaPlayer, QMediaContent
+            from PyQt5.QtCore import QUrl
+            self._qp = QMediaPlayer(); self._qp.setMedia(QMediaContent(QUrl(url))); self._qp.setVolume(70); self._qp.play()
+            self._actual = {"id": "", "titulo": titulo, "nota": "", "url": url, "pls": url}
+            return "qt"
+        except Exception:
+            self._qp = None
+        return None
+
+    def poner_lavfi(self, filtro, titulo="Ambiente"):
+        """Toca un sonido GENERADO por ffmpeg (ruido de color, etc.), sin descargar nada. Requiere ffplay."""
+        if not filtro:
+            return None
+        return self._ffplay_args(["-nodisp", "-loglevel", "quiet", "-f", "lavfi", filtro], titulo, "lavfi:" + filtro)

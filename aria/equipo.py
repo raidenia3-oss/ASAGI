@@ -46,6 +46,11 @@ def prompt_rol(rol, tarea, contexto=""):
     return p
 
 
+def flashcards_estudio_prompt(tema):
+    return ("Hazme 10 flashcards de estudio sobre «%s»: cada línea «Pregunta → Respuesta», claras y breves, "
+            "en español. Solo la lista." % tema)
+
+
 def parsear(texto):
     raw = (texto or "").strip()
     m = re.match(r"^(?:mesa de expertos|consulta a mi equipo|pregunta al equipo|equipo|consejo|panel de expertos):?\s*(.{2,140})$", raw, re.I)
@@ -53,12 +58,13 @@ def parsear(texto):
         return None
     q = m.group(1).strip()
     video = bool(re.search(r"\by (?:hazme|haz|arma) (?:un )?video\b", q, re.I))
-    q = re.sub(r"\s*y (?:hazme|haz|arma) (?:un )?video.*", "", q, flags=re.I).strip()
-    return {"tarea": q, "video": video}
+    flash = bool(re.search(r"\by (?:hazme|haz|arma|dame)? ?(?:unas |las )?flashcards?\b", q, re.I))
+    q = re.sub(r"\s*y (?:hazme|haz|arma|dame)? ?(?:un |unas |las )?(?:video|flashcards?)\b.*", "", q, flags=re.I).strip()
+    return {"tarea": q, "video": video, "flashcards": flash}
 
 
-def correr(shell, tarea, con_video=False, log=None):
-    """Corre la mesa por rondas con el cerebro de ARIA. -> {ok, final, video?}. log(txt) opcional."""
+def correr(shell, tarea, con_video=False, con_flashcards=False, log=None):
+    """Corre la mesa por rondas con el cerebro de ARIA. -> {ok, final, video?, flashcards?}."""
     pensar = getattr(shell, "responder", None)
     if not callable(pensar):
         return {"ok": False, "final": "No tengo cerebro conectado para la mesa."}
@@ -95,6 +101,11 @@ def correr(shell, tarea, con_video=False, log=None):
         final = r  # el último (redactor) es la respuesta
 
     salida = {"ok": True, "final": final}
+    if con_flashcards:
+        try:
+            salida["flashcards"] = str(pensar(flashcards_estudio_prompt(tarea)) or "").strip()
+        except Exception:
+            pass
     if con_video:
         try:
             import video_explicativo as _VE

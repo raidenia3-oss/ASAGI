@@ -345,6 +345,8 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
      /Redactor/.test(EQ.promptRol('redactor', 'X', 'ctx')) && /final/.test(EQ.promptRol('redactor', 'X', '')) &&
      EQ.parsear('mesa de expertos: cómo estudiar').tarea === 'cómo estudiar' && EQ.parsear('mesa de expertos: cómo estudiar').video === false &&
      EQ.parsear('mesa de expertos: X y hazme un video').video === true && EQ.parsear('mesa de expertos: X y hazme un video').tarea === 'X' &&
+     EQ.parsear('mesa de expertos: X y hazme flashcards').flashcards === true && EQ.parsear('mesa de expertos: X y hazme flashcards').tarea === 'X' &&
+     /10 flashcards/.test(EQ.flashcardsEstudioPrompt('X')) &&
      EQ.parsear('hola') === null, 'equipo: roles, prompts y ruteo'); }
 
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');

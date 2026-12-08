@@ -333,5 +333,14 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
      HW.parsear('revisa la contraseña abc123').accion === 'clave' &&
      HW.parsear('hola') === null, 'herramientas web: prompt, phishing, clave y ruteo'); }
 
+{ const TU = require('../tutor-idiomas.js');
+  ok(/ruso/.test(TU.instruccion({ idioma: 'ruso', nivel: 'principiante' })) && /pronunciaci/.test(TU.instruccion({ idioma: 'ruso' })) &&
+     /viaje/.test(TU.flashcardsPrompt('viaje', { idioma: 'ruso' })) && /10 flashcards/.test(TU.flashcardsPrompt('x', {})) &&
+     /privet/.test(TU.desglosePrompt('privet', { idioma: 'ruso' })) &&
+     TU.idiomaDe('tutor de ruso') === 'ruso' && TU.idiomaDe('hola') === null &&
+     TU.parsear('tutor de japonés').idioma === 'japones' && TU.parsear('flashcards de viaje').tema === 'viaje' &&
+     TU.parsear('desglosa: privet').frase === 'privet' && TU.parsear('nivel intermedio').nivel === 'intermedio' &&
+     TU.parsear('tutor').accion === 'estado' && TU.parsear('hola') === null, 'tutor de idiomas: instrucción, flashcards y ruteo'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

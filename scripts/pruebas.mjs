@@ -352,7 +352,15 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
      /Redactor/.test(EQ.promptRol('redactor', 'X', 'ctx')) && /final/.test(EQ.promptRol('redactor', 'X', '')) &&
      EQ.parsear('mesa de expertos: cómo estudiar').tarea === 'cómo estudiar' && EQ.parsear('mesa de expertos: cómo estudiar').video === false &&
      EQ.parsear('mesa de expertos: X y hazme un video').video === true && EQ.parsear('mesa de expertos: X y hazme un video').tarea === 'X' &&
+     EQ.parsear('mesa de expertos: X y hazme flashcards').flashcards === true && EQ.parsear('mesa de expertos: X y hazme flashcards').tarea === 'X' &&
+     /10 flashcards/.test(EQ.flashcardsEstudioPrompt('X')) &&
      EQ.parsear('hola') === null, 'equipo: roles, prompts y ruteo'); }
+
+{ const SC = require('../sin-cerebro.js');
+  ok(/mesa de expertos/.test(SC.ayudaTexto('experto')) && /tutor de ruso/.test(SC.ayudaTexto('experto')) &&
+     /flujos/.test(SC.ayudaTexto('mas')) && /panel de uso/.test(SC.ayudaTexto('mas')) && /radio del mundo/.test(SC.ayudaTexto('mas')) &&
+     /mesa de expertos/.test(SC.ayudaTexto('nuevo')) &&
+     SC.entender('ayuda de expertos').tema === 'experto' && SC.entender('ayuda de flujos').tema === 'mas', 'ayuda: descubribilidad de las funciones nuevas'); }
 
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

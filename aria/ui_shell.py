@@ -1577,7 +1577,7 @@ if _QT:
 
             def trabajo():
                 try:
-                    holder["res"] = _EQ.correr(self, q["tarea"], con_video=q["video"])
+                    holder["res"] = _EQ.correr(self, q["tarea"], con_video=q["video"], con_flashcards=q.get("flashcards", False))
                 except Exception as exc:
                     holder["res"] = {"ok": False, "final": "No pude reunir la mesa: %s" % exc}
                 holder["done"] = True
@@ -1592,6 +1592,8 @@ if _QT:
                 tmr.stop()
                 res = holder["res"] or {"final": "(sin resultado)"}
                 self._linea("🧠 Mesa de expertos sobre «%s»:\n\n%s" % (q["tarea"], res.get("final", "")), "aria")
+                if res.get("flashcards"):
+                    self._linea("📇 Flashcards para estudiarlo:\n\n%s" % res["flashcards"], "aria")
                 if res.get("video"):
                     self._linea("🎬 Y te armé un video con la conclusión: %s" % res["video"], "aria")
                     try:

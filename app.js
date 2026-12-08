@@ -1512,7 +1512,16 @@ chatForm.addEventListener('submit', async (event) => {
   // Mesa de expertos (enjambre con roles, apoyado en tus notas).
   if (window.AsagiEquipo) {
     const _eq = window.AsagiEquipo.parsear(text);
-    if (_eq) { const di = tareaDecir(); Promise.resolve(window.AsagiEquipo.correr(_eq.tarea, state.messages)).then((r) => { di(r); if (_eq.video) di('🎬 El video de esto lo arma ARIA: en tu PC dile «mesa de expertos: ' + _eq.tarea + ' y hazme un video».'); }).catch(() => di('No pude reunir la mesa.')); return; }
+    if (_eq) {
+      const di = tareaDecir();
+      const correr2 = (cmd) => setTimeout(() => { window._asagiReescribir = cmd; if (chatForm.requestSubmit) chatForm.requestSubmit(); }, 0);
+      Promise.resolve(window.AsagiEquipo.correr(_eq.tarea, state.messages)).then((r) => {
+        di(r);
+        if (_eq.flashcards && window._asagiPensar) { di('📇 Y te armo flashcards para estudiarlo…'); correr2(window.AsagiEquipo.flashcardsEstudioPrompt(_eq.tarea)); }
+        if (_eq.video) di('🎬 El video de esto lo arma ARIA: en tu PC dile «mesa de expertos: ' + _eq.tarea + ' y hazme un video».');
+      }).catch(() => di('No pude reunir la mesa.'));
+      return;
+    }
   }
   // Tutor de idiomas: ASAGI te enseña hablando, te corrige, flashcards y desglose.
   if (window.AsagiTutor) {
@@ -5188,6 +5197,15 @@ if ('serviceWorker' in navigator) {
       const r = await AC.termuxRun({ cmd: 'command -v llama-cli >/dev/null 2>&1 && command -v nix-portable >/dev/null 2>&1; NX=$?; if ! command -v llama-cli >/dev/null 2>&1; then echo SINCLI; elif [ -f ~/asagi-3b.gguf ]; then echo M3B nix=$NX; elif [ -f ~/asagi.gguf ]; then echo M05 nix=$NX; else echo SINMOD; fi', timeoutMs: 20000 });
       const o = (r && r.stdout) || '';
       const prev = window._asagiTermuxListo;
+      // Falta el motor (llama-cli): instálalo SOLO una vez (regla: nada manual). Si no, el modelo
+      // se descarga pero nunca corre y ASAGI cae a la nube sin avisar por qué.
+      if (/SINCLI/.test(o) && !window._asagiCliIntentado) {
+        window._asagiCliIntentado = true;
+        try { appendMessage('bot', '🧠 Instalando el motor del cerebro (llama.cpp) en Termux… pasa una sola vez, puede tardar unos minutos.'); } catch (e) {}
+        try { await AC.termuxRun({ cmd: 'yes | pkg install -y llama-cpp 2>&1 | tail -3', timeoutMs: 600000 }); } catch (e) {}
+        window._asagiTermuxListo = undefined;
+        return detectar();   // reintenta la detección ya con el motor instalado
+      }
       if (/M3B/.test(o)) { window._asagiTermuxModelo = '~/asagi-3b.gguf'; window._asagiTermuxListo = true; }
       else if (/M05/.test(o)) { window._asagiTermuxModelo = '~/asagi.gguf'; window._asagiTermuxListo = true; }
       else { window._asagiTermuxListo = false; }

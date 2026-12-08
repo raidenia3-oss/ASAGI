@@ -14,7 +14,8 @@ var PLANTILLAS = [
   { id: 'manana', nombre: 'Buenos días', modo: 'auto', pasos: ['resumen del día', 'clima', 'mis pendientes'] },
   { id: 'dormir', nombre: 'Antes de dormir', modo: 'auto', pasos: ['mis pendientes', 'pon radio'] },
   { id: 'enfoque', nombre: 'Modo enfoque', modo: 'aprobacion', pasos: ['sube el brillo', 'pon radio', 'notifícame: a concentrarse'] },
-  { id: 'salir', nombre: 'Antes de salir', modo: 'auto', pasos: ['clima', 'a qué wifi estoy', 'mi ubicación'] }
+  { id: 'salir', nombre: 'Antes de salir', modo: 'auto', pasos: ['clima', 'a qué wifi estoy', 'mi ubicación'] },
+  { id: 'repaso', nombre: 'Repaso con expertos', modo: 'auto', pasos: ['mesa de expertos: lo que estudié esta semana', 'mis pendientes'] }
 ];
 
 // PURO: crea un flujo vacío.

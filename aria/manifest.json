@@ -291,6 +291,10 @@
    ],
    "sha256": "43c51ae089702d0a9ab11358fbc1243302c5f0fa874e48f818a92a597c21d4fd"
   },
+  "tutor_idiomas.py": {
+   "previos": [],
+   "sha256": "957d54cd6b5e17a99ee2c2b68ffe2fb85c764b6b8f89db13cddfc4087a073092"
+  },
   "ui/escritorio_ui.py": {
    "previos": [
     "530398ec91a06ea0c1a9e5f53c640b29dcb23229ecefea8959a099850fed4856",
@@ -314,7 +318,6 @@
   },
   "ui_shell.py": {
    "previos": [
-    "8b4c2808ee8d17459664a9c53358183d0a57db399d669a8736280652c2c46664",
     "4c41f146244035afc908cac4ca2c3610f942b602343faf4b255da8a364609133",
     "f8b6d5e2bff0f1994e7ff860598ea2b2bec3b35dd3372f8713d4a2fe10ac662c",
     "80931b1d21582d1c64e6f20688a27c1e2ad705811da2ba7549bf10fa0b7cab87",
@@ -333,13 +336,18 @@
     "1ad85e245ac7110d1dfe7f1a99e9a7eb62645463d734c054f558dee561494180",
     "3b2c3cfb6388751a76c1189c75f56484ff20147dd99eb950d2e2237fa67995dc",
     "7dbccffb70318e76d7f297c8f4a344ca7a9efa06b3cc02c4666171b03d6d64c0",
-    "535f58a382da3975a89b8720a987c2da14638b402dad5a925b2a79875a8b5aaf"
+    "535f58a382da3975a89b8720a987c2da14638b402dad5a925b2a79875a8b5aaf",
+    "f6cde1097604f7cb579ef944cb01a2340ce52af59c001e01dbca66bc519b3004"
    ],
-   "sha256": "f6cde1097604f7cb579ef944cb01a2340ce52af59c001e01dbca66bc519b3004"
+   "sha256": "030dd91c2f95a1b261b20bd17be0afbd5aef81d3918c1fef645e275fb45fb12b"
   },
   "uso_aria.py": {
    "previos": [],
    "sha256": "340abf300fbd6909fc7a25e49151b68a8aa087c58617d57098086c15b5839931"
+  },
+  "video_explicativo.py": {
+   "previos": [],
+   "sha256": "370ca83365b10cd45769492efb65954afac51bd90b35ee8f22ff5f2c6388b0a1"
   },
   "vista_previa_aria.py": {
    "previos": [],

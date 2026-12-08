@@ -1478,6 +1478,115 @@ if _QT:
                 self._linea("No pude con la herramienta: %s" % exc, "aria")
             return True
 
+        def _cmd_video_explicativo(self, t):
+            """Video explicativo (beatreel): «crea un video explicativo de X». Rótulos + voz, con ffmpeg."""
+            try:
+                import video_explicativo as _VE
+            except Exception:
+                return False
+            r = _VE.parsear(t or "")
+            if not r:
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            tema = r["tema"]
+            self._linea("🎬 Armando un video explicativo de «%s»… puede tardar unos segundos." % tema, "aria")
+            holder = {"done": False, "res": None}
+
+            def trabajo():
+                try:
+                    guion = ""
+                    if callable(getattr(self, "responder", None)):
+                        try:
+                            guion = str(self.responder("Escribe un guion MUY corto para un video explicativo de '%s': primera línea = título (máx 6 palabras); luego 4 viñetas de UNA frase corta cada una. Solo el título y las viñetas, nada más." % tema) or "")
+                        except Exception:
+                            guion = ""
+                    escenas = _VE.escenas_desde_texto(guion) if guion.strip() else _VE.escenas_desde_texto(tema + "\n- Un vistazo rápido")
+                    import os as _os
+                    dest = _os.path.join(_os.path.expanduser("~"), "Videos")
+                    if not _os.path.isdir(dest):
+                        dest = _os.path.join(_os.path.dirname(_os.path.abspath(_VE.__file__)), "data")
+                    holder["res"] = _VE.render(escenas, carpeta=dest, con_voz=True)
+                except Exception as exc:
+                    holder["res"] = {"ok": False, "error": str(exc)}
+                holder["done"] = True
+
+            import threading as _thv
+            _thv.Thread(target=trabajo, daemon=True).start()
+            tmr = QTimer(self)
+
+            def revisar():
+                if not holder["done"]:
+                    return
+                tmr.stop()
+                res = holder["res"] or {"ok": False, "error": "sin resultado"}
+                if res.get("ok"):
+                    self._linea("🎬 Listo: %s (%d escenas)." % (res["ruta"], res.get("escenas", 0)), "aria")
+                    try:
+                        import os as _os
+                        if hasattr(_os, "startfile"):
+                            _os.startfile(_os.path.dirname(res["ruta"]))
+                    except Exception:
+                        pass
+                else:
+                    self._linea("🎬 No pude crear el video: %s" % res.get("error", ""), "aria")
+            tmr.timeout.connect(revisar); tmr.start(600)
+            return True
+
+        def _cmd_tutor(self, t):
+            """Tutor de idiomas: «tutor de ruso», «flashcards de viaje», «desglosa: <frase>», «nivel intermedio»."""
+            try:
+                import tutor_idiomas as _TU
+            except Exception:
+                return False
+            q = _TU.parsear(t or "")
+            if not q:
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            c = _TU.cfg()
+            if q["accion"] == "estado":
+                if c.get("idioma"):
+                    self._linea("📚 Tutor de %s (nivel %s). Háblame en ese idioma y te corrijo. Prueba «flashcards de viaje», «desglosa: <frase>», «nivel intermedio»." % (c["idioma"], c.get("nivel", "principiante")), "aria")
+                else:
+                    self._linea("📚 ¿Qué idioma quieres aprender? Di «tutor de ruso» o «enséñame japonés».", "aria")
+                return True
+            if q["accion"] == "nivel":
+                c["nivel"] = q["nivel"]; _TU.guardar(c); self._linea("📚 Nivel ajustado a %s." % q["nivel"], "aria"); return True
+            if q["accion"] == "empezar":
+                c["idioma"] = q["idioma"]; c.setdefault("nivel", "principiante"); _TU.guardar(c)
+                self._linea("📚 ¡Listo! Soy tu tutor de %s (nivel %s). Empecemos…" % (q["idioma"], c["nivel"]), "aria")
+                prompt = _TU.instruccion(c)
+            elif q["accion"] == "flashcards":
+                if not c.get("idioma"):
+                    self._linea("Primero dime el idioma: «tutor de <idioma>».", "aria"); return True
+                prompt = _TU.flashcards_prompt(q["tema"], c)
+            elif q["accion"] == "desglose":
+                if not c.get("idioma"):
+                    self._linea("Primero dime el idioma: «tutor de <idioma>».", "aria"); return True
+                prompt = _TU.desglose_prompt(q["frase"], c)
+            else:
+                return True
+            if not callable(getattr(self, "responder", None)):
+                self._linea("(No tengo cerebro conectado para responder ahora.)", "aria"); return True
+            holder = {"done": False, "r": None}
+
+            def trabajo():
+                try:
+                    holder["r"] = str(self.responder(prompt) or "")
+                except Exception as exc:
+                    holder["r"] = "(no pude: %s)" % exc
+                holder["done"] = True
+
+            import threading as _tht
+            _tht.Thread(target=trabajo, daemon=True).start()
+            tmr = QTimer(self)
+
+            def revisar():
+                if not holder["done"]:
+                    return
+                tmr.stop(); self._linea(holder["r"] or "(sin respuesta)", "aria")
+            tmr.timeout.connect(revisar); tmr.start(500)
+            return True
+
         def _cmd_qr(self, t):
             """«muestra el qr» / «qr de enlace»: enseña un QR para que ASAGI se empareje escaneándolo."""
             import re as _re, unicodedata as _ud
@@ -2371,6 +2480,10 @@ if _QT:
             if self._cmd_flujos(t):
                 return
             if self._cmd_herramientas(t):
+                return
+            if self._cmd_video_explicativo(t):
+                return
+            if self._cmd_tutor(t):
                 return
             if self._cmd_qr(t):
                 return

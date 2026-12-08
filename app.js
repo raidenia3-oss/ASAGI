@@ -1504,6 +1504,41 @@ chatForm.addEventListener('submit', async (event) => {
     const ma = text.match(/^agrega a (.+?):\s*(.+)$/i);
     if (ma) { const l = _fl.leer(); const i = l.findIndex((x) => x.nombre.toLowerCase() === ma[1].trim().toLowerCase()); if (i >= 0) { l[i] = _fl.agregarPaso(l[i], ma[2].trim()); _fl.guardar(l); appendMessage('bot', '➕ «' + ma[2].trim() + '» agregado al flujo «' + ma[1].trim() + '».'); return; } appendMessage('bot', 'No tengo un flujo «' + ma[1].trim() + '». Créalo con «crea un flujo ' + ma[1].trim() + '».'); return; }
   }
+  // Tutor de idiomas: ASAGI te enseña hablando, te corrige, flashcards y desglose.
+  if (window.AsagiTutor) {
+    const _tu = window.AsagiTutor, _q = _tu.parsear(text);
+    if (_q) {
+      const correr = (cmd) => setTimeout(() => { window._asagiReescribir = cmd; if (chatForm.requestSubmit) chatForm.requestSubmit(); else chatForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); }, 0);
+      const c = _tu.cfg();
+      if (_q.accion === 'estado') { appendMessage('bot', c.idioma ? ('📚 Tutor de ' + c.idioma + ' (nivel ' + (c.nivel || 'principiante') + '). Háblame en ese idioma y te corrijo. Prueba: «flashcards de viaje», «desglosa: <frase>», «nivel intermedio».') : '📚 Dime qué idioma quieres aprender: «tutor de ruso», «enséñame japonés».'); return; }
+      if (_q.accion === 'empezar') { c.idioma = _q.idioma; if (!c.nivel) c.nivel = 'principiante'; _tu.guardar(c); appendMessage('bot', '📚 ¡Listo! Soy tu tutor de ' + _q.idioma + ' (nivel ' + c.nivel + '). Empecemos…'); correr(_tu.instruccion(c)); return; }
+      if (_q.accion === 'nivel') { c.nivel = _q.nivel; _tu.guardar(c); appendMessage('bot', '📚 Nivel ajustado a ' + _q.nivel + '.'); return; }
+      if (_q.accion === 'flashcards') { if (!c.idioma) { appendMessage('bot', 'Primero dime el idioma: «tutor de <idioma>».'); return; } correr(_tu.flashcardsPrompt(_q.tema, c)); return; }
+      if (_q.accion === 'desglose') { if (!c.idioma) { appendMessage('bot', 'Primero dime el idioma: «tutor de <idioma>».'); return; } correr(_tu.desglosePrompt(_q.frase, c)); return; }
+    }
+  }
+  // Caja de herramientas web (las 15 webs útiles): ASAGI las usa sola.
+  if (window.AsagiHerramientasWeb) {
+    const _hw = window.AsagiHerramientasWeb, _r = _hw.parsear(text);
+    if (_r) {
+      if (_r.accion === 'abrir' && !_r.id) { _hw.abrir(); return; }
+      if (_r.accion === 'abrir' && _r.id) { const it = _hw.catalogo().filter((x) => x.id === _r.id)[0]; if (it) { if (it.modo === 'abrir') { window._asagiReescribir = 'abre ' + it.url; chatForm.requestSubmit(); } else { appendMessage('bot', 'Escribe: ' + it.como); } return; } }
+      if (_r.accion === 'prompt') { if (!_r.arg) { appendMessage('bot', 'Dime la idea: «mejora este prompt: <tu idea>».'); return; } window._asagiMono = (window._asagiMono || 0) + 1; appendMessage('bot', '🪄 Prompt mejorado:\n\n' + _hw.mejorarPrompt(_r.arg)); return; }
+      if (_r.accion === 'phishing') { const v = _hw.revisarURL(_r.arg); const em = { alto: '🔴 RIESGO ALTO', medio: '🟡 Ojo', bajo: '🟢 Se ve bien' }[v.riesgo]; appendMessage('bot', '🛡️ ' + em + '\n• ' + v.senales.join('\n• ')); return; }
+      if (_r.accion === 'clave') {
+        if (!_r.arg) { appendMessage('bot', 'Escribe: «revisa la contraseña <tu clave>». No la guardo ni la envío entera.'); return; }
+        const f = _hw.fuerzaClave(_r.arg);
+        const em = { fuerte: '🟢 fuerte', media: '🟡 media', 'débil': '🔴 débil' }[f.nivel] || f.nivel;
+        appendMessage('bot', '🔐 Contraseña ' + em + (f.consejos.length ? '\n• ' + f.consejos.join('\n• ') : '') + '\nReviso si fue filtrada…');
+        const di = tareaDecir();
+        Promise.resolve(_hw.hibpClave(_r.arg)).then((h) => {
+          if (!h || !h.ok) { di('No pude consultar filtraciones ahora (sin conexión). La fuerza sí la medí.'); return; }
+          di(h.filtrada ? ('⚠️ Esta contraseña apareció en ' + h.veces.toLocaleString('es') + ' filtraciones. Cámbiala y no la reutilices.') : '✅ No apareció en filtraciones conocidas. Igual, úsala solo aquí.');
+        });
+        return;
+      }
+    }
+  }
   // Modo Diseño (brainstorm estilo JARVIS: una pregunta a la vez, propone enfoques, eliges).
   if (window.AsagiDiseno) {
     const _di = window.AsagiDiseno, _it = _di.intencion(text);

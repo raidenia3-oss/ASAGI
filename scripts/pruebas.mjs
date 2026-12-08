@@ -319,5 +319,27 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(CX.catalogo().length === 8 && cl.filter((c) => c.conectado).length === 1 && cl.filter((c) => c.id === 'celular')[0].conectado === true &&
      CX.resumen(cl) === '1 de 8 conectadas' && CX.parsear('conexiones') && CX.parsear('que esta conectado') && !CX.parsear('hola'), 'conexiones: estado y resumen'); }
 
+{ const HW = require('../herramientas-web.js');
+  ok(/diseñador/.test(HW.mejorarPrompt('hazme un logo')) && /Tarea: hazme un logo/.test(HW.mejorarPrompt('hazme un logo')) && /Formato:/.test(HW.mejorarPrompt('x')) && HW.mejorarPrompt('') === '' &&
+     HW.revisarURL('http://192.168.1.1/login').riesgo === 'alto' &&
+     HW.revisarURL('https://www.google.com').riesgo === 'bajo' &&
+     HW.revisarURL('https://paypal.seguro-login.tk/x').riesgo === 'alto' &&
+     HW.fuerzaClave('123456').nivel === 'débil' && HW.fuerzaClave('Tr0ub4dor&3xtra').nivel === 'fuerte' &&
+     HW.hibpPrep('ABCDE1234567890').prefix === 'ABCDE' && HW.hibpPrep('ABCDE1234567890').suffix === '1234567890' &&
+     HW.parsear('herramientas').accion === 'abrir' && !HW.parsear('herramientas').id &&
+     HW.parsear('mejora este prompt: un logo').arg === 'un logo' &&
+     HW.parsear('revisa este enlace: http://x.co').accion === 'phishing' &&
+     HW.parsear('revisa la contraseña abc123').accion === 'clave' &&
+     HW.parsear('hola') === null, 'herramientas web: prompt, phishing, clave y ruteo'); }
+
+{ const TU = require('../tutor-idiomas.js');
+  ok(/ruso/.test(TU.instruccion({ idioma: 'ruso', nivel: 'principiante' })) && /pronunciaci/.test(TU.instruccion({ idioma: 'ruso' })) &&
+     /viaje/.test(TU.flashcardsPrompt('viaje', { idioma: 'ruso' })) && /10 flashcards/.test(TU.flashcardsPrompt('x', {})) &&
+     /privet/.test(TU.desglosePrompt('privet', { idioma: 'ruso' })) &&
+     TU.idiomaDe('tutor de ruso') === 'ruso' && TU.idiomaDe('hola') === null &&
+     TU.parsear('tutor de japonés').idioma === 'japones' && TU.parsear('flashcards de viaje').tema === 'viaje' &&
+     TU.parsear('desglosa: privet').frase === 'privet' && TU.parsear('nivel intermedio').nivel === 'intermedio' &&
+     TU.parsear('tutor').accion === 'estado' && TU.parsear('hola') === null, 'tutor de idiomas: instrucción, flashcards y ruteo'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

@@ -345,5 +345,26 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
      TU.parsear('desglosa: privet').frase === 'privet' && TU.parsear('nivel intermedio').nivel === 'intermedio' &&
      TU.parsear('tutor').accion === 'estado' && TU.parsear('hola') === null, 'tutor de idiomas: instrucción, flashcards y ruteo'); }
 
+{ const NR = require('../notas-rag.js');
+  ok(NR.trocear('Hola mundo corto').length === 1 && NR.trocear('Una frase. Otra frase larga aquí. Y una tercera distinta.', 20).length >= 2 &&
+     /SOLO/.test(NR.promptRAG('X', [{ texto: 'dato uno' }])) && /\[1\] dato uno/.test(NR.promptRAG('X', [{ texto: 'dato uno' }])) && /X/.test(NR.promptRAG('X', [])) &&
+     NR.parsear('pregúntale a mis notas: la UNI').q === 'la UNI' && !!NR.parsear('según mis notas qué dije del examen') && NR.parsear('hola') === null, 'notas-rag: trocear, prompt y ruteo'); }
+
+{ const EQ = require('../equipo.js');
+  ok(EQ.plan().length === 4 && EQ.ROLES[0].id === 'investigador' &&
+     /MESA DE EXPERTOS/.test(EQ.promptPanel('X', '')) && /Conclusi/.test(EQ.promptPanel('X', '')) && /notas de Daniel/.test(EQ.promptPanel('X', '[1] nota')) &&
+     /Redactor/.test(EQ.promptRol('redactor', 'X', 'ctx')) && /final/.test(EQ.promptRol('redactor', 'X', '')) &&
+     EQ.parsear('mesa de expertos: cómo estudiar').tarea === 'cómo estudiar' && EQ.parsear('mesa de expertos: cómo estudiar').video === false &&
+     EQ.parsear('mesa de expertos: X y hazme un video').video === true && EQ.parsear('mesa de expertos: X y hazme un video').tarea === 'X' &&
+     EQ.parsear('mesa de expertos: X y hazme flashcards').flashcards === true && EQ.parsear('mesa de expertos: X y hazme flashcards').tarea === 'X' &&
+     /10 flashcards/.test(EQ.flashcardsEstudioPrompt('X')) &&
+     EQ.parsear('hola') === null, 'equipo: roles, prompts y ruteo'); }
+
+{ const SC = require('../sin-cerebro.js');
+  ok(/mesa de expertos/.test(SC.ayudaTexto('experto')) && /tutor de ruso/.test(SC.ayudaTexto('experto')) &&
+     /flujos/.test(SC.ayudaTexto('mas')) && /panel de uso/.test(SC.ayudaTexto('mas')) && /radio del mundo/.test(SC.ayudaTexto('mas')) &&
+     /mesa de expertos/.test(SC.ayudaTexto('nuevo')) &&
+     SC.entender('ayuda de expertos').tema === 'experto' && SC.entender('ayuda de flujos').tema === 'mas', 'ayuda: descubribilidad de las funciones nuevas'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

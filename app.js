@@ -1509,6 +1509,16 @@ chatForm.addEventListener('submit', async (event) => {
     const ma = text.match(/^agrega a (.+?):\s*(.+)$/i);
     if (ma) { const l = _fl.leer(); const i = l.findIndex((x) => x.nombre.toLowerCase() === ma[1].trim().toLowerCase()); if (i >= 0) { l[i] = _fl.agregarPaso(l[i], ma[2].trim()); _fl.guardar(l); appendMessage('bot', '➕ «' + ma[2].trim() + '» agregado al flujo «' + ma[1].trim() + '».'); return; } appendMessage('bot', 'No tengo un flujo «' + ma[1].trim() + '». Créalo con «crea un flujo ' + ma[1].trim() + '».'); return; }
   }
+  // Pregúntale a mis notas (RAG local: responde SOLO con tus datos, citando).
+  if (window.AsagiNotasRAG) {
+    const _nr = window.AsagiNotasRAG.parsear(text);
+    if (_nr) { const di = tareaDecir(); Promise.resolve(window.AsagiNotasRAG.responder(_nr.q, state.messages)).then((r) => di(r)).catch(() => di('No pude consultar tus notas.')); return; }
+  }
+  // Mesa de expertos (enjambre con roles, apoyado en tus notas).
+  if (window.AsagiEquipo) {
+    const _eq = window.AsagiEquipo.parsear(text);
+    if (_eq) { const di = tareaDecir(); Promise.resolve(window.AsagiEquipo.correr(_eq.tarea, state.messages)).then((r) => { di(r); if (_eq.video) di('🎬 El video de esto lo arma ARIA: en tu PC dile «mesa de expertos: ' + _eq.tarea + ' y hazme un video».'); }).catch(() => di('No pude reunir la mesa.')); return; }
+  }
   // Tutor de idiomas: ASAGI te enseña hablando, te corrige, flashcards y desglose.
   if (window.AsagiTutor) {
     const _tu = window.AsagiTutor, _q = _tu.parsear(text);

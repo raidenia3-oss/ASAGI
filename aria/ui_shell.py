@@ -1532,6 +1532,77 @@ if _QT:
             tmr.timeout.connect(revisar); tmr.start(600)
             return True
 
+        def _cmd_notas(self, t):
+            """«Pregúntale a mis notas»: RAG sobre lo que ARIA sabe/estudió. «pregúntale a mis notas: X»."""
+            try:
+                import notas_rag as _NR
+            except Exception:
+                return False
+            r = _NR.parsear(t or "")
+            if not r:
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            holder = {"done": False, "r": None}
+
+            def trabajo():
+                try:
+                    holder["r"] = _NR.responder(self, r["q"])
+                except Exception as exc:
+                    holder["r"] = "No pude consultar tus notas: %s" % exc
+                holder["done"] = True
+
+            import threading as _thn
+            _thn.Thread(target=trabajo, daemon=True).start()
+            tmr = QTimer(self)
+
+            def revisar():
+                if not holder["done"]:
+                    return
+                tmr.stop(); self._linea(holder["r"] or "(sin respuesta)", "aria")
+            tmr.timeout.connect(revisar); tmr.start(500)
+            return True
+
+        def _cmd_equipo(self, t):
+            """Mesa de expertos (enjambre con roles, por rondas, apoyado en tus notas): «mesa de expertos: X [y hazme un video]»."""
+            try:
+                import equipo as _EQ
+            except Exception:
+                return False
+            q = _EQ.parsear(t or "")
+            if not q:
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            self._linea("🧠 La mesa de expertos está deliberando sobre «%s» (4 rondas)…" % q["tarea"], "aria")
+            holder = {"done": False, "res": None}
+
+            def trabajo():
+                try:
+                    holder["res"] = _EQ.correr(self, q["tarea"], con_video=q["video"])
+                except Exception as exc:
+                    holder["res"] = {"ok": False, "final": "No pude reunir la mesa: %s" % exc}
+                holder["done"] = True
+
+            import threading as _the
+            _the.Thread(target=trabajo, daemon=True).start()
+            tmr = QTimer(self)
+
+            def revisar():
+                if not holder["done"]:
+                    return
+                tmr.stop()
+                res = holder["res"] or {"final": "(sin resultado)"}
+                self._linea("🧠 Mesa de expertos sobre «%s»:\n\n%s" % (q["tarea"], res.get("final", "")), "aria")
+                if res.get("video"):
+                    self._linea("🎬 Y te armé un video con la conclusión: %s" % res["video"], "aria")
+                    try:
+                        import os as _os
+                        if hasattr(_os, "startfile"):
+                            _os.startfile(_os.path.dirname(res["video"]))
+                    except Exception:
+                        pass
+            tmr.timeout.connect(revisar); tmr.start(700)
+            return True
+
         def _cmd_tutor(self, t):
             """Tutor de idiomas: «tutor de ruso», «flashcards de viaje», «desglosa: <frase>», «nivel intermedio»."""
             try:
@@ -2482,6 +2553,10 @@ if _QT:
             if self._cmd_herramientas(t):
                 return
             if self._cmd_video_explicativo(t):
+                return
+            if self._cmd_notas(t):
+                return
+            if self._cmd_equipo(t):
                 return
             if self._cmd_tutor(t):
                 return

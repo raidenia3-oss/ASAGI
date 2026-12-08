@@ -349,5 +349,11 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
      /10 flashcards/.test(EQ.flashcardsEstudioPrompt('X')) &&
      EQ.parsear('hola') === null, 'equipo: roles, prompts y ruteo'); }
 
+{ const SC = require('../sin-cerebro.js');
+  ok(/mesa de expertos/.test(SC.ayudaTexto('experto')) && /tutor de ruso/.test(SC.ayudaTexto('experto')) &&
+     /flujos/.test(SC.ayudaTexto('mas')) && /panel de uso/.test(SC.ayudaTexto('mas')) && /radio del mundo/.test(SC.ayudaTexto('mas')) &&
+     /mesa de expertos/.test(SC.ayudaTexto('nuevo')) &&
+     SC.entender('ayuda de expertos').tema === 'experto' && SC.entender('ayuda de flujos').tema === 'mas', 'ayuda: descubribilidad de las funciones nuevas'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

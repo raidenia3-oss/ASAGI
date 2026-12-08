@@ -7,6 +7,8 @@
 'use strict';
 function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[¿?¡!.,]+/g, '').replace(/\s+/g, ' ').trim(); }
 function estado(x) { try { if (window._asagiAvatarEstado) window._asagiAvatarEstado(x); } catch (e) {} }  // orbe: escucha/piensa/habla
+var activo = null;  // conversación en curso ({vivo:true}) o null. (Faltaba declararla: con 'use strict' crasheaba el modo conversación.)
+function barra(t) { try { if (window._asagiAviso) window._asagiAviso(t); } catch (e) {} }  // estado flotante (escucha/piensa/habla). Faltaba definirla.
 
 // PURO
 function parsear(t) {

@@ -35,13 +35,20 @@ function promptRol(rol, tarea, contexto) {
   return p;
 }
 
-// PURO: ruteo. -> {tarea, video?} | null
+// PURO: flashcards de estudio de un tema (para encadenar mesa→tutor).
+function flashcardsEstudioPrompt(tema) {
+  return 'Hazme 10 flashcards de estudio sobre «' + tema + '»: cada línea «Pregunta → Respuesta», claras y breves, en español. Solo la lista.';
+}
+
+// PURO: ruteo. -> {tarea, video?, flashcards?} | null
 function parsear(texto) {
-  var raw = String(texto == null ? '' : texto).trim(), n = _norm(raw), m;
+  var raw = String(texto == null ? '' : texto).trim(), m;
   if ((m = raw.match(/^(?:mesa de expertos|consulta a mi equipo|pregunta al equipo|equipo|consejo|panel de expertos):?\s*(.{2,140})$/i))) {
-    var q = m[1].trim(), video = /\by (?:hazme|haz|arma) (?:un )?video\b/i.test(q);
-    q = q.replace(/\s*y (?:hazme|haz|arma) (?:un )?video.*/i, '').trim();
-    return { tarea: q, video: video };
+    var q = m[1].trim();
+    var video = /\by (?:hazme|haz|arma) (?:un )?video\b/i.test(q);
+    var flash = /\by (?:hazme|haz|arma|dame)? ?(?:unas |las )?flashcards?\b/i.test(q);
+    q = q.replace(/\s*y (?:hazme|haz|arma|dame)? ?(?:un |unas |las )?(?:video|flashcards?)\b.*/i, '').trim();
+    return { tarea: q, video: video, flashcards: flash };
   }
   return null;
 }
@@ -61,7 +68,7 @@ async function correr(tarea, mensajes) {
   return r ? ('🧠 Mesa de expertos sobre «' + tarea + '»' + (notas ? ' (con tus notas)' : '') + ':\n\n' + r) : '🧩 No pude reunir a la mesa ahora.';
 }
 
-var API = { ROLES: ROLES, plan: plan, promptPanel: promptPanel, promptRol: promptRol, parsear: parsear, correr: correr };
+var API = { ROLES: ROLES, plan: plan, promptPanel: promptPanel, promptRol: promptRol, flashcardsEstudioPrompt: flashcardsEstudioPrompt, parsear: parsear, correr: correr };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.AsagiEquipo = API;
 

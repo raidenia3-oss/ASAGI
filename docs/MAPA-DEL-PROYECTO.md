@@ -1,4 +1,4 @@
-# Mapa del proyecto (generado el 2026-12-08)
+# Mapa del proyecto (generado el 2026-12-09)
 
 Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scripts/mapa-proyecto.mjs`.
 
@@ -9,7 +9,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 5618 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 5652 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
 | `asagi-browser.js` | 190 | ASAGI - Navegador propio del asistente (version "BrowOS" para Asagi). |
@@ -45,6 +45,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `enlace.js` | 401 | ASAGI <-> ARIA: enlace propio, sin servidores. |
 | `entrevista.js` | 122 | Capa 1 del «mapa de mi Jarvis»: que ASAGI te CONOZCA. Te entrevista como a un empleado nuevo, una pregunta a la vez, |
 | `equipo.js` | 75 | ASAGI - Mesa de expertos (enjambre con roles): varios "expertos" deliberan una tarea. |
+| `escucha.js` | 70 | ASAGI - "Hey ASAGI": modo escucha opcional. Usa el reconocimiento de voz del navegador (el mismo |
 | `escudo.js` | 157 | Escudo de navegación de ASAGI: revisa un enlace ANTES de abrirlo y limpia lo que una página intenta ordenarle. |
 | `estudia.js` | 88 | ASAGI - Aprender sobre cualquier tema, desde el celular (sin la PC): |
 | `explorar.js` | 94 | Modo explorador: «explora agujeros negros» · «todo sobre la selección peruana» · «explórame inteligencia artificial» |
@@ -60,18 +61,20 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `instintos.js` | 174 | Instintos (robado de ECC «continuous-learning-v2» y adaptado a una asistente personal): |
 | `intenciones-registro.js` | 302 | Registro central de todas las intenciones de ASAGI. |
 | `intenciones.js` | 28 | Registro de intenciones para ASAGI: cada módulo registra su parsear/ejecutar y el núcleo los prueba en orden. |
+| `interprete.js` | 66 | ASAGI - Intérprete (idea del video de Deep Agents/LangChain): un mini entorno donde se ejecuta |
 | `launcher.js` | 116 | ASAGI - Launcher (lanzadera): reloj + rejilla de apps buscable. La lista de apps y |
 | `manos.js` | 238 | ASAGI - Modo manos: ASAGI usa las otras apps del celular por ti (Accesibilidad). |
 | `mapa_mundo.js` | 303 | ASAGI - Mapa mundo procedimental. Espejo JS de mapa_mundo.py de ARIA. |
 | `memoria-ia.js` | 71 | Memoria inteligente (idea de Mem0, "Building Production-Ready AI Agents with Scalable Long-Term Memory"): |
 | `memoria.js` | 176 | ASAGI - Memoria local (grafo de conocimiento ligero). Port de conocimiento.py de ARIA. |
+| `modelo-grande.js` | 49 | ASAGI - Modelo grande opcional (1.5B): mejor cerebro offline cuando hay espacio. Lo baja por |
 | `monitor.js` | 74 | ASAGI - Monitor de servicios (idea de Uptime Kuma, sin servidor). Vigila si tus |
 | `mundo.js` | 242 | ASAGI - El Mundo: mapa-juego estilo JUJUTSU KAISEN + POKÉMON (diseño base de Kilo), pero CABLEADO: |
 | `musica.js` | 219 | Reproductor de música de ASAGI (las canciones guardadas en el celular). |
 | `navegador-lector.js` | 171 | Lector de páginas para el navegador de ASAGI y ARIA (el MISMO script corre en el WebView oculto |
 | `navegador.js` | 175 | Navegador de ASAGI: usa el WebView oculto nativo (plugin AsagiNavegador) + navegador-lector.js. |
 | `niveles.js` | 114 | ASAGI - Niveles de aprendizaje. Mismo principio que la evolución de ARIA (modos.py): |
-| `notas-rag.js` | 67 | ASAGI - «Pregúntale a mis notas» (RAG local): busca en TUS cosas (memoria, pendientes, compras, |
+| `notas-rag.js` | 99 | ASAGI - «Pregúntale a mis notas» (RAG local): busca en TUS cosas (memoria, pendientes, compras, |
 | `noticias.js` | 77 | ASAGI - Noticias (la "Vigia"). Port de noticias.py de ARIA: junta titulares del dia |
 | `notificaciones.js` | 111 | Notificaciones y gastos (ideas de Dicio y PennyWise, hechas a la medida de Perú). |
 | `notificar.js` | 93 | ASAGI - Notificaciones nativas de los pendientes con hora. Para que el aviso |
@@ -94,6 +97,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `recon.js` | 57 | ASAGI - Recon pasivo de dominios (idea OSINT, defensivo). Consulta DNS por |
 | `redes.js` | 100 | Redes sociales en ASAGI (Instagram, TikTok, Facebook, X, WhatsApp, Reddit), SOLO LECTURA y sin contraseñas: |
 | `reintento.js` | 79 | ASAGI - Reintento inteligente (idea del JARVIS del video: si un paso falla, ve el MOTIVO |
+| `respaldo.js` | 78 | ASAGI - Respaldo: junta TODO lo que ASAGI guarda en este celular (memoria, pendientes, notas, |
 | `resumen-dia.js` | 102 | «Resumen del día» sin internet ni cerebro: lo que importa hoy en un solo mensaje. |
 | `retro.js` | 99 | ASAGI - taller retro (ideas de ascii-magic.com). Motor PURO y testeable. |
 | `rollercoin.js` | 43 | RollerCoin en ASAGI: solo lectura vía ARIA (que usa tu sesión de Google en la PC). |
@@ -101,7 +105,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `sin-cerebro.js` | 303 | ASAGI sin cerebro: lo que resuelve SOLA, sin modelo, sin key y sin ARIA. |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
-| `sw.js` | 151 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `sw.js` | 155 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 | `sync-memoria.js` | 143 | ASAGI - Sync de memoria selectiva (lado Asagi). Espejo JS de sync_memoria.py de ARIA. |
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `tipeo.js` | 103 | Juego de tipeo «Defensa» (idea de Typing Attack, con la paleta de ASAGI): caen palabras, las escribes y la torreta las |
@@ -155,6 +159,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/habilidades_pc.py` | 104 | ARIA - Habilidades que Daniel le enseña (cadenas de comandos), igual que en ASAGI. |
 | `aria/herramientas_web.py` | 223 | ARIA - Caja de herramientas web (equivalente a la de ASAGI; del video de "15 webs útiles"): |
 | `aria/informe.py` | 192 | ARIA - Informes con fuentes citadas (tarea larga en segundo plano). |
+| `aria/interprete_aria.py` | 80 | ARIA - Intérprete (idea del video de Deep Agents/LangChain). |
 | `aria/lan.py` | 474 | ARIA <-> ASAGI por WiFi (LAN) y Bluetooth, sin internet ni tokens. |
 | `aria/limpieza_pc.py` | 84 | ARIA - Limpieza de lo viejo (Daniel, 17-nov-2026: «revisa las cosas viejas y bórralas para que no estorben»). |
 | `aria/manos_pc.py` | 491 | ARIA - Manos en la PC: usa las apps de Windows leyendo su ÁRBOL DE ACCESIBILIDAD |
@@ -180,7 +185,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/ui/isla.py` | 105 | ARIA - Isla (idea de «Dynamic Island for Windows»): pastilla arriba al centro de la pantalla, siempre encima. |
 | `aria/ui/mascota.py` | 194 | ARIA - Mascota de escritorio: su rostro flotando sobre el escritorio, sin ventana. |
 | `aria/ui/rostro_aria.py` | 241 | ARIA - Rostro (cuerpo 'rostro'): cara original de ARIA en QPainter, sin dependencias. |
-| `aria/ui_shell.py` | 3010 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
+| `aria/ui_shell.py` | 3025 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
 | `aria/uso_aria.py` | 133 | ARIA - Panel de uso (equivalente al de ASAGI; idea del dashboard del JARVIS del video): |
 | `aria/video_explicativo.py` | 171 | ARIA - Video explicativo (idea de beatreel): de un guion de texto arma un video con rótulos |
 | `aria/vista_previa_aria.py` | 45 | ARIA - Vista previa de acciones (idea del JARVIS del video: antes de dar algo por hecho, te |

@@ -5211,6 +5211,10 @@ if ('serviceWorker' in navigator) {
   let avisado = false;
   async function detectar() {
     try {
+      // Motor nativo (llama.cpp en el APK) presente: ASAGI piensa sin Termux. No se
+      // toca Termux ni se instala nada. Termux queda solo para instalaciones viejas
+      // sin el .so (ahí AsagiBrainBridge no existe y sí entramos al camino de abajo).
+      if (window.AsagiBrainBridge) { window._asagiTermuxListo = false; return; }
       const AC = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiControl;
       if (!AC || !AC.termuxRun) { window._asagiTermuxListo = false; return; }
       const r = await AC.termuxRun({ cmd: 'command -v llama-cli >/dev/null 2>&1 && command -v nix-portable >/dev/null 2>&1; NX=$?; if ! command -v llama-cli >/dev/null 2>&1; then echo SINCLI; elif [ -f ~/asagi-3b.gguf ]; then echo M3B nix=$NX; elif [ -f ~/asagi.gguf ]; then echo M05 nix=$NX; else echo SINMOD; fi', timeoutMs: 20000 });

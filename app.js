@@ -1539,6 +1539,19 @@ chatForm.addEventListener('submit', async (event) => {
     const _nr = window.AsagiNotasRAG.parsear(text);
     if (_nr) { const di = tareaDecir(); Promise.resolve(window.AsagiNotasRAG.responder(_nr.q, state.messages)).then((r) => di(r)).catch(() => di('No pude consultar tus notas.')); return; }
   }
+  // Salida estructurada ("Forms" de Mirage): «extrae a, b, c de: <texto>» -> JSON del cerebro.
+  if (window.AsagiFormulario) {
+    const _fp = window.AsagiFormulario.parsear(text);
+    if (_fp) {
+      const di = tareaDecir();
+      window.AsagiFormulario.rellenar(_fp.campos, _fp.texto).then((res) => {
+        if (!res) return di('No pude sacar un JSON. ¿Hay un cerebro conectado?');
+        window._asagiMono = true;
+        di(JSON.stringify(res.datos, null, 2) + (res.faltan.length ? ('\n\n(faltó: ' + res.faltan.join(', ') + ')') : ''));
+      }).catch((e) => di('Error: ' + (e && e.message || e)));
+      return;
+    }
+  }
   // Compresor de prompt (idea LLM Lingua): recorta relleno/repeticiones sin cambiar el sentido.
   if (window.AsagiCompresor) {
     const _cp = window.AsagiCompresor.parsear(text);

@@ -1557,6 +1557,15 @@ chatForm.addEventListener('submit', async (event) => {
       return;
     }
   }
+  // Constructor: «construye/créame/hazme X» -> el cerebro arma código y el intérprete lo corre (o un plan).
+  if (window.AsagiConstructor) {
+    const _kp = window.AsagiConstructor.parsear(text);
+    if (_kp) {
+      const di = tareaDecir();
+      window.AsagiConstructor.construir(_kp.objetivo).then(di).catch((e) => di('No pude construir: ' + (e && e.message || e)));
+      return;
+    }
+  }
   // Compresor de prompt (idea LLM Lingua): recorta relleno/repeticiones sin cambiar el sentido.
   if (window.AsagiCompresor) {
     const _cp = window.AsagiCompresor.parsear(text);

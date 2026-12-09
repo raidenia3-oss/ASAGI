@@ -1554,6 +1554,29 @@ chatForm.addEventListener('submit', async (event) => {
     const _nr = window.AsagiNotasRAG.parsear(text);
     if (_nr) { const di = tareaDecir(); Promise.resolve(window.AsagiNotasRAG.responder(_nr.q, state.messages)).then((r) => di(r)).catch(() => di('No pude consultar tus notas.')); return; }
   }
+  // Salida estructurada ("Forms" de Mirage): «extrae a, b, c de: <texto>» -> JSON del cerebro.
+  if (window.AsagiFormulario) {
+    const _fp = window.AsagiFormulario.parsear(text);
+    if (_fp) {
+      const di = tareaDecir();
+      window.AsagiFormulario.rellenar(_fp.campos, _fp.texto).then((res) => {
+        if (!res) return di('No pude sacar un JSON. ¿Hay un cerebro conectado?');
+        window._asagiMono = true;
+        di(JSON.stringify(res.datos, null, 2) + (res.faltan.length ? ('\n\n(faltó: ' + res.faltan.join(', ') + ')') : ''));
+      }).catch((e) => di('Error: ' + (e && e.message || e)));
+      return;
+    }
+  }
+  // Compresor de prompt (idea LLM Lingua): recorta relleno/repeticiones sin cambiar el sentido.
+  if (window.AsagiCompresor) {
+    const _cp = window.AsagiCompresor.parsear(text);
+    if (_cp) {
+      const out = window.AsagiCompresor.comprimirA(_cp.texto, 0);
+      const s = window.AsagiCompresor.stats(_cp.texto, out);
+      appendMessage('bot', out + '\n\n— ' + s.antes + '→' + s.despues + ' caracteres (−' + s.pct + '%)');
+      return;
+    }
+  }
   // Intérprete: corre código corto (Termux node, o sandbox en la app) para transformar datos / cuentas.
   if (window.AsagiInterprete) {
     const _ip = window.AsagiInterprete.parsear(text);
@@ -5237,6 +5260,10 @@ if ('serviceWorker' in navigator) {
   let avisado = false;
   async function detectar() {
     try {
+      // Motor nativo (llama.cpp en el APK) presente: ASAGI piensa sin Termux. No se
+      // toca Termux ni se instala nada. Termux queda solo para instalaciones viejas
+      // sin el .so (ahí AsagiBrainBridge no existe y sí entramos al camino de abajo).
+      if (window.AsagiBrainBridge) { window._asagiTermuxListo = false; return; }
       const AC = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiControl;
       if (!AC || !AC.termuxRun) { window._asagiTermuxListo = false; return; }
       const r = await AC.termuxRun({ cmd: 'command -v llama-cli >/dev/null 2>&1 && command -v nix-portable >/dev/null 2>&1; NX=$?; if ! command -v llama-cli >/dev/null 2>&1; then echo SINCLI; elif [ -f ~/asagi-3b.gguf ]; then echo M3B nix=$NX; elif [ -f ~/asagi.gguf ]; then echo M05 nix=$NX; else echo SINMOD; fi', timeoutMs: 20000 });

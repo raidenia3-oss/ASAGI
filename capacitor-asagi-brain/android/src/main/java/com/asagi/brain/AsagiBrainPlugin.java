@@ -580,12 +580,38 @@ public class AsagiBrainPlugin extends Plugin {
             call.resolve(d);
             return;
         }
-        if (!descargando.compareAndSet(false, true)) {
+        if (descargando.get()) {
             JSObject d = new JSObject();
             d.put("estado", "descargando");
             call.resolve(d);
             return;
         }
+        // Arranca dentro de un servicio en PRIMER PLANO: así la descarga de ~400 MB no se corta al
+        // apagar la pantalla o cambiar de app (antes era un hilo normal y Android lo mataba, y
+        // "parecía que no descargaba"). Si el servicio no arranca, cae al hilo directo.
+        boolean porServicio = false;
+        try {
+            Intent i = new Intent(appContext, BrainDownloadService.class);
+            if (android.os.Build.VERSION.SDK_INT >= 26) appContext.startForegroundService(i);
+            else appContext.startService(i);
+            porServicio = true;
+        } catch (Throwable t) {
+            Log.e(TAG, "no pude iniciar el servicio de descarga, uso hilo directo: " + t);
+        }
+        if (!porServicio) arrancarDescargaEnHilo();
+        JSObject d = new JSObject();
+        d.put("estado", "descargando");
+        call.resolve(d);
+    }
+
+    /** Hilo real de descarga (lo llama el servicio en primer plano, o el fallback de arriba). */
+    void arrancarDescargaEnHilo() {
+        final File dest = resolveModelFile();
+        if (dest.exists() && dest.length() == MODEL_EXPECTED_BYTES) {
+            avisarDescarga("listo", dest.length(), MODEL_EXPECTED_BYTES, null);
+            return;
+        }
+        if (!descargando.compareAndSet(false, true)) return;
         descargaCancelada.set(false);
         final File tmp = new File(dest.getParentFile(), MODEL_FILENAME + ".part");
         Thread hilo = new Thread(() -> {
@@ -611,10 +637,11 @@ public class AsagiBrainPlugin extends Plugin {
         }, "asagi-descarga");
         hilo.setDaemon(true);
         hilo.start();
-        JSObject d = new JSObject();
-        d.put("estado", "descargando");
-        call.resolve(d);
     }
+
+    /** Para el servicio en primer plano: arranca la descarga y sabe si sigue en curso. */
+    static void arrancarDescargaDesdeServicio() { AsagiBrainPlugin p = instance; if (p != null) p.arrancarDescargaEnHilo(); }
+    static boolean descargaEnCurso() { AsagiBrainPlugin p = instance; return p != null && p.descargando.get(); }
 
     // ¿ASAGI tiene acceso a "todos los archivos"? (necesario en Android 11+ para leer /sdcard/Download)
     private boolean tieneAccesoArchivos() {

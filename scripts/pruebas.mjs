@@ -382,5 +382,28 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
      IP.parsear('ejecuta código: 2+2').codigo === '2+2' && IP.parsear('calcula con codigo: 3*3').codigo === '3*3' &&
      IP.parsear('hola qué tal') === null, 'intérprete: evaluar, extraer y ruteo'); }
 
+// para leer después (idea de Readeck)
+{ const LE = R('lectura.js'), t0 = new Date(2026, 11, 9, 10, 0).getTime();
+  ok(LE.parsear('guarda para leer después https://elcomercio.pe/economia/como-ahorrar-en-2026-noticia/').accion === 'guardar' &&
+     LE.parsear('https://ejemplo.com/a para después').accion === 'guardar' && LE.parsear('Léelo luego https://x.org/b').accion === 'guardar', 'lectura: guardar');
+  ok(LE.parsear('guarda para después https://youtu.be/abc') === null && LE.parsear('resume este enlace https://x.org/b') === null, 'lectura: no roba YouTube ni resumir');
+  ok(LE.parsear('mi lista de lectura').accion === 'lista' && LE.parsear('¿Qué tengo para leer?').accion === 'lista' && LE.parsear('mis videos para después') === null, 'lectura: lista');
+  ok(LE.parsear('lee el 2') === null && LE.parsear('lee el 2', true).n === 2 && LE.parsear('lee el 3 de mi lista de lectura').n === 3 &&
+     LE.parsear('ya leí el 1').accion === 'leido' && LE.parsear('borra el 1') === null, 'lectura: leer/leído con contexto');
+  ok(LE.tituloDe('https://elcomercio.pe/economia/como-ahorrar-en-2026-noticia/') === 'elcomercio.pe · como ahorrar en 2026 noticia' && LE.tituloDe('https://www.bbc.com/') === 'bbc.com', 'lectura: título del enlace');
+  const peligro = () => ({ nivel: 'peligro', motivo: 'imita a un banco' });
+  ok(/No lo guardo/.test(LE.aplicar([], LE.parsear('para leer después http://bcp-seguro.xyz/login'), t0, peligro).texto), 'lectura: escudo');
+  let r = LE.aplicar([], LE.parsear('para leer después https://a.com/uno-dos'), t0);
+  r = LE.aplicar(r.lista, LE.parsear('para leer después https://b.com/tres'), t0 + 864e5);
+  ok(/Ya lo tenía/.test(LE.aplicar(r.lista, LE.parsear('para leer después https://b.com/tres'), t0).texto), 'lectura: sin duplicados');
+  const ls = LE.aplicar(r.lista, { accion: 'lista' }, t0 + 2 * 864e5).texto;
+  ok(/Para leer \(2\)/.test(ls) && /1\. a\.com · uno dos \(hace 2 días\)/.test(ls) && /2\. b\.com · tres \(ayer\)/.test(ls), 'lectura: lista numerada');
+  const lr = LE.aplicar(r.lista, { accion: 'leer', n: 2 }, t0 + 3 * 864e5);
+  ok(lr.url === 'https://b.com/tres' && /Para leer \(1\)/.test(LE.aplicar(lr.lista, { accion: 'lista' }, t0).texto), 'lectura: leer la saca');
+  ok(/Te queda 1\.|ya no te queda/i.test(LE.aplicar(r.lista, { accion: 'leido', n: 1 }, t0).texto) && /va del 1 al 2/.test(LE.aplicar(r.lista, { accion: 'leer', n: 9 }, t0).texto), 'lectura: leído y fuera de rango'); }
+// «hola» ya no se lo traga el sistema de intenciones (antes quedaba sin respuesta)
+{ const src = require('fs').readFileSync(new URL('../intenciones-registro.js', import.meta.url), 'utf8');
+  ok(!/reg\('SinCerebro'/.test(src), 'intenciones: SinCerebro no se registra (se tragaba la charla)'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

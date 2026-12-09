@@ -672,7 +672,7 @@ public class AsagiBrainPlugin extends Plugin {
         call.resolve(d);
     }
 
-    // Importa el modelo que Termux dejó en Descargas: lo verifica (tamaño + SHA) y lo copia
+    // Respaldo manual: importa un modelo que ya esté en Descargas (p. ej. copiado desde la PC),
     // a la carpeta de ASAGI. Emite los mismos eventos "descarga" que la bajada normal.
     @PluginMethod
     public void importarModelo(PluginCall call) {
@@ -694,17 +694,17 @@ public class AsagiBrainPlugin extends Plugin {
             try {
                 File src = buscarModeloDescargado(origenPedido);
                 if (src == null) {
-                    avisarDescarga("error", 0L, MODEL_EXPECTED_BYTES, "No encontré el modelo en Descargas. ¿Terminó la bajada en Termux?");
+                    avisarDescarga("error", 0L, MODEL_EXPECTED_BYTES, "No encontré el modelo en Descargas. Normalmente ASAGI lo baja solo; esto es solo por si lo copiaste a mano.");
                     return;
                 }
                 if (src.length() != MODEL_EXPECTED_BYTES) {
-                    avisarDescarga("error", src.length(), MODEL_EXPECTED_BYTES, "El archivo de Termux está incompleto (" + (src.length() / 1048576) + " MB). Vuelve a correr la bajada.");
+                    avisarDescarga("error", src.length(), MODEL_EXPECTED_BYTES, "El archivo en Descargas está incompleto (" + (src.length() / 1048576) + " MB). Mejor deja que ASAGI lo baje solo.");
                     return;
                 }
                 avisarDescarga("descargando", 0L, MODEL_EXPECTED_BYTES, null);
                 String hash = sha256Of(src);
                 if (hash == null || !MODEL_EXPECTED_SHA256.equalsIgnoreCase(hash)) {
-                    avisarDescarga("error", src.length(), MODEL_EXPECTED_BYTES, "El modelo llegó dañado (hash distinto). Vuelve a bajarlo en Termux.");
+                    avisarDescarga("error", src.length(), MODEL_EXPECTED_BYTES, "El modelo llegó dañado (hash distinto). Mejor deja que ASAGI lo baje solo.");
                     return;
                 }
                 if (dest.getParentFile() != null) dest.getParentFile().mkdirs();

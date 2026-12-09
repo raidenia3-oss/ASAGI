@@ -264,6 +264,15 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const csv = OG.exportarCSV([{ comercio: 'Café, S.A.', total: 12.5, moneda: 'S/', items: ['pan'], ts: t, categoria: 'Comida' }]);
   ok(csv.split('\n')[0] === 'fecha,comercio,categoria,moneda,total,items' && /"Café, S\.A\."/.test(csv), 'gastos: export CSV con escape'); }
 
+{ const OG = require('../ojos.js');
+  const a = OG.parsear('gasté 15 soles en almuerzo'), b = OG.parsear('Pagué S/ 8.50 de taxi ayer'), c = OG.parsear('gasté en el menú 12,50');
+  ok(a && a.accion === 'gasto' && a.total === 15 && a.moneda === 'S/' && a.que === 'Almuerzo' && b.total === 8.5 && b.ayer && b.que === 'Taxi' && c.total === 12.5 && c.que === 'Menú', 'gasto rápido: monto, decimales, tildes y ayer');
+  ok(OG.parsear('gasté 20 dólares en Steam').moneda === 'US$' && OG.parsear('anota gasto de 30 lucas en farmacia').total === 30, 'gasto rápido: dólares y lucas');
+  ok(OG.parsear('cuánto gasté esta semana') === null && OG.parsear('ya pagué internet') === null && OG.parsear('pagué la luz') === null && OG.parsear('gasté 0 en nada') === null, 'gasto rápido: no se confunde con otras frases');
+  ok(OG.parsear('borra el último gasto').accion === 'borrargasto', 'gasto rápido: deshacer');
+  const t0 = Date.UTC(2026, 10, 2), l = [{ manual: true, total: 10, moneda: 'S/', ts: t0 + 1e3 }, { manual: true, total: 5.5, moneda: 'S/', ts: t0 + 2e3 }, { total: 99, moneda: 'S/', ts: t0 + 3e3 }, { manual: true, total: 7, moneda: 'US$', ts: t0 + 4e3 }, { manual: true, total: 3, moneda: 'S/', ts: t0 - 1e3 }];
+  const mm = OG.manualesEntre(l, t0); ok(mm.n === 2 && mm.total === 15.5, 'gasto rápido: suma solo lo anotado a mano en soles del periodo'); }
+
 { const PIm = require('../piloto.js'); const f1 = new Date(2026, 10, 24), f2 = new Date(2026, 10, 25), f3 = new Date(2026, 10, 26);
   ok(PIm.reto(f1) === PIm.reto(new Date(2026, 10, 24, 23)) && PIm.reto(f1) !== PIm.reto(f2), 'piloto: reto estable por día y rota');
   let o = {};

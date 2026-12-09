@@ -1534,6 +1534,15 @@ chatForm.addEventListener('submit', async (event) => {
     const _nr = window.AsagiNotasRAG.parsear(text);
     if (_nr) { const di = tareaDecir(); Promise.resolve(window.AsagiNotasRAG.responder(_nr.q, state.messages)).then((r) => di(r)).catch(() => di('No pude consultar tus notas.')); return; }
   }
+  // Intérprete: corre código corto (Termux node, o sandbox en la app) para transformar datos / cuentas.
+  if (window.AsagiInterprete) {
+    const _ip = window.AsagiInterprete.parsear(text);
+    if (_ip) {
+      const di = tareaDecir();
+      window.AsagiInterprete.correr(_ip.codigo).then(di).catch((e) => di('🖥 Error: ' + (e && e.message || e)));
+      return;
+    }
+  }
   // Mesa de expertos (enjambre con roles, apoyado en tus notas).
   if (window.AsagiEquipo) {
     const _eq = window.AsagiEquipo.parsear(text);

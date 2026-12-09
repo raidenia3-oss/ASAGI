@@ -374,5 +374,13 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
      MG.espacioOk(1500) === true && MG.espacioOk(500) === false &&
      MG.mbLibres('Filesystem 1M Used Available Use% Mounted\n/dev/x 10000 2000 7000 22% /data') === 7000, 'modelo grande: ruteo y espacio'); }
 
+{ const IP = require('../interprete.js');
+  ok(IP.evaluarLocal('2+2').valor === '4' && IP.evaluarLocal('[1,2,3].map(x=>x*x).join(",")').valor === '1,4,9' &&
+     IP.evaluarLocal('var t=0;[1,2,3].forEach(x=>t+=x);return t;').valor === '6' &&
+     IP.evaluarLocal('foo(').ok === false &&
+     IP.extraer('```js\n1+1\n```') === '1+1' && IP.extraer('nada') === 'nada' &&
+     IP.parsear('ejecuta código: 2+2').codigo === '2+2' && IP.parsear('calcula con codigo: 3*3').codigo === '3*3' &&
+     IP.parsear('hola qué tal') === null, 'intérprete: evaluar, extraer y ruteo'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

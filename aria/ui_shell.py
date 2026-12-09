@@ -1562,6 +1562,19 @@ if _QT:
             tmr.timeout.connect(revisar); tmr.start(500)
             return True
 
+        def _cmd_interprete(self, t):
+            """Intérprete: corre código Python corto para transformar datos o hacer cuentas: «ejecuta código: ...»."""
+            try:
+                import interprete_aria as _IP
+            except Exception:
+                return False
+            q = _IP.parsear(t or "")
+            if not q:
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            self._linea(_IP.correr(q["codigo"]), "aria")
+            return True
+
         def _cmd_equipo(self, t):
             """Mesa de expertos (enjambre con roles, por rondas, apoyado en tus notas): «mesa de expertos: X [y hazme un video]»."""
             try:
@@ -2557,6 +2570,8 @@ if _QT:
             if self._cmd_video_explicativo(t):
                 return
             if self._cmd_notas(t):
+                return
+            if self._cmd_interprete(t):
                 return
             if self._cmd_equipo(t):
                 return

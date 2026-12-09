@@ -413,5 +413,17 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(fr.length === 2 && fr[0].tipo === 'apunte', 'compresor: dedupe de fragmentos conservando campos');
   ok(C.parsear('comprime: hola').texto === 'hola' && C.parsear('nada') === null, 'compresor: ruteo del comando'); }
 
+{ const F = require('../formulario.js');
+  ok(/"fecha"/.test(F.prompt(['fecha', 'hora'], 'x')) && /JSON/.test(F.prompt(['fecha'], 'x')), 'formulario: prompt pide JSON con los campos');
+  const j1 = F.extraerJSON('claro:\n```json\n{"fecha":"15/08","hora":"9am"}\n``` listo');
+  ok(j1 && j1.fecha === '15/08' && j1.hora === '9am', 'formulario: extrae JSON de bloque con texto alrededor');
+  const j2 = F.extraerJSON('{"a":{"b":1},"c":"x",}');
+  ok(j2 && j2.a.b === 1 && j2.c === 'x', 'formulario: JSON anidado y coma final tolerados');
+  ok(F.extraerJSON('sin json aquí') === null, 'formulario: sin JSON devuelve null');
+  const v = F.validar({ fecha: '15/08', hora: '' }, ['fecha', 'hora']);
+  ok(v.ok === false && v.faltan.length === 1 && v.faltan[0] === 'hora', 'formulario: valida campos faltantes');
+  const p = F.parsear('extrae fecha, hora y lugar de: mañana 3pm en la PUCP');
+  ok(p && p.campos.length === 3 && p.campos[2] === 'lugar' && /PUCP/.test(p.texto) && F.parsear('hola') === null, 'formulario: ruteo del comando'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

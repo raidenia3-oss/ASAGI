@@ -1507,10 +1507,44 @@ chatForm.addEventListener('submit', async (event) => {
     const ma = text.match(/^agrega a (.+?):\s*(.+)$/i);
     if (ma) { const l = _fl.leer(); const i = l.findIndex((x) => x.nombre.toLowerCase() === ma[1].trim().toLowerCase()); if (i >= 0) { l[i] = _fl.agregarPaso(l[i], ma[2].trim()); _fl.guardar(l); appendMessage('bot', '➕ «' + ma[2].trim() + '» agregado al flujo «' + ma[1].trim() + '».'); return; } appendMessage('bot', 'No tengo un flujo «' + ma[1].trim() + '». Créalo con «crea un flujo ' + ma[1].trim() + '».'); return; }
   }
+  // Respaldo / restaurar todos tus datos locales.
+  if (window.AsagiRespaldo) {
+    const _rb = window.AsagiRespaldo.parsear(text);
+    if (_rb) {
+      if (_rb.accion === 'exportar') { window.AsagiRespaldo.entregar(tareaDecir()); return; }
+      if (_rb.accion === 'pide') { appendMessage('bot', '💾 Para restaurar, escribe «restaura:» y pega el texto del respaldo.'); return; }
+      if (_rb.accion === 'importar') { const r = window.AsagiRespaldo.importar(_rb.texto); appendMessage('bot', r.ok ? ('✅ Restauré ' + r.n + ' cosas' + (r.fecha ? ' (respaldo del ' + r.fecha.slice(0, 10) + ')' : '') + '. Reinicia ASAGI para verlo todo.') : ('⚠️ ' + r.error)); return; }
+    }
+  }
+  // "Hey ASAGI": escucha por voz (opcional).
+  if (window.AsagiEscucha) {
+    const _es = window.AsagiEscucha.parsear(text);
+    if (_es) {
+      const di = tareaDecir();
+      const ejec = (cmd) => setTimeout(() => { window._asagiReescribir = cmd; if (chatForm.requestSubmit) chatForm.requestSubmit(); }, 0);
+      if (_es.on) window.AsagiEscucha.iniciar(ejec, di); else window.AsagiEscucha.detener(di);
+      return;
+    }
+  }
+  // Modelo grande opcional (1.5B) cuando hay espacio.
+  if (window.AsagiModeloGrande && window.AsagiModeloGrande.parsear(text)) { window.AsagiModeloGrande.bajar(tareaDecir()); return; }
+  // Indexar apuntes (archivos) para el RAG.
+  if (window.AsagiNotasRAG && window.AsagiNotasRAG.comandoIndexar && window.AsagiNotasRAG.comandoIndexar(text)) {
+    const di = tareaDecir(); Promise.resolve(window.AsagiNotasRAG.indexar()).then((r) => di(r && r.ok ? ('📂 Listo: veo ' + r.n + ' apunte(s) .txt/.md. Ahora «pregúntale a mis notas: …» también busca ahí. Pon más archivos en la carpeta asagi-notas.') : '📂 Para indexar apuntes necesito Termux. Mientras, busco en tu memoria.')); return;
+  }
   // Pregúntale a mis notas (RAG local: responde SOLO con tus datos, citando).
   if (window.AsagiNotasRAG) {
     const _nr = window.AsagiNotasRAG.parsear(text);
     if (_nr) { const di = tareaDecir(); Promise.resolve(window.AsagiNotasRAG.responder(_nr.q, state.messages)).then((r) => di(r)).catch(() => di('No pude consultar tus notas.')); return; }
+  }
+  // Intérprete: corre código corto (Termux node, o sandbox en la app) para transformar datos / cuentas.
+  if (window.AsagiInterprete) {
+    const _ip = window.AsagiInterprete.parsear(text);
+    if (_ip) {
+      const di = tareaDecir();
+      window.AsagiInterprete.correr(_ip.codigo).then(di).catch((e) => di('🖥 Error: ' + (e && e.message || e)));
+      return;
+    }
   }
   // Mesa de expertos (enjambre con roles, apoyado en tus notas).
   if (window.AsagiEquipo) {
@@ -5194,6 +5228,10 @@ if ('serviceWorker' in navigator) {
   let avisado = false;
   async function detectar() {
     try {
+      // Motor nativo (llama.cpp en el APK) presente: ASAGI piensa sin Termux. No se
+      // toca Termux ni se instala nada. Termux queda solo para instalaciones viejas
+      // sin el .so (ahí AsagiBrainBridge no existe y sí entramos al camino de abajo).
+      if (window.AsagiBrainBridge) { window._asagiTermuxListo = false; return; }
       const AC = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiControl;
       if (!AC || !AC.termuxRun) { window._asagiTermuxListo = false; return; }
       const r = await AC.termuxRun({ cmd: 'command -v llama-cli >/dev/null 2>&1 && command -v nix-portable >/dev/null 2>&1; NX=$?; if ! command -v llama-cli >/dev/null 2>&1; then echo SINCLI; elif [ -f ~/asagi-3b.gguf ]; then echo M3B nix=$NX; elif [ -f ~/asagi.gguf ]; then echo M05 nix=$NX; else echo SINMOD; fi', timeoutMs: 20000 });

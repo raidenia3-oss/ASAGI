@@ -1556,6 +1556,16 @@ chatForm.addEventListener('submit', async (event) => {
     const _nr = window.AsagiNotasRAG.parsear(text);
     if (_nr) { const di = tareaDecir(); Promise.resolve(window.AsagiNotasRAG.responder(_nr.q, state.messages)).then((r) => di(r)).catch(() => di('No pude consultar tus notas.')); return; }
   }
+  // Compresor de prompt (idea LLM Lingua): recorta relleno/repeticiones sin cambiar el sentido.
+  if (window.AsagiCompresor) {
+    const _cp = window.AsagiCompresor.parsear(text);
+    if (_cp) {
+      const out = window.AsagiCompresor.comprimirA(_cp.texto, 0);
+      const s = window.AsagiCompresor.stats(_cp.texto, out);
+      appendMessage('bot', out + '\n\n— ' + s.antes + '→' + s.despues + ' caracteres (−' + s.pct + '%)');
+      return;
+    }
+  }
   // Intérprete: corre código corto (Termux node, o sandbox en la app) para transformar datos / cuentas.
   if (window.AsagiInterprete) {
     const _ip = window.AsagiInterprete.parsear(text);

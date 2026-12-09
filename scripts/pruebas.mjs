@@ -404,6 +404,14 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
 // «hola» ya no se lo traga el sistema de intenciones (antes quedaba sin respuesta)
 { const src = require('fs').readFileSync(new URL('../intenciones-registro.js', import.meta.url), 'utf8');
   ok(!/reg\('SinCerebro'/.test(src), 'intenciones: SinCerebro no se registra (se tragaba la charla)'); }
+{ const C = require('../compresor.js');
+  const larga = 'Pues bueno, o sea, en realidad la UNI es es muy muy difícil. La UNI es muy difícil.';
+  const corta = C.comprimirA(larga, 0);
+  ok(corta.length < larga.length && /UNI/.test(corta) && !/\bo sea\b/i.test(corta) && !/muy muy/i.test(corta), 'compresor: quita muletillas y repeticiones, conserva contenido');
+  ok(C.stats('abcdefghij', 'abcde').pct === 50, 'compresor: stats de ahorro');
+  const fr = C.comprimirFragmentos([{ texto: 'Nota uno', tipo: 'apunte' }, { texto: 'Nota uno', tipo: 'apunte' }, { texto: 'Nota dos' }]);
+  ok(fr.length === 2 && fr[0].tipo === 'apunte', 'compresor: dedupe de fragmentos conservando campos');
+  ok(C.parsear('comprime: hola').texto === 'hola' && C.parsear('nada') === null, 'compresor: ruteo del comando'); }
 
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

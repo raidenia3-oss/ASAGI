@@ -9,7 +9,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 5642 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 5657 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
 | `asagi-browser.js` | 190 | ASAGI - Navegador propio del asistente (version "BrowOS" para Asagi). |
@@ -80,6 +80,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `ojos.js` | 194 | Ojos de ASAGI (idea de «Rose, highlight the pumpkin» y de TaxHacker): le muestras algo con la cámara y ella lo entiende. |
 | `openverse.js` | 87 | Openverse (api.openverse.org): imágenes y sonidos de uso libre, sin key. |
 | `osint.js` | 22 | ASAGI - OSINT: investigacion de fuentes abiertas desde el celular. |
+| `pagos-fijos.js` | 92 | Pagos fijos del mes (idea de Wallos, ellite/Wallos: seguir suscripciones y cobros que se repiten). |
 | `palette.js` | 143 | ASAGI - Command palette (estilo VengenceUI): busca apps Y comandos con fuzzy match. |
 | `pantalla.js` | 40 | ASAGI - "Ver la pantalla" (como JARVIS): toma una captura del celular con el plugin nativo |
 | `pendientes.js` | 269 | ASAGI - Pendientes: recordatorios/tareas locales (idea del artifact: OpenProject/ |
@@ -97,14 +98,14 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `redes.js` | 100 | Redes sociales en ASAGI (Instagram, TikTok, Facebook, X, WhatsApp, Reddit), SOLO LECTURA y sin contraseñas: |
 | `reintento.js` | 79 | ASAGI - Reintento inteligente (idea del JARVIS del video: si un paso falla, ve el MOTIVO |
 | `respaldo.js` | 78 | ASAGI - Respaldo: junta TODO lo que ASAGI guarda en este celular (memoria, pendientes, notas, |
-| `resumen-dia.js` | 102 | «Resumen del día» sin internet ni cerebro: lo que importa hoy en un solo mensaje. |
+| `resumen-dia.js` | 104 | «Resumen del día» sin internet ni cerebro: lo que importa hoy en un solo mensaje. |
 | `retro.js` | 99 | ASAGI - taller retro (ideas de ascii-magic.com). Motor PURO y testeable. |
 | `rollercoin.js` | 43 | RollerCoin en ASAGI: solo lectura vía ARIA (que usa tu sesión de Google en la PC). |
 | `rutinas.js` | 76 | Rutinas que ASAGI descubre sola (idea de Voyager: el agente arma sus propias habilidades con lo que se repite). |
 | `sin-cerebro.js` | 303 | ASAGI sin cerebro: lo que resuelve SOLA, sin modelo, sin key y sin ARIA. |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
-| `sw.js` | 154 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `sw.js` | 155 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 | `sync-memoria.js` | 143 | ASAGI - Sync de memoria selectiva (lado Asagi). Espejo JS de sync_memoria.py de ARIA. |
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `tipeo.js` | 103 | Juego de tipeo «Defensa» (idea de Typing Attack, con la paleta de ASAGI): caen palabras, las escribes y la torreta las |

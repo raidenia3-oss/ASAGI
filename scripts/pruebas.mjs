@@ -397,5 +397,14 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
      IP.parsear('ejecuta código: 2+2').codigo === '2+2' && IP.parsear('calcula con codigo: 3*3').codigo === '3*3' &&
      IP.parsear('hola qué tal') === null, 'intérprete: evaluar, extraer y ruteo'); }
 
+{ const C = require('../compresor.js');
+  const larga = 'Pues bueno, o sea, en realidad la UNI es es muy muy difícil. La UNI es muy difícil.';
+  const corta = C.comprimirA(larga, 0);
+  ok(corta.length < larga.length && /UNI/.test(corta) && !/\bo sea\b/i.test(corta) && !/muy muy/i.test(corta), 'compresor: quita muletillas y repeticiones, conserva contenido');
+  ok(C.stats('abcdefghij', 'abcde').pct === 50, 'compresor: stats de ahorro');
+  const fr = C.comprimirFragmentos([{ texto: 'Nota uno', tipo: 'apunte' }, { texto: 'Nota uno', tipo: 'apunte' }, { texto: 'Nota dos' }]);
+  ok(fr.length === 2 && fr[0].tipo === 'apunte', 'compresor: dedupe de fragmentos conservando campos');
+  ok(C.parsear('comprime: hola').texto === 'hola' && C.parsear('nada') === null, 'compresor: ruteo del comando'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

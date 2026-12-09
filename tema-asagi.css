@@ -371,6 +371,7 @@ html, body { font-family: var(--sans); color: var(--papel); }
 .frase-tap { display: inline-block; position: relative; padding: 7px 6px; margin: 0 2px; border: 0; border-radius: 6px; background: rgba(255, 215, 0, 0.06); color: #FFD700; font: inherit; line-height: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(255, 215, 0, 0.35); text-underline-offset: 3px; box-shadow: none; vertical-align: baseline; }
 .frase-tap::before { content: ''; position: absolute; left: -6px; right: -6px; top: -7px; bottom: -7px; pointer-events: none; }
 .frase-tap:active { background: rgba(255, 215, 0, 0.14); border-radius: 6px; }
+.frase-tap .frase-punt { color: var(--text, #F0F0F8); font-weight: 400; text-decoration: none; display: inline-block; }
 .frase-tap:focus-visible { outline: 2px solid #FFD700; outline-offset: 1px; }
 
 /* ---------- Typing indicator: ASAGI está pensando/escribiendo ---------- */

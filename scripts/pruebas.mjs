@@ -428,5 +428,11 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(inf.total === '12.34' && inf.moneda === 'PEN', 'google: saca total y moneda del informe AdSense');
   ok(G.parsear('cliente google: abc.apps').id === 'abc.apps' && G.parsear('conectar google').accion === 'conectar' && G.parsear('mis ganancias').accion === 'ganancias' && G.parsear('hola') === null, 'google: ruteo de comandos'); }
 
+{ const K = require('../constructor.js');
+  ok(K.parsear('construye una calculadora de propinas').objetivo === 'calculadora de propinas', 'constructor: ruteo «construye»');
+  ok(K.parsear('hazme un conversor de monedas').objetivo === 'conversor de monedas' && K.parsear('hola') === null, 'constructor: otros verbos y no-match');
+  ok(K.esDelicado('publica esto en Instagram') === true && K.esDelicado('suma dos listas') === false, 'constructor: detecta objetivo delicado');
+  ok(/calculadora/.test(K.prompt('calculadora')) && /```js/.test(K.prompt('x')), 'constructor: prompt pide código en bloque js'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

@@ -1539,6 +1539,16 @@ chatForm.addEventListener('submit', async (event) => {
     const _nr = window.AsagiNotasRAG.parsear(text);
     if (_nr) { const di = tareaDecir(); Promise.resolve(window.AsagiNotasRAG.responder(_nr.q, state.messages)).then((r) => di(r)).catch(() => di('No pude consultar tus notas.')); return; }
   }
+  // Login con Google + ganancias de AdSense (solo lectura; los anuncios van en la web, no aquí).
+  if (window.AsagiGoogle) {
+    const _gp = window.AsagiGoogle.parsear(text);
+    if (_gp) {
+      if (_gp.accion === 'cliente') { window.AsagiGoogle.guardarCliente(_gp.id); appendMessage('bot', '✅ Guardé tu ID de cliente de Google. Ahora di «conectar google».'); return; }
+      const di = tareaDecir();
+      if (_gp.accion === 'conectar') { window.AsagiGoogle.conectar().then(() => di('✅ Conectado con Google.')).catch((e) => di('No pude conectar: ' + (e && e.message || e))); return; }
+      if (_gp.accion === 'ganancias') { window.AsagiGoogle.ganancias().then((g) => di('💰 AdSense este mes: ' + g.total + ' ' + g.moneda)).catch((e) => di('No pude leer AdSense: ' + (e && e.message || e))); return; }
+    }
+  }
   // Salida estructurada ("Forms" de Mirage): «extrae a, b, c de: <texto>» -> JSON del cerebro.
   if (window.AsagiFormulario) {
     const _fp = window.AsagiFormulario.parsear(text);

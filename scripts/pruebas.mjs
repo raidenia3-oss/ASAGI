@@ -418,5 +418,15 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const p = F.parsear('extrae fecha, hora y lugar de: mañana 3pm en la PUCP');
   ok(p && p.campos.length === 3 && p.campos[2] === 'lugar' && /PUCP/.test(p.texto) && F.parsear('hola') === null, 'formulario: ruteo del comando'); }
 
+{ const G = require('../google-login.js');
+  const payload = Buffer.from(JSON.stringify({ email: 'raidenia3@gmail.com', name: 'Daniel', sub: '123', exp: 999 })).toString('base64').replace(/=+$/, '');
+  const jwt = 'HEADER.' + payload + '.SIG';
+  const u = G.decodificarIdToken(jwt);
+  ok(u && u.email === 'raidenia3@gmail.com' && u.name === 'Daniel', 'google: decodifica el id_token');
+  ok(G.decodificarIdToken('malo') === null, 'google: id_token inválido -> null');
+  const inf = G.parsearInforme({ headers: [{ name: 'ESTIMATED_EARNINGS', currencyCode: 'PEN' }], totals: { cells: [{ value: '12.34' }] } });
+  ok(inf.total === '12.34' && inf.moneda === 'PEN', 'google: saca total y moneda del informe AdSense');
+  ok(G.parsear('cliente google: abc.apps').id === 'abc.apps' && G.parsear('conectar google').accion === 'conectar' && G.parsear('mis ganancias').accion === 'ganancias' && G.parsear('hola') === null, 'google: ruteo de comandos'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

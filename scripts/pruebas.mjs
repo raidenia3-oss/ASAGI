@@ -360,5 +360,32 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
      /mesa de expertos/.test(SC.ayudaTexto('nuevo')) &&
      SC.entender('ayuda de expertos').tema === 'experto' && SC.entender('ayuda de flujos').tema === 'mas', 'ayuda: descubribilidad de las funciones nuevas'); }
 
+{ const RB = require('../respaldo.js');
+  const mk = (ini) => { let m = Object.assign({}, ini); return { get length() { return Object.keys(m).length; }, key(i) { return Object.keys(m)[i]; }, getItem(k) { return m[k] == null ? null : m[k]; }, setItem(k, v) { m[k] = String(v); }, _m: m }; };
+  const s1 = mk({ 'asagi-x': '1', 'asagi-y': '2', 'otra': 'z' });
+  const exp = RB.exportar(s1); const s2 = mk({});
+  const imp = RB.importar(JSON.stringify(exp), s2);
+  ok(RB.clavesASAGI(s1).join() === 'asagi-x,asagi-y' && exp.app === 'ASAGI' && exp.datos['asagi-x'] === '1' &&
+     imp.ok && imp.n === 2 && s2.getItem('asagi-y') === '2' && RB.importar('no json', s2).ok === false &&
+     RB.parsear('respaldo').accion === 'exportar' && RB.parsear('restaura: {"app":"ASAGI","datos":{}}').accion === 'importar' && RB.parsear('hola') === null, 'respaldo: exportar/restaurar/ruteo'); }
+
+{ const ES = require('../escucha.js');
+  ok(ES.detectaWake('hey asagi pon radio') === true && ES.detectaWake('hola mundo') === false &&
+     ES.quitarWake('asagi, pon radio') === 'pon radio' && ES.quitarWake('asagi') === '' &&
+     ES.parsear('activa la escucha').on === true && ES.parsear('deja de escuchar').on === false && ES.parsear('hola') === null, 'escucha: wake word y ruteo'); }
+
+{ const MG = require('../modelo-grande.js');
+  ok(MG.parsear('usa el modelo grande').accion === 'bajar' && MG.parsear('hola') === null &&
+     MG.espacioOk(1500) === true && MG.espacioOk(500) === false &&
+     MG.mbLibres('Filesystem 1M Used Available Use% Mounted\n/dev/x 10000 2000 7000 22% /data') === 7000, 'modelo grande: ruteo y espacio'); }
+
+{ const IP = require('../interprete.js');
+  ok(IP.evaluarLocal('2+2').valor === '4' && IP.evaluarLocal('[1,2,3].map(x=>x*x).join(",")').valor === '1,4,9' &&
+     IP.evaluarLocal('var t=0;[1,2,3].forEach(x=>t+=x);return t;').valor === '6' &&
+     IP.evaluarLocal('foo(').ok === false &&
+     IP.extraer('```js\n1+1\n```') === '1+1' && IP.extraer('nada') === 'nada' &&
+     IP.parsear('ejecuta código: 2+2').codigo === '2+2' && IP.parsear('calcula con codigo: 3*3').codigo === '3*3' &&
+     IP.parsear('hola qué tal') === null, 'intérprete: evaluar, extraer y ruteo'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

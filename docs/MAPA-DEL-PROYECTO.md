@@ -9,7 +9,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 5642 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 5688 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
 | `asagi-browser.js` | 190 | ASAGI - Navegador propio del asistente (version "BrowOS" para Asagi). |
@@ -25,9 +25,11 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `citas.js` | 158 | ASAGI - Citas. Dos modos: |
 | `compartir.js` | 106 | «Compartir con ASAGI» (como el panel de IA de los navegadores Comet/Atlas, pero desde cualquier app): |
 | `compras.js` | 119 | Lista de compras sin internet ni cerebro (idea de philip211/home-assistant-AI-APK: compras por voz). |
+| `compresor.js` | 90 | ASAGI - Compresor de prompt (idea de LLM Lingua, del video de los 10 repos). |
 | `deudas.js` | 97 | Cuentas con amigos sin internet: quién te debe y a quién le debes («le presté 20 soles a Juan», «quién me debe», «Juan me pagó»). Solo anota. |
 | `conexiones.js` | 95 | ASAGI - Hub de conexiones (idea del dashboard del JARVIS del video: un panel con lo que está |
 | `conocimiento.js` | 103 | ASAGI - Ingestor de conocimiento: convierte lo que ASAGI "ve" (transcripciones de |
+| `constructor.js` | 42 | ASAGI - Constructor: "construye cualquier cosa". Toma un objetivo en palabras, le pide al cerebro |
 | `conversacion.js` | 143 | Modo conversación a manos libres (como el modo voz de ChatGPT / Open WebUI): |
 | `creador.js` | 174 | Taller de ASAGI en el celular: ella CREA cosas nuevas para ti y quedan guardadas para abrirlas cuando quieras. |
 | `defensa.js` | 91 | ASAGI - Defensa: auditor de seguridad de TU propio celular (defensivo y honesto). |
@@ -50,9 +52,11 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `estudia.js` | 88 | ASAGI - Aprender sobre cualquier tema, desde el celular (sin la PC): |
 | `explorar.js` | 94 | Modo explorador: «explora agujeros negros» · «todo sobre la selección peruana» · «explórame inteligencia artificial» |
 | `flujos.js` | 146 | ASAGI - Constructor de flujos (idea del JARVIS del video: encadenar pasos en un flujo, |
+| `formulario.js` | 70 | ASAGI - Salida estructurada ("Forms", idea de Mirage del video de visión, pero sobre texto). |
 | `foto-ia.js` | 110 | ASAGI - Criterio de foto: la "conciencia" de ASAGI sobre cómo se ve una buena foto. |
 | `gemini-guia.js` | 79 | Guía «Usar Gemini gratis»: en 3 toques ASAGI queda con cerebro en la nube. |
 | `gestures.js` | 59 | ASAGI - Gestos: deslizar para cambiar de pestana (y arriba en el Launcher = buscar). |
+| `google-login.js` | 99 | ASAGI - Login con Google + lectura de ganancias de AdSense (solo lectura). |
 | `google.js` | 97 | Google login para ASAGI: abre la página de Google en el navegador del celular/PC y detecta si hace falta iniciar sesión. |
 | `habilidades.js` | 68 | Habilidades que Daniel le enseña a ASAGI (macros de comandos que ya existen). |
 | `herramientas-web.js` | 165 | ASAGI - Caja de herramientas web (del video de "15 webs útiles"): ASAGI las usa SOLO. |
@@ -74,7 +78,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `navegador-lector.js` | 171 | Lector de páginas para el navegador de ASAGI y ARIA (el MISMO script corre en el WebView oculto |
 | `navegador.js` | 175 | Navegador de ASAGI: usa el WebView oculto nativo (plugin AsagiNavegador) + navegador-lector.js. |
 | `niveles.js` | 114 | ASAGI - Niveles de aprendizaje. Mismo principio que la evolución de ARIA (modos.py): |
-| `notas-rag.js` | 99 | ASAGI - «Pregúntale a mis notas» (RAG local): busca en TUS cosas (memoria, pendientes, compras, |
+| `notas-rag.js` | 102 | ASAGI - «Pregúntale a mis notas» (RAG local): busca en TUS cosas (memoria, pendientes, compras, |
 | `noticias.js` | 77 | ASAGI - Noticias (la "Vigia"). Port de noticias.py de ARIA: junta titulares del dia |
 | `notificaciones.js` | 111 | Notificaciones y gastos (ideas de Dicio y PennyWise, hechas a la medida de Perú). |
 | `notificar.js` | 93 | ASAGI - Notificaciones nativas de los pendientes con hora. Para que el aviso |
@@ -105,7 +109,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `sin-cerebro.js` | 303 | ASAGI sin cerebro: lo que resuelve SOLA, sin modelo, sin key y sin ARIA. |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
-| `sw.js` | 154 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `sw.js` | 158 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 | `sync-memoria.js` | 143 | ASAGI - Sync de memoria selectiva (lado Asagi). Espejo JS de sync_memoria.py de ARIA. |
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `tipeo.js` | 103 | Juego de tipeo «Defensa» (idea de Typing Attack, con la paleta de ASAGI): caen palabras, las escribes y la torreta las |

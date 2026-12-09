@@ -387,5 +387,42 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
      IP.parsear('ejecuta código: 2+2').codigo === '2+2' && IP.parsear('calcula con codigo: 3*3').codigo === '3*3' &&
      IP.parsear('hola qué tal') === null, 'intérprete: evaluar, extraer y ruteo'); }
 
+{ const C = require('../compresor.js');
+  const larga = 'Pues bueno, o sea, en realidad la UNI es es muy muy difícil. La UNI es muy difícil.';
+  const corta = C.comprimirA(larga, 0);
+  ok(corta.length < larga.length && /UNI/.test(corta) && !/\bo sea\b/i.test(corta) && !/muy muy/i.test(corta), 'compresor: quita muletillas y repeticiones, conserva contenido');
+  ok(C.stats('abcdefghij', 'abcde').pct === 50, 'compresor: stats de ahorro');
+  const fr = C.comprimirFragmentos([{ texto: 'Nota uno', tipo: 'apunte' }, { texto: 'Nota uno', tipo: 'apunte' }, { texto: 'Nota dos' }]);
+  ok(fr.length === 2 && fr[0].tipo === 'apunte', 'compresor: dedupe de fragmentos conservando campos');
+  ok(C.parsear('comprime: hola').texto === 'hola' && C.parsear('nada') === null, 'compresor: ruteo del comando'); }
+
+{ const F = require('../formulario.js');
+  ok(/"fecha"/.test(F.prompt(['fecha', 'hora'], 'x')) && /JSON/.test(F.prompt(['fecha'], 'x')), 'formulario: prompt pide JSON con los campos');
+  const j1 = F.extraerJSON('claro:\n```json\n{"fecha":"15/08","hora":"9am"}\n``` listo');
+  ok(j1 && j1.fecha === '15/08' && j1.hora === '9am', 'formulario: extrae JSON de bloque con texto alrededor');
+  const j2 = F.extraerJSON('{"a":{"b":1},"c":"x",}');
+  ok(j2 && j2.a.b === 1 && j2.c === 'x', 'formulario: JSON anidado y coma final tolerados');
+  ok(F.extraerJSON('sin json aquí') === null, 'formulario: sin JSON devuelve null');
+  const v = F.validar({ fecha: '15/08', hora: '' }, ['fecha', 'hora']);
+  ok(v.ok === false && v.faltan.length === 1 && v.faltan[0] === 'hora', 'formulario: valida campos faltantes');
+  const p = F.parsear('extrae fecha, hora y lugar de: mañana 3pm en la PUCP');
+  ok(p && p.campos.length === 3 && p.campos[2] === 'lugar' && /PUCP/.test(p.texto) && F.parsear('hola') === null, 'formulario: ruteo del comando'); }
+
+{ const G = require('../google-login.js');
+  const payload = Buffer.from(JSON.stringify({ email: 'raidenia3@gmail.com', name: 'Daniel', sub: '123', exp: 999 })).toString('base64').replace(/=+$/, '');
+  const jwt = 'HEADER.' + payload + '.SIG';
+  const u = G.decodificarIdToken(jwt);
+  ok(u && u.email === 'raidenia3@gmail.com' && u.name === 'Daniel', 'google: decodifica el id_token');
+  ok(G.decodificarIdToken('malo') === null, 'google: id_token inválido -> null');
+  const inf = G.parsearInforme({ headers: [{ name: 'ESTIMATED_EARNINGS', currencyCode: 'PEN' }], totals: { cells: [{ value: '12.34' }] } });
+  ok(inf.total === '12.34' && inf.moneda === 'PEN', 'google: saca total y moneda del informe AdSense');
+  ok(G.parsear('cliente google: abc.apps').id === 'abc.apps' && G.parsear('conectar google').accion === 'conectar' && G.parsear('mis ganancias').accion === 'ganancias' && G.parsear('hola') === null, 'google: ruteo de comandos'); }
+
+{ const K = require('../constructor.js');
+  ok(K.parsear('construye una calculadora de propinas').objetivo === 'calculadora de propinas', 'constructor: ruteo «construye»');
+  ok(K.parsear('hazme un conversor de monedas').objetivo === 'conversor de monedas' && K.parsear('hola') === null, 'constructor: otros verbos y no-match');
+  ok(K.esDelicado('publica esto en Instagram') === true && K.esDelicado('suma dos listas') === false, 'constructor: detecta objetivo delicado');
+  ok(/calculadora/.test(K.prompt('calculadora')) && /```js/.test(K.prompt('x')), 'constructor: prompt pide código en bloque js'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

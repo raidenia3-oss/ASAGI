@@ -439,7 +439,7 @@ function describeBrain() {
       return { detail: 'Descargando modelo · ' + pct + '%' + (seg ? ' · falta ' + (seg < 60 ? seg + ' s' : Math.ceil(seg / 60) + ' min') : ''), alert: '' };
     }
     if (dl && dl.estado === 'error') {
-      return { detail: 'Modelo: error al descargar', alert: 'No pude descargar el modelo (' + (dl.error || 'sin conexión') + '). Reintento solo cuando haya red.' };
+      return { detail: 'Modelo: error al descargar', alert: 'No pude descargar el modelo (' + (dl.error || 'sin conexión') + '). Reintento solo cuando haya red.', eliminar: true };
     }
     // sin modelo local pero con key -> el router usa la nube, sin alarma
     if (nubeTxt) {
@@ -511,7 +511,31 @@ function refreshBrainStatus() {
       });
     }
   }
+  // Botón: eliminar modelo corrupto y bajar de nuevo
+  const rmBtn = document.getElementById('brain-rm-modelo');
+  if (rmBtn) {
+    rmBtn.hidden = !info.eliminar;
+    if (!rmBtn._ok) {
+      rmBtn._ok = true;
+      rmBtn.addEventListener('click', () => {
+        rmBtn.hidden = true;
+        try { window._asagiEliminarModelo(); } catch (e) {}
+        window._asagiModelo = { estado: '', bytes: 0, total: 0, error: '' };
+        refreshBrainStatus();
+      });
+    }
+  }
 }
+
+// Conecta eliminarModelo al plugin nativo AsagiBrain (si existe)
+window._asagiEliminarModelo = function () {
+  const cap = window.Capacitor;
+  const plugin = cap && cap.Plugins ? cap.Plugins.AsagiBrain : null;
+  if (plugin && typeof plugin.eliminarModelo === 'function') {
+    return plugin.eliminarModelo();
+  }
+  return Promise.resolve({ ok: false, error: 'plugin no disponible' });
+};
 
 function ctxSinCerebro() {
   const C = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiControl;
@@ -3456,14 +3480,32 @@ if ('serviceWorker' in navigator) {
 
   async function cargar() {
     const c = C();
-    if (!c || !c.listApps) { if (grid) grid.innerHTML = '<div class="launcher-empty">El Launcher necesita la app nativa (APK).</div>'; return; }
+    if (!c || !c.listApps) {
+      // Fallback sin plugin nativo: mostrar apps de uso reciente guardadas o una lista por defecto.
+      const guardadas = lista('asagi-apps-recientes') || [];
+      if (guardadas.length) {
+        apps = guardadas;
+        render(L().filtrar(vis(), '')); renderFav();
+      } else if (grid) {
+        grid.innerHTML = '<div class="launcher-empty">Abre una app desde el celular para que aparezca aquí.<br><small>(requiere el plugin nativo)</small></div>';
+      }
+      return;
+    }
     if (grid) grid.innerHTML = '<div class="launcher-empty">Cargando apps…</div>';
     try {
       const r = await c.listApps();
       apps = (r && r.apps) || [];
+      // Cachea las apps descubiertas para el fallback offline.
+      try { localStorage.setItem('asagi-apps-recientes', JSON.stringify(apps.slice(0, 60))); } catch (e) {}
       render(L().filtrar(vis(), '')); renderFav();
     } catch (e) {
-      if (grid) grid.innerHTML = '<div class="launcher-empty">No pude listar apps.</div>';
+      const guardadas = lista('asagi-apps-recientes') || [];
+      if (guardadas.length) {
+        apps = guardadas;
+        render(L().filtrar(vis(), '')); renderFav();
+      } else if (grid) {
+        grid.innerHTML = '<div class="launcher-empty">No pude listar apps.</div>';
+      }
     }
   }
 
@@ -3933,7 +3975,7 @@ if ('serviceWorker' in navigator) {
   const rModos = document.getElementById('wall-modos');
   const rTemas = document.getElementById('wall-temas');
   if (!btn || !sheet || !rModos || !rTemas) return;
-  const NOMBRE = { tinta: 'Tinta', constelacion: 'Constelación', flujo: 'Flujo', aurora: 'Aurora', ondas: 'Ondas', matrix: 'Matrix', anime: 'Anime', imagen: 'Mi galería', video: 'Video / GIF' };
+  const NOMBRE = { tinta: 'Tinta', constelacion: 'Constelación', flujo: 'Flujo', aurora: 'Aurora', ondas: 'Ondas', matrix: 'Matrix', anime: 'Anime', imagen: 'Mi galería', video: 'Video / GIF', mundo: 'Mapa Mundo' };
 
   // Poner una imagen (data URI) como fondo: se guarda nítida en IndexedDB y se usa en vivo.
   function usarImagen(data) {
@@ -4497,6 +4539,14 @@ if ('serviceWorker' in navigator) {
     const d = ultDefensa(); if (d) html += chip(d, 'ok');
     // ARIA (la PC): se ve si está en línea ahora (latido por WiFi cada 5 min)
     try { const v = parseInt(localStorage.getItem('asagi-aria-visto') || '0', 10); if (v) html += chip(Date.now() - v < 12 * 60000 ? '🖥 ARIA en línea' : '🖥 ARIA apagada', Date.now() - v < 12 * 60000 ? 'ok' : ''); } catch (e) {}
+    // Conexiones: resumen del hub (clic para abrir el panel de conexiones)
+    try {
+      if (window.AsagiConexiones) {
+        const res = window.AsagiConexiones.resumen(window.AsagiConexiones.estado(window.AsagiConexiones.catalogo(), window.AsagiConexiones.detectar()));
+        const conectado = /^(\d+) de /.exec(res);
+        html += '<span class="lchip cx-chip" onclick="if(window.AsagiConexiones)window.AsagiConexiones.abrir()" style="cursor:pointer">' + (conectado ? '🔌 ' + res : '🔌 sin conexiones') + '</span>';
+      }
+    } catch (e) {}
     cont.innerHTML = html;
   }
   pintar(); cargarClima(); setInterval(pintar, 30000); setInterval(cargarClima, 1800000);

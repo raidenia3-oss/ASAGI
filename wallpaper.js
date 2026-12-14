@@ -17,7 +17,7 @@ const TEMAS = {                    // paleta fija de Daniel: carmesí #DC143C, o
   rosa:    [[240, 240, 248], [220, 20, 60], [255, 215, 0], [190, 180, 190]],   // blanco
   ambar:   [[255, 215, 0], [220, 20, 60], [255, 236, 150], [140, 12, 40]],     // fuego
 }
-const MODOS = ['tinta', 'constelacion', 'flujo', 'aurora', 'ondas', 'matrix', 'anime', 'imagen', 'video'];
+const MODOS = ['tinta', 'constelacion', 'flujo', 'aurora', 'ondas', 'matrix', 'anime', 'imagen', 'video', 'mundo'];
 // Caracteres para la lluvia ASCII (katakana + dígitos + símbolos), look Matrix.
 const MATRIX_CHARS = 'ｱｶｻﾀﾅﾊﾏﾔﾗ0123456789:.=*+-<>¦|çﾘｸﾂﾇﾍﾐ'.split('');
 
@@ -90,6 +90,13 @@ function crearWallpaper(canvas, opts) {
   const touch = { x: -999, y: -999, on: false };
   const tilt = { x: 0, y: 0 }; let ultimoTilt = 0;            // parallax por inclinación (giroscopio)
   let cfgImg = { ajuste: 'cover', x: 50, y: 50 };   // encaje y posición para modo imagen
+  // Crossfade entre modos
+  let modoAnterior = null, progresoCross = 0, duracionCross = 420, t0Cross = 0;
+  let canvasPrev = null, ctxPrev = null;
+  // Modo bajo consumo (batería baja): menos FPS y menos partículas
+  let fpsBajo = false, fpsInterval = 33;
+  // Semilla del modo mundo
+  let semillaMundo = localStorage ? (localStorage.getItem('asagi-mundo-semilla') || 'asagi') : 'asagi';
 
   // Paleta según la hora (tema 'auto', estilo iOS: cambia con el día).
   function autoPal() {
@@ -471,6 +478,71 @@ function crearWallpaper(canvas, opts) {
     try { v.src = src; v.load(); v.play && v.play().catch(function () {}); } catch (e) {}
   }
 
+  // Color por bioma (paleta fija de ASAGI: carmesí, oro, blanco, negro).
+  function colorBioma(b) {
+    const s = String(b || '').toLowerCase();
+    if (s.includes('ocean')) return [20, 30, 60];
+    if (s.includes('desert')) return [215, 180, 60];
+    if (s.includes('tundra')) return [200, 210, 220];
+    if (s.includes('forest')) return [40, 80, 50];
+    if (s.includes('volcano')) return [180, 30, 40];
+    if (s.includes('ruins')) return [70, 60, 70];
+    if (s.includes('sanctuary') || s.includes('shrine')) return [240, 240, 248];
+    if (s.includes('swamp')) return [60, 80, 50];
+    if (s.includes('sky') || s.includes('ethereal')) return [120, 140, 180];
+    if (s.includes('tempest')) return [100, 80, 140];
+    if (s.includes('mountain') || s.includes('iron')) return [100, 90, 100];
+    if (s.includes('void') || s.includes('rift')) return [50, 20, 60];
+    if (s.includes('death') || s.includes('coffin') || s.includes('gamble') || s.includes('sentencing')) return [80, 20, 40];
+    if (s.includes('resonance') || s.includes('chamber')) return [160, 60, 120];
+    if (s.includes('feeding')) return [140, 30, 60];
+    if (s.includes('perfection')) return [220, 20, 60];
+    if (s.includes('crossing') || s.includes('inverse')) return [140, 120, 180];
+    return [100, 100, 100];
+  }
+
+  // ---- MODO mundo (biomas del Mapa Mundo como fondo de pared en movimiento lento) ----
+  let mundoOffset = { x: 0, y: 0 };
+  function dibMundo(ctxLocal) {
+    const MM = window.MapaMundo;
+    if (!MM) {
+      ctxLocal.fillStyle = '#080408'; ctxLocal.fillRect(0, 0, W, H);
+      ctxLocal.fillStyle = '#F0F0F8'; ctxLocal.font = '14px sans-serif'; ctxLocal.textAlign = 'center';
+      ctxLocal.fillText('Mapa Mundo no disponible', W / 2, H / 2);
+      return;
+    }
+    // Fondo oscuro
+    ctxLocal.fillStyle = '#080408'; ctxLocal.fillRect(0, 0, W, H);
+    // Movimiento lento del mundo (drift)
+    mundoOffset.x += 0.15; mundoOffset.y += 0.10;
+    const cell = Math.max(24, Math.round(Math.min(W, H) / 14)); // tamaño de celda
+    const cx = Math.floor(-mundoOffset.x / cell), cy = Math.floor(-mundoOffset.y / cell);
+    const colsN = Math.ceil(W / cell) + 2, rowsN = Math.ceil(H / cell) + 2;
+    for (let ry = 0; ry < rowsN; ry++) {
+      const wy = (cy + ry) * cell + (mundoOffset.y % cell);
+      for (let rx = 0; rx < colsN; rx++) {
+        const wx = (cx + rx) * cell + (mundoOffset.x % cell);
+        const b = MM.biomaEn(cx + rx, cy + ry, semillaMundo);
+        const c = colorBioma(b);
+        // Brillo suave según elevación
+        const elev = MM.elevacionEn ? MM.elevacionEn(cx + rx, cy + ry, semillaMundo) : 50;
+        const brillo = 0.6 + (elev / 100) * 0.3;
+        ctxLocal.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + brillo.toFixed(2) + ')';
+        ctxLocal.fillRect(wx, wy, cell + 1, cell + 1);
+        // Borde sutil entre celdas
+        ctxLocal.strokeStyle = 'rgba(255, 215, 0, 0.06)';
+        ctxLocal.lineWidth = 0.5;
+        ctxLocal.strokeRect(wx, wy, cell + 1, cell + 1);
+      }
+    }
+    // Punto central brillante (posicion del jugador)
+    const mx = W / 2, my = H / 2;
+    const g = ctxLocal.createRadialGradient(mx, my, 0, mx, my, Math.min(W, H) * 0.15);
+    g.addColorStop(0, 'rgba(255, 215, 0, 0.5)');
+    g.addColorStop(1, 'rgba(255, 215, 0, 0)');
+    ctxLocal.fillStyle = g; ctxLocal.beginPath(); ctxLocal.arc(mx, my, Math.min(W, H) * 0.15, 0, Math.PI * 2); ctxLocal.fill();
+  }
+
   // ---- MODO matrix (lluvia ASCII verde, look hacker) ----
   function dibMatrix() {
     const fs = Math.max(12, Math.round(W / 34));     // tamaño de fuente segun ancho
@@ -498,30 +570,88 @@ function crearWallpaper(canvas, opts) {
     }
   }
 
-  function dibujar() {
-    if (modo === 'tinta') return dibTinta();
-    if (modo === 'flujo') return dibFlujo();
-    if (modo === 'aurora') return dibAurora();
-    if (modo === 'ondas') return dibOndas();
-    if (modo === 'matrix') return dibMatrix();
-    if (modo === 'anime') return dibAnime();
-    if (modo === 'imagen') return dibImagen();
-    if (modo === 'video') return dibVideo();
-    return dibConstelacion();
+  // Dibuja un modo concreto en un contexto dado (para crossfade offscreen).
+  function dibujarModo(ctxLocal, m) {
+    const saved = { fillStyle: ctxLocal.fillStyle, strokeStyle: ctxLocal.strokeStyle, globalAlpha: ctxLocal.globalAlpha, globalCompositeOperation: ctxLocal.globalCompositeOperation };
+    if (m === 'tinta') dibTinta();
+    else if (m === 'flujo') dibFlujo();
+    else if (m === 'aurora') dibAurora();
+    else if (m === 'ondas') dibOndas();
+    else if (m === 'matrix') dibMatrix();
+    else if (m === 'anime') dibAnime();
+    else if (m === 'imagen') dibImagen();
+    else if (m === 'video') dibVideo();
+    else if (m === 'mundo') dibMundo(ctxLocal);
+    else dibConstelacion();
+    ctxLocal.fillStyle = saved.fillStyle; ctxLocal.strokeStyle = saved.strokeStyle;
+    ctxLocal.globalAlpha = saved.globalAlpha; ctxLocal.globalCompositeOperation = saved.globalCompositeOperation;
   }
 
+  function dibujar() {
+    // Crossfade: dibuja el modo anterior desvaneciendo y el nuevo apareciendo.
+    if (modoAnterior !== null && progresoCross < 1 && ctxPrev) {
+      const ahora = Date.now();
+      progresoCross = Math.min(1, (ahora - t0Cross) / duracionCross);
+      // Limpia y dibuja el modo anterior (capturado) con alpha decreciente
+      ctx.globalAlpha = 1 - progresoCross;
+      ctx.drawImage(canvasPrev, 0, 0);
+      ctx.globalAlpha = 1;
+      // Dibuja el nuevo modo en un canvas temporal para aplicarle alpha
+      try {
+        const tmp = document.createElement('canvas');
+        tmp.width = W; tmp.height = H;
+        const tctx = tmp.getContext('2d');
+        dibujarModo(tctx, modo);
+        ctx.globalAlpha = progresoCross;
+        ctx.drawImage(tmp, 0, 0);
+        ctx.globalAlpha = 1;
+      } catch (e) {
+        // Fallback sin crossfade: dibuja directo
+        dibujarModo(ctx, modo);
+      }
+      if (progresoCross >= 1) { modoAnterior = null; canvasPrev = null; ctxPrev = null; }
+      return;
+    }
+    dibujarModo(ctx, modo);
+  }
+
+  // Detecta batería baja para modo bajo consumo (menos FPS, menos partículas).
+  async function revisarBateria() {
+    try {
+      if (!navigator.getBattery) return;
+      const b = await navigator.getBattery();
+      const bajo = b.level <= 0.20 && !b.charging;
+      if (bajo && !fpsBajo) { fpsBajo = true; fpsInterval = 66; limpiado = false; resize(); }
+      if (!bajo && fpsBajo) { fpsBajo = false; fpsInterval = 33; limpiado = false; resize(); }
+      b.addEventListener('levelchange', revisarBateria);
+    } catch (e) {}
+  }
   function loop(ts) {
     if (!corriendo) return;
     raf = window.requestAnimationFrame(loop);
-    if (ts - ultimo < 33) return;              // ~30 fps
-    ultimo = ts; t += 0.033;
+    if (ts - ultimo < fpsInterval) return;     // ~30 fps normal, ~15 fps bajo consumo
+    ultimo = ts; t += fpsInterval / 1000;
     dibujar();
   }
 
-  function start() { if (corriendo) return; corriendo = true; resize(); raf = window.requestAnimationFrame(loop); }
+  function start() { if (corriendo) return; corriendo = true; resize(); revisarBateria(); raf = window.requestAnimationFrame(loop); }
   function stop() { corriendo = false; if (raf) window.cancelAnimationFrame(raf); raf = null; }
 
-  function setModo(m) { if (MODOS.indexOf(m) === -1) return; modo = m; limpiado = false; ondas = []; resize(); }
+  function setModo(m) {
+    if (MODOS.indexOf(m) === -1) return;
+    if (m !== modo) {
+      modoAnterior = modo;
+      progresoCross = 0; t0Cross = Date.now();
+      // Captura el frame actual en offscreen para el crossfade
+      try {
+        canvasPrev = document.createElement('canvas');
+        canvasPrev.width = canvas.width; canvasPrev.height = canvas.height;
+        ctxPrev = canvasPrev.getContext('2d');
+        ctxPrev.drawImage(canvas, 0, 0);
+      } catch (e) { canvasPrev = null; ctxPrev = null; }
+    }
+    modo = m; limpiado = false; ondas = []; resize();
+  }
   function setTema(x) { if (x === 'auto' || TEMAS[x]) tema = x; }
   // Carga una imagen propia (dataURL o URL) para el modo 'imagen'.
   function setImagen(src) {

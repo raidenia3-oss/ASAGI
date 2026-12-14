@@ -21,7 +21,10 @@ function trocear(texto, max) {
 
 // PURO: arma el prompt RAG (responder SOLO con los fragmentos, citando [n]).
 function promptRAG(consulta, fragmentos) {
-  var frs = (fragmentos || []).map(function (f, i) { return '[' + (i + 1) + '] ' + String(f.texto || f).replace(/\s+/g, ' ').slice(0, 300); }).join('\n');
+  // Comprime y quita repetidos (idea LLM Lingua): cabe más señal de tus notas en el modelo chico.
+  var lista = fragmentos || [];
+  try { if (typeof window !== 'undefined' && window.AsagiCompresor) lista = window.AsagiCompresor.comprimirFragmentos(lista, 300); } catch (e) {}
+  var frs = lista.map(function (f, i) { return '[' + (i + 1) + '] ' + String(f.texto || f).replace(/\s+/g, ' ').slice(0, 300); }).join('\n');
   return 'Responde la pregunta de Daniel usando SOLO estos fragmentos de sus propias notas. '
     + 'Si no alcanzan para responder, dilo claramente en vez de inventar. Cita las fuentes con [n]. En español, corto.\n\n'
     + 'Pregunta: ' + consulta + '\n\nFragmentos:\n' + frs;

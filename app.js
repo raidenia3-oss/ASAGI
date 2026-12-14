@@ -1537,6 +1537,48 @@ chatForm.addEventListener('submit', async (event) => {
     const _nr = window.AsagiNotasRAG.parsear(text);
     if (_nr) { const di = tareaDecir(); Promise.resolve(window.AsagiNotasRAG.responder(_nr.q, state.messages)).then((r) => di(r)).catch(() => di('No pude consultar tus notas.')); return; }
   }
+  // Login con Google + ganancias de AdSense (solo lectura; los anuncios van en la web, no aquí).
+  if (window.AsagiGoogle) {
+    const _gp = window.AsagiGoogle.parsear(text);
+    if (_gp) {
+      if (_gp.accion === 'cliente') { window.AsagiGoogle.guardarCliente(_gp.id); appendMessage('bot', '✅ Guardé tu ID de cliente de Google. Ahora di «conectar google».'); return; }
+      const di = tareaDecir();
+      if (_gp.accion === 'conectar') { window.AsagiGoogle.conectar().then(() => di('✅ Conectado con Google.')).catch((e) => di('No pude conectar: ' + (e && e.message || e))); return; }
+      if (_gp.accion === 'ganancias') { window.AsagiGoogle.ganancias().then((g) => di('💰 AdSense este mes: ' + g.total + ' ' + g.moneda)).catch((e) => di('No pude leer AdSense: ' + (e && e.message || e))); return; }
+    }
+  }
+  // Salida estructurada ("Forms" de Mirage): «extrae a, b, c de: <texto>» -> JSON del cerebro.
+  if (window.AsagiFormulario) {
+    const _fp = window.AsagiFormulario.parsear(text);
+    if (_fp) {
+      const di = tareaDecir();
+      window.AsagiFormulario.rellenar(_fp.campos, _fp.texto).then((res) => {
+        if (!res) return di('No pude sacar un JSON. ¿Hay un cerebro conectado?');
+        window._asagiMono = true;
+        di(JSON.stringify(res.datos, null, 2) + (res.faltan.length ? ('\n\n(faltó: ' + res.faltan.join(', ') + ')') : ''));
+      }).catch((e) => di('Error: ' + (e && e.message || e)));
+      return;
+    }
+  }
+  // Constructor: «construye/créame/hazme X» -> el cerebro arma código y el intérprete lo corre (o un plan).
+  if (window.AsagiConstructor) {
+    const _kp = window.AsagiConstructor.parsear(text);
+    if (_kp) {
+      const di = tareaDecir();
+      window.AsagiConstructor.construir(_kp.objetivo).then(di).catch((e) => di('No pude construir: ' + (e && e.message || e)));
+      return;
+    }
+  }
+  // Compresor de prompt (idea LLM Lingua): recorta relleno/repeticiones sin cambiar el sentido.
+  if (window.AsagiCompresor) {
+    const _cp = window.AsagiCompresor.parsear(text);
+    if (_cp) {
+      const out = window.AsagiCompresor.comprimirA(_cp.texto, 0);
+      const s = window.AsagiCompresor.stats(_cp.texto, out);
+      appendMessage('bot', out + '\n\n— ' + s.antes + '→' + s.despues + ' caracteres (−' + s.pct + '%)');
+      return;
+    }
+  }
   // Intérprete: corre código corto (Termux node, o sandbox en la app) para transformar datos / cuentas.
   if (window.AsagiInterprete) {
     const _ip = window.AsagiInterprete.parsear(text);

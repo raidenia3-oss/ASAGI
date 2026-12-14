@@ -1554,6 +1554,16 @@ chatForm.addEventListener('submit', async (event) => {
     const _nr = window.AsagiNotasRAG.parsear(text);
     if (_nr) { const di = tareaDecir(); Promise.resolve(window.AsagiNotasRAG.responder(_nr.q, state.messages)).then((r) => di(r)).catch(() => di('No pude consultar tus notas.')); return; }
   }
+  // Login con Google + ganancias de AdSense (solo lectura; los anuncios van en la web, no aquí).
+  if (window.AsagiGoogle) {
+    const _gp = window.AsagiGoogle.parsear(text);
+    if (_gp) {
+      if (_gp.accion === 'cliente') { window.AsagiGoogle.guardarCliente(_gp.id); appendMessage('bot', '✅ Guardé tu ID de cliente de Google. Ahora di «conectar google».'); return; }
+      const di = tareaDecir();
+      if (_gp.accion === 'conectar') { window.AsagiGoogle.conectar().then(() => di('✅ Conectado con Google.')).catch((e) => di('No pude conectar: ' + (e && e.message || e))); return; }
+      if (_gp.accion === 'ganancias') { window.AsagiGoogle.ganancias().then((g) => di('💰 AdSense este mes: ' + g.total + ' ' + g.moneda)).catch((e) => di('No pude leer AdSense: ' + (e && e.message || e))); return; }
+    }
+  }
   // Salida estructurada ("Forms" de Mirage): «extrae a, b, c de: <texto>» -> JSON del cerebro.
   if (window.AsagiFormulario) {
     const _fp = window.AsagiFormulario.parsear(text);
@@ -1564,6 +1574,22 @@ chatForm.addEventListener('submit', async (event) => {
         window._asagiMono = true;
         di(JSON.stringify(res.datos, null, 2) + (res.faltan.length ? ('\n\n(faltó: ' + res.faltan.join(', ') + ')') : ''));
       }).catch((e) => di('Error: ' + (e && e.message || e)));
+      return;
+    }
+  }
+  // Contraseñas sin internet (idea de KeePassDX): «genera una contraseña», «frase clave», «pin de 6». No se guardan.
+  // Va ANTES del Constructor: si no, «hazme una contraseña» se iba a construir código.
+  {
+    const PW = window.AsagiContrasena, c = PW && PW.parsear(text);
+    if (c) { const g = PW.generar(c); appendMessage('bot', PW.texto(c, g), { secreto: g.valor }); return; }
+  }
+
+  // Constructor: «construye/créame/hazme X» -> el cerebro arma código y el intérprete lo corre (o un plan).
+  if (window.AsagiConstructor) {
+    const _kp = window.AsagiConstructor.parsear(text);
+    if (_kp) {
+      const di = tareaDecir();
+      window.AsagiConstructor.construir(_kp.objetivo).then(di).catch((e) => di('No pude construir: ' + (e && e.message || e)));
       return;
     }
   }
@@ -2033,12 +2059,6 @@ chatForm.addEventListener('submit', async (event) => {
       U.ejecutar(c, decir).catch(() => decir(c.accion === 'volumen' ? 'No pude cambiar el volumen.' : 'No pude consultarlo (¿sin internet?).'));
       return;
     }
-  }
-
-  // Contraseñas sin internet (idea de KeePassDX): «genera una contraseña», «frase clave», «pin de 6». No se guardan.
-  {
-    const PW = window.AsagiContrasena, c = PW && PW.parsear(text);
-    if (c) { const g = PW.generar(c); appendMessage('bot', PW.texto(c, g), { secreto: g.valor }); return; }
   }
 
   // Lista de compras (sin internet): «agrega pan y leche a la lista», «mi lista de compras», «ya compré pan».

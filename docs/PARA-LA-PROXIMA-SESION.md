@@ -3,6 +3,15 @@
 Léelo junto con `CLAUDE.md` (reglas fijas), `docs/REVISION-Y-RUTA.md` (arquitectura ASAGI+ARIA, problemas de fondo, ruta y referencias) y `docs/MAPA-DEL-PROYECTO.md` (qué hace cada archivo). Daniel habla español, quiere respuestas cortas y **nada manual**.
 Última actualización: 15-nov-2026, al cierre de la sesión de Opus 5.5.
 
+## 0. ARRANCAR APENAS LA PC ESTÉ ENCENDIDA (pedido de Daniel, 9-dic-2026)
+Daniel quiere que apenas se conecte la PC se empiece TODO esto, sin preguntar:
+1. **Mirage = ojos a ASAGI** (lo más importante). Modelo de visión de Cactus Compute: **22 MB / 51M params, Apache-2.0, corre local en el celular SIN Termux** (como el motor nativo). Da detección de objetos, OCR, máscaras y **"Forms"** (esquema→JSON). Integración nativa nueva (otro `.so`/runtime en `capacitor-asagi-brain`); **probar en el emulador MuMu**. Úsalo para boletas y cámara. Repo: github "cactus-compute". La mitad de "Forms" ya está hecha en texto (`formulario.js`).
+2. **Probar de punta a punta en el emulador** que el modelo **baje + corra** (motor nativo llama.cpp v0.7.0 ya en el APK; descarga nativa con servicio en primer plano). Antes la PC estaba apagada y no se pudo.
+3. **ARIA**: portar a Python el **compresor de prompt** (`compresor.js`) y agregar **MarkItDown** (PDF/Word/Excel→markdown) para notas/RAG; luego el intérprete y la salida estructurada que ya están en ASAGI.
+4. **Monetización** (ver `docs/MONETIZACION.md`): montar la(s) propiedad(es) pública(s) con AdSense/afiliados y el login con Google. Empezar por lo que Daniel apruebe ahí.
+
+Ya hecho en ASAGI el 8-9 dic (en `main`, 134/134 pruebas): `interprete.js` (correr código), `compresor.js` (LLM Lingua), `formulario.js` (salida estructurada tipo Mirage), y **modelo sin Termux** (el motor nativo manda; se apagó el auto-instalador de Termux). sw CACHE v225.
+
 ## 1. Cómo verificar en 2 minutos
 ```bash
 node scripts/build-web.mjs && node scripts/pruebas.mjs      # debe decir ✓ 74/74 (o más)

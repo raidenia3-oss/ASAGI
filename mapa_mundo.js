@@ -278,6 +278,56 @@ function camino(ax, ay, bx, by, semilla) {
   return null;
 }
 
+// Render gráfico del mapa en un canvas (para wallpaper o panel visual).
+function renderCanvas(canvas, cx, cy, radio, semilla, opts) {
+  semilla = semilla || _SEED_DEFAULT;
+  radio = radio || 8;
+  const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+  if (!ctx) return null;
+  const w = canvas.width, h = canvas.height;
+  const cell = Math.max(2, Math.min(w, h) / (radio * 2 + 1));
+  const c0 = opts && opts.colorFondo ? opts.colorFondo : '#080408';
+  ctx.fillStyle = c0; ctx.fillRect(0, 0, w, h);
+  for (let y = cy - radio; y <= cy + radio; y++) {
+    for (let x = cx - radio; x <= cx + radio; x++) {
+      const b = biomaEn(x, y, semilla);
+      const col = colorBiomaMundo(b);
+      const elev = elevacionEn(x, y, semilla);
+      const brillo = 0.5 + (elev / 100) * 0.4;
+      ctx.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + brillo.toFixed(2) + ')';
+      const px = (x - (cx - radio)) * cell, py = (y - (cy - radio)) * cell;
+      ctx.fillRect(px, py, cell, cell);
+      if (x === cx && y === cy) {
+        ctx.strokeStyle = '#FFD700'; ctx.lineWidth = 2;
+        ctx.strokeRect(px, py, cell, cell);
+      }
+    }
+  }
+  return { semilla: semilla, radio: radio, cx: cx, cy: cy };
+}
+// Color por bioma (mismo criterio que el wallpaper).
+function colorBiomaMundo(b) {
+  const s = String(b || '').toLowerCase();
+  if (s.includes('ocean')) return [20, 30, 60];
+  if (s.includes('desert')) return [215, 180, 60];
+  if (s.includes('tundra')) return [200, 210, 220];
+  if (s.includes('forest')) return [40, 80, 50];
+  if (s.includes('volcano')) return [180, 30, 40];
+  if (s.includes('ruins')) return [70, 60, 70];
+  if (s.includes('sanctuary') || s.includes('shrine')) return [240, 240, 248];
+  if (s.includes('swamp')) return [60, 80, 50];
+  if (s.includes('sky') || s.includes('ethereal')) return [120, 140, 180];
+  if (s.includes('tempest')) return [100, 80, 140];
+  if (s.includes('mountain') || s.includes('iron')) return [100, 90, 100];
+  if (s.includes('void') || s.includes('rift')) return [50, 20, 60];
+  if (s.includes('death') || s.includes('coffin') || s.includes('gamble') || s.includes('sentencing')) return [80, 20, 40];
+  if (s.includes('resonance') || s.includes('chamber')) return [160, 60, 120];
+  if (s.includes('feeding')) return [140, 30, 60];
+  if (s.includes('perfection')) return [220, 20, 60];
+  if (s.includes('crossing') || s.includes('inverse')) return [140, 120, 180];
+  return [100, 100, 100];
+}
+
 const API = {
   VERSION: VERSION,
   biomaEn: biomaEn,
@@ -292,8 +342,10 @@ const API = {
   puntosInteres: puntosInteres,
   exportarAuraworld: exportarAuraworld,
   renderTexto: renderTexto,
+  renderCanvas: renderCanvas,
   camino: camino,
   noise: _noise,
+  colorBioma: colorBiomaMundo,
   limpiarCache: function() { _cache.clear(); }
 };
 

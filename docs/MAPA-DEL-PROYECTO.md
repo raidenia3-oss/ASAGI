@@ -9,7 +9,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 5703 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 5753 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
 | `asagi-browser.js` | 190 | ASAGI - Navegador propio del asistente (version "BrowOS" para Asagi). |
@@ -67,7 +67,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `interprete.js` | 66 | ASAGI - Intérprete (idea del video de Deep Agents/LangChain): un mini entorno donde se ejecuta |
 | `launcher.js` | 116 | ASAGI - Launcher (lanzadera): reloj + rejilla de apps buscable. La lista de apps y |
 | `manos.js` | 238 | ASAGI - Modo manos: ASAGI usa las otras apps del celular por ti (Accesibilidad). |
-| `mapa_mundo.js` | 303 | ASAGI - Mapa mundo procedimental. Espejo JS de mapa_mundo.py de ARIA. |
+| `mapa_mundo.js` | 355 | ASAGI - Mapa mundo procedimental. Espejo JS de mapa_mundo.py de ARIA. |
 | `memoria-ia.js` | 71 | Memoria inteligente (idea de Mem0, "Building Production-Ready AI Agents with Scalable Long-Term Memory"): |
 | `memoria.js` | 176 | ASAGI - Memoria local (grafo de conocimiento ligero). Port de conocimiento.py de ARIA. |
 | `modelo-grande.js` | 49 | ASAGI - Modelo grande opcional (1.5B): mejor cerebro offline cuando hay espacio. Lo baja por |
@@ -124,7 +124,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `vista-previa.js` | 70 | ASAGI - Vista previa de acciones (idea del JARVIS del video: antes de dar algo por hecho, |
 | `vistas.js` | 119 | ASAGI - Vistas: buscar en tu bandeja y tu memoria con filtros, y guardar esas búsquedas. |
 | `voz.js` | 160 | ASAGI - Voz + Sigilo. Asagi habla por TTS, pero con DISCRECION: |
-| `wallpaper.js` | 576 | ASAGI - Wallpaper animado (v3): PERSONALIZABLE. |
+| `wallpaper.js` | 706 | ASAGI - Wallpaper animado (v3): PERSONALIZABLE. |
 | `wiki.js` | 71 | Wikipedia en español SIN internet, guardada en la tarjeta SD (la arma ARIA en la PC y ASAGI se la trae por WiFi). |
 | `workmanager.js` | 49 | WorkManager nativo (Java plugin) para ASAGI: vigía/YouTube/Musa en background |
 | `youtube.js` | 290 | YouTube en ASAGI (sin claves de YouTube ni contraseñas): |

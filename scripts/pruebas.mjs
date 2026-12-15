@@ -419,5 +419,11 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(K.esDelicado('publica esto en Instagram') === true && K.esDelicado('suma dos listas') === false, 'constructor: detecta objetivo delicado');
   ok(/calculadora/.test(K.prompt('calculadora')) && /```js/.test(K.prompt('x')), 'constructor: prompt pide código en bloque js'); }
 
+{ const MM = R('mapa_mundo.js');
+  ok(MM.sha256('abc') === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad', 'mapa_mundo: sha256 (vector conocido)');
+  ok(MM.biomaEn(10, 10, 's1') === 'Desert' && MM.biomaEn(10, 10, 's1') === MM.biomaEn(10, 10, 's1'), 'mapa_mundo: bioma determinista por semilla');
+  ok(MM.biomaEn(10, 10, 's1') !== MM.biomaEn(10, 10, 's2'), 'mapa_mundo: la semilla cambia el mundo');
+  ok(typeof MM.renderCanvas === 'function' && typeof MM.region === 'function', 'mapa_mundo: API de render presente'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

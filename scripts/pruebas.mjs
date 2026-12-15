@@ -433,6 +433,11 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(/2 vigentes/.test(ls) && ls.indexOf('tele') < ls.indexOf('licuadora') && /1 ya vencida/.test(ls) && /⚠ tele — vence en 27 días/.test(ls), 'garantías: lista ordenada y vencidas aparte');
   ok(GA.proximas(l, t0).length === 1 && /tele/.test(GA.proximas(l, t0)[0]), 'garantías: por vencer para «mi día»');
   ok(GA.aplicar(l, { accion: 'quitar', cosa: 'tele' }, t0).lista.length === 2 && /No tenía/.test(GA.aplicar(l, { accion: 'quitar', cosa: 'moto' }, t0).texto), 'garantías: quitar'); }
+{ const MM = R('mapa_mundo.js');
+  ok(MM.sha256('abc') === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad', 'mapa_mundo: sha256 (vector conocido)');
+  ok(MM.biomaEn(10, 10, 's1') === 'Desert' && MM.biomaEn(10, 10, 's1') === MM.biomaEn(10, 10, 's1'), 'mapa_mundo: bioma determinista por semilla');
+  ok(MM.biomaEn(10, 10, 's1') !== MM.biomaEn(10, 10, 's2'), 'mapa_mundo: la semilla cambia el mundo');
+  ok(typeof MM.renderCanvas === 'function' && typeof MM.region === 'function', 'mapa_mundo: API de render presente'); }
 
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

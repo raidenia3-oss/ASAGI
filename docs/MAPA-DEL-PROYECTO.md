@@ -1,4 +1,4 @@
-# Mapa del proyecto (generado el 2026-12-14)
+# Mapa del proyecto (generado el 2026-12-15)
 
 Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scripts/mapa-proyecto.mjs`.
 
@@ -9,7 +9,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 5698 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 5748 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
 | `asagi-browser.js` | 190 | ASAGI - Navegador propio del asistente (version "BrowOS" para Asagi). |
@@ -68,7 +68,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `interprete.js` | 66 | ASAGI - Intérprete (idea del video de Deep Agents/LangChain): un mini entorno donde se ejecuta |
 | `launcher.js` | 116 | ASAGI - Launcher (lanzadera): reloj + rejilla de apps buscable. La lista de apps y |
 | `manos.js` | 238 | ASAGI - Modo manos: ASAGI usa las otras apps del celular por ti (Accesibilidad). |
-| `mapa_mundo.js` | 303 | ASAGI - Mapa mundo procedimental. Espejo JS de mapa_mundo.py de ARIA. |
+| `mapa_mundo.js` | 355 | ASAGI - Mapa mundo procedimental. Espejo JS de mapa_mundo.py de ARIA. |
 | `memoria-ia.js` | 71 | Memoria inteligente (idea de Mem0, "Building Production-Ready AI Agents with Scalable Long-Term Memory"): |
 | `memoria.js` | 176 | ASAGI - Memoria local (grafo de conocimiento ligero). Port de conocimiento.py de ARIA. |
 | `modelo-grande.js` | 49 | ASAGI - Modelo grande opcional (1.5B): mejor cerebro offline cuando hay espacio. Lo baja por |
@@ -124,7 +124,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `vista-previa.js` | 70 | ASAGI - Vista previa de acciones (idea del JARVIS del video: antes de dar algo por hecho, |
 | `vistas.js` | 119 | ASAGI - Vistas: buscar en tu bandeja y tu memoria con filtros, y guardar esas búsquedas. |
 | `voz.js` | 160 | ASAGI - Voz + Sigilo. Asagi habla por TTS, pero con DISCRECION: |
-| `wallpaper.js` | 576 | ASAGI - Wallpaper animado (v3): PERSONALIZABLE. |
+| `wallpaper.js` | 706 | ASAGI - Wallpaper animado (v3): PERSONALIZABLE. |
 | `wiki.js` | 71 | Wikipedia en español SIN internet, guardada en la tarjeta SD (la arma ARIA en la PC y ASAGI se la trae por WiFi). |
 | `workmanager.js` | 49 | WorkManager nativo (Java plugin) para ASAGI: vigía/YouTube/Musa en background |
 | `youtube.js` | 290 | YouTube en ASAGI (sin claves de YouTube ni contraseñas): |
@@ -160,6 +160,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/extras_pc.py` | 133 | ARIA - Instala sola los extras de voz (sin que Daniel haga nada a mano). |
 | `aria/flujos_aria.py` | 208 | ARIA - Constructor de flujos (equivalente al de ASAGI; idea del JARVIS del video): encadena |
 | `aria/fondo_foto.py` | 174 | ARIA - Tu fondo de pantalla, trabajado por ARIA para que se vea bien con su interfaz. |
+| `aria/google_link.py` | 270 | Vinculación de cuenta Google para ASAGI (por servicio). |
 | `aria/habilidades_pc.py` | 104 | ARIA - Habilidades que Daniel le enseña (cadenas de comandos), igual que en ASAGI. |
 | `aria/herramientas_web.py` | 223 | ARIA - Caja de herramientas web (equivalente a la de ASAGI; del video de "15 webs útiles"): |
 | `aria/informe.py` | 192 | ARIA - Informes con fuentes citadas (tarea larga en segundo plano). |
@@ -175,6 +176,8 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/openverse_pc.py` | 90 | ARIA - Openverse (api.openverse.org): imágenes y sonidos de uso libre, sin key. |
 | `aria/ordenar_pc.py` | 173 | ARIA - Ordenar la carpeta AURA (Daniel, 18-nov-2026: «unificar todo en uno solo, que no esté desordenado»). |
 | `aria/orquestador.py` | 116 | Orquestador de ARIA (parte BENIGNA de la idea de REA): un agente que coordina las herramientas |
+| `aria/paypal_oauth.py` | 221 | OAuth 2.0 de PayPal para ASAGI. |
+| `aria/permisos.py` | 207 | Motor de permisos de ASAGI. |
 | `aria/personajes.py` | 266 | ARIA - Aprender de personajes (carpeta personajes/): sus tácticas y cómo trabajan. |
 | `aria/publicar_web.py` | 112 | ARIA - Publicar una web del taller en internet (GitHub Pages de tu cuenta), solo si lo confirmas. |
 | `aria/radio.py` | 213 | Radio de ARIA: estaciones sin anuncios de SomaFM (streams públicos, sin claves). |
@@ -183,6 +186,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/reintentar.py` | 96 | ARIA - Reintento inteligente (idea del JARVIS del video: si un paso falla, ve el MOTIVO y |
 | `aria/rollercoin_google.py` | 223 | ARIA - RollerCoin con «Log in With Google»: ARIA nunca ve ni guarda contraseñas. |
 | `aria/sesiones.py` | 125 | ARIA - Sesiones: «conecta <sitio>» una vez y ARIA entra a ese sitio ya logueada cuando navega por ti. |
+| `aria/slop_guard.py` | 52 | Guard anti-slop (basado en el video "Al fin se resolucion el problema #1 de Claude (slop IA)"). |
 | `aria/taller_web.py` | 347 | ARIA - Taller web: «crea una web de pollería en Breña» -> sitio de una página, listo para abrir. |
 | `aria/tutor_idiomas.py` | 87 | ARIA - Tutor de idiomas (idea de la guía "Claude Language Tutor"): ARIA te enseña cualquier |
 | `aria/ui/escritorio_ui.py` | 301 | Pestañas del escritorio de ARIA: Apps (launcher), Archivos y Ventanas. Usa escritorio.py (la lógica). |

@@ -1,4 +1,4 @@
-# Mapa del proyecto (generado el 2026-12-14)
+# Mapa del proyecto (generado el 2026-12-15)
 
 Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scripts/mapa-proyecto.mjs`.
 
@@ -160,6 +160,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/extras_pc.py` | 133 | ARIA - Instala sola los extras de voz (sin que Daniel haga nada a mano). |
 | `aria/flujos_aria.py` | 208 | ARIA - Constructor de flujos (equivalente al de ASAGI; idea del JARVIS del video): encadena |
 | `aria/fondo_foto.py` | 174 | ARIA - Tu fondo de pantalla, trabajado por ARIA para que se vea bien con su interfaz. |
+| `aria/google_link.py` | 270 | Vinculación de cuenta Google para ASAGI (por servicio). |
 | `aria/habilidades_pc.py` | 104 | ARIA - Habilidades que Daniel le enseña (cadenas de comandos), igual que en ASAGI. |
 | `aria/herramientas_web.py` | 223 | ARIA - Caja de herramientas web (equivalente a la de ASAGI; del video de "15 webs útiles"): |
 | `aria/informe.py` | 192 | ARIA - Informes con fuentes citadas (tarea larga en segundo plano). |
@@ -175,6 +176,8 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/openverse_pc.py` | 90 | ARIA - Openverse (api.openverse.org): imágenes y sonidos de uso libre, sin key. |
 | `aria/ordenar_pc.py` | 173 | ARIA - Ordenar la carpeta AURA (Daniel, 18-nov-2026: «unificar todo en uno solo, que no esté desordenado»). |
 | `aria/orquestador.py` | 116 | Orquestador de ARIA (parte BENIGNA de la idea de REA): un agente que coordina las herramientas |
+| `aria/paypal_oauth.py` | 221 | OAuth 2.0 de PayPal para ASAGI. |
+| `aria/permisos.py` | 207 | Motor de permisos de ASAGI. |
 | `aria/personajes.py` | 266 | ARIA - Aprender de personajes (carpeta personajes/): sus tácticas y cómo trabajan. |
 | `aria/publicar_web.py` | 112 | ARIA - Publicar una web del taller en internet (GitHub Pages de tu cuenta), solo si lo confirmas. |
 | `aria/radio.py` | 213 | Radio de ARIA: estaciones sin anuncios de SomaFM (streams públicos, sin claves). |
@@ -183,6 +186,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/reintentar.py` | 96 | ARIA - Reintento inteligente (idea del JARVIS del video: si un paso falla, ve el MOTIVO y |
 | `aria/rollercoin_google.py` | 223 | ARIA - RollerCoin con «Log in With Google»: ARIA nunca ve ni guarda contraseñas. |
 | `aria/sesiones.py` | 125 | ARIA - Sesiones: «conecta <sitio>» una vez y ARIA entra a ese sitio ya logueada cuando navega por ti. |
+| `aria/slop_guard.py` | 52 | Guard anti-slop (basado en el video "Al fin se resolucion el problema #1 de Claude (slop IA)"). |
 | `aria/taller_web.py` | 347 | ARIA - Taller web: «crea una web de pollería en Breña» -> sitio de una página, listo para abrir. |
 | `aria/tutor_idiomas.py` | 87 | ARIA - Tutor de idiomas (idea de la guía "Claude Language Tutor"): ARIA te enseña cualquier |
 | `aria/ui/escritorio_ui.py` | 301 | Pestañas del escritorio de ARIA: Apps (launcher), Archivos y Ventanas. Usa escritorio.py (la lógica). |

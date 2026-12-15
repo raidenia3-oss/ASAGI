@@ -425,5 +425,28 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(MM.biomaEn(10, 10, 's1') !== MM.biomaEn(10, 10, 's2'), 'mapa_mundo: la semilla cambia el mundo');
   ok(typeof MM.renderCanvas === 'function' && typeof MM.region === 'function', 'mapa_mundo: API de render presente'); }
 
+// Menú de la semana (menu.js)
+{ const MN = R('menu.js'), lun = new Date(2026, 11, 14, 12);   // lunes 14-dic-2026
+  ok(MN.parsear('el lunes cocino lomo saltado', lun).platos.lunes === 'lomo saltado', 'menú: «el lunes cocino…»');
+  ok(MN.parsear('Menú del miércoles: ají de gallina', lun).platos.miercoles === 'ají de gallina', 'menú: «menú del miércoles: …» con tildes');
+  const v = MN.parsear('menú: lunes tallarines, martes ceviche y el jueves arroz chaufa', lun);
+  ok(v && v.platos.lunes === 'tallarines' && v.platos.martes === 'ceviche' && v.platos.jueves === 'arroz chaufa', 'menú: varios días a la vez');
+  ok(MN.parsear('qué cocino hoy', lun).dia === 'lunes' && MN.parsear('¿qué almuerzo mañana?', lun).dia === 'martes', 'menú: hoy / mañana');
+  ok(MN.parsear('mi menú').tipo === 'ver' && MN.parsear('arma mi menú de la semana').tipo === 'armar' && MN.parsear('borra el menú del lunes', lun).dia === 'lunes', 'menú: ver, armar, borrar');
+  ok(MN.parsear('qué hora es') === null && MN.parsear('mi lista de compras') === null && MN.parsear('menú') === null, 'menú: no se mete en otras frases');
+  let m = MN.aplicar({}, MN.parsear('el lunes cocino lomo saltado', lun), lun).menu;
+  ok(/lomo saltado/.test(MN.aplicar(m, { tipo: 'dia', dia: 'lunes' }, lun).texto), 'menú: «qué cocino hoy» dice el plato');
+  ok(/Ideas:/.test(MN.aplicar(m, { tipo: 'dia', dia: 'martes' }, lun).texto), 'menú: sin plato da ideas');
+  const a = MN.aplicar(m, { tipo: 'armar' }, lun).menu;
+  ok(Object.keys(a).length === 7 && a.lunes === 'lomo saltado' && new Set(Object.values(a)).size === 7, 'menú: armar llena la semana sin repetir y respeta lo anotado'); }
+
+// Todo módulo que app.js usa debe cargarse en index.html (el 22-nov se cayeron brain-router.js, bots.js, bandeja.js… y nadie lo notó)
+{ const fs = require('fs'), html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), app = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  const faltan = fs.readdirSync(new URL('..', import.meta.url)).filter((f) => f.endsWith('.js') && f !== 'app.js' && f !== 'sw.js').filter((f) => {
+    const g = (fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8').match(/window\.(Asagi\w+)\s*=(?!=)/g) || []).map((x) => x.replace(/^window\.|\s*=$/g, ''));
+    return g.some((n) => new RegExp('\\b' + n + '\\b').test(app)) && !html.includes('src="' + f + '"');
+  });
+  ok(!faltan.length, 'index.html carga todo lo que usa app.js (faltan: ' + faltan.join(', ') + ')'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

@@ -1562,6 +1562,50 @@ if _QT:
             tmr.timeout.connect(revisar); tmr.start(500)
             return True
 
+        def _cmd_cuentas(self, t):
+            """Cuentas y permisos: vincular Google/PayPal (OAuth, sin contraseñas aquí), ver permisos, limpiar slop."""
+            s = (t or "").strip()
+            low = s.lower()
+            try:
+                import permisos as _PERM, google_link as _GL, paypal_oauth as _PP, slop_guard as _SG
+            except Exception:
+                return False
+
+            def di(msg):
+                self.entrada.clear(); self._linea(t, "user"); self._linea(msg, "aria")
+
+            m = _re.match(r"^limpia\s+slop\s*:\s*(.+)$", s, _re.I | _re.S)
+            if m:
+                di(_SG.limpiar_slop(m.group(1))); return True
+            if low in ("permisos", "mis permisos", "ver permisos"):
+                d = _PERM.listar()
+                di("🔐 Permisos concedidos:\n" + json.dumps(d.get("concedidos", {}), ensure_ascii=False, indent=2) +
+                   "\n\nDenegados:\n" + json.dumps(d.get("denegados", {}), ensure_ascii=False, indent=2)); return True
+            if low in ("estado google", "cuenta google"):
+                di("🔗 Google: " + json.dumps(_GL.estado_vinculacion(), ensure_ascii=False, indent=2)); return True
+            if low in ("estado paypal", "cuenta paypal"):
+                di("🔗 PayPal: " + json.dumps(_PP.estado_vinculacion(), ensure_ascii=False, indent=2)); return True
+            m = _re.match(r"^cliente\s+google\s*:?\s*(\S+)$", s, _re.I)
+            if m:
+                _GL.configurar_client_id(m.group(1)); di("✅ Guardé el ID de cliente de Google. Ahora: «vincular google adsense»."); return True
+            m = _re.match(r"^cliente\s+paypal\s*:?\s*(\S+)$", s, _re.I)
+            if m:
+                _PP.configurar_client_id(m.group(1)); di("✅ Guardé el ID de cliente de PayPal."); return True
+            m = _re.match(r"^vincular\s+google(?:\s+(\w+))?$", low)
+            if m:
+                r = _GL.solicitar_codigo(m.group(1) or "adsense")
+                if isinstance(r, dict) and r.get("verification_url"):
+                    di("🔗 Abre %s y escribe el código: %s\n(cuando apruebes, di «estado google»)" % (r["verification_url"], r.get("user_code", "")))
+                else:
+                    di("No pude iniciar la vinculación: " + json.dumps(r, ensure_ascii=False))
+                return True
+            if low in ("vincular paypal", "conectar paypal"):
+                r = _PP.solicitar_autorizacion()
+                url = r.get("url") or r.get("auth_url") if isinstance(r, dict) else None
+                di(("🔗 Abre esta página, aprueba y pégame el código:\n" + url) if url else ("No pude iniciar PayPal: " + json.dumps(r, ensure_ascii=False)))
+                return True
+            return False
+
         def _cmd_interprete(self, t):
             """Intérprete: corre código Python corto para transformar datos o hacer cuentas: «ejecuta código: ...»."""
             try:
@@ -2570,6 +2614,8 @@ if _QT:
             if self._cmd_video_explicativo(t):
                 return
             if self._cmd_notas(t):
+                return
+            if self._cmd_cuentas(t):
                 return
             if self._cmd_interprete(t):
                 return

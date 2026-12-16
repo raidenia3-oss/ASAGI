@@ -656,6 +656,13 @@ function soltarAvisos() {
   const h = new Date().getHours(); if (h >= 23 || h < 7) return;
   let c = []; try { c = JSON.parse(localStorage.getItem('asagi-avisos-cola') || '[]'); localStorage.removeItem('asagi-avisos-cola'); } catch (e) {}
   if (c.length) appendMessage('bot', '🌙 Mientras descansabas (' + c.length + '):\n' + c.map((x) => x.t).join('\n\n'));
+  // Aviso único: el modelo local tumbó la app la vez pasada, así que lo apagué por seguridad.
+  try {
+    if (localStorage.getItem('asagi-modelo-aviso-crash') === '1') {
+      localStorage.removeItem('asagi-modelo-aviso-crash');
+      appendMessage('bot', '⚠️ El modelo del celular cerró la app la última vez, así que lo apagué y uso la nube. Para reintentarlo, di «reintenta el modelo».');
+    }
+  } catch (e) {}
 }
 setTimeout(soltarAvisos, 20000); setInterval(soltarAvisos, 10 * 60000);
 function appendMessage(sender, text, opts) {
@@ -739,21 +746,43 @@ function estadoVivo() {
 }
 
 // El modelo del celular como función prompt -> texto ('' si no está cargado). Lo usan el chat, los bots y las manos.
+// Blindaje anti-crash del modelo local: si el modelo nativo revienta el proceso (SIGABRT),
+// un try/catch de JS no lo atrapa. Por eso ponemos una bandera persistente ANTES de usar el
+// modelo y la limpiamos al terminar bien. Si la app vuelve a arrancar con la bandera puesta,
+// la última corrida del modelo tumbó la app -> lo marcamos inestable y no lo volvemos a usar
+// (caemos a la nube o a lo que ASAGI sabe sola). Revisado al inicio en _asagiRevisarCrashModelo().
+function _marcaModelo(v) { try { if (v) localStorage.setItem('asagi-modelo-usando', '1'); else localStorage.removeItem('asagi-modelo-usando'); } catch (e) {} }
+
 function localResponder(p) {
   const brain = getBrainBridge();
+  if (window._asagiModeloInestable) return Promise.resolve('');   // ya tumbó la app antes: no lo uso
   // mientras el modelo se descarga no está usable: pasar al siguiente cerebro (o a lo que ASAGI sabe sola) en vez de quedarse muda
   // (en el emulador «hola asagi» y «cuéntame un chiste» no respondían por esto)
   const dl = window._asagiModelo;
   if (!(brain && brain.loaded) && dl && dl.estado === 'descargando') return Promise.resolve('');
   if (brain && brain.raw && typeof brain.raw.streamReply === 'function' && (brain.loaded || brain.canLazyLoad)) {
+    _marcaModelo(true);
+    const limpiar = (fn) => (x) => { _marcaModelo(false); return fn(x); };
     const r = new Promise((resolve, reject) => {
-      brain.raw.streamReply(p, { onToken: () => {}, onDone: (text) => resolve(text || ''), onError: (msg) => reject(new Error(msg)) });
+      brain.raw.streamReply(p, { onToken: () => {}, onDone: limpiar((text) => resolve(text || '')), onError: limpiar((msg) => reject(new Error(msg))) });
     });
     // si el modelo aún no estaba cargado, cargarlo puede tardar: como mucho 40 s y sigo sin él
-    return brain.loaded ? r : Promise.race([r, new Promise((ok) => setTimeout(() => ok(''), 40000))]);
+    return brain.loaded ? r : Promise.race([r, new Promise((ok) => setTimeout(() => { _marcaModelo(false); ok(''); }, 40000))]);
   }
   return Promise.resolve('');
 }
+
+// Al arrancar: si quedó la bandera puesta, el modelo tumbó la app la vez pasada.
+function _asagiRevisarCrashModelo() {
+  try {
+    if (localStorage.getItem('asagi-modelo-usando') === '1') {
+      window._asagiModeloInestable = true;
+      localStorage.removeItem('asagi-modelo-usando');
+      try { localStorage.setItem('asagi-modelo-aviso-crash', '1'); } catch (e) {}
+    }
+  } catch (e) {}
+}
+_asagiRevisarCrashModelo();
 window._asagiLocal = localResponder;
 
 async function startBotStreaming(userText) {
@@ -2102,6 +2131,7 @@ chatForm.addEventListener('submit', async (event) => {
   }
 
   if (/^(?:no me des|quita|apaga) el resumen de (?:la )?ma[nñ]ana$/i.test(text.trim())) { try { localStorage.setItem('asagi-manana-off', '1'); } catch (e) {} appendMessage('bot', '☀ Listo, ya no te doy el resumen solo. Pídelo con «buenos días» cuando quieras (o «dame el resumen cada mañana»).'); return; }
+  if (/^(?:reintenta|reactiva|prueba|vuelve a usar) el modelo$/i.test(text.trim())) { window._asagiModeloInestable = false; try { localStorage.removeItem('asagi-modelo-usando'); localStorage.removeItem('asagi-modelo-aviso-crash'); } catch (e) {} appendMessage('bot', '🔄 Listo, vuelvo a usar el modelo del celular. Si se vuelve a cerrar, lo apago solo otra vez.'); return; }
   if (/^dame el resumen cada ma[nñ]ana$/i.test(text.trim())) { try { localStorage.removeItem('asagi-manana-off'); } catch (e) {} appendMessage('bot', '☀ Hecho: cada mañana, al abrirme, te dejo el resumen del día.'); return; }
   // Resumen del día (sin internet): «resumen del día», «qué tengo hoy», «buenos días», «buenas noches».
   {
@@ -5575,8 +5605,12 @@ window._asagiEjecutarFrase = function (frase) {
   if (!asis || !inp) return;
   const vv = window.visualViewport;
   const revisar = () => {
-    const tecladoAbierto = vv ? vv.height < window.innerHeight * 0.78 : false;
-    asis.classList.toggle('escribiendo', document.activeElement === inp || tecladoAbierto || window.innerHeight < 560);
+    // Alto del teclado = lo que el visualViewport perdió por abajo. Subimos la barra esa cantidad.
+    const kb = vv ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0;
+    const tecladoAbierto = kb > 80 || (vv ? vv.height < window.innerHeight * 0.78 : false);
+    const abierto = document.activeElement === inp || tecladoAbierto || window.innerHeight < 560;
+    asis.style.setProperty('--kb', (tecladoAbierto ? kb : 0) + 'px');
+    asis.classList.toggle('escribiendo', abierto);
   };
   inp.addEventListener('focus', revisar);
   inp.addEventListener('blur', () => setTimeout(revisar, 150));

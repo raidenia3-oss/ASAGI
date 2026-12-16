@@ -14,7 +14,9 @@ android {
         // Solo arm64-v8a: el objetivo es un móvil con 4 GB de RAM.
         // Compilar más ABI solo inflaría el APK y alargaría el CI.
         ndk {
-            abiFilters "arm64-v8a"
+            // arm64-v8a: el celular de Daniel. x86_64: para que el .so CARGUE en el emulador
+            // del CI (x86) y se pueda probar que el motor nativo engancha y la descarga arranca.
+            abiFilters "arm64-v8a", "x86_64"
         }
 
         externalNativeBuild {

@@ -168,6 +168,10 @@
    "previos": [],
    "sha256": "4695a125591f9646ca0af709f6e7dedaf6ee41b654176f8b7d99bbc0cb0b43c9"
   },
+  "google_link.py": {
+   "previos": [],
+   "sha256": "fc4dfd605fd3d1470ccee3deab3ae17b725a9b7cd5455615beda1b53fd1ce343"
+  },
   "habilidades_pc.py": {
    "previos": [],
    "sha256": "a76d048690b4697b63c36b63dd632d59bae404ca15237af14e4e7ea025676f57"
@@ -247,6 +251,14 @@
    "previos": [],
    "sha256": "903f57f6e2aaf0fb3ba343f82fcca8337cd974cb5c6872ff52437a03a7d778b1"
   },
+  "paypal_oauth.py": {
+   "previos": [],
+   "sha256": "0093c6d21b04aefa0a1b3ae07f9767ed60bd436005d05a8fee2f473790f33564"
+  },
+  "permisos.py": {
+   "previos": [],
+   "sha256": "66a8b8fa5a1bc0e18e33653d4c083d92829090e5979aaca0e1bb2e6690551052"
+  },
   "personajes.py": {
    "previos": [
     "f05fd3635fc17170c813d2925c732e4ac035ee7c9f6e1304436bd1fa3f54ce69"
@@ -301,6 +313,10 @@
    "previos": [],
    "sha256": "4c2ce72ff568917fddca82bf4a046a693d4e901175cbfbf674d6f7aa6828722c"
   },
+  "slop_guard.py": {
+   "previos": [],
+   "sha256": "5f3f4b9e5b5f1df3ca3c1e5e7b3cf5b9ca973c352cddc3a2463d41b50843e54c"
+  },
   "taller_web.py": {
    "previos": [
     "148faa84e507d728eb2d7d1f3d24c47ad585ccb1e318280902246931250cc9fc"
@@ -334,7 +350,6 @@
   },
   "ui_shell.py": {
    "previos": [
-    "03e69045c6d630aea6f0d57d230ec55992ef79db73d2a4c1462f7df182916f0f",
     "82f0a6becf98ca308794032699e77aefbe66bf9ad8aca7aeca376b7b64e6b69b",
     "a8de89067fe176efde9383d3c8f4d601023148b43725f833e17f9dd1b7b42c0a",
     "8cb8328183a7ec89656335245d7bdb4e7edc07c3439e38dc806f3762d1804e36",
@@ -353,9 +368,10 @@
     "f6cde1097604f7cb579ef944cb01a2340ce52af59c001e01dbca66bc519b3004",
     "030dd91c2f95a1b261b20bd17be0afbd5aef81d3918c1fef645e275fb45fb12b",
     "3aa22590a88f041818c501cf289a8985863b24b74ad7ab956c3ee8868cc24237",
-    "3ae29e0e7c9850c8062edb6204f648c750d1f5c7c4074a784d437957a9271d38"
+    "3ae29e0e7c9850c8062edb6204f648c750d1f5c7c4074a784d437957a9271d38",
+    "f72e255f86f4d6cac3118eb4ac5b153f366a3892388a2dfa42127b7f00f4d0af"
    ],
-   "sha256": "f72e255f86f4d6cac3118eb4ac5b153f366a3892388a2dfa42127b7f00f4d0af"
+   "sha256": "5b47b88023a2c35a90da239917717ec170216c0a1ce3d3c0fd0b9c23fc033583"
   },
   "uso_aria.py": {
    "previos": [],

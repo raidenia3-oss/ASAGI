@@ -38,6 +38,10 @@ out(`- Módulos: ${await ev("['AsagiEnlace','AsagiLan','AsagiBandeja','AsagiHerr
 // voz y micrófono nativos (la WebView no trae los suyos)
 out(`- Voz/micrófono nativos: ${await ev("(async()=>{const P=(window.Capacitor&&Capacitor.Plugins)||{};const h=P.AsagiHablar?await P.AsagiHablar.disponible().catch(e=>({ok:'err '+e.message})):{ok:'falta'};const o=P.AsagiOir?await P.AsagiOir.disponible().catch(e=>({ok:'err '+e.message})):{ok:'falta'};return 'voz '+JSON.stringify(h)+' · oír '+JSON.stringify(o)})()")}`);
 out(`- Estado cerebro: ${await ev("(document.querySelector('#brain-status,.brain-status,[data-brain]')||{}).innerText||'?'")}`);
+// Motor nativo (ahora el .so también es x86_64, así que CARGA en el emulador): ¿engancha el plugin?
+out(`- Motor nativo engancha: ${await ev("(()=>{const P=(window.Capacitor&&Capacitor.Plugins)||{};return 'plugin:'+(typeof (P.AsagiBrain&&P.AsagiBrain.stream)==='function')+' · bridge:'+!!window.AsagiBrainBridge+' · descargarModelo:'+(typeof window._asagiDescargarModelo==='function')})()")}`);
+// Arranque de la descarga del modelo (no esperamos los 400 MB; solo que EMPIECE a bajar de verdad).
+out(`- Descarga del modelo arranca: ${await ev("(async()=>{try{if(typeof window._asagiDescargarModelo!=='function')return 'sin función';window._asagiDescargarModelo();await new Promise(r=>setTimeout(r,8000));const m=window._asagiModelo||{};return 'estado:'+m.estado+' bytes:'+(m.bytes||0)+' total:'+(m.total||0)+(m.error?(' error:'+m.error):'')}catch(e){return 'error '+e.message}})()")}`);
 
 async function di(texto, espera = 5000) {
   const antes = await ev("document.querySelectorAll('.message.bot').length");
@@ -75,7 +79,8 @@ await di('busca en la web: capital del Perú', 60000);
 await di('wifi', 25000);
 await di('bluetooth', 25000);
 // Sin cerebro: lo cotidiano que ASAGI resuelve sola (intents reales de Android).
-for (const t of ['qué hora es', 'cuánto es 15% de 230', 'cuánta batería tengo', 'pon una alarma a las 7', 'temporizador de 1 minuto',
+for (const t of ['ejecuta código: 6*7', 'comprime: pues bueno o sea en realidad hola hola', 'conectar google',
+                 'qué hora es', 'cuánto es 15% de 230', 'cuánta batería tengo', 'pon una alarma a las 7', 'temporizador de 1 minuto',
                  'abre Settings', 'enciende la linterna', 'apaga la linterna', 'qué puedes hacer', 'cuéntame un chiste',
                  'ayuda de cuentas', 'convierte 10 km a millas', 'qué hora es en Japón', 'recuerda que mi perro se llama Toby',
                  'cómo se llama mi perro', 'agrega pan y leche a la lista', 'busca en mis cosas pan', 'recuérdame pagar luz mañana 8 am']) {

@@ -132,7 +132,7 @@ function entender(texto) {
 }
 
 var AYUDA = {
-  dia: ['📅 Tu día', ['qué tengo hoy', 'mis garantías', 'recuérdame … mañana a las 8', 'ya pagué internet', 'resumen del día', 'pon una alarma a las 7', 'temporizador de 10 minutos', 'modo concentración 25 minutos', 'agrega pan y leche a la lista', 'mi lista de compras']],
+  dia: ['📅 Tu día', ['qué tengo hoy', 'mis garantías', 'recuérdame … mañana a las 8', 'ya pagué internet', 'resumen del día', 'pon una alarma a las 7', 'temporizador de 10 minutos', 'modo concentración 25 minutos', 'agrega pan y leche a la lista', 'mi lista de compras', 'qué cocino hoy', 'arma mi menú de la semana']],
   celular: ['📱 Tu celular', ['hablemos', 'abre YouTube', 'llama a 987654321', 'cuánta batería tengo', 'enciende la linterna', 'sube el volumen', 'pon música', 'pon canciones de Soda Stereo', 'apaga la música en 30 minutos', 'qué notificaciones tengo', 'cuánto gasté esta semana']],
   cuentas: ['🧮 Cuentas', ['cuánto es 15% de 230', 'raíz de 144', 'convierte 50 dólares a soles', 'convierte 10 km a millas', '30 grados a fahrenheit', 'cuenta de 150 con 10% de propina entre 3', 'qué día será en 45 días', 'cuánto falta para navidad']],
   info: ['🌎 Información', ['cómo va el clima', 'clima en Arequipa', 'qué hora es en Japón', 'traduce buenos días al inglés', 'qué significa awesome', 'wiki fotosíntesis', 'busca recetas de lomo saltado', 'dato curioso']],
@@ -160,7 +160,7 @@ function ayudaTexto(tema, conCerebro) {
   if (tema && AYUDA[tema]) return AYUDA[tema][0] + ' — toca una para usarla:\n' + AYUDA[tema][1].map(function (f) { return '• «' + f + '»'; }).join('\n');
   return 'Puedo ayudarte con esto (toca un tema):\n' +
     Object.keys(AYUDA).map(function (k) { return AYUDA[k][0].split(' ')[0] + ' «ayuda ' + (AYUDA_NOMBRE[k] || 'de ' + k) + '»'; }).join('\n') +
-    (conCerebro ? '\nY de cualquier otra cosa, pregúntame normal: pienso, uso mis herramientas y te respondo.' : '\nPara charlar de todo: descarga mi modelo o pon una key gratis de Gemini en Ajustes.');
+    (conCerebro ? '\nY de cualquier otra cosa, pregúntame normal: pienso, uso mis herramientas y te respondo.' : '\nPara charlar de todo: descarga mi modelo o pon una clave gratis de Gemini en Ajustes.');
 }
 
 function charla(clave, ahora) {
@@ -285,7 +285,8 @@ async function responder(texto, ctx) {
     case 'chiste': return { texto: CHISTES[Math.floor(Math.random() * CHISTES.length)] };
     case 'traducir': return /\b(?:al?|en) (?:ingl[eé]s|espa[nñ]ol|franc[eé]s|portugu[eé]s|italiano|alem[aá]n|japon[eé]s|chino|coreano|ruso|quechua)$/i.test(o.texto)
       ? { texto: '🌐 Prueba: https://translate.google.com/?sl=auto&tl=es&text=' + encodeURIComponent(o.texto) }
-      : { reescribir: 'traduce ' + o.texto + ' al inglés' };
+      // «traduce hello» = lo quiere en español (antes lo mandaba «al inglés» y salía igual)
+      : { reescribir: 'traduce ' + o.texto + (/\b(the|hello|hi|you|is|are|what|how|my|good|love|thanks?|please|where|why|and|i'm|it|this|of|to)\b/i.test(o.texto) && !/[ñáéíóú¿¡]/i.test(o.texto) ? ' al español' : ' al inglés') };
     case 'charla': return { texto: charla(o.clave, ahora) };
   }
   return null;

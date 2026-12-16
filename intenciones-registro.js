@@ -27,7 +27,9 @@
   reg('Agente', 'parsear', 'ejecutar', 75); // modo autónomo
   reg('GeminiGuia', 'parsear', 'abrir', 70); // "conecta gemini"
   reg('Conversacion', 'parsear', 'iniciar', 65); // "hablemos"
-  reg('SinCerebro', 'entender', 'responder', 60, [function() { return {}; }]); // ayuda por temas
+  // (SinCerebro NO va aquí: su responder() quiere el TEXTO y devuelve una promesa que nadie mostraba, así que
+  //  «hola», «gracias», «cuéntame un chiste», «traduce…» se quedaban sin respuesta. Lo cotidiano y la ayuda los
+  //  atiende app.js antes; lo demás pasa por startBotStreaming, que usa el cerebro o, sin él, AsagiSinCerebro.)
   reg('Escudo', 'parsear', 'ejecutar', 55); // análisis de enlaces
   reg('Aprende', 'parsear', 'ejecutar', 50); // correcciones
   reg('Iniciativa', 'parsear', 'ejecutar', 50);
@@ -50,7 +52,6 @@
   reg('Navegador', 'parsear', 'ejecutar', 10); // navegador propio
 
   // ===== Prioridad BAJA (fallback genérico) =====
-  reg('SinCerebro', 'entender', 'responder', 5, [function() { return {}; }]); // cosas cotidianas
 
   // ===== Observadores (se ejecutan siempre, prioridad muy baja) =====
   if (window.AsagiInstintos && window.AsagiInstintos.observar) {

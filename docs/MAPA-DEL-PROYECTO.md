@@ -1,4 +1,4 @@
-# Mapa del proyecto (generado el 2026-12-15)
+# Mapa del proyecto (generado el 2026-12-16)
 
 Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scripts/mapa-proyecto.mjs`.
 
@@ -9,7 +9,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 5753 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 5763 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
 | `asagi-browser.js` | 190 | ASAGI - Navegador propio del asistente (version "BrowOS" para Asagi). |
@@ -62,7 +62,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `herramientas.js` | 307 | ASAGI - Herramientas del telefono: WiFi, Bluetooth, Termux y Nix. |
 | `iniciativa.js` | 107 | Iniciativa propia y creatividad: |
 | `instintos.js` | 174 | Instintos (robado de ECC «continuous-learning-v2» y adaptado a una asistente personal): |
-| `intenciones-registro.js` | 302 | Registro central de todas las intenciones de ASAGI. |
+| `intenciones-registro.js` | 303 | Registro central de todas las intenciones de ASAGI. |
 | `intenciones.js` | 28 | Registro de intenciones para ASAGI: cada módulo registra su parsear/ejecutar y el núcleo los prueba en orden. |
 | `interprete.js` | 66 | ASAGI - Intérprete (idea del video de Deep Agents/LangChain): un mini entorno donde se ejecuta |
 | `launcher.js` | 116 | ASAGI - Launcher (lanzadera): reloj + rejilla de apps buscable. La lista de apps y |
@@ -70,6 +70,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `mapa_mundo.js` | 355 | ASAGI - Mapa mundo procedimental. Espejo JS de mapa_mundo.py de ARIA. |
 | `memoria-ia.js` | 71 | Memoria inteligente (idea de Mem0, "Building Production-Ready AI Agents with Scalable Long-Term Memory"): |
 | `memoria.js` | 176 | ASAGI - Memoria local (grafo de conocimiento ligero). Port de conocimiento.py de ARIA. |
+| `menu.js` | 109 | Menú de la semana sin internet ni cerebro (idea del planificador de comidas de Yuvomi, github.com/ulsklyc/yuvomi): |
 | `modelo-grande.js` | 49 | ASAGI - Modelo grande opcional (1.5B): mejor cerebro offline cuando hay espacio. Lo baja por |
 | `monitor.js` | 74 | ASAGI - Monitor de servicios (idea de Uptime Kuma, sin servidor). Vigila si tus |
 | `mundo.js` | 242 | ASAGI - El Mundo: mapa-juego estilo JUJUTSU KAISEN + POKÉMON (diseño base de Kilo), pero CABLEADO: |
@@ -102,14 +103,14 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `redes.js` | 100 | Redes sociales en ASAGI (Instagram, TikTok, Facebook, X, WhatsApp, Reddit), SOLO LECTURA y sin contraseñas: |
 | `reintento.js` | 79 | ASAGI - Reintento inteligente (idea del JARVIS del video: si un paso falla, ve el MOTIVO |
 | `respaldo.js` | 78 | ASAGI - Respaldo: junta TODO lo que ASAGI guarda en este celular (memoria, pendientes, notas, |
-| `resumen-dia.js` | 104 | «Resumen del día» sin internet ni cerebro: lo que importa hoy en un solo mensaje. |
+| `resumen-dia.js` | 106 | «Resumen del día» sin internet ni cerebro: lo que importa hoy en un solo mensaje. |
 | `retro.js` | 99 | ASAGI - taller retro (ideas de ascii-magic.com). Motor PURO y testeable. |
 | `rollercoin.js` | 43 | RollerCoin en ASAGI: solo lectura vía ARIA (que usa tu sesión de Google en la PC). |
 | `rutinas.js` | 76 | Rutinas que ASAGI descubre sola (idea de Voyager: el agente arma sus propias habilidades con lo que se repite). |
-| `sin-cerebro.js` | 303 | ASAGI sin cerebro: lo que resuelve SOLA, sin modelo, sin key y sin ARIA. |
+| `sin-cerebro.js` | 304 | ASAGI sin cerebro: lo que resuelve SOLA, sin modelo, sin key y sin ARIA. |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
-| `sw.js` | 159 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `sw.js` | 165 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 | `sync-memoria.js` | 143 | ASAGI - Sync de memoria selectiva (lado Asagi). Espejo JS de sync_memoria.py de ARIA. |
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `tipeo.js` | 103 | Juego de tipeo «Defensa» (idea de Typing Attack, con la paleta de ASAGI): caen palabras, las escribes y la torreta las |
@@ -193,7 +194,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/ui/isla.py` | 105 | ARIA - Isla (idea de «Dynamic Island for Windows»): pastilla arriba al centro de la pantalla, siempre encima. |
 | `aria/ui/mascota.py` | 194 | ARIA - Mascota de escritorio: su rostro flotando sobre el escritorio, sin ventana. |
 | `aria/ui/rostro_aria.py` | 241 | ARIA - Rostro (cuerpo 'rostro'): cara original de ARIA en QPainter, sin dependencias. |
-| `aria/ui_shell.py` | 3025 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
+| `aria/ui_shell.py` | 3071 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
 | `aria/uso_aria.py` | 133 | ARIA - Panel de uso (equivalente al de ASAGI; idea del dashboard del JARVIS del video): |
 | `aria/video_explicativo.py` | 171 | ARIA - Video explicativo (idea de beatreel): de un guion de texto arma un video con rótulos |
 | `aria/vista_previa_aria.py` | 45 | ARIA - Vista previa de acciones (idea del JARVIS del video: antes de dar algo por hecho, te |

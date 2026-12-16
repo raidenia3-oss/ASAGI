@@ -1049,9 +1049,8 @@ button { cursor: pointer; }
 
 /* ===== Aviso de pendiente vencido (discreto) ===== */
 .aviso {
-  /* arriba (como los avisos de Android) y con su ancho real: antes, con left:50% se encogía a media pantalla
-     y tapaba la barra de escribir y el último mensaje */
-  position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 12px); transform: translateX(-50%);
+  /* arriba y a lo ancho: abajo tapaba la barra de escribir y salía angosto (4 palabras por línea) */
+  position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 10px); transform: translateX(-50%);
   z-index: 10000; width: max-content; max-width: min(92vw, 420px); box-sizing: border-box;
   display: flex; align-items: center; gap: 10px;
   padding: 12px 14px; border-radius: 14px;

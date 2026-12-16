@@ -31,6 +31,7 @@ function armar(d, momento, x) {
   if (momento === 'noche') l.push(pen.length ? '📌 Quedan ' + pen.length + ' pendiente(s): ' + pen.slice(0, 3).map(function (p) { return p.texto; }).join(' · ') + '.' : '📌 Sin pendientes: día cerrado.');
   else l.push(pen.length ? '📌 Para hoy (' + pen.length + '): ' + pen.slice(0, 4).map(function (p) { return p.texto; }).join(' · ') + '.' : '📌 Nada pendiente hoy. Dime «recuérdame…» si algo surge.');
   if (x.clima) l.push(x.clima);
+  if (x.menu && momento !== 'noche') l.push('🍲 Hoy toca: ' + x.menu + '.');
   if (x.compras && x.compras.length) l.push('🛒 Por comprar (' + x.compras.length + '): ' + x.compras.slice(0, 4).join(', ') + (x.compras.length > 4 ? '…' : '') + '.');
   if (momento !== 'noche' && x.cobros && x.cobros.length && window.AsagiPagosFijos) l.push(window.AsagiPagosFijos.lineaResumen(x.cobros));
   if (x.gastoHoy != null) l.push('💸 Hoy: gastaste S/ ' + x.gastoHoy.toFixed(2) + (x.ingresoHoy ? ' y recibiste S/ ' + x.ingresoHoy.toFixed(2) : '') + '.');
@@ -54,6 +55,7 @@ async function datos() {
   try { var va = parseInt(localStorage.getItem('asagi-aria-visto') || '0', 10); if (va && Date.now() - va < 12 * 60000) x.aria = JSON.parse(localStorage.getItem('asagi-aria-estado') || '{}') || {}; } catch (e) {}
   try { x.ytDespues = (JSON.parse(localStorage.getItem('asagi-yt-despues') || '[]') || []).length; } catch (e) {}
   try { var PF = window.AsagiPagosFijos; if (PF) x.cobros = PF.pronto(3); } catch (e) {}
+  try { var MN = window.AsagiMenu; if (MN) x.menu = MN.hoyToca(); } catch (e) {}
   try { var CO = window.AsagiCompras; if (CO) x.compras = CO.faltantes().map(function (it) { return it.texto; }); } catch (e) {}
   var C = window.Capacitor && window.Capacitor.Plugins, AC = C && C.AsagiControl;
   try {

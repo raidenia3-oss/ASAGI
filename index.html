@@ -119,6 +119,7 @@
 
           <p id="brain-alert" class="brain-alert" role="status" aria-live="polite" hidden></p>
           <button id="brain-dl" class="secondary" type="button" hidden>Descargar modelo ahora (~400 MB)</button>
+          <button id="brain-rm-modelo" class="secondary" type="button" hidden>Eliminar modelo y bajar de nuevo</button>
 
           <div id="chat" class="chat" aria-live="polite" aria-label="Conversación con el asistente"></div>
           <div id="typing" class="typing typing-oculto"><span class="lbl">ASAGI escribe…</span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
@@ -494,6 +495,14 @@
       <span id="aviso-modo" class="aviso-modo"></span>
       <button id="aviso-x" class="aviso-x" type="button" aria-label="Cerrar">✕</button>
     </div>
+    <!-- 15-dic-2026: estos módulos se cayeron de la lista el 22-nov (commit 70e7b8c) y ASAGI quedó sin cerebro en la nube,
+         sin bots, sin bandeja y sin actualizador. app.js los usa: no quitarlos. -->
+    <script src="brain-router.js"></script>
+    <script src="asagi-apps.js"></script>
+    <script src="bots.js"></script>
+    <script src="bandeja.js"></script>
+    <script src="actualizador.js"></script>
+    <script src="rollercoin.js"></script>
     <script src="sync-memoria.js"></script>
     <script src="mapa_mundo.js"></script>
     <script src="enlace.js"></script>
@@ -574,6 +583,7 @@
     <script src="resumen-dia.js"></script>
     <script src="compras.js"></script>
     <script src="diario.js"></script>
+    <script src="menu.js"></script>
     <script src="sobre-mi.js"></script>
     <script src="calculos.js"></script>
     <script src="gemini-guia.js"></script>

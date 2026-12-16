@@ -1581,7 +1581,7 @@ chatForm.addEventListener('submit', async (event) => {
     }
   }
   // Modelo grande opcional (1.5B) cuando hay espacio.
-  if (window.AsagiModeloGrande && window.AsagiModeloGrande.parsear(text)) { window.AsagiModeloGrande.bajar(tareaDecir()); return; }
+  { const _mg = window.AsagiModeloGrande && window.AsagiModeloGrande.parsear(text); if (_mg) { window.AsagiModeloGrande.bajar(tareaDecir(), _mg); return; } }
   // Indexar apuntes (archivos) para el RAG.
   if (window.AsagiNotasRAG && window.AsagiNotasRAG.comandoIndexar && window.AsagiNotasRAG.comandoIndexar(text)) {
     const di = tareaDecir(); Promise.resolve(window.AsagiNotasRAG.indexar()).then((r) => di(r && r.ok ? ('📂 Listo: veo ' + r.n + ' apunte(s) .txt/.md. Ahora «pregúntale a mis notas: …» también busca ahí. Pon más archivos en la carpeta asagi-notas.') : '📂 Para indexar apuntes necesito Termux. Mientras, busco en tu memoria.')); return;
@@ -5585,8 +5585,12 @@ window._asagiEjecutarFrase = function (frase) {
   if (!asis || !inp) return;
   const vv = window.visualViewport;
   const revisar = () => {
-    const tecladoAbierto = vv ? vv.height < window.innerHeight * 0.78 : false;
-    asis.classList.toggle('escribiendo', document.activeElement === inp || tecladoAbierto || window.innerHeight < 560);
+    // Alto del teclado = lo que el visualViewport perdió por abajo. Subimos la barra esa cantidad.
+    const kb = vv ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0;
+    const tecladoAbierto = kb > 80 || (vv ? vv.height < window.innerHeight * 0.78 : false);
+    const abierto = document.activeElement === inp || tecladoAbierto || window.innerHeight < 560;
+    asis.style.setProperty('--kb', (tecladoAbierto ? kb : 0) + 'px');
+    asis.classList.toggle('escribiendo', abierto);
   };
   inp.addEventListener('focus', revisar);
   inp.addEventListener('blur', () => setTimeout(revisar, 150));

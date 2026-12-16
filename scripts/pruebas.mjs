@@ -379,7 +379,10 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
 { const MG = require('../modelo-grande.js');
   ok(MG.parsear('usa el modelo grande').accion === 'bajar' && MG.parsear('hola') === null &&
      MG.espacioOk(1500) === true && MG.espacioOk(500) === false &&
-     MG.mbLibres('Filesystem 1M Used Available Use% Mounted\n/dev/x 10000 2000 7000 22% /data') === 7000, 'modelo grande: ruteo y espacio'); }
+     MG.mbLibres('Filesystem 1M Used Available Use% Mounted\n/dev/x 10000 2000 7000 22% /data') === 7000, 'modelo grande: ruteo y espacio');
+  ok(MG.parsear('modelo 3b').cual === '3b' && MG.parsear('usa el modelo grande').cual === '1.5b', 'modelo grande: distingue 3B del 1.5B');
+  ok(MG.infoDe('3b').mb === 2300 && /3B/.test(MG.infoDe('3b').nombre) && MG.infoDe('3b').aviso.length > 0 && MG.infoDe().mb === 1200, 'modelo grande: info del 3B (RAM + aviso)');
+  ok(MG.espacioOk(2000, 2300) === false && MG.espacioOk(2500, 2300) === true, 'modelo grande: espacio exige más para el 3B'); }
 
 { const IP = require('../interprete.js');
   ok(IP.evaluarLocal('2+2').valor === '4' && IP.evaluarLocal('[1,2,3].map(x=>x*x).join(",")').valor === '1,4,9' &&

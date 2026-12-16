@@ -75,7 +75,8 @@ await di('busca en la web: capital del Perú', 60000);
 await di('wifi', 25000);
 await di('bluetooth', 25000);
 // Sin cerebro: lo cotidiano que ASAGI resuelve sola (intents reales de Android).
-for (const t of ['qué hora es', 'cuánto es 15% de 230', 'cuánta batería tengo', 'pon una alarma a las 7', 'temporizador de 1 minuto',
+for (const t of ['ejecuta código: 6*7', 'comprime: pues bueno o sea en realidad hola hola', 'conectar google',
+                 'qué hora es', 'cuánto es 15% de 230', 'cuánta batería tengo', 'pon una alarma a las 7', 'temporizador de 1 minuto',
                  'abre Settings', 'enciende la linterna', 'apaga la linterna', 'qué puedes hacer', 'cuéntame un chiste',
                  'ayuda de cuentas', 'convierte 10 km a millas', 'qué hora es en Japón', 'recuerda que mi perro se llama Toby',
                  'cómo se llama mi perro', 'agrega pan y leche a la lista', 'busca en mis cosas pan', 'recuérdame pagar luz mañana 8 am']) {

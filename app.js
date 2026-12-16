@@ -196,9 +196,9 @@ function pintarConFrases(el, texto) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'frase-tap'; b.dataset.f = m[1]; b.textContent = '«' + m[1] + '»';
       b.setAttribute('aria-label', 'Usar: ' + m[1]);
-      // el punto o la coma que siguen van pegados a la frase (antes caían solos en otra línea)
-      const pu = /^[.,;:!?)]+/.exec(t.slice(re.lastIndex));
-      if (pu) { const s = document.createElement('span'); s.className = 'frase-punt'; s.textContent = pu[0]; b.appendChild(s); re.lastIndex += pu[0].length; }
+      // el punto o la coma de después van dentro del botón: antes, si el botón llenaba la línea, quedaba un «.» suelto abajo
+      const pt = /^[.,;:!?)]+/.exec(t.slice(re.lastIndex));
+      if (pt) { b.textContent += pt[0]; re.lastIndex += pt[0].length; }
       el.appendChild(b);
     } else if (m[4]) {   // enlace: se toca, pasa por el escudo y se abre en Chrome
       const a = document.createElement('button');
@@ -442,7 +442,7 @@ function describeBrain() {
       return { detail: 'Descargando modelo · ' + pct + '%' + (seg ? ' · falta ' + (seg < 60 ? seg + ' s' : Math.ceil(seg / 60) + ' min') : ''), alert: '' };
     }
     if (dl && dl.estado === 'error') {
-      return { detail: 'Modelo: error al descargar', alert: 'No pude descargar el modelo (' + (dl.error || 'sin conexión') + '). Reintento solo cuando haya red.' };
+      return { detail: 'Modelo: error al descargar', alert: 'No pude descargar el modelo (' + (dl.error || 'sin conexión') + '). Reintento solo cuando haya red.', eliminar: true };
     }
     // sin modelo local pero con key -> el router usa la nube, sin alarma
     if (nubeTxt) {
@@ -514,7 +514,31 @@ function refreshBrainStatus() {
       });
     }
   }
+  // Botón: eliminar modelo corrupto y bajar de nuevo
+  const rmBtn = document.getElementById('brain-rm-modelo');
+  if (rmBtn) {
+    rmBtn.hidden = !info.eliminar;
+    if (!rmBtn._ok) {
+      rmBtn._ok = true;
+      rmBtn.addEventListener('click', () => {
+        rmBtn.hidden = true;
+        try { window._asagiEliminarModelo(); } catch (e) {}
+        window._asagiModelo = { estado: '', bytes: 0, total: 0, error: '' };
+        refreshBrainStatus();
+      });
+    }
+  }
 }
+
+// Conecta eliminarModelo al plugin nativo AsagiBrain (si existe)
+window._asagiEliminarModelo = function () {
+  const cap = window.Capacitor;
+  const plugin = cap && cap.Plugins ? cap.Plugins.AsagiBrain : null;
+  if (plugin && typeof plugin.eliminarModelo === 'function') {
+    return plugin.eliminarModelo();
+  }
+  return Promise.resolve({ ok: false, error: 'plugin no disponible' });
+};
 
 function ctxSinCerebro() {
   const C = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiControl;
@@ -630,6 +654,7 @@ function appendMessage(sender, text) {
   if (sender === 'bot' && window._asagiImg) { message.img = window._asagiImg; window._asagiImg = null; }
 
   state.messages.push(message);
+  if (sender === 'bot') showReplyStatus(null);   // ya contestó: no dejar «generando…» pegado abajo
   try { if (window.AsagiUso) window.AsagiUso.anota(sender === 'user' ? 'user' : 'bot', !!window._asagiEnVoz); } catch (e) {}
   window._asagiUltimoMsg = Date.now();
   saveState();
@@ -783,7 +808,7 @@ async function startBotStreaming(userText) {
           if (sc && sc.reescribir) { window._asagiReescribir = sc.reescribir; chatForm.requestSubmit(); return; }
           // con key puesta pero la nube no respondió: decirlo claro (no «necesito cerebro», que confunde)
           const caida = !(sc && sc.texto) && nube.hay ? (navigator.onLine === false ? '📡 Estás sin internet, así que mi cerebro en la nube no responde. Lo básico (pendientes, alarmas, cuentas…) sí lo hago.' :
-            '⚠ Mi cerebro en la nube no respondió ahora (la key gratis pudo agotarse por un rato). Reintento sola en unos minutos; si pasa seguido, agrega otra key en Ajustes › Cerebro.') : '';
+            '⚠ Mi cerebro en la nube no respondió ahora (la clave gratis pudo agotarse por un rato). Reintento sola en unos minutos; si pasa seguido, agrega otra clave en Ajustes › Cerebro.') : '';
           res = { texto: caida || (sc && sc.texto) || createBotReply(userText), backend: caida ? 'sin respuesta de la nube' : 'ASAGI sin cerebro' };
         } catch (e) {}
       }
@@ -829,11 +854,11 @@ async function startBotStreaming(userText) {
 
     // Modo local sin motor utilizable: aviso legible + respuestas de prueba.
     if (b.mode === 'local') {
-      let notice = 'El modelo local aún no está descargado (unos 400 MB). Mientras tanto hago lo básico sin él.';
+      let notice = 'El modelo local aún no está descargado (unos 400 MB). Te respondo con las respuestas de prueba mientras tanto.';
       if (brain && brain.stub) {
-        notice = 'El modelo local todavía no está activo en esta versión (motor nativo deshabilitado). Mientras tanto hago lo básico.';
+        notice = 'El modelo local todavía no está activo en esta versión (motor nativo deshabilitado). Te respondo con las respuestas de prueba.';
       } else if (brain && brain.error) {
-        notice = 'El modelo local no pudo cargarse: ' + brain.error + '. Mientras tanto hago lo básico.';
+        notice = 'El modelo local no pudo cargarse: ' + brain.error + '. Te respondo con las respuestas de prueba.';
       }
       appendMessage('bot', notice);
       appendMessage('bot', createBotReply(userText));
@@ -843,7 +868,7 @@ async function startBotStreaming(userText) {
     // Modo remoto: si falta URL, aviso + respuestas de prueba.
     if (b.mode === 'remote') {
       if (!b.remoteUrl) {
-        appendMessage('bot', 'El cerebro remoto no tiene URL configurada. Mientras lo configuras en Cerebro, hago lo básico.');
+        appendMessage('bot', 'El cerebro remoto no tiene URL configurada. Te respondo con las respuestas de prueba mientras lo configuras en Cerebro.');
         appendMessage('bot', createBotReply(userText));
         return;
       }
@@ -854,7 +879,7 @@ async function startBotStreaming(userText) {
   } catch (error) {
     // Nunca dejar sin respuesta ni cerrar la app.
     const reason = error && error.message ? error.message : String(error);
-    appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Mientras tanto hago lo básico.');
+    appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Te respondo con las respuestas de prueba.');
     appendMessage('bot', createBotReply(userText));
   } finally {
     ocultarEscribiendo();
@@ -919,8 +944,8 @@ function streamLocalReply(userText, brain) {
         cancelled = true;
         if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
         const line = isStubText(message)
-          ? 'El modelo local todavía no está activo en esta versión. Mientras tanto hago lo básico.'
-          : 'El modelo local dio un error: ' + message + '. Mientras tanto hago lo básico.';
+          ? 'El modelo local todavía no está activo en esta versión. Te respondo con las respuestas de prueba.'
+          : 'El modelo local dio un error: ' + message + '. Te respondo con las respuestas de prueba.';
         appendMessage('bot', line);
         appendMessage('bot', createBotReply(userText));
         resolve();
@@ -1563,6 +1588,12 @@ chatForm.addEventListener('submit', async (event) => {
     }
   }
   // Constructor: «construye/créame/hazme X» -> el cerebro arma código y el intérprete lo corre (o un plan).
+  // (antes del constructor: «arma mi menú…» no es «construye algo»)
+  // Menú de la semana (sin internet): «el lunes cocino lomo saltado», «qué cocino hoy», «mi menú», «arma mi menú de la semana».
+  {
+    const MN = window.AsagiMenu, c = !reesc && MN && MN.parsear(text);
+    if (c) { appendMessage('bot', MN.hacer(c)); return; }
+  }
   if (window.AsagiConstructor) {
     const _kp = window.AsagiConstructor.parsear(text);
     if (_kp) {
@@ -2358,7 +2389,7 @@ chatForm.addEventListener('submit', async (event) => {
   Promise.resolve(startBotStreaming(text))
     .catch((error) => {
       const reason = error && error.message ? error.message : String(error);
-      appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Mientras tanto hago lo básico.');
+      appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Te respondo con las respuestas de prueba.');
       appendMessage('bot', createBotReply(text));
     })
     .finally(() => {
@@ -3461,14 +3492,32 @@ if ('serviceWorker' in navigator) {
 
   async function cargar() {
     const c = C();
-    if (!c || !c.listApps) { if (grid) grid.innerHTML = '<div class="launcher-empty">El Launcher necesita la app nativa (APK).</div>'; return; }
+    if (!c || !c.listApps) {
+      // Fallback sin plugin nativo: mostrar apps de uso reciente guardadas o una lista por defecto.
+      const guardadas = lista('asagi-apps-recientes') || [];
+      if (guardadas.length) {
+        apps = guardadas;
+        render(L().filtrar(vis(), '')); renderFav();
+      } else if (grid) {
+        grid.innerHTML = '<div class="launcher-empty">Abre una app desde el celular para que aparezca aquí.<br><small>(requiere el plugin nativo)</small></div>';
+      }
+      return;
+    }
     if (grid) grid.innerHTML = '<div class="launcher-empty">Cargando apps…</div>';
     try {
       const r = await c.listApps();
       apps = (r && r.apps) || [];
+      // Cachea las apps descubiertas para el fallback offline.
+      try { localStorage.setItem('asagi-apps-recientes', JSON.stringify(apps.slice(0, 60))); } catch (e) {}
       render(L().filtrar(vis(), '')); renderFav();
     } catch (e) {
-      if (grid) grid.innerHTML = '<div class="launcher-empty">No pude listar apps.</div>';
+      const guardadas = lista('asagi-apps-recientes') || [];
+      if (guardadas.length) {
+        apps = guardadas;
+        render(L().filtrar(vis(), '')); renderFav();
+      } else if (grid) {
+        grid.innerHTML = '<div class="launcher-empty">No pude listar apps.</div>';
+      }
     }
   }
 
@@ -3938,7 +3987,7 @@ if ('serviceWorker' in navigator) {
   const rModos = document.getElementById('wall-modos');
   const rTemas = document.getElementById('wall-temas');
   if (!btn || !sheet || !rModos || !rTemas) return;
-  const NOMBRE = { tinta: 'Tinta', constelacion: 'Constelación', flujo: 'Flujo', aurora: 'Aurora', ondas: 'Ondas', matrix: 'Matrix', anime: 'Anime', imagen: 'Mi galería', video: 'Video / GIF' };
+  const NOMBRE = { tinta: 'Tinta', constelacion: 'Constelación', flujo: 'Flujo', aurora: 'Aurora', ondas: 'Ondas', matrix: 'Matrix', anime: 'Anime', imagen: 'Mi galería', video: 'Video / GIF', mundo: 'Mapa Mundo' };
 
   // Poner una imagen (data URI) como fondo: se guarda nítida en IndexedDB y se usa en vivo.
   function usarImagen(data) {
@@ -4502,6 +4551,14 @@ if ('serviceWorker' in navigator) {
     const d = ultDefensa(); if (d) html += chip(d, 'ok');
     // ARIA (la PC): se ve si está en línea ahora (latido por WiFi cada 5 min)
     try { const v = parseInt(localStorage.getItem('asagi-aria-visto') || '0', 10); if (v) html += chip(Date.now() - v < 12 * 60000 ? '🖥 ARIA en línea' : '🖥 ARIA apagada', Date.now() - v < 12 * 60000 ? 'ok' : ''); } catch (e) {}
+    // Conexiones: resumen del hub (clic para abrir el panel de conexiones)
+    try {
+      if (window.AsagiConexiones) {
+        const res = window.AsagiConexiones.resumen(window.AsagiConexiones.estado(window.AsagiConexiones.catalogo(), window.AsagiConexiones.detectar()));
+        const conectado = /^(\d+) de /.exec(res);
+        html += '<span class="lchip cx-chip" onclick="if(window.AsagiConexiones)window.AsagiConexiones.abrir()" style="cursor:pointer">' + (conectado ? '🔌 ' + res : '🔌 sin conexiones') + '</span>';
+      }
+    } catch (e) {}
     cont.innerHTML = html;
   }
   pintar(); cargarClima(); setInterval(pintar, 30000); setInterval(cargarClima, 1800000);

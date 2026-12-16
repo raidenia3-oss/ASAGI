@@ -38,6 +38,10 @@ out(`- Módulos: ${await ev("['AsagiEnlace','AsagiLan','AsagiBandeja','AsagiHerr
 // voz y micrófono nativos (la WebView no trae los suyos)
 out(`- Voz/micrófono nativos: ${await ev("(async()=>{const P=(window.Capacitor&&Capacitor.Plugins)||{};const h=P.AsagiHablar?await P.AsagiHablar.disponible().catch(e=>({ok:'err '+e.message})):{ok:'falta'};const o=P.AsagiOir?await P.AsagiOir.disponible().catch(e=>({ok:'err '+e.message})):{ok:'falta'};return 'voz '+JSON.stringify(h)+' · oír '+JSON.stringify(o)})()")}`);
 out(`- Estado cerebro: ${await ev("(document.querySelector('#brain-status,.brain-status,[data-brain]')||{}).innerText||'?'")}`);
+// Motor nativo (ahora el .so también es x86_64, así que CARGA en el emulador): ¿engancha el plugin?
+out(`- Motor nativo engancha: ${await ev("(()=>{const P=(window.Capacitor&&Capacitor.Plugins)||{};return 'plugin:'+(typeof (P.AsagiBrain&&P.AsagiBrain.stream)==='function')+' · bridge:'+!!window.AsagiBrainBridge+' · descargarModelo:'+(typeof window._asagiDescargarModelo==='function')})()")}`);
+// Arranque de la descarga del modelo (no esperamos los 400 MB; solo que EMPIECE a bajar de verdad).
+out(`- Descarga del modelo arranca: ${await ev("(async()=>{try{if(typeof window._asagiDescargarModelo!=='function')return 'sin función';window._asagiDescargarModelo();await new Promise(r=>setTimeout(r,8000));const m=window._asagiModelo||{};return 'estado:'+m.estado+' bytes:'+(m.bytes||0)+' total:'+(m.total||0)+(m.error?(' error:'+m.error):'')}catch(e){return 'error '+e.message}})()")}`);
 
 async function di(texto, espera = 5000) {
   const antes = await ev("document.querySelectorAll('.message.bot').length");

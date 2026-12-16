@@ -45,4 +45,7 @@ dependencies {
     implementation "androidx.core:core:$androidxCoreVersion"
     // WorkManager para tareas en background (vigía, YouTube, Musa)
     implementation "androidx.work:work-runtime:2.9.0"
+    // androidx.activity: AsagiPantallaPlugin usa androidx.activity.result.* (captura de
+    // pantalla con MediaProjection). Sin esto el APK no compilaba desde hace 12 builds.
+    implementation "androidx.activity:activity:1.9.3"
 }

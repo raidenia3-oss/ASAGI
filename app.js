@@ -196,6 +196,9 @@ function pintarConFrases(el, texto) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'frase-tap'; b.dataset.f = m[1]; b.textContent = '«' + m[1] + '»';
       b.setAttribute('aria-label', 'Usar: ' + m[1]);
+      // el punto o la coma de después van dentro del botón: antes, si el botón llenaba la línea, quedaba un «.» suelto abajo
+      const pt = /^[.,;:!?)]+/.exec(t.slice(re.lastIndex));
+      if (pt) { b.textContent += pt[0]; re.lastIndex += pt[0].length; }
       el.appendChild(b);
     } else if (m[4]) {   // enlace: se toca, pasa por el escudo y se abre en Chrome
       const a = document.createElement('button');
@@ -813,7 +816,7 @@ async function startBotStreaming(userText) {
           if (sc && sc.reescribir) { window._asagiReescribir = sc.reescribir; chatForm.requestSubmit(); return; }
           // con key puesta pero la nube no respondió: decirlo claro (no «necesito cerebro», que confunde)
           const caida = !(sc && sc.texto) && nube.hay ? (navigator.onLine === false ? '📡 Estás sin internet, así que mi cerebro en la nube no responde. Lo básico (pendientes, alarmas, cuentas…) sí lo hago.' :
-            '⚠ Mi cerebro en la nube no respondió ahora (la key gratis pudo agotarse por un rato). Reintento sola en unos minutos; si pasa seguido, agrega otra key en Ajustes › Cerebro.') : '';
+            '⚠ Mi cerebro en la nube no respondió ahora (la clave gratis pudo agotarse por un rato). Reintento sola en unos minutos; si pasa seguido, agrega otra clave en Ajustes › Cerebro.') : '';
           res = { texto: caida || (sc && sc.texto) || createBotReply(userText), backend: caida ? 'sin respuesta de la nube' : 'ASAGI sin cerebro' };
         } catch (e) {}
       }
@@ -1604,6 +1607,12 @@ chatForm.addEventListener('submit', async (event) => {
     }
   }
   // Constructor: «construye/créame/hazme X» -> el cerebro arma código y el intérprete lo corre (o un plan).
+  // (antes del constructor: «arma mi menú…» no es «construye algo»)
+  // Menú de la semana (sin internet): «el lunes cocino lomo saltado», «qué cocino hoy», «mi menú», «arma mi menú de la semana».
+  {
+    const MN = window.AsagiMenu, c = !reesc && MN && MN.parsear(text);
+    if (c) { appendMessage('bot', MN.hacer(c)); return; }
+  }
   if (window.AsagiConstructor) {
     const _kp = window.AsagiConstructor.parsear(text);
     if (_kp) {

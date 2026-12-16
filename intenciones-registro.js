@@ -27,9 +27,9 @@
   reg('Agente', 'parsear', 'ejecutar', 75); // modo autónomo
   reg('GeminiGuia', 'parsear', 'abrir', 70); // "conecta gemini"
   reg('Conversacion', 'parsear', 'iniciar', 65); // "hablemos"
-  // SinCerebro NO va aquí: su responder(texto, ctx) es async y con esta envoltura se «tragaba» «hola», «gracias»,
-  // «cuéntame un chiste»… sin contestar nada. La ayuda y lo cotidiano ya los atiende app.js, y la charla cae al cerebro
-  // (o a las respuestas sin cerebro dentro de startBotStreaming).
+  // (SinCerebro NO va aquí: su responder() quiere el TEXTO y devuelve una promesa que nadie mostraba, así que
+  //  «hola», «gracias», «cuéntame un chiste», «traduce…» se quedaban sin respuesta. Lo cotidiano y la ayuda los
+  //  atiende app.js antes; lo demás pasa por startBotStreaming, que usa el cerebro o, sin él, AsagiSinCerebro.)
   reg('Escudo', 'parsear', 'ejecutar', 55); // análisis de enlaces
   reg('Aprende', 'parsear', 'ejecutar', 50); // correcciones
   reg('Iniciativa', 'parsear', 'ejecutar', 50);

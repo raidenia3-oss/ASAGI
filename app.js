@@ -854,11 +854,11 @@ async function startBotStreaming(userText) {
 
     // Modo local sin motor utilizable: aviso legible + respuestas de prueba.
     if (b.mode === 'local') {
-      let notice = 'El modelo local aún no está descargado (unos 400 MB). Te respondo con las respuestas de prueba mientras tanto.';
+      let notice = 'El modelo local aún no está descargado (unos 400 MB). Mientras tanto hago lo básico sin él.';
       if (brain && brain.stub) {
-        notice = 'El modelo local todavía no está activo en esta versión (motor nativo deshabilitado). Te respondo con las respuestas de prueba.';
+        notice = 'El modelo local todavía no está activo en esta versión (motor nativo deshabilitado). Mientras tanto hago lo básico.';
       } else if (brain && brain.error) {
-        notice = 'El modelo local no pudo cargarse: ' + brain.error + '. Te respondo con las respuestas de prueba.';
+        notice = 'El modelo local no pudo cargarse: ' + brain.error + '. Mientras tanto hago lo básico.';
       }
       appendMessage('bot', notice);
       appendMessage('bot', createBotReply(userText));
@@ -868,7 +868,7 @@ async function startBotStreaming(userText) {
     // Modo remoto: si falta URL, aviso + respuestas de prueba.
     if (b.mode === 'remote') {
       if (!b.remoteUrl) {
-        appendMessage('bot', 'El cerebro remoto no tiene URL configurada. Te respondo con las respuestas de prueba mientras lo configuras en Cerebro.');
+        appendMessage('bot', 'El cerebro remoto no tiene URL configurada. Mientras lo configuras en Cerebro, hago lo básico.');
         appendMessage('bot', createBotReply(userText));
         return;
       }
@@ -879,7 +879,7 @@ async function startBotStreaming(userText) {
   } catch (error) {
     // Nunca dejar sin respuesta ni cerrar la app.
     const reason = error && error.message ? error.message : String(error);
-    appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Te respondo con las respuestas de prueba.');
+    appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Mientras tanto hago lo básico.');
     appendMessage('bot', createBotReply(userText));
   } finally {
     ocultarEscribiendo();
@@ -944,8 +944,8 @@ function streamLocalReply(userText, brain) {
         cancelled = true;
         if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
         const line = isStubText(message)
-          ? 'El modelo local todavía no está activo en esta versión. Te respondo con las respuestas de prueba.'
-          : 'El modelo local dio un error: ' + message + '. Te respondo con las respuestas de prueba.';
+          ? 'El modelo local todavía no está activo en esta versión. Mientras tanto hago lo básico.'
+          : 'El modelo local dio un error: ' + message + '. Mientras tanto hago lo básico.';
         appendMessage('bot', line);
         appendMessage('bot', createBotReply(userText));
         resolve();
@@ -2389,7 +2389,7 @@ chatForm.addEventListener('submit', async (event) => {
   Promise.resolve(startBotStreaming(text))
     .catch((error) => {
       const reason = error && error.message ? error.message : String(error);
-      appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Te respondo con las respuestas de prueba.');
+      appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Mientras tanto hago lo básico.');
       appendMessage('bot', createBotReply(text));
     })
     .finally(() => {

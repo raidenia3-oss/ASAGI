@@ -167,7 +167,7 @@ if (typeof window !== 'undefined' && window.AsagiIntenciones) {
   // Observar hábitos en cada mensaje (se ejecuta aunque no haya comando)
   window.AsagiIntenciones.registrar(
     function (t, reesc) { return reesc ? null : { accion: 'observar', texto: t }; },
-    function (c, decir) { if (c.accion === 'observar') { var d = observar(c.texto); if (d) appendMessage('bot', d); } return undefined; },
+    function (c, decir) { if (c.accion === 'observar') { var d = observar(c.texto); if (d) decir(d); } return undefined; },
     10
   );
 }

@@ -5578,8 +5578,12 @@ window._asagiEjecutarFrase = function (frase) {
   if (!asis || !inp) return;
   const vv = window.visualViewport;
   const revisar = () => {
-    const tecladoAbierto = vv ? vv.height < window.innerHeight * 0.78 : false;
-    asis.classList.toggle('escribiendo', document.activeElement === inp || tecladoAbierto || window.innerHeight < 560);
+    // Alto del teclado = lo que el visualViewport perdió por abajo. Subimos la barra esa cantidad.
+    const kb = vv ? Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)) : 0;
+    const tecladoAbierto = kb > 80 || (vv ? vv.height < window.innerHeight * 0.78 : false);
+    const abierto = document.activeElement === inp || tecladoAbierto || window.innerHeight < 560;
+    asis.style.setProperty('--kb', (tecladoAbierto ? kb : 0) + 'px');
+    asis.classList.toggle('escribiendo', abierto);
   };
   inp.addEventListener('focus', revisar);
   inp.addEventListener('blur', () => setTimeout(revisar, 150));

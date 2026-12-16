@@ -842,6 +842,9 @@ button { cursor: pointer; }
   border-radius: 22px; overflow: hidden; opacity: 0; pointer-events: none;
   background: rgba(19, 7, 13, .94); backdrop-filter: blur(22px) saturate(1.1); -webkit-backdrop-filter: blur(22px) saturate(1.1);
   transition: transform .34s cubic-bezier(.22,1,.36,1), opacity .28s; will-change: transform; }
+/* Teclado abierto: subimos el borde inferior del chat tanto como mide el teclado,
+   así la barra de escribir queda justo encima y no la tapa. */
+#assistant.escribiendo { bottom: var(--kb, 0px); transition: bottom .18s ease; }
 .panel.overlay.from-bottom { transform: translateY(101%); }
 .panel.overlay.from-top { transform: translateY(-101%); }
 .panel.overlay.open { transform: translateY(0); opacity: 1; pointer-events: auto; }

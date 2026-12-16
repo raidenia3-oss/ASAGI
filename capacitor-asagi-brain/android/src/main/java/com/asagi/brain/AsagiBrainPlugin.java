@@ -499,14 +499,12 @@ public class AsagiBrainPlugin extends Plugin {
             long size = tmpFile.length();
             String hash = sha256Of(tmpFile);
             boolean ok = (size == MODEL_EXPECTED_BYTES) && MODEL_EXPECTED_SHA256.equals(hash);
-            if (!ok && size > 0) {
-                if (tmpFile.renameTo(finalFile)) {
-                    Log.w(TAG, "Descarga parcial renombrada a " + finalFile.getAbsolutePath());
-                } else {
-                    Log.w(TAG, "No se pudo renombrar la descarga parcial");
-                }
+            if (!ok) {
+                // Hash incorrecto o archivo vacío: borrar el parcial y no dejar basura.
+                tmpFile.delete();
+                Log.w(TAG, "modelo descargado con hash incorrecto (" + (size) + " bytes), borrado");
                 if (call != null) {
-                    call.reject("El modelo descargado no coincide con el hash esperado.");
+                    call.reject("El modelo descargado no coincide con el hash esperado. Se borrará y se volverá a intentar.");
                 }
                 return;
             }
@@ -555,8 +553,13 @@ public class AsagiBrainPlugin extends Plugin {
     public void estadoModelo(PluginCall call) {
         File f = resolveModelFile();
         File tmp = new File(f.getParentFile(), MODEL_FILENAME + ".part");
+        boolean listo = false;
+        if (f.exists() && f.length() == MODEL_EXPECTED_BYTES) {
+            String hash = sha256Of(f);
+            listo = hash != null && MODEL_EXPECTED_SHA256.equalsIgnoreCase(hash);
+        }
         JSObject d = new JSObject();
-        d.put("listo", f.exists() && f.length() == MODEL_EXPECTED_BYTES);
+        d.put("listo", listo);
         d.put("parcial", tmp.exists() ? tmp.length() : 0L);
         d.put("total", MODEL_EXPECTED_BYTES);
         d.put("descargando", descargando.get());
@@ -572,13 +575,40 @@ public class AsagiBrainPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void eliminarModelo(PluginCall call) {
+        // Detener cualquier descarga en curso
+        descargaCancelada.set(true);
+        // Borrar el modelo final y el parcial
+        final File dest = resolveModelFile();
+        final File tmp = new File(dest.getParentFile(), MODEL_FILENAME + ".part");
+        boolean borrado = false;
+        if (dest.exists()) borrado = dest.delete();
+        if (tmp.exists()) borrado = tmp.delete() || borrado;
+        // Reiniciar bandera de descarga para permitir nueva bajada
+        descargando.set(false);
+        JSObject d = new JSObject();
+        d.put("ok", true);
+        d.put("borrado", borrado);
+        call.resolve(d);
+    }
+
+    @PluginMethod
     public void descargarModelo(PluginCall call) {
         final File dest = resolveModelFile();
+        // Si el archivo ya existe, verifica tamaño Y hash antes de darlo por listo.
+        // Un archivo con el tamaño correcto pero hash incorrecto está corrupto: hay que volver a bajar.
         if (dest.exists() && dest.length() == MODEL_EXPECTED_BYTES) {
-            JSObject d = new JSObject();
-            d.put("estado", "listo");
-            call.resolve(d);
-            return;
+            String hash = sha256Of(dest);
+            if (hash != null && MODEL_EXPECTED_SHA256.equalsIgnoreCase(hash)) {
+                JSObject d = new JSObject();
+                d.put("estado", "listo");
+                call.resolve(d);
+                return;
+            } else {
+                // Archivo corrupto: borrar y descargar de nuevo
+                dest.delete();
+                Log.w(TAG, "modelo en disco con hash incorrecto, se descargará de nuevo");
+            }
         }
         if (descargando.get()) {
             JSObject d = new JSObject();
@@ -586,6 +616,11 @@ public class AsagiBrainPlugin extends Plugin {
             call.resolve(d);
             return;
         }
+        // Marcar descargando INMEDIATAMENTE para que estadoModelo() no lance descargas duplicadas
+        // mientras el servicio en primer plano aún no ha arrancado su hilo interno.
+        descargando.set(true);
+        descargaCancelada.set(false);
+        avisarDescarga("descargando", 0L, MODEL_EXPECTED_BYTES, null);
         // Arranca dentro de un servicio en PRIMER PLANO: así la descarga de ~400 MB no se corta al
         // apagar la pantalla o cambiar de app (antes era un hilo normal y Android lo mataba, y
         // "parecía que no descargaba"). Si el servicio no arranca, cae al hilo directo.
@@ -608,10 +643,17 @@ public class AsagiBrainPlugin extends Plugin {
     void arrancarDescargaEnHilo() {
         final File dest = resolveModelFile();
         if (dest.exists() && dest.length() == MODEL_EXPECTED_BYTES) {
-            avisarDescarga("listo", dest.length(), MODEL_EXPECTED_BYTES, null);
-            return;
+            String hash = sha256Of(dest);
+            if (hash != null && MODEL_EXPECTED_SHA256.equalsIgnoreCase(hash)) {
+                avisarDescarga("listo", dest.length(), MODEL_EXPECTED_BYTES, null);
+                return;
+            } else {
+                dest.delete();
+                Log.w(TAG, "modelo en disco con hash incorrecto, se descargará de nuevo");
+            }
         }
-        if (!descargando.compareAndSet(false, true)) return;
+        // descargarModelo() ya puso descargando=true antes de iniciar el servicio;
+        // aquí no volvemos a comparar-and-swap para no bloquear la descarga real.
         descargaCancelada.set(false);
         final File tmp = new File(dest.getParentFile(), MODEL_FILENAME + ".part");
         Thread hilo = new Thread(() -> {

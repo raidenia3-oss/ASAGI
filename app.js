@@ -223,6 +223,22 @@ chat.addEventListener('click', (e) => {
   } else { inp.value = f; chatForm.requestSubmit(); }
 });
 
+// Caja con la contraseña generada + botón Copiar. Tras cerrar ASAGI ya no existe (nunca se guardó).
+function cajaSecreto(id) {
+  const v = (window._asagiSecretos || {})[id], caja = document.createElement('div');
+  caja.className = 'secreto-caja';
+  if (!v) { caja.classList.add('ido'); caja.textContent = 'Ya no se muestra: no la guardé.'; return caja; }
+  const val = document.createElement('code'); val.className = 'secreto-valor'; val.textContent = v;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'secreto-copiar'; b.textContent = 'Copiar';
+  b.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    try { await navigator.clipboard.writeText(v); b.textContent = 'Copiada ✓'; }
+    catch (err) { try { const r = document.createRange(); r.selectNodeContents(val); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e2) {} b.textContent = 'Mantén presionado para copiar'; }
+  });
+  caja.appendChild(val); caja.appendChild(b);
+  return caja;
+}
+
 function renderMessages() {
   // con conversación empezada, la cabecera se compacta para dar espacio al chat
   try {
@@ -246,6 +262,7 @@ function renderMessages() {
     else textEl.textContent = _txt;
     if (message.img) { const im = document.createElement('img'); im.src = message.img; im.alt = 'captura de pantalla'; im.className = 'msg-img'; im.loading = 'lazy'; textEl.appendChild(im); }
     bubble.appendChild(textEl);
+    if (message.secreto) bubble.appendChild(cajaSecreto(message.id));
     // mensajes largos de ASAGI: se ven ~14 líneas y un «Ver más» (el chat no se vuelve una pared de texto)
     if (message.sender === 'bot' && !message.herr && !message.mono && (_txt.split('\n').length > 16 || _txt.length > 1100)) {
       window._asagiAbiertos = window._asagiAbiertos || {};
@@ -648,13 +665,15 @@ function soltarAvisos() {
   } catch (e) {}
 }
 setTimeout(soltarAvisos, 20000); setInterval(soltarAvisos, 10 * 60000);
-function appendMessage(sender, text) {
+function appendMessage(sender, text, opts) {
   const message = {
     id: uid(),
     sender,
     text,
     time: horaCorta()
   };
+  // un secreto (contraseña generada) vive SOLO en la RAM: no va al historial, ni a la memoria, ni a la voz
+  if (opts && opts.secreto) { message.secreto = true; (window._asagiSecretos = window._asagiSecretos || {})[message.id] = String(opts.secreto); }
   // resultado de una herramienta que ASAGI usó sola (clima, búsqueda…): se muestra compacto
   if (sender === 'bot' && window._asagiHerr > 0) message.herr = true;
   if (sender === 'bot' && window._asagiMono > 0) { message.mono = true; window._asagiMono--; }
@@ -883,13 +902,14 @@ async function startBotStreaming(userText) {
 
     // Modo local sin motor utilizable: aviso legible + respuestas de prueba.
     if (b.mode === 'local') {
-      let notice = 'El modelo local aún no está descargado (unos 400 MB). Te respondo con las respuestas de prueba mientras tanto.';
+      let notice = 'El modelo local aún no está descargado (unos 400 MB). Mientras tanto te ayudo con lo básico (di «qué puedes hacer»).';
       if (brain && brain.stub) {
-        notice = 'El modelo local todavía no está activo en esta versión (motor nativo deshabilitado). Te respondo con las respuestas de prueba.';
+        notice = 'El modelo local todavía no está activo en esta versión (motor nativo deshabilitado). Mientras tanto te ayudo con lo básico.';
       } else if (brain && brain.error) {
-        notice = 'El modelo local no pudo cargarse: ' + brain.error + '. Te respondo con las respuestas de prueba.';
+        notice = 'El modelo local no pudo cargarse: ' + brain.error + '. Mientras tanto te ayudo con lo básico.';
       }
-      appendMessage('bot', notice);
+      // el aviso solo una vez por sesión (antes salía en CADA mensaje, dos burbujas por respuesta)
+      if (!window._asagiAvisoSinModelo) { window._asagiAvisoSinModelo = true; appendMessage('bot', notice); }
       appendMessage('bot', createBotReply(userText));
       return;
     }
@@ -897,7 +917,7 @@ async function startBotStreaming(userText) {
     // Modo remoto: si falta URL, aviso + respuestas de prueba.
     if (b.mode === 'remote') {
       if (!b.remoteUrl) {
-        appendMessage('bot', 'El cerebro remoto no tiene URL configurada. Te respondo con las respuestas de prueba mientras lo configuras en Cerebro.');
+        appendMessage('bot', 'El cerebro remoto no tiene URL configurada. Mientras tanto te ayudo con lo básico; configúralo en Cerebro.');
         appendMessage('bot', createBotReply(userText));
         return;
       }
@@ -908,7 +928,7 @@ async function startBotStreaming(userText) {
   } catch (error) {
     // Nunca dejar sin respuesta ni cerrar la app.
     const reason = error && error.message ? error.message : String(error);
-    appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Te respondo con las respuestas de prueba.');
+    appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Mientras tanto te ayudo con lo básico.');
     appendMessage('bot', createBotReply(userText));
   } finally {
     ocultarEscribiendo();
@@ -973,8 +993,8 @@ function streamLocalReply(userText, brain) {
         cancelled = true;
         if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
         const line = isStubText(message)
-          ? 'El modelo local todavía no está activo en esta versión. Te respondo con las respuestas de prueba.'
-          : 'El modelo local dio un error: ' + message + '. Te respondo con las respuestas de prueba.';
+          ? 'El modelo local todavía no está activo en esta versión. Mientras tanto te ayudo con lo básico.'
+          : 'El modelo local dio un error: ' + message + '. Mientras tanto te ayudo con lo básico.';
         appendMessage('bot', line);
         appendMessage('bot', createBotReply(userText));
         resolve();
@@ -1290,7 +1310,7 @@ chatForm.addEventListener('submit', async (event) => {
         const bc = readBrainControls();
         if (!(bc.geminiKey || bc.atriaKey || bc.mistralKey || bc.clavesExtra)) { const q = 'busca en la web ' + text.replace(/^\S+\s+(?:sobre\s+|acerca de\s+|bien\s+|a fondo\s+)?/i, ''); setTimeout(() => { window._asagiReescribir = q; chatForm.requestSubmit(); }, 0); return; }   // (dentro de un submit, requestSubmit se ignora)
       }
-      if (!window._asagiPensar) { decir('Para el modo autónomo necesito un cerebro: descarga el modelo o pon una key gratis en el Asistente.'); return; }
+      if (!window._asagiPensar) { decir('Para el modo autónomo necesito un cerebro: descarga el modelo o pon una clave gratis en el Asistente.'); return; }
       AG.correr(c.objetivo, (p) => window._asagiPensar(p), window._asagiEjecutarFrase, decir, { titulo: c.titulo }).catch((e) => decir('⚠ ' + ((e && e.message) || e)));
       return;
     }
@@ -1658,6 +1678,13 @@ chatForm.addEventListener('submit', async (event) => {
       return;
     }
   }
+  // Contraseñas sin internet (idea de KeePassDX): «genera una contraseña», «frase clave», «pin de 6». No se guardan.
+  // Va ANTES del Constructor: si no, «hazme una contraseña» se iba a construir código.
+  {
+    const PW = window.AsagiContrasena, c = PW && PW.parsear(text);
+    if (c) { const g = PW.generar(c); appendMessage('bot', PW.texto(c, g), { secreto: g.valor }); return; }
+  }
+
   // Constructor: «construye/créame/hazme X» -> el cerebro arma código y el intérprete lo corre (o un plan).
   // (antes del constructor: «arma mi menú…» no es «construye algo»)
   // Menú de la semana (sin internet): «el lunes cocino lomo saltado», «qué cocino hoy», «mi menú», «arma mi menú de la semana».
@@ -2220,7 +2247,7 @@ chatForm.addEventListener('submit', async (event) => {
     if (c && c.accion === 'parar') { OV.parar(); appendMessage('bot', '🔇 Listo, sonido apagado.'); return; }
     if (c && c.accion === 'fondos') {
       const decir = tareaDecir();
-      decir('🔎 Busco fondos libres de «' + c.q + '»…');
+      decir('🔎 Busco fondos libres de “' + c.q + '”…');
       OV.imagenes(c.q).then((rs) => {
         if (!rs.length) { decir('No encontré fondos de «' + c.q + '». Prueba con otra palabra (en inglés suele haber más).'); return; }
         OV.mostrarFondos(c.q, rs, async (r) => {
@@ -2461,7 +2488,7 @@ chatForm.addEventListener('submit', async (event) => {
   Promise.resolve(startBotStreaming(text))
     .catch((error) => {
       const reason = error && error.message ? error.message : String(error);
-      appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Te respondo con las respuestas de prueba.');
+      appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Mientras tanto te ayudo con lo básico.');
       appendMessage('bot', createBotReply(text));
     })
     .finally(() => {

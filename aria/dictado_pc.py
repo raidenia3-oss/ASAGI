@@ -44,6 +44,23 @@ def transcribir(ruta_wav, idioma="es"):
     return limpiar("".join(s.text for s in segs))
 
 
+def transcribir_con_idioma(ruta_wav):
+    """Transcribe detectando el idioma. -> (texto, codigo_idioma). Para doblar de otra lengua."""
+    segs, info = _whisper().transcribe(ruta_wav, vad_filter=True, beam_size=1)
+    return limpiar("".join(s.text for s in segs)), getattr(info, "language", "es")
+
+
+def transcribir_segmentos(ruta_wav, idioma="es"):
+    """Transcribe y devuelve [(inicio, fin, texto), …] con tiempos (para subtítulos/doblaje)."""
+    segs, _info = _whisper().transcribe(ruta_wav, language=idioma, vad_filter=True, beam_size=1)
+    out = []
+    for s in segs:
+        t = limpiar(s.text)
+        if t:
+            out.append((float(s.start), float(s.end), t))
+    return out
+
+
 def limpiar(t):
     """Quita espacios dobles y las 'alucinaciones' típicas de Whisper en silencio. PURO."""
     import re

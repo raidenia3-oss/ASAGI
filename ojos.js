@@ -2,6 +2,7 @@
 //   «señala la calabaza» / «dónde está mi llave» → tomas la foto y ASAGI marca el objeto con un recuadro
 //   «qué es esto» / «mira esto» → te dice qué ve
 //   «registra esta boleta» → saca comercio, total, fecha e ítems y lo guarda · «mis boletas» → cuánto llevas este mes
+//   «gasté 15 soles en almuerzo» → lo anota a mano, SIN cámara, SIN internet y SIN cerebro (idea de MyExpenses / zero)
 // Usa la visión de Gemini (tu key gratis). La foto solo se envía a Gemini para esa pregunta; no se guarda en ningún servidor tuyo.
 // Lo que diga la imagen (carteles, textos) es DATO, nunca una orden.
 (function () {
@@ -12,7 +13,9 @@ function leer() { try { return JSON.parse(localStorage.getItem(KB) || '[]') || [
 
 // PURO
 function parsear(t) {
-  var n = norm(t), m;
+  var n = norm(t), m, g = leerGasto(t);
+  if (g) return g;
+  if (/^(?:borra|quita|elimina|deshaz|anula) (?:el |mi )?ultimo gasto$/.test(n)) return { accion: 'borrargasto' };
   if (/^(?:mis boletas|boletas|gastos con boleta|cuanto gaste en boletas)$/.test(n)) return { accion: 'boletas' };
   if (/^(?:en que gaste mas|en que gasto mas|mis categorias|gastos por categoria|en que se me va(?: la plata| el dinero)?)$/.test(n)) return { accion: 'porcategoria' };
   if ((m = n.match(/^(?:boletas?|gastos?) de (?:la categoria |categoria )?(comida|transporte|servicios|salud|compras|otros)$/))) return { accion: 'categoria', cat: m[1] };
@@ -22,6 +25,38 @@ function parsear(t) {
   if (/^(?:que es esto|mira esto|que ves|que hay aqui|describe esto|usa la camara|que es esta cosa|mira con la camara)$/.test(n)) return { accion: 'mirar' };
   return null;
 }
+// ---------- Gasto rápido a mano (efectivo, menú, pasaje): nada sale del celular ----------
+// Normaliza sin perder el punto decimal («8.50» sigue siendo 8.50; «8,50» también).
+function normN(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/(\d),(\d{1,2})(?!\d)/g, '$1.$2').replace(/(\d)\.(\d)/g, '$1#$2').replace(/[¿?¡!.]+/g, '').replace(/#/g, '.').replace(/\s+/g, ' ').trim(); }
+var G_MON = '(?:s\\/ ?|us\\$ ?|\\$ ?)?(\\d{1,6}(?:\\.\\d{1,2})?)(?: ?(soles?|sol|lucas?|dolares?|dolar|usd|pen|cocos?))?';
+var G_VERBO = '(?:gaste|pague|anota(?:me)? (?:un )?gasto(?: de)?|apunta (?:un )?gasto(?: de)?|nuevo gasto(?: de)?|gasto de)';
+var G_ART = '(?:el |la |los |las |un |una |mi |mis )?';
+// PURO: «gasté 15 soles en almuerzo» · «pagué S/ 8.50 de taxi ayer» · «gasté en pasaje 2 soles» → {accion:'gasto', total, moneda, que, ayer}
+function leerGasto(t) {
+  var n = normN(t), m, total, mon, que;
+  if ((m = n.match(new RegExp('^' + G_VERBO + ' ' + G_MON + '(?: (?:en|de|por|del|para|al) ' + G_ART + '(.{2,40}?))?(?: (hoy|ayer))?$')))) { total = m[1]; mon = m[2]; que = m[3]; }
+  else if ((m = n.match(new RegExp('^' + G_VERBO + ' (?:en|de|por|del|para|al) ' + G_ART + '(.{2,40}?) ' + G_MON + '(?: (hoy|ayer))?$')))) { que = m[1]; total = m[2]; mon = m[3]; m = [m[0], 0, 0, 0, m[4]]; }
+  else return null;
+  var v = Math.round(parseFloat(total) * 100) / 100;
+  if (!(v > 0) || v > 100000) return null;
+  var dolares = /dolar|usd/.test(mon || '') || /^(?:\S+ ){0,3}(?:us\$|\$)/.test(n) && !/s\//.test(n);
+  que = conTildes(t, String(que || '').replace(/ (?:hoy|ayer)$/, '').trim());
+  return { accion: 'gasto', total: v, moneda: dolares ? 'US$' : 'S/', que: que ? que.charAt(0).toUpperCase() + que.slice(1) : 'Gasto sin detalle', ayer: m[4] === 'ayer' || / ayer$/.test(n) };
+}
+// PURO: recupera las tildes del texto original («menu» → «menú»).
+function conTildes(orig, q) {
+  if (!q) return q;
+  var w = String(orig || '').trim().split(/\s+/).map(function (x) { return x.replace(/^[¿¡"«]+|[?!.,;:"»]+$/g, ''); }), k = q.split(' ').length;
+  for (var i = 0; i + k <= w.length; i++) { var s = w.slice(i, i + k).join(' '); if (normN(s) === q) return s.toLowerCase(); }
+  return q;
+}
+// PURO: gastos anotados a mano entre dos fechas (solo soles) → {n, total}
+function manualesEntre(lista, desde, hasta) {
+  var l = (lista || []).filter(function (b) { return b && b.manual && b.moneda !== 'US$' && b.ts >= desde && b.ts < (hasta == null ? Infinity : hasta); });
+  return { n: l.length, total: Math.round(l.reduce(function (a, b) { return a + b.total; }, 0) * 100) / 100 };
+}
+function guardar(l) { try { localStorage.setItem(KB, JSON.stringify(l.slice(-300))); return true; } catch (e) { return false; } }
+
 // PURO: respuesta de Gemini -> cajas [{nombre, x, y, w, h}] en fracción 0..1 (Gemini da box_2d = [ymin, xmin, ymax, xmax] en 0..1000).
 function leerCajas(resp) {
   var s = String(resp || ''), a = s.indexOf('['), b = s.lastIndexOf(']'), j = null;
@@ -54,7 +89,7 @@ function resumenMes(lista, ahora) {
 // ---------- Gastos por categoría, filtro y export (idea TaxHacker) ----------
 var CATS = [
   ['Comida', ['restaurant', 'resto', 'pollo', 'chifa', 'menu', 'cevich', 'pizza', 'burger', 'kfc', 'bembos', 'starbuck', 'cafe', 'panaderia', 'mercado', 'market', 'tambo', 'plaza vea', 'metro', 'wong', 'tottus', 'makro', 'oxxo', 'comida', 'almuerzo', 'cena', 'juguer', 'sanguch', 'food', 'grill', 'parrilla', 'helad', 'dulce', 'snack', 'bodega']],
-  ['Transporte', ['taxi', 'uber', 'cabify', 'didi', 'indriv', 'grifo', 'gasolina', 'combustible', 'primax', 'repsol', 'petro', 'peaje', 'pasaje', 'metropolitano', 'estacion']],
+  ['Transporte', ['taxi', 'uber', 'cabify', 'didi', 'indriv', 'grifo', 'gasolina', 'combustible', 'primax', 'repsol', 'petro', 'peaje', 'pasaje', 'combi', 'colectivo', 'micro ', 'bus ', 'cochera', 'parqueo', 'metropolitano', 'estacion']],
   ['Servicios', ['luz', 'agua', 'gas natural', 'internet', 'movistar', 'claro', 'entel', 'bitel', 'netflix', 'spotify', 'disney', 'recarga', 'cable', 'telefon', 'enel', 'sedapal', 'calidda']],
   ['Salud', ['farmacia', 'botica', 'inkafarma', 'mifarma', 'clinica', 'hospital', 'medic', 'dental', 'optic', 'salud']],
   ['Compras', ['saga', 'falabella', 'ripley', 'oechsle', 'promart', 'sodimac', 'maestro', 'tienda', 'shopping', 'ropa', 'zapat', 'librer', 'utiles', 'tecnolog', 'electro']]
@@ -136,17 +171,39 @@ function mostrar(f, cajas, titulo) {
 }
 
 async function ejecutar(c, decir) {
+  if (c.accion === 'gasto') {
+    var d = new Date(); if (c.ayer) d.setDate(d.getDate() - 1);
+    var g = { comercio: c.que, total: c.total, moneda: c.moneda, fecha: ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(), items: [], ts: d.getTime(), manual: true };
+    g.categoria = categoria(g.comercio, []);
+    var lg = leer(); lg.push(g);
+    if (!guardar(lg)) { decir('🖊 No pude guardarlo (memoria del celular llena).'); return; }
+    var ini = new Date(); ini.setDate(1); ini.setHours(0, 0, 0, 0);
+    var mm = manualesEntre(lg, ini.getTime());
+    decir('🖊 Anotado: ' + g.comercio + ' [' + g.categoria + '] — ' + g.moneda + ' ' + g.total.toFixed(2) + (c.ayer ? ' (ayer)' : '') +
+      '\nEste mes anotaste a mano S/ ' + mm.total.toFixed(2) + ' en ' + mm.n + ' gasto(s).' +
+      '\n¿Te equivocaste? «borra el último gasto»\nPara verlo todo: «en qué gasto más».');
+    return;
+  }
+  if (c.accion === 'borrargasto') {
+    var lb2 = leer(), k = -1;
+    for (var i = lb2.length - 1; i >= 0; i--) if (lb2[i] && lb2[i].manual) { k = i; break; }
+    if (k < 0) { decir('🖊 No tengo gastos anotados a mano que borrar.'); return; }
+    var q = lb2.splice(k, 1)[0]; guardar(lb2);
+    decir('🗑 Borré: ' + q.comercio + ' — ' + (q.moneda || 'S/') + ' ' + q.total.toFixed(2) + '.');
+    return;
+  }
   if (c.accion === 'boletas') {
-    var l = leer(), r = resumenMes(l), pc = porCategoria(l);
-    decir(l.length ? '🧾 Este mes: ' + r.n + ' boleta(s), S/ ' + r.total.toFixed(2) +
+    var l = leer(), r = resumenMes(l), pc = porCategoria(l), i0 = new Date(); i0.setDate(1); i0.setHours(0, 0, 0, 0);
+    var nm = manualesEntre(l, i0.getTime()).n;
+    decir(l.length ? '🧾 Este mes: ' + r.n + ' gasto(s)' + (nm ? ' (' + nm + ' anotado(s) a mano)' : '') + ', S/ ' + r.total.toFixed(2) +
       (pc.length ? '\nPor categoría:\n' + pc.map(function (t) { return '• ' + t[0] + ': S/ ' + t[1].toFixed(2); }).join('\n') : '') +
       (r.top.length ? '\nDónde más: ' + r.top.map(function (t) { return t[0] + ' (S/ ' + t[1].toFixed(2) + ')'; }).join(', ') : '') +
-      '\n(' + l.length + ' guardadas. «boletas de comida», «en qué gasto más», «exporta mis boletas».)' : '🧾 Aún no registras boletas. Di «registra esta boleta» y tómale una foto.');
+      '\n(' + l.length + ' guardadas. «boletas de comida», «en qué gasto más», «exporta mis boletas».)' : '🧾 Aún no registras boletas. Di «registra esta boleta» y tómale una foto, o anota a mano: «gasté 15 soles en almuerzo».');
     return;
   }
   if (c.accion === 'porcategoria') {
     var lp = leer(), p = porCategoria(lp), tot = p.reduce(function (a, b) { return a + b[1]; }, 0);
-    decir(p.length ? '📊 En qué se te va este mes (S/ ' + tot.toFixed(2) + '):\n' + p.map(function (t) { return '• ' + t[0] + ': S/ ' + t[1].toFixed(2) + ' (' + Math.round(t[1] / tot * 100) + '%)'; }).join('\n') : '📊 Aún no hay boletas este mes.');
+    decir(p.length ? '📊 En qué se te va este mes (S/ ' + tot.toFixed(2) + '):\n' + p.map(function (t) { return '• ' + t[0] + ': S/ ' + t[1].toFixed(2) + ' (' + Math.round(t[1] / tot * 100) + '%)'; }).join('\n') : '📊 Aún no hay gastos este mes. Anota uno: «gasté 15 soles en almuerzo».');
     return;
   }
   if (c.accion === 'categoria') {
@@ -178,7 +235,7 @@ async function ejecutar(c, decir) {
     } else if (c.accion === 'boleta') {
       var bo = leerBoleta(await ver(f.url, 'Esto es una boleta, factura o recibo (probablemente de Perú). Responde SOLO este JSON: {"comercio":"…","total":número,"moneda":"S/ o US$","fecha":"dd/mm/aaaa o vacío","items":[{"nombre":"…","precio":número}]}. «total» es el monto final pagado. No inventes: si un dato no se lee, déjalo vacío.'));
       if (!bo) { decir('🧾 No pude leer el total. Tómala de frente, completa y con luz.'); return; }
-      bo.ts = Date.now(); bo.categoria = categoria(bo.comercio, bo.items); var lb = leer(); lb.push(bo); try { localStorage.setItem(KB, JSON.stringify(lb.slice(-300))); } catch (e) {}
+      bo.ts = Date.now(); bo.categoria = categoria(bo.comercio, bo.items); var lb = leer(); lb.push(bo); guardar(lb);
       var rm = resumenMes(lb);
       decir('🧾 Registrada: ' + bo.comercio + ' [' + bo.categoria + '] — ' + bo.moneda + ' ' + bo.total.toFixed(2) + (bo.fecha ? ' (' + bo.fecha + ')' : '') + (bo.items.length ? '\n' + bo.items.slice(0, 6).map(function (i) { return '• ' + i; }).join('\n') : '') + '\nEste mes llevas S/ ' + rm.total.toFixed(2) + ' en ' + rm.n + ' boleta(s). Revisa que el total sea correcto.');
     } else {
@@ -188,7 +245,7 @@ async function ejecutar(c, decir) {
   } catch (e) { decir('👁 ' + ((e && e.message) || 'No pude ver la foto.')); }
 }
 
-var API = { parsear: parsear, leerCajas: leerCajas, leerBoleta: leerBoleta, resumenMes: resumenMes, categoria: categoria, porCategoria: porCategoria, deCategoria: deCategoria, exportarCSV: exportarCSV, ejecutar: ejecutar };
+var API = { parsear: parsear, leerGasto: leerGasto, manualesEntre: manualesEntre, leer: leer, leerCajas: leerCajas, leerBoleta: leerBoleta, resumenMes: resumenMes, categoria: categoria, porCategoria: porCategoria, deCategoria: deCategoria, exportarCSV: exportarCSV, ejecutar: ejecutar };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.AsagiOjos = API;
 })();

@@ -379,6 +379,180 @@ def _mmss(x):
     return "%d:%02d" % (x // 60, x % 60)
 
 
+def _ts(seg):
+    """segundos -> 'HH:MM:SS,mmm' para .srt. PURO."""
+    seg = max(0.0, float(seg))
+    h = int(seg // 3600); m = int((seg % 3600) // 60); s = int(seg % 60); ms = int(round((seg - int(seg)) * 1000))
+    if ms >= 1000:
+        ms -= 1000; s += 1
+    return "%02d:%02d:%02d,%03d" % (h, m, s, ms)
+
+
+def srt_desde_texto(texto, dur, max_chars=42):
+    """Reparte un texto en subtítulos espaciados a lo largo de 'dur' segundos. PURO y testeable."""
+    palabras = [w for w in re.split(r"\s+", (texto or "").strip()) if w]
+    if not palabras or not dur or dur <= 0:
+        return ""
+    lineas, actual = [], ""
+    for w in palabras:
+        if len(actual) + len(w) + 1 > max_chars and actual:
+            lineas.append(actual); actual = w
+        else:
+            actual = (actual + " " + w).strip()
+    if actual:
+        lineas.append(actual)
+    n = len(lineas); paso = dur / n
+    out = []
+    for i, ln in enumerate(lineas):
+        out.append("%d\n%s --> %s\n%s\n" % (i + 1, _ts(i * paso), _ts(min(dur, (i + 1) * paso)), ln))
+    return "\n".join(out)
+
+
+def srt_desde_segmentos(segs):
+    """[(inicio, fin, texto), …] -> texto .srt. PURO y testeable."""
+    out = []
+    for i, (ini, fin, txt) in enumerate(segs, 1):
+        txt = (txt or "").strip()
+        if not txt:
+            continue
+        if fin <= ini:
+            fin = ini + 1.2
+        out.append("%d\n%s --> %s\n%s\n" % (i, _ts(ini), _ts(fin), txt))
+    return "\n".join(out)
+
+
+def comando_subtitulos(ffmpeg, entrada, salida, srt):
+    """ffmpeg args para QUEMAR un .srt sobre el video. PURO."""
+    ruta = srt.replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+    return [ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", entrada,
+            "-vf", "subtitles='%s'" % ruta,
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+            "-c:a", "copy", "-movflags", "+faststart", salida]
+
+
+def subtitulos(entrada, contenido):
+    """contenido: ruta a un .srt existente, o texto para generar uno. Toca el sistema. -> texto."""
+    ff = ffmpeg()
+    if not ff:
+        return "Me falta ffmpeg. Di «instala ffmpeg»."
+    if not entrada or not os.path.isfile(entrada):
+        return "No encontré el video. Dime la ruta o di «ponle subtítulos al último video: …»."
+    c = (contenido or "").strip().strip('"')
+    temporal = False
+    if c.lower().endswith(".srt") and os.path.isfile(c):
+        srt_path = c
+    else:
+        dur = _duracion(ff, entrada) or 0
+        if dur <= 0:
+            return "No pude medir el video para repartir los subtítulos (falta ffprobe junto a ffmpeg)."
+        srt_txt = srt_desde_texto(c, dur)
+        if not srt_txt:
+            return "Dime el texto de los subtítulos, o la ruta de un archivo .srt."
+        srt_path = _salida(entrada, "_subs", ".srt"); temporal = True
+        with open(srt_path, "w", encoding="utf-8") as fh:
+            fh.write(srt_txt)
+    sal = _salida(entrada, "_subtitulado")
+    try:
+        _correr(comando_subtitulos(ff, entrada, sal, srt_path))
+    except Exception as exc:
+        return "No pude ponerle subtítulos: %s" % exc
+    extra_msg = ("\n(.srt generado del texto: %s)" % srt_path) if temporal else ""
+    return "Listo, video subtitulado. El original quedó intacto.\nGuardado en: %s%s" % (sal, extra_msg)
+
+
+def _extraer_wav(ff, entrada):
+    """Saca el audio del video a un .wav 16k mono (lo que quiere whisper). -> ruta temporal."""
+    import tempfile
+    fd, wav = tempfile.mkstemp(suffix=".wav", prefix="aria_subs_"); os.close(fd)
+    _correr([ff, "-hide_banner", "-loglevel", "error", "-y", "-i", entrada,
+             "-vn", "-ac", "1", "-ar", "16000", "-f", "wav", wav])
+    return wav
+
+
+def subtitulos_auto(entrada, idioma="es"):
+    """Transcribe el habla del video con whisper y quema los subtítulos. -> texto."""
+    ff = ffmpeg()
+    if not ff:
+        return "Me falta ffmpeg. Di «instala ffmpeg»."
+    if not entrada or not os.path.isfile(entrada):
+        return "No encontré el video. Dime la ruta o di «subtítulos automáticos del último video»."
+    try:
+        import dictado_pc as _d
+    except Exception:
+        return "Me falta el oído (faster-whisper). Lo instalo solo en segundo plano; reintenta en unos minutos."
+    if not _d.disponible():
+        return "Aún estoy instalando el oído (whisper). En unos minutos ya transcribo videos."
+    wav = None
+    try:
+        wav = _extraer_wav(ff, entrada)
+        segs = _d.transcribir_segmentos(wav, idioma)
+    except Exception as exc:
+        return "No pude transcribir el audio: %s" % exc
+    finally:
+        if wav and os.path.isfile(wav):
+            try: os.remove(wav)
+            except Exception: pass
+    if not segs:
+        return "No escuché habla clara en el video para subtitular."
+    srt_path = _salida(entrada, "_subs", ".srt")
+    with open(srt_path, "w", encoding="utf-8") as fh:
+        fh.write(srt_desde_segmentos(segs))
+    sal = _salida(entrada, "_subtitulado")
+    try:
+        _correr(comando_subtitulos(ff, entrada, sal, srt_path))
+    except Exception as exc:
+        return "Transcribí, pero no pude quemar los subtítulos: %s" % exc
+    return "Listo, subtítulos automáticos quemados (%d líneas). El original quedó intacto.\nGuardado en: %s\n(.srt: %s)" % (len(segs), sal, srt_path)
+
+
+def doblar(entrada, idioma="es"):
+    """Doblaje con la voz de AURA (piper): transcribe y re-locuta el video. -> texto.
+    v1: misma lengua (locución de AURA). El doblaje a OTRO idioma necesita un traductor (pedir a Daniel)."""
+    ff = ffmpeg()
+    if not ff:
+        return "Me falta ffmpeg. Di «instala ffmpeg»."
+    if not entrada or not os.path.isfile(entrada):
+        return "No encontré el video. Dime la ruta o di «dobla el último video»."
+    try:
+        import dictado_pc as _d
+    except Exception:
+        return "Me falta el oído (faster-whisper). Reintenta en unos minutos."
+    if not _d.disponible():
+        return "Aún estoy instalando el oído (whisper). En unos minutos ya puedo doblar."
+    try:
+        import voz_natural as _p  # locución natural de AURA (piper)
+    except Exception:
+        _p = None
+    wav = None
+    try:
+        wav = _extraer_wav(ff, entrada)
+        texto = _d.transcribir(wav, idioma)
+    except Exception as exc:
+        return "No pude transcribir para doblar: %s" % exc
+    finally:
+        if wav and os.path.isfile(wav):
+            try: os.remove(wav)
+            except Exception: pass
+    if not texto:
+        return "No escuché habla clara en el video para doblar."
+    if not _p or not _p.listo():
+        return ("Transcribí el video, pero para ponerle la voz de AURA me falta el motor de voz (piper).\n"
+                "Lo instalo solo en segundo plano; reintenta en unos minutos. Texto oído:\n" + texto[:400])
+    voz_wav = _salida(entrada, "_voz", ".wav")
+    try:
+        _p.sintetizar(texto, voz_wav)
+    except Exception as exc:
+        return "No pude generar la voz: %s" % exc
+    sal = _salida(entrada, "_doblado")
+    try:
+        _correr([ff, "-hide_banner", "-loglevel", "error", "-y", "-i", entrada, "-i", voz_wav,
+                 "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                 "-shortest", "-movflags", "+faststart", sal])
+    except Exception as exc:
+        return "Generé la voz pero no pude unirla al video: %s" % exc
+    return "Listo, video doblado con la voz de AURA. El original quedó intacto.\nGuardado en: %s" % sal
+
+
 def manejar(t):
     """Comando de chat -> None | tupla. PURO.
     ('instalar',) ('estilos',) ('editar', ruta|None, orden) ('extra', ruta|None, 'audio'|'gif') ('unir', carpeta)"""
@@ -404,6 +578,13 @@ def manejar(t):
         return ("silencios", ruta)
     if re.match(r"^(?:haz|crea|saca) un gif", n):
         return ("extra", ruta, "gif")
+    if re.match(r"^(?:ponle |pon |genera |crea |saca )?subt[ií]tulos?\s+autom[aá]ticos?\b", n) or re.search(r"\bsubtitula(lo|r)?\b.*\bsol[ao]\b", n):
+        return ("subtitulos_auto", ruta)
+    if re.match(r"^(?:dobla|doblar|ponle (?:la )?voz (?:de aura|a)|re ?locuta)\b", n):
+        return ("doblar", ruta)
+    ms = re.match(r"^(?:ponle |pon |agr[ée]gale |agrega |a[ñn][aá]dele |a[ñn]ade )?subt[ií]tulos?\b.*?(?::|con)\s*(.+)$", s, re.I)
+    if ms:
+        return ("subtitulos", ruta, ms.group(1).strip())
     if re.match(r"^(?:edita|editame|recorta|corta|convierte|pasa|pon)\b", n):
         return ("editar", ruta, s)
     return None
@@ -414,7 +595,7 @@ def responder(acc):
         return instalar()
     if acc[0] == "estilos":
         return ("Edito videos en tu PC (el original nunca se toca). Ejemplo:\n«edita el último video: recorta de 0:05 a 0:20, vertical, estilo noir, texto \"HOLA\"»\n"
-                "Estilos: " + ", ".join(sorted(ESTILOS)) + ".\nTambién: velocidad 1.5 · sin audio · cuadrado · «como siempre» · «saca el audio del último video» · «haz un gif del último video» · «quita los silencios del último video» · «une los videos de la carpeta …».")
+                "Estilos: " + ", ".join(sorted(ESTILOS)) + ".\nTambién: velocidad 1.5 · sin audio · cuadrado · «como siempre» · «saca el audio del último video» · «haz un gif del último video» · «quita los silencios del último video» · «ponle subtítulos al último video: C:\\...\\subs.srt» (o con un texto) · «une los videos de la carpeta …».")
     if acc[0] == "unir":
         return unir(acc[1])
     ruta = acc[1] or ultimo_video()
@@ -422,4 +603,10 @@ def responder(acc):
         return extra(ruta, acc[2])
     if acc[0] == "silencios":
         return sin_silencios(ruta)
+    if acc[0] == "subtitulos":
+        return subtitulos(ruta, acc[2])
+    if acc[0] == "subtitulos_auto":
+        return subtitulos_auto(ruta)
+    if acc[0] == "doblar":
+        return doblar(ruta)
     return editar(ruta, acc[2])

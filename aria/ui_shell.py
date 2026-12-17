@@ -1299,6 +1299,43 @@ if _QT:
                     ("\nÚltima revisión: %d correos." % u["n"]) if u else ""), "aria")
             return True
 
+        def _cmd_reunion(self, t):
+            """Escucha continua / modo reunión (idea de Omi): «graba la reunión» … «ya resume»."""
+            try:
+                import escucha_continua as _ec
+            except Exception:
+                return False
+            c = _ec.parsear(t)
+            if not c:
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            if getattr(self, "_reunion", None) is None:
+                self._reunion = _ec.EscuchaContinua(avisar=lambda m: self._linea(m, "sys"))
+            if c["on"]:
+                self._reunion.iniciar()
+                return True
+            self._linea("Proceso lo que escuché (transcribo y resumo)…", "sys")
+            import threading as _th
+
+            def _hilo():
+                res = self._reunion.detener()
+                if res is None:
+                    msg = "🎙 No estaba grabando una reunión."
+                elif res.get("error"):
+                    msg = "🎙 No pude procesar el audio: " + res["error"]
+                elif res.get("vacio"):
+                    msg = "🎙 Listo. No alcancé a oír lo suficiente para resumir."
+                else:
+                    import escucha_resumen as _er
+                    msg = "🎙 Resumen de la reunión:\n\n" + _er.texto_para_mostrar(res)
+                cola = getattr(self, "_bots_cola", None)
+                if cola is not None:
+                    cola.put(msg)
+                else:
+                    self._linea(msg, "aria")
+            _th.Thread(target=_hilo, daemon=True).start()
+            return True
+
         def _cmd_video(self, t):
             """Editor de video (editor_video.py, ffmpeg): «edita el último video: vertical, estilo noir…»."""
             try:
@@ -2626,6 +2663,8 @@ if _QT:
             if self._cmd_qr(t):
                 return
             if self._cmd_sesiones(t):
+                return
+            if self._cmd_reunion(t):
                 return
             if self._cmd_video(t):
                 return

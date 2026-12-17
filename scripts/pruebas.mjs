@@ -57,6 +57,12 @@ ok(EC.parsear('graba la reunión').on === true && EC.parsear('ya resume').on ===
 ok(EC.parsear('hola') === null, 'omi continua: no se mete en charla normal');
 ok(EC.texto(EC.acumular(EC.acumular(EC.acumular([], 'uno'), 'uno'), 'dos')) === 'uno. dos', 'omi continua: acumula sin repetir');
 
+// Modo ligero (Cheip OS)
+const ML = R('modo-ligero.js');
+ok(ML.parsear('modo ligero').on === true && ML.parsear('modo normal').on === false, 'modo ligero: prende/apaga');
+ok(ML.parsear('ahorra batería').on === true && ML.parsear('hola') === null, 'modo ligero: variantes y no se mete');
+ok(/ligero/i.test(ML.mensaje(true)) && /normal/i.test(ML.mensaje(false)), 'modo ligero: mensajes');
+
 ok(U.parsear('traduce buenos días al inglés').a === 'en' && U.parsear('qué significa la vida') === null, 'traducir');
 
 const PE = R('pendientes.js'), base = new Date(2026, 10, 15, 7, 30);

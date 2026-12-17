@@ -1262,6 +1262,11 @@ chatForm.addEventListener('submit', async (event) => {
       return;
     }
   }
+  // Modo ligero / ahorro (idea de Cheip OS): «modo ligero» / «modo normal».
+  {
+    const ML = window.AsagiModoLigero, c = !reesc && ML && ML.parsear(text);
+    if (c) { input.value = ''; ML.ejecutar(c, (m) => appendMessage('bot', m)); return; }
+  }
   // Instintos (idea de ECC): hábitos con confianza. «sé más corto», «sin emojis»… se aprenden y se contestan aquí;
   // lo demás solo se observa (rutinas por hora del día) y la conversación sigue normal.
   {

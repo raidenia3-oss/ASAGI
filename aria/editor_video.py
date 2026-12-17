@@ -505,9 +505,9 @@ def subtitulos_auto(entrada, idioma="es"):
     return "Listo, subtítulos automáticos quemados (%d líneas). El original quedó intacto.\nGuardado en: %s\n(.srt: %s)" % (len(segs), sal, srt_path)
 
 
-def doblar(entrada, idioma="es"):
-    """Doblaje con la voz de AURA (piper): transcribe y re-locuta el video. -> texto.
-    v1: misma lengua (locución de AURA). El doblaje a OTRO idioma necesita un traductor (pedir a Daniel)."""
+def doblar(entrada, destino="es"):
+    """Doblaje al español (o al idioma 'destino') con la voz de AURA: transcribe, detecta idioma,
+    traduce si hace falta (argostranslate) y re-locuta con piper. -> texto."""
     ff = ffmpeg()
     if not ff:
         return "Me falta ffmpeg. Di «instala ffmpeg»."
@@ -526,7 +526,7 @@ def doblar(entrada, idioma="es"):
     wav = None
     try:
         wav = _extraer_wav(ff, entrada)
-        texto = _d.transcribir(wav, idioma)
+        texto, origen = _d.transcribir_con_idioma(wav)
     except Exception as exc:
         return "No pude transcribir para doblar: %s" % exc
     finally:
@@ -535,9 +535,20 @@ def doblar(entrada, idioma="es"):
             except Exception: pass
     if not texto:
         return "No escuché habla clara en el video para doblar."
+    nota = ""
+    if origen and origen != destino:
+        try:
+            import traductor as _tr
+            trad = _tr.traducir(texto, origen, destino)
+            if trad and trad != texto:
+                texto = trad; nota = " (traducido de %s a %s)" % (origen, destino)
+            else:
+                nota = " (no pude traducir de %s; lo dejo en el idioma original)" % origen
+        except Exception:
+            nota = " (sin traductor; lo dejo en el idioma original)"
     if not _p or not _p.listo():
-        return ("Transcribí el video, pero para ponerle la voz de AURA me falta el motor de voz (piper).\n"
-                "Lo instalo solo en segundo plano; reintenta en unos minutos. Texto oído:\n" + texto[:400])
+        return ("Transcribí el video%s, pero para ponerle la voz de AURA me falta el motor de voz (piper).\n"
+                "Lo instalo solo en segundo plano; reintenta en unos minutos. Texto:\n%s" % (nota, texto[:400]))
     voz_wav = _salida(entrada, "_voz", ".wav")
     try:
         _p.sintetizar(texto, voz_wav)
@@ -550,7 +561,7 @@ def doblar(entrada, idioma="es"):
                  "-shortest", "-movflags", "+faststart", sal])
     except Exception as exc:
         return "Generé la voz pero no pude unirla al video: %s" % exc
-    return "Listo, video doblado con la voz de AURA. El original quedó intacto.\nGuardado en: %s" % sal
+    return "Listo, video doblado con la voz de AURA%s. El original quedó intacto.\nGuardado en: %s" % (nota, sal)
 
 
 def manejar(t):

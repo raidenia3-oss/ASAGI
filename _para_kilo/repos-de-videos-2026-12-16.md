@@ -22,7 +22,21 @@ dominio de Kilo (pesan GPU; la PC de Daniel no tiene GPU dedicada).
 - **LivePortrait** — animar una foto para que hable (posible avatar de AURA).
 - **Hunyuan3D** — de una imagen a un objeto 3D (Blender).
 
-## Útiles para ASAGI/ARIA (esos SÍ, ya evaluados por Claude; van por el camino normal)
-The Farmer Was Replaced (juego→KODAMA), Project NOMAD (offline), Open-AutoGLM (agente de
-celular), NewPipe (YouTube en Android), pyVideoTrans (doblaje para el editor de ARIA),
-Omi (escuchar y resumir). Instagram no se pudo leer (pide login).
+## Útiles para ASAGI/ARIA — estado (16-dic-2026, Claude)
+Daniel pidió "usar todas las ideas útiles para mejorar ambas IA". Estado:
+
+- **Omi (escuchar y resumir)** → ✅ HECHO. Nuevo `escucha-resumen.js` en ASAGI: «resume: …»,
+  «saca pendientes de: …», «escucha y resume». Saca resumen en viñetas + pendientes (se
+  agregan solos con `_asagiPendAgregar`) + datos. Sin cerebro, puro, 8 pruebas en pruebas.mjs.
+- **pyVideoTrans (subtítulos/doblaje)** → ✅ PARCIAL. `aria/editor_video.py` ahora quema
+  subtítulos: «ponle subtítulos al último video: ruta.srt» o con un texto (genera un .srt
+  repartido por la duración). Solo ffmpeg (ya aprobado). ⚠️ FALTA (necesita tu OK por deps):
+  **doblaje/transcripción automática** = whisper (voz→texto) + un TTS. Dímelo y lo pongo.
+- **NewPipe (YouTube en Android sin claves)** → ya cubierto por `youtube.js`.
+- **Open-AutoGLM (agente que maneja el celular)** → ya cubierto por `manos.js` (Accesibilidad)
+  + `asagi-apps.js` + `agente.js`.
+- **Project NOMAD (todo offline)** → ya cubierto por `sin-cerebro.js` y los módulos sin cerebro.
+- **The Farmer Was Replaced (juego que programa)** → es KODAMA (artifact, en pausa por ahora).
+
+Instagram no se pudo leer (pide login) — si Daniel pasa los nombres de repos o equivalentes en
+YouTube, se revisan.

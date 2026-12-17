@@ -3717,7 +3717,9 @@ if ('serviceWorker' in navigator) {
     if (!(await termuxTieneModelo())) return '';
     const limpio = String(prompt).replace(/\s+/g, ' ').trim().slice(0, 1200);
     const b64 = btoa(unescape(encodeURIComponent(limpio)));
-    const cmd = "echo '" + b64 + "' | base64 -d | llama-cli -m " + (window._asagiTermuxModelo || _termuxModelo) + " -n 240 2>/dev/null";
+    // Modo ligero: si está el modelo chico, úsalo (menos RAM/CPU en el cel), aunque haya 3B.
+    const modeloUsar = (window._asagiLigero && window._asagiTermuxChico) ? window._asagiTermuxChico : (window._asagiTermuxModelo || _termuxModelo);
+    const cmd = "echo '" + b64 + "' | base64 -d | llama-cli -m " + modeloUsar + " -n 240 2>/dev/null";
     const r = await AC.termuxRun({ cmd: cmd, timeoutMs: 240000 });   // el 3B es más lento: más margen
     return limpiarSalidaLlama((r && r.stdout) || '');
   }
@@ -5408,7 +5410,7 @@ if ('serviceWorker' in navigator) {
       if (window.AsagiBrainBridge) { window._asagiTermuxListo = false; return; }
       const AC = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiControl;
       if (!AC || !AC.termuxRun) { window._asagiTermuxListo = false; return; }
-      const r = await AC.termuxRun({ cmd: 'command -v llama-cli >/dev/null 2>&1 && command -v nix-portable >/dev/null 2>&1; NX=$?; if ! command -v llama-cli >/dev/null 2>&1; then echo SINCLI; elif [ -f ~/asagi-3b.gguf ]; then echo M3B nix=$NX; elif [ -f ~/asagi.gguf ]; then echo M05 nix=$NX; else echo SINMOD; fi', timeoutMs: 20000 });
+      const r = await AC.termuxRun({ cmd: 'command -v llama-cli >/dev/null 2>&1 && command -v nix-portable >/dev/null 2>&1; NX=$?; HC=0; [ -f ~/asagi.gguf ] && HC=1; if ! command -v llama-cli >/dev/null 2>&1; then echo SINCLI; elif [ -f ~/asagi-3b.gguf ]; then echo M3B hc=$HC nix=$NX; elif [ -f ~/asagi.gguf ]; then echo M05 nix=$NX; else echo SINMOD; fi', timeoutMs: 20000 });
       const o = (r && r.stdout) || '';
       const prev = window._asagiTermuxListo;
       // Falta el motor (llama-cli): instálalo SOLO una vez (regla: nada manual). Si no, el modelo
@@ -5420,8 +5422,8 @@ if ('serviceWorker' in navigator) {
         window._asagiTermuxListo = undefined;
         return detectar();   // reintenta la detección ya con el motor instalado
       }
-      if (/M3B/.test(o)) { window._asagiTermuxModelo = '~/asagi-3b.gguf'; window._asagiTermuxListo = true; }
-      else if (/M05/.test(o)) { window._asagiTermuxModelo = '~/asagi.gguf'; window._asagiTermuxListo = true; }
+      if (/M3B/.test(o)) { window._asagiTermuxModelo = '~/asagi-3b.gguf'; window._asagiTermuxChico = /hc=1/.test(o) ? '~/asagi.gguf' : null; window._asagiTermuxListo = true; }
+      else if (/M05/.test(o)) { window._asagiTermuxModelo = '~/asagi.gguf'; window._asagiTermuxChico = '~/asagi.gguf'; window._asagiTermuxListo = true; }
       else { window._asagiTermuxListo = false; }
       try { refreshBrainStatus(); } catch (e) {}
       if (window._asagiTermuxListo && !prev && !avisado) {

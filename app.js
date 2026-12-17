@@ -1260,6 +1260,28 @@ chatForm.addEventListener('submit', async (event) => {
       return;
     }
   }
+  // Escucha continua / modo reunión (idea de Omi): «graba la reunión»/«modo reunión» … «ya resume».
+  {
+    const EC = window.AsagiEscuchaContinua, ER = window.AsagiEscuchaResumen;
+    const c = !reesc && EC && EC.parsear(text);
+    if (c) {
+      input.value = '';
+      if (c.on) { EC.iniciar(tareaDecir()); return; }
+      const t = EC.detener();
+      if (!t || t.length < 15) { appendMessage('bot', '🎙 Escucha apagada. No alcancé a oír lo suficiente para resumir.'); return; }
+      const r = ER ? ER.procesar(t) : null;
+      if (!r || r.vacio) { appendMessage('bot', '🎙 Listo. No saqué mucho en claro de lo que oí.'); return; }
+      let out = '🎙 Resumen de lo que escuché:\n';
+      if (r.resumen.length) out += r.resumen.map((x) => '• ' + x).join('\n') + '\n';
+      if (r.pendientes.length) {
+        out += '\n✅ Pendientes:\n' + r.pendientes.map((p) => '• ' + p.texto + (p.cuando ? ' (' + p.cuando + ')' : '')).join('\n') + '\n';
+        try { if (window._asagiPendAgregar) { r.pendientes.forEach((p) => window._asagiPendAgregar(p.texto)); out += '  ↳ los agregué a tus pendientes.\n'; } } catch (e) {}
+      }
+      if (r.datos.length) out += '\n💡 Datos:\n' + r.datos.map((x) => '• ' + x).join('\n');
+      appendMessage('bot', out.trim());
+      return;
+    }
+  }
   // Instintos (idea de ECC): hábitos con confianza. «sé más corto», «sin emojis»… se aprenden y se contestan aquí;
   // lo demás solo se observa (rutinas por hora del día) y la conversación sigue normal.
   {

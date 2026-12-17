@@ -39,6 +39,18 @@ ok(RZ.necesitaDatos('quién es el presidente del perú') && !RZ.necesitaDatos('e
 const av = AG.vigilar({ ahora: new Date(2026, 10, 19, 10).getTime(), vistos: {}, datos: ['el cumpleaños de mi mamá es el 20 de noviembre'] });
 ok(av.length === 1 && /Mañana es el cumpleaños de tu mamá/.test(av[0].texto), 'aviso de cumpleaños');
 
+// Escuchar y resumir (Omi)
+const ER = R('escucha-resumen.js');
+ok(ER.parsear('resume: ' + 'a'.repeat(25)).accion === 'resumir', 'omi: parsea resume');
+ok(ER.parsear('saca pendientes de: hay que pagar la luz').accion === 'pendientes', 'omi: parsea pendientes');
+ok(ER.parsear('escucha y resume').accion === 'pedir', 'omi: parsea pedir');
+ok(ER.parsear('hola qué tal') === null, 'omi: no se mete en charla normal');
+const omi = ER.procesar('En la reunión decidimos lanzar el martes. Hay que llamar a Rosa mañana y comprar los pasajes. El precio total fue 1200 soles. Eh, bueno, ya saben, suscríbanse.');
+ok(omi.pendientes.some((p) => /llamar a rosa/i.test(p.texto)) && omi.pendientes.some((p) => /comprar/i.test(p.texto)), 'omi: saca pendientes');
+ok(omi.pendientes.some((p) => p.cuando && /mañana/i.test(p.cuando)), 'omi: detecta cuándo');
+ok(omi.resumen.some((s) => /decidimos|precio|total/i.test(s)) && !omi.resumen.some((s) => /suscr/i.test(s)), 'omi: resume lo importante, no muletillas');
+ok(ER.esPendiente('hay que pagar la luz') && !ER.esPendiente('el cielo es azul'), 'omi: distingue acción');
+
 ok(U.parsear('traduce buenos días al inglés').a === 'en' && U.parsear('qué significa la vida') === null, 'traducir');
 
 const PE = R('pendientes.js'), base = new Date(2026, 10, 15, 7, 30);

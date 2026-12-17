@@ -1218,6 +1218,28 @@ chatForm.addEventListener('submit', async (event) => {
     const TR = window.AsagiTraspaso, c = !reesc && TR && TR.parsear(text);
     if (c) { input.value = ''; TR.ejecutar(c, tareaDecir(), state.messages.map((m) => ({ rol: m.sender === 'user' ? 'user' : 'bot', texto: m.text }))); return; }
   }
+  // Escuchar y resumir (idea de Omi): «resume: …» · «saca pendientes de: …» · «escucha y resume».
+  // Saca resumen en viñetas + pendientes (se agregan solos) + datos concretos, sin cerebro.
+  {
+    const ER = window.AsagiEscuchaResumen;
+    const c = !reesc && ER && ER.parsear(text);
+    if (c) {
+      input.value = '';
+      if (c.accion === 'pedir') { appendMessage('bot', '🎧 Pégame la charla, nota o transcripción así: «resume: …» y te la dejo en viñetas, con los pendientes y los datos importantes.'); return; }
+      const r = ER.procesar(c.texto);
+      if (r.vacio) { appendMessage('bot', 'No encontré mucho que resumir ahí. Mándame un texto más largo.'); return; }
+      let out = '';
+      if (c.accion !== 'pendientes' && r.resumen.length) out += '📝 Resumen:\n' + r.resumen.map((x) => '• ' + x).join('\n') + '\n\n';
+      if (r.pendientes.length) {
+        out += '✅ Pendientes:\n' + r.pendientes.map((p) => '• ' + p.texto + (p.cuando ? ' (' + p.cuando + ')' : '')).join('\n') + '\n';
+        try { if (window._asagiPendAgregar) { r.pendientes.forEach((p) => window._asagiPendAgregar(p.texto)); out += '  ↳ los agregué a tus pendientes.\n'; } } catch (e) {}
+        out += '\n';
+      }
+      if (c.accion !== 'pendientes' && r.datos.length) out += '💡 Datos para recordar:\n' + r.datos.map((x) => '• ' + x).join('\n') + '\n  ↳ dime «recuerda que …» para guardar alguno.';
+      appendMessage('bot', out.trim());
+      return;
+    }
+  }
   // Instintos (idea de ECC): hábitos con confianza. «sé más corto», «sin emojis»… se aprenden y se contestan aquí;
   // lo demás solo se observa (rutinas por hora del día) y la conversación sigue normal.
   {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asagi-pwa-v235';
+const CACHE_NAME = 'asagi-pwa-v236';
 const APP_SHELL = [
   './',
   './index.html',
@@ -123,6 +123,7 @@ const APP_SHELL = [
   './discord.js',
   './dispositivos.js',
   './radio.js',
+  './donde.js',
   './styles.css',
   './tema-asagi.css',
   './avatar.js',

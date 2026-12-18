@@ -1,0 +1,1 @@
+12-18 03:18:51.107   559  2027 V SplashScreenExceptionList: SplashScreen checking exception for package com.asagi.app (target sdk:35) -> false

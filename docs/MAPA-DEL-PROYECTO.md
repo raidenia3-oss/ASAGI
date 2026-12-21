@@ -25,6 +25,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `citas.js` | 158 | ASAGI - Citas. Dos modos: |
 | `compartir.js` | 106 | «Compartir con ASAGI» (como el panel de IA de los navegadores Comet/Atlas, pero desde cualquier app): |
 | `compras.js` | 119 | Lista de compras sin internet ni cerebro (idea de philip211/home-assistant-AI-APK: compras por voz). |
+| `contadores.js` | 95 | Contadores por voz sin internet («+1 agua», «mis contadores»; idea de gentlecat/counter). |
 | `compresor.js` | 90 | ASAGI - Compresor de prompt (idea de LLM Lingua, del video de los 10 repos). |
 | `conexiones.js` | 95 | ASAGI - Hub de conexiones (idea del dashboard del JARVIS del video: un panel con lo que está |
 | `conocimiento.js` | 103 | ASAGI - Ingestor de conocimiento: convierte lo que ASAGI "ve" (transcripciones de |

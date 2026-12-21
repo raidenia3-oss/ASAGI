@@ -611,7 +611,7 @@ input, textarea, [contenteditable="true"], .msg-text, .msg-text *, .seleccionabl
 @keyframes cc-gira { to { transform: rotate(360deg); } }
 .cc-m-txt { min-width: 0; display: grid; gap: 2px; }
 .cc-m-tit { color: #F0F0F8; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cc-m-sub { color: rgba(255, 215, 0, 0.75); font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-m-sub { color: rgba(255, 215, 0, 0.75); font-size: 0.75rem; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .cc-m-btns { display: flex; gap: 4px; }
 .cc-m-btns button { width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 50%; border: 0; background: transparent; color: #F0F0F8; font-size: 1.05rem; box-shadow: none; }
 .cc-m-btns .cc-play { width: 46px; height: 46px; background: #DC143C; color: #F0F0F8; box-shadow: 0 0 16px rgba(220, 20, 60, 0.5); }

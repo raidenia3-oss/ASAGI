@@ -1,4 +1,4 @@
-# Mapa del proyecto (generado el 2026-12-17)
+# Mapa del proyecto (generado el 2026-12-21)
 
 Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scripts/mapa-proyecto.mjs`.
 
@@ -9,7 +9,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 5833 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 5835 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
 | `asagi-browser.js` | 190 | ASAGI - Navegador propio del asistente (version "BrowOS" para Asagi). |
@@ -116,6 +116,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `sw.js` | 168 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 | `sync-memoria.js` | 143 | ASAGI - Sync de memoria selectiva (lado Asagi). Espejo JS de sync_memoria.py de ARIA. |
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
+| `test_mundo.js` | 36 | Pruebas del espejo Mundo de ASAGI (mundo.js): helpers PUROS, sin Android ni DOM. |
 | `tipeo.js` | 103 | Juego de tipeo «Defensa» (idea de Typing Attack, con la paleta de ASAGI): caen palabras, las escribes y la torreta las |
 | `traspaso.js` | 66 | Traspaso celular ↔ PC (robado de la «memoria unificada» de ECC: pasar el trabajo de un agente a otro con su contexto). |
 | `tutor-idiomas.js` | 66 | ASAGI - Tutor de idiomas (idea de la guía "Claude Language Tutor"): ASAGI te enseña cualquier |
@@ -200,7 +201,8 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/ui/isla.py` | 105 | ARIA - Isla (idea de «Dynamic Island for Windows»): pastilla arriba al centro de la pantalla, siempre encima. |
 | `aria/ui/mascota.py` | 194 | ARIA - Mascota de escritorio: su rostro flotando sobre el escritorio, sin ventana. |
 | `aria/ui/rostro_aria.py` | 241 | ARIA - Rostro (cuerpo 'rostro'): cara original de ARIA en QPainter, sin dependencias. |
-| `aria/ui_shell.py` | 3110 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
+| `aria/ui_shell.py` | 3137 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
+| `aria/unificador.py` | 87 | ARIA - Unificador: deja UNA sola ARIA y archiva (no borra) las versiones viejas. |
 | `aria/uso_aria.py` | 133 | ARIA - Panel de uso (equivalente al de ASAGI; idea del dashboard del JARVIS del video): |
 | `aria/video_explicativo.py` | 171 | ARIA - Video explicativo (idea de beatreel): de un guion de texto arma un video con rótulos |
 | `aria/vista_previa_aria.py` | 45 | ARIA - Vista previa de acciones (idea del JARVIS del video: antes de dar algo por hecho, te |

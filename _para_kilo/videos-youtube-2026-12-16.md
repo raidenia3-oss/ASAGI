@@ -24,9 +24,15 @@ Clasificación y qué se hace con cada uno:
 - **pyVideoTrans**: en `aria/editor_video.py` → «subtítulos automáticos» (whisper→.srt→quemar) y
   «dobla el último video» (voz de AURA con piper). Reusa faster-whisper + piper (ya aprobados).
 
+## Hecho después (aprobado por Daniel 16-dic-2026, 22:29)
+- **Modo ligero de ASAGI** (idea Cheip OS) → ✅ `modo-ligero.js`: «modo ligero»/«modo normal».
+  Apaga el fondo animado (guard en el loop de `wallpaper.js`) y las animaciones, marca
+  `window._asagiLigero`. Se recuerda y se aplica al abrir. 3 pruebas.
+- **Doblaje a OTRO idioma** → ✅ `aria/traductor.py` (argostranslate, se instala solo via
+  `extras_pc.py`). `doblar()` ahora detecta el idioma del video, traduce al español y locuta con
+  la voz de AURA. Degrada sin romper si falta el traductor.
+
 ## Pendiente / propuestas
-- **Modo ligero de ASAGI** (idea Cheip OS) — construir toggle de bajo consumo para el cel de 4 GB.
-- **Doblaje a OTRO idioma** — hoy el doblaje es misma lengua (locución de AURA). Para traducir
-  (p. ej. inglés→español) falta un traductor offline (argostranslate o similar) → pedir OK a Daniel.
 - **Apps del video #1** — cuando se puedan leer (bot-check), sacar los nombres y evaluar equivalentes.
-- **Avatares 3D** — en `_para_kilo/avatares-3d-para-kilo.md` (LivePortrait/Hunyuan3D, GPU → Kilo).
+- **Avatares 3D** — Kilo ya los está haciendo en su rama `feat/aria-unified` (motor 3D PyOpenGL +
+  media_extractor). Guía en `_para_kilo/avatares-3d-para-kilo.md` por si sube a GPU (LivePortrait).

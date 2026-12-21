@@ -1,6 +1,7 @@
 """ARIA - Instala sola los extras de voz (sin que Daniel haga nada a mano).
 
-Extras aprobados por Daniel: faster-whisper (dictado y oído sin internet) y piper-tts (voz natural).
+Extras aprobados por Daniel: faster-whisper (dictado y oído sin internet), piper-tts (voz natural)
+y argostranslate (traducir offline, para doblar videos de otro idioma, aprobado 16-dic-2026).
 Se instalan una vez, en segundo plano, con el pip del mismo .venv de ARIA. Si algo falla, ARIA sigue
 con lo de siempre (pyttsx3 / sin dictado) y lo reintenta al día siguiente.
 También baja la voz de Piper (es_MX «claude», femenina) a data/voces.
@@ -18,7 +19,7 @@ DATA = os.path.join(BASE, "data")
 ESTADO = os.path.join(DATA, "extras_estado.json")
 VOCES = os.path.join(DATA, "voces")
 
-PAQUETES = {"faster_whisper": "faster-whisper", "piper": "piper-tts", "qrcode": "qrcode"}
+PAQUETES = {"faster_whisper": "faster-whisper", "piper": "piper-tts", "qrcode": "qrcode", "argostranslate": "argostranslate"}
 VOZ = os.environ.get("ARIA_VOZ_PIPER", "es_MX-claude-high")
 _HF = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
 _lock = threading.Lock()

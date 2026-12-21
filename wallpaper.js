@@ -629,6 +629,7 @@ function crearWallpaper(canvas, opts) {
   function loop(ts) {
     if (!corriendo) return;
     raf = window.requestAnimationFrame(loop);
+    if (window._asagiLigero) return;           // modo ligero: no dibuja (ahorra CPU/batería); resume solo al apagarlo
     if (ts - ultimo < fpsInterval) return;     // ~30 fps normal, ~15 fps bajo consumo
     ultimo = ts; t += fpsInterval / 1000;
     dibujar();

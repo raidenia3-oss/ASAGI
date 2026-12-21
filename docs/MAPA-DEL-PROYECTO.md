@@ -1,4 +1,4 @@
-# Mapa del proyecto (generado el 2026-12-17)
+# Mapa del proyecto (generado el 2026-12-21)
 
 Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scripts/mapa-proyecto.mjs`.
 
@@ -9,7 +9,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 5819 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 5848 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
 | `asagi-browser.js` | 190 | ASAGI - Navegador propio del asistente (version "BrowOS" para Asagi). |
@@ -46,6 +46,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `enlace.js` | 401 | ASAGI <-> ARIA: enlace propio, sin servidores. |
 | `entrevista.js` | 122 | Capa 1 del «mapa de mi Jarvis»: que ASAGI te CONOZCA. Te entrevista como a un empleado nuevo, una pregunta a la vez, |
 | `equipo.js` | 75 | ASAGI - Mesa de expertos (enjambre con roles): varios "expertos" deliberan una tarea. |
+| `escucha-continua.js` | 63 | ASAGI - Escucha continua / modo reunión (idea de Omi): escucha TODO por el micrófono, |
 | `escucha-resumen.js` | 128 | ASAGI - Escuchar y resumir (idea de Omi, la IA de vestir que escucha y resume el día). |
 | `escucha.js` | 70 | ASAGI - "Hey ASAGI": modo escucha opcional. Usa el reconocimiento de voz del navegador (el mismo |
 | `escudo.js` | 157 | Escudo de navegación de ASAGI: revisa un enlace ANTES de abrirlo y limpia lo que una página intenta ordenarle. |
@@ -73,6 +74,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `memoria.js` | 176 | ASAGI - Memoria local (grafo de conocimiento ligero). Port de conocimiento.py de ARIA. |
 | `menu.js` | 109 | Menú de la semana sin internet ni cerebro (idea del planificador de comidas de Yuvomi, github.com/ulsklyc/yuvomi): |
 | `modelo-grande.js` | 68 | ASAGI - Modelo grande opcional (1.5B): mejor cerebro offline cuando hay espacio. Lo baja por |
+| `modo-ligero.js` | 66 | ASAGI - Modo ligero / ahorro (idea de Cheip OS: Linux en móviles de 1 GB). Para el HONOR X6d de |
 | `monitor.js` | 74 | ASAGI - Monitor de servicios (idea de Uptime Kuma, sin servidor). Vigila si tus |
 | `mundo.js` | 242 | ASAGI - El Mundo: mapa-juego estilo JUJUTSU KAISEN + POKÉMON (diseño base de Kilo), pero CABLEADO: |
 | `musica.js` | 219 | Reproductor de música de ASAGI (las canciones guardadas en el celular). |
@@ -111,9 +113,10 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `sin-cerebro.js` | 304 | ASAGI sin cerebro: lo que resuelve SOLA, sin modelo, sin key y sin ARIA. |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
-| `sw.js` | 166 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `sw.js` | 168 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 | `sync-memoria.js` | 143 | ASAGI - Sync de memoria selectiva (lado Asagi). Espejo JS de sync_memoria.py de ARIA. |
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
+| `test_mundo.js` | 36 | Pruebas del espejo Mundo de ASAGI (mundo.js): helpers PUROS, sin Android ni DOM. |
 | `tipeo.js` | 103 | Juego de tipeo «Defensa» (idea de Typing Attack, con la paleta de ASAGI): caen palabras, las escribes y la torreta las |
 | `traspaso.js` | 66 | Traspaso celular ↔ PC (robado de la «memoria unificada» de ECC: pasar el trabajo de un agente a otro con su contexto). |
 | `tutor-idiomas.js` | 66 | ASAGI - Tutor de idiomas (idea de la guía "Claude Language Tutor"): ASAGI te enseña cualquier |
@@ -126,7 +129,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `vista-previa.js` | 70 | ASAGI - Vista previa de acciones (idea del JARVIS del video: antes de dar algo por hecho, |
 | `vistas.js` | 119 | ASAGI - Vistas: buscar en tu bandeja y tu memoria con filtros, y guardar esas búsquedas. |
 | `voz.js` | 160 | ASAGI - Voz + Sigilo. Asagi habla por TTS, pero con DISCRECION: |
-| `wallpaper.js` | 706 | ASAGI - Wallpaper animado (v3): PERSONALIZABLE. |
+| `wallpaper.js` | 707 | ASAGI - Wallpaper animado (v3): PERSONALIZABLE. |
 | `wiki.js` | 71 | Wikipedia en español SIN internet, guardada en la tarjeta SD (la arma ARIA en la PC y ASAGI se la trae por WiFi). |
 | `workmanager.js` | 49 | WorkManager nativo (Java plugin) para ASAGI: vigía/YouTube/Musa en background |
 | `youtube.js` | 290 | YouTube en ASAGI (sin claves de YouTube ni contraseñas): |
@@ -152,14 +155,16 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/cookies_pc.py` | 222 | ARIA - Usar las sesiones de TU Chrome (Daniel, 18-nov-2026): que ARIA entre a las páginas ya conectada, |
 | `aria/correo.py` | 461 | ARIA - Tu Gmail: lo revisa, resume, saca pendientes y aprende (contactos, temas, tu estilo). |
 | `aria/desktop_ui.py` | 3661 | ARIA Desktop UI - PyQt5 window with orb visual, chat, and IPC client. |
-| `aria/dictado_pc.py` | 228 | ARIA - Dictado en cualquier programa (idea de OpenWhispr), sin internet. |
-| `aria/editor_video.py` | 498 | ARIA - Editor de video propio (usa ffmpeg; aprobado por Daniel el 16-nov-2026). Todo en la PC, nada se sube. |
+| `aria/dictado_pc.py` | 245 | ARIA - Dictado en cualquier programa (idea de OpenWhispr), sin internet. |
+| `aria/editor_video.py` | 623 | ARIA - Editor de video propio (usa ffmpeg; aprobado por Daniel el 16-nov-2026). Todo en la PC, nada se sube. |
 | `aria/enlace.py` | 473 | ARIA <-> ASAGI: enlace propio, sin servidores ni puertos (regla v2). |
 | `aria/enlace_qr.py` | 88 | ARIA - Muestra el QR de enlace para que ASAGI se empareje escaneandolo. |
 | `aria/ensenar.py` | 170 | ARIA - Modo enseñar: le muestras una tarea UNA vez y queda guardada como rutina. |
 | `aria/equipo.py` | 119 | ARIA - Mesa de expertos (enjambre con roles), versión por RONDAS reales (lo pesado lo hace la PC): |
 | `aria/escritorio_pc.py` | 321 | ARIA - Escritorio propio: launcher de apps + archivos + ventanas (un «sistema operativo» chico encima de Windows). |
-| `aria/extras_pc.py` | 133 | ARIA - Instala sola los extras de voz (sin que Daniel haga nada a mano). |
+| `aria/escucha_continua.py` | 89 | ARIA - Escucha continua / modo reunión (idea de Omi). Graba el micrófono con MCI (lo que trae |
+| `aria/escucha_resumen.py` | 125 | ARIA - Escuchar y resumir (idea de Omi). Port del escucha-resumen.js de ASAGI. |
+| `aria/extras_pc.py` | 134 | ARIA - Instala sola los extras de voz (sin que Daniel haga nada a mano). |
 | `aria/flujos_aria.py` | 208 | ARIA - Constructor de flujos (equivalente al de ASAGI; idea del JARVIS del video): encadena |
 | `aria/fondo_foto.py` | 174 | ARIA - Tu fondo de pantalla, trabajado por ARIA para que se vea bien con su interfaz. |
 | `aria/google_link.py` | 270 | Vinculación de cuenta Google para ASAGI (por servicio). |
@@ -190,12 +195,14 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/sesiones.py` | 125 | ARIA - Sesiones: «conecta <sitio>» una vez y ARIA entra a ese sitio ya logueada cuando navega por ti. |
 | `aria/slop_guard.py` | 52 | Guard anti-slop (basado en el video "Al fin se resolucion el problema #1 de Claude (slop IA)"). |
 | `aria/taller_web.py` | 347 | ARIA - Taller web: «crea una web de pollería en Breña» -> sitio de una página, listo para abrir. |
+| `aria/traductor.py` | 56 | ARIA - Traductor offline (argostranslate), aprobado por Daniel el 16-dic-2026. |
 | `aria/tutor_idiomas.py` | 87 | ARIA - Tutor de idiomas (idea de la guía "Claude Language Tutor"): ARIA te enseña cualquier |
 | `aria/ui/escritorio_ui.py` | 301 | Pestañas del escritorio de ARIA: Apps (launcher), Archivos y Ventanas. Usa escritorio.py (la lógica). |
 | `aria/ui/isla.py` | 105 | ARIA - Isla (idea de «Dynamic Island for Windows»): pastilla arriba al centro de la pantalla, siempre encima. |
 | `aria/ui/mascota.py` | 194 | ARIA - Mascota de escritorio: su rostro flotando sobre el escritorio, sin ventana. |
 | `aria/ui/rostro_aria.py` | 241 | ARIA - Rostro (cuerpo 'rostro'): cara original de ARIA en QPainter, sin dependencias. |
-| `aria/ui_shell.py` | 3071 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
+| `aria/ui_shell.py` | 3137 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
+| `aria/unificador.py` | 87 | ARIA - Unificador: deja UNA sola ARIA y archiva (no borra) las versiones viejas. |
 | `aria/uso_aria.py` | 133 | ARIA - Panel de uso (equivalente al de ASAGI; idea del dashboard del JARVIS del video): |
 | `aria/video_explicativo.py` | 171 | ARIA - Video explicativo (idea de beatreel): de un guion de texto arma un video con rótulos |
 | `aria/vista_previa_aria.py` | 45 | ARIA - Vista previa de acciones (idea del JARVIS del video: antes de dar algo por hecho, te |

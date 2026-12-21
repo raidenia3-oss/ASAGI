@@ -1218,6 +1218,55 @@ chatForm.addEventListener('submit', async (event) => {
     const TR = window.AsagiTraspaso, c = !reesc && TR && TR.parsear(text);
     if (c) { input.value = ''; TR.ejecutar(c, tareaDecir(), state.messages.map((m) => ({ rol: m.sender === 'user' ? 'user' : 'bot', texto: m.text }))); return; }
   }
+  // Escuchar y resumir (idea de Omi): «resume: …» · «saca pendientes de: …» · «escucha y resume».
+  // Saca resumen en viñetas + pendientes (se agregan solos) + datos concretos, sin cerebro.
+  {
+    const ER = window.AsagiEscuchaResumen;
+    const c = !reesc && ER && ER.parsear(text);
+    if (c) {
+      input.value = '';
+      if (c.accion === 'pedir') { appendMessage('bot', '🎧 Pégame la charla, nota o transcripción así: «resume: …» y te la dejo en viñetas, con los pendientes y los datos importantes.'); return; }
+      const r = ER.procesar(c.texto);
+      if (r.vacio) { appendMessage('bot', 'No encontré mucho que resumir ahí. Mándame un texto más largo.'); return; }
+      let out = '';
+      if (c.accion !== 'pendientes' && r.resumen.length) out += '📝 Resumen:\n' + r.resumen.map((x) => '• ' + x).join('\n') + '\n\n';
+      if (r.pendientes.length) {
+        out += '✅ Pendientes:\n' + r.pendientes.map((p) => '• ' + p.texto + (p.cuando ? ' (' + p.cuando + ')' : '')).join('\n') + '\n';
+        try { if (window._asagiPendAgregar) { r.pendientes.forEach((p) => window._asagiPendAgregar(p.texto)); out += '  ↳ los agregué a tus pendientes.\n'; } } catch (e) {}
+        out += '\n';
+      }
+      if (c.accion !== 'pendientes' && r.datos.length) out += '💡 Datos para recordar:\n' + r.datos.map((x) => '• ' + x).join('\n') + '\n  ↳ dime «recuerda que …» para guardar alguno.';
+      appendMessage('bot', out.trim());
+      return;
+    }
+  }
+  // Escucha continua / modo reunión (idea de Omi): «graba la reunión»/«modo reunión» … «ya resume».
+  {
+    const EC = window.AsagiEscuchaContinua, ER = window.AsagiEscuchaResumen;
+    const c = !reesc && EC && EC.parsear(text);
+    if (c) {
+      input.value = '';
+      if (c.on) { EC.iniciar(tareaDecir()); return; }
+      const t = EC.detener();
+      if (!t || t.length < 15) { appendMessage('bot', '🎙 Escucha apagada. No alcancé a oír lo suficiente para resumir.'); return; }
+      const r = ER ? ER.procesar(t) : null;
+      if (!r || r.vacio) { appendMessage('bot', '🎙 Listo. No saqué mucho en claro de lo que oí.'); return; }
+      let out = '🎙 Resumen de lo que escuché:\n';
+      if (r.resumen.length) out += r.resumen.map((x) => '• ' + x).join('\n') + '\n';
+      if (r.pendientes.length) {
+        out += '\n✅ Pendientes:\n' + r.pendientes.map((p) => '• ' + p.texto + (p.cuando ? ' (' + p.cuando + ')' : '')).join('\n') + '\n';
+        try { if (window._asagiPendAgregar) { r.pendientes.forEach((p) => window._asagiPendAgregar(p.texto)); out += '  ↳ los agregué a tus pendientes.\n'; } } catch (e) {}
+      }
+      if (r.datos.length) out += '\n💡 Datos:\n' + r.datos.map((x) => '• ' + x).join('\n');
+      appendMessage('bot', out.trim());
+      return;
+    }
+  }
+  // Modo ligero / ahorro (idea de Cheip OS): «modo ligero» / «modo normal».
+  {
+    const ML = window.AsagiModoLigero, c = !reesc && ML && ML.parsear(text);
+    if (c) { input.value = ''; ML.ejecutar(c, (m) => appendMessage('bot', m)); return; }
+  }
   // Instintos (idea de ECC): hábitos con confianza. «sé más corto», «sin emojis»… se aprenden y se contestan aquí;
   // lo demás solo se observa (rutinas por hora del día) y la conversación sigue normal.
   {
@@ -1581,7 +1630,7 @@ chatForm.addEventListener('submit', async (event) => {
     }
   }
   // Modelo grande opcional (1.5B) cuando hay espacio.
-  if (window.AsagiModeloGrande && window.AsagiModeloGrande.parsear(text)) { window.AsagiModeloGrande.bajar(tareaDecir()); return; }
+  { const _mg = window.AsagiModeloGrande && window.AsagiModeloGrande.parsear(text); if (_mg) { window.AsagiModeloGrande.bajar(tareaDecir(), _mg); return; } }
   // Indexar apuntes (archivos) para el RAG.
   if (window.AsagiNotasRAG && window.AsagiNotasRAG.comandoIndexar && window.AsagiNotasRAG.comandoIndexar(text)) {
     const di = tareaDecir(); Promise.resolve(window.AsagiNotasRAG.indexar()).then((r) => di(r && r.ok ? ('📂 Listo: veo ' + r.n + ' apunte(s) .txt/.md. Ahora «pregúntale a mis notas: …» también busca ahí. Pon más archivos en la carpeta asagi-notas.') : '📂 Para indexar apuntes necesito Termux. Mientras, busco en tu memoria.')); return;
@@ -3672,7 +3721,9 @@ if ('serviceWorker' in navigator) {
     if (!(await termuxTieneModelo())) return '';
     const limpio = String(prompt).replace(/\s+/g, ' ').trim().slice(0, 1200);
     const b64 = btoa(unescape(encodeURIComponent(limpio)));
-    const cmd = "echo '" + b64 + "' | base64 -d | llama-cli -m " + (window._asagiTermuxModelo || _termuxModelo) + " -n 240 2>/dev/null";
+    // Modo ligero: si está el modelo chico, úsalo (menos RAM/CPU en el cel), aunque haya 3B.
+    const modeloUsar = (window._asagiLigero && window._asagiTermuxChico) ? window._asagiTermuxChico : (window._asagiTermuxModelo || _termuxModelo);
+    const cmd = "echo '" + b64 + "' | base64 -d | llama-cli -m " + modeloUsar + " -n 240 2>/dev/null";
     const r = await AC.termuxRun({ cmd: cmd, timeoutMs: 240000 });   // el 3B es más lento: más margen
     return limpiarSalidaLlama((r && r.stdout) || '');
   }
@@ -5363,7 +5414,7 @@ if ('serviceWorker' in navigator) {
       if (window.AsagiBrainBridge) { window._asagiTermuxListo = false; return; }
       const AC = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiControl;
       if (!AC || !AC.termuxRun) { window._asagiTermuxListo = false; return; }
-      const r = await AC.termuxRun({ cmd: 'command -v llama-cli >/dev/null 2>&1 && command -v nix-portable >/dev/null 2>&1; NX=$?; if ! command -v llama-cli >/dev/null 2>&1; then echo SINCLI; elif [ -f ~/asagi-3b.gguf ]; then echo M3B nix=$NX; elif [ -f ~/asagi.gguf ]; then echo M05 nix=$NX; else echo SINMOD; fi', timeoutMs: 20000 });
+      const r = await AC.termuxRun({ cmd: 'command -v llama-cli >/dev/null 2>&1 && command -v nix-portable >/dev/null 2>&1; NX=$?; HC=0; [ -f ~/asagi.gguf ] && HC=1; if ! command -v llama-cli >/dev/null 2>&1; then echo SINCLI; elif [ -f ~/asagi-3b.gguf ]; then echo M3B hc=$HC nix=$NX; elif [ -f ~/asagi.gguf ]; then echo M05 nix=$NX; else echo SINMOD; fi', timeoutMs: 20000 });
       const o = (r && r.stdout) || '';
       const prev = window._asagiTermuxListo;
       // Falta el motor (llama-cli): instálalo SOLO una vez (regla: nada manual). Si no, el modelo
@@ -5375,8 +5426,8 @@ if ('serviceWorker' in navigator) {
         window._asagiTermuxListo = undefined;
         return detectar();   // reintenta la detección ya con el motor instalado
       }
-      if (/M3B/.test(o)) { window._asagiTermuxModelo = '~/asagi-3b.gguf'; window._asagiTermuxListo = true; }
-      else if (/M05/.test(o)) { window._asagiTermuxModelo = '~/asagi.gguf'; window._asagiTermuxListo = true; }
+      if (/M3B/.test(o)) { window._asagiTermuxModelo = '~/asagi-3b.gguf'; window._asagiTermuxChico = /hc=1/.test(o) ? '~/asagi.gguf' : null; window._asagiTermuxListo = true; }
+      else if (/M05/.test(o)) { window._asagiTermuxModelo = '~/asagi.gguf'; window._asagiTermuxChico = '~/asagi.gguf'; window._asagiTermuxListo = true; }
       else { window._asagiTermuxListo = false; }
       try { refreshBrainStatus(); } catch (e) {}
       if (window._asagiTermuxListo && !prev && !avisado) {

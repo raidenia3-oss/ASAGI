@@ -89,6 +89,10 @@
    "previos": [],
    "sha256": "9722c73078bb8ffc72b5499fcefe4a7926ccb4688f33cd1e7486d9791d87fc22"
   },
+  "clave_ia.py": {
+   "previos": [],
+   "sha256": "b041f8d66ca30ae1126683749aea7f1306e26e03625bee7df5fd92bf98577701"
+  },
   "componentes.py": {
    "previos": [
     "265bbcbc7fb95349b34b2b75c9ee80f8031ef39930c12e9aaf7f9ab829ad3d52"
@@ -168,9 +172,10 @@
   "extras_pc.py": {
    "previos": [
     "e825308e6c66fca6e262ecd3db8df880ba2c457a0fc43ba8552cf67acd31f9d2",
-    "dc054a74c122ec098004ad4afbb0f355946ae873423e1b7cbb5ac584c10f1d75"
+    "dc054a74c122ec098004ad4afbb0f355946ae873423e1b7cbb5ac584c10f1d75",
+    "cf0805137e3507f349df0c3f0f50f701046fa1c981eb2d5be2d426ab893702d2"
    ],
-   "sha256": "cf0805137e3507f349df0c3f0f50f701046fa1c981eb2d5be2d426ab893702d2"
+   "sha256": "553d1a9b9591c18764ccaa97c00aa25eee46664304b506efe4900b516309e791"
   },
   "flujos_aria.py": {
    "previos": [
@@ -203,6 +208,14 @@
   "interprete_aria.py": {
    "previos": [],
    "sha256": "50ee00f7b64d1665b696ea2344fb4fbfe1a8c7d1ed6295b8313b6f137e6fa495"
+  },
+  "kaggle_gpu.py": {
+   "previos": [],
+   "sha256": "1cc04885ade061f41cd4a2578b8136afb721a5c06fd75bea2ac8e285aa81d560"
+  },
+  "kaggle_trabajos.py": {
+   "previos": [],
+   "sha256": "fb0dde831a6e967b72fa6e87534a8230ea15bb7ae37f7f7f1aa62b421d8a9838"
   },
   "limpieza_pc.py": {
    "previos": [],
@@ -368,10 +381,6 @@
   },
   "ui_shell.py": {
    "previos": [
-    "a8de89067fe176efde9383d3c8f4d601023148b43725f833e17f9dd1b7b42c0a",
-    "8cb8328183a7ec89656335245d7bdb4e7edc07c3439e38dc806f3762d1804e36",
-    "9c622fba346cfd42ab6e73e1fdf21e2edc650c40deca7a0627f3b80899a7e86e",
-    "7eb4c8eeae477e03a96956896acd67b02ee4cf2a6f11f2e90b545efbb5f1b4b6",
     "104e7fee44bdf7ff334f5184530e3440e9fb09f0c9846cc9e9b9a800ba579293",
     "abe8694af6ed51683904a45b7328c26a42b3f1999d0e77d798bf93eaf3729042",
     "df11ac29564e39aaea20c4a69a108fb690171fa145ee46b0a9f2ea2ec3ac4c34",
@@ -387,9 +396,17 @@
     "3aa22590a88f041818c501cf289a8985863b24b74ad7ab956c3ee8868cc24237",
     "3ae29e0e7c9850c8062edb6204f648c750d1f5c7c4074a784d437957a9271d38",
     "f72e255f86f4d6cac3118eb4ac5b153f366a3892388a2dfa42127b7f00f4d0af",
-    "5b47b88023a2c35a90da239917717ec170216c0a1ce3d3c0fd0b9c23fc033583"
+    "5b47b88023a2c35a90da239917717ec170216c0a1ce3d3c0fd0b9c23fc033583",
+    "f43290eb2819d47bc3d46d4d65031b1e73699faa0b118287672d2059072bdc24",
+    "6570dcb81ba9184ac7160f81c49a077aeca1d828c38153c65c0c1d981ead6916",
+    "e7822f4243cbaeb518145ec2a5b727a0c9e620db7fae382dd080244a59292fcd",
+    "07c8889f5cb2e8a9f1522f5af0ac7e80b9fc1df11b54daeb20d702521276f08f"
    ],
-   "sha256": "f43290eb2819d47bc3d46d4d65031b1e73699faa0b118287672d2059072bdc24"
+   "sha256": "73a1d869711e782c9e42f214874dc86b6cec42b5aa8dc9edb5d6c2b793312a6d"
+  },
+  "unificador.py": {
+   "previos": [],
+   "sha256": "c05f1b59a055f798aa0c810bc0b322033a226e2cb18da394ffdd8b64da42400f"
   },
   "uso_aria.py": {
    "previos": [],

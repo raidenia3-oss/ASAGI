@@ -209,6 +209,10 @@
    "previos": [],
    "sha256": "1cc04885ade061f41cd4a2578b8136afb721a5c06fd75bea2ac8e285aa81d560"
   },
+  "kaggle_trabajos.py": {
+   "previos": [],
+   "sha256": "fb0dde831a6e967b72fa6e87534a8230ea15bb7ae37f7f7f1aa62b421d8a9838"
+  },
   "limpieza_pc.py": {
    "previos": [],
    "sha256": "2ba6edaf65455a1046f8ef5b624dd73403bc0213ff1f8afc2e015e0d758b5501"
@@ -373,7 +377,6 @@
   },
   "ui_shell.py": {
    "previos": [
-    "9c622fba346cfd42ab6e73e1fdf21e2edc650c40deca7a0627f3b80899a7e86e",
     "7eb4c8eeae477e03a96956896acd67b02ee4cf2a6f11f2e90b545efbb5f1b4b6",
     "104e7fee44bdf7ff334f5184530e3440e9fb09f0c9846cc9e9b9a800ba579293",
     "abe8694af6ed51683904a45b7328c26a42b3f1999d0e77d798bf93eaf3729042",
@@ -392,9 +395,10 @@
     "f72e255f86f4d6cac3118eb4ac5b153f366a3892388a2dfa42127b7f00f4d0af",
     "5b47b88023a2c35a90da239917717ec170216c0a1ce3d3c0fd0b9c23fc033583",
     "f43290eb2819d47bc3d46d4d65031b1e73699faa0b118287672d2059072bdc24",
-    "6570dcb81ba9184ac7160f81c49a077aeca1d828c38153c65c0c1d981ead6916"
+    "6570dcb81ba9184ac7160f81c49a077aeca1d828c38153c65c0c1d981ead6916",
+    "e7822f4243cbaeb518145ec2a5b727a0c9e620db7fae382dd080244a59292fcd"
    ],
-   "sha256": "e7822f4243cbaeb518145ec2a5b727a0c9e620db7fae382dd080244a59292fcd"
+   "sha256": "07c8889f5cb2e8a9f1522f5af0ac7e80b9fc1df11b54daeb20d702521276f08f"
   },
   "unificador.py": {
    "previos": [],

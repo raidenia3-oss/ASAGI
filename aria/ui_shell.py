@@ -707,6 +707,16 @@ if _QT:
                         _ck.instalar_cryptography()
                 except Exception:
                     pass
+                try:                 # instala solo el token de Kaggle (si Daniel lo bajó) en ~/.kaggle
+                    import kaggle_gpu as _kg
+                    _kg.instalar_credenciales()
+                except Exception:
+                    pass
+                try:                 # manda la clave de IA al celular por el enlace (cerebro nube sin tocar nada)
+                    import clave_ia as _cia
+                    _cia.enviar_si_hay()
+                except Exception:
+                    pass
             import threading as _th0
             _th0.Thread(target=_calentar, daemon=True).start()
             if self.toggles.get("mascota"):
@@ -1297,6 +1307,64 @@ if _QT:
                 self._linea("Correo · API: %s · IMAP: %s · web (sesión de Google): %s.%s" % (
                     "sí" if m["api"] else "no", "sí" if m["imap"] else "no", "sí" if m.get("web") else "no",
                     ("\nÚltima revisión: %d correos." % u["n"]) if u else ""), "aria")
+            return True
+
+        def _cmd_kaggle(self, t):
+            """GPU gratis de Kaggle (obrero para jobs pesados). «kaggle estado» / «prueba kaggle»."""
+            import re as _re
+            n = _re.sub(r"\s+", " ", (t or "").strip().lower())
+            mimg = _re.match(r"^(?:genera|crea|dibuja)\s+(imagen|foto)\s*[:：]\s*(.+)$", t, _re.I)
+            mvid = _re.match(r"^(?:genera|crea)\s+video\s*[:：]\s*(.+)$", t, _re.I)
+            if not mimg and not mvid and not _re.match(r"^(kaggle( estado| gpu)?|prueba(r)? kaggle|estado (de )?kaggle)$", n):
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            try:
+                import kaggle_gpu as _k
+            except Exception as exc:
+                self._linea("No pude cargar el módulo de Kaggle: %s" % exc, "aria"); return True
+            if mimg or mvid:
+                import kaggle_trabajos as _kt
+                tipo = "imagen" if mimg else "video"
+                prompt = (mimg.group(2) if mimg else mvid.group(1)).strip()
+                self._linea("Mando el trabajo de %s a la GPU gratis de Kaggle (puede tardar unos minutos)…" % tipo, "sys")
+                import threading as _th2
+                def _hjob():
+                    cola = getattr(self, "_bots_cola", None)
+                    say = (lambda m: cola.put(m)) if cola is not None else (lambda m: self._linea(m, "aria"))
+                    if not _k.disponible():
+                        say("🧩 Kaggle aún no está listo (falta el token o el paquete). Reintenta en un momento."); return
+                    codigo, titulo = _kt.generar(tipo, prompt=prompt)
+                    r = _k.lanzar(codigo, titulo=titulo, gpu=True, internet=True)
+                    if not r.get("ok"):
+                        say("No pude lanzar: " + r.get("error", "")); return
+                    say("Subido (%s). Esperando a la GPU…" % r["ref"])
+                    fin = _k.esperar(r["ref"], timeout_min=20)
+                    dest = os.path.join(os.path.expanduser("~"), ".aria_kaggle", "salida_" + tipo)
+                    _k.bajar_salida(r["ref"], dest)
+                    say("🎨 Listo (%s). Resultado en %s" % (fin, dest))
+                _th2.Thread(target=_hjob, daemon=True).start()
+                return True
+            prueba = "prueba" in n
+            self._linea("Reviso Kaggle…" if not prueba else "Lanzo una prueba a la GPU de Kaggle (puede tardar unos minutos)…", "sys")
+            import threading as _th
+
+            def _hilo():
+                cola = getattr(self, "_bots_cola", None)
+                def _say(m):
+                    (cola.put(m) if cola is not None else self._linea(m, "aria"))
+                if not _k.disponible():
+                    _say("🧩 Kaggle aún no está listo: falta el kaggle.json o el paquete. Si acabas de bajar el token, guárdalo (queda en Descargas) y reintenta; yo lo instalo solo en ~/.kaggle."); return
+                if not prueba:
+                    _say("✅ Kaggle conectado como «%s». GPU lista para jobs (entrenar AURA, avatar, voz/video)." % (_k.usuario() or "?")); return
+                r = _k.lanzar(_k.PRUEBA, titulo="AURA prueba GPU", gpu=True, internet=True)
+                if not r.get("ok"):
+                    _say("No pude lanzar la prueba: " + r.get("error", "")); return
+                _say("Subí la prueba (%s). Esperando a la GPU…" % r["ref"])
+                fin = _k.esperar(r["ref"], timeout_min=15)
+                dest = os.path.join(os.path.expanduser("~"), ".aria_kaggle", "salida_prueba")
+                _k.bajar_salida(r["ref"], dest)
+                _say("🧪 Prueba terminada (%s). Salida en %s. Si ves una tabla de 'nvidia-smi' con una Tesla T4, la GPU gratis quedó operativa." % (fin, dest))
+            _th.Thread(target=_hilo, daemon=True).start()
             return True
 
         def _cmd_unificar(self, t):
@@ -2688,6 +2756,8 @@ if _QT:
             if self._cmd_qr(t):
                 return
             if self._cmd_sesiones(t):
+                return
+            if self._cmd_kaggle(t):
                 return
             if self._cmd_unificar(t):
                 return

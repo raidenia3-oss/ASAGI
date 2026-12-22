@@ -712,6 +712,11 @@ if _QT:
                     _kg.instalar_credenciales()
                 except Exception:
                     pass
+                try:                 # manda la clave de IA al celular por el enlace (cerebro nube sin tocar nada)
+                    import clave_ia as _cia
+                    _cia.enviar_si_hay()
+                except Exception:
+                    pass
             import threading as _th0
             _th0.Thread(target=_calentar, daemon=True).start()
             if self.toggles.get("mascota"):

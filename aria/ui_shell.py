@@ -1299,6 +1299,40 @@ if _QT:
                     ("\nÚltima revisión: %d correos." % u["n"]) if u else ""), "aria")
             return True
 
+        def _cmd_kaggle(self, t):
+            """GPU gratis de Kaggle (obrero para jobs pesados). «kaggle estado» / «prueba kaggle»."""
+            import re as _re
+            n = _re.sub(r"\s+", " ", (t or "").strip().lower())
+            if not _re.match(r"^(kaggle( estado| gpu)?|prueba(r)? kaggle|estado (de )?kaggle)$", n):
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            try:
+                import kaggle_gpu as _k
+            except Exception as exc:
+                self._linea("No pude cargar el módulo de Kaggle: %s" % exc, "aria"); return True
+            prueba = "prueba" in n
+            self._linea("Reviso Kaggle…" if not prueba else "Lanzo una prueba a la GPU de Kaggle (puede tardar unos minutos)…", "sys")
+            import threading as _th
+
+            def _hilo():
+                cola = getattr(self, "_bots_cola", None)
+                def _say(m):
+                    (cola.put(m) if cola is not None else self._linea(m, "aria"))
+                if not _k.disponible():
+                    _say("🧩 Kaggle aún no está listo: falta el kaggle.json o el paquete. Si acabas de bajar el token, guárdalo (queda en Descargas) y reintenta; yo lo instalo solo en ~/.kaggle."); return
+                if not prueba:
+                    _say("✅ Kaggle conectado como «%s». GPU lista para jobs (entrenar AURA, avatar, voz/video)." % (_k.usuario() or "?")); return
+                r = _k.lanzar(_k.PRUEBA, titulo="AURA prueba GPU", gpu=True, internet=True)
+                if not r.get("ok"):
+                    _say("No pude lanzar la prueba: " + r.get("error", "")); return
+                _say("Subí la prueba (%s). Esperando a la GPU…" % r["ref"])
+                fin = _k.esperar(r["ref"], timeout_min=15)
+                dest = os.path.join(os.path.expanduser("~"), ".aria_kaggle", "salida_prueba")
+                _k.bajar_salida(r["ref"], dest)
+                _say("🧪 Prueba terminada (%s). Salida en %s. Si ves una tabla de 'nvidia-smi' con una Tesla T4, la GPU gratis quedó operativa." % (fin, dest))
+            _th.Thread(target=_hilo, daemon=True).start()
+            return True
+
         def _cmd_unificar(self, t):
             """Unificar ARIA: archivar (no borrar) las versiones viejas. «unifica aria» (reporte) /
             «archiva las arias viejas» (lo hace)."""
@@ -2688,6 +2722,8 @@ if _QT:
             if self._cmd_qr(t):
                 return
             if self._cmd_sesiones(t):
+                return
+            if self._cmd_kaggle(t):
                 return
             if self._cmd_unificar(t):
                 return

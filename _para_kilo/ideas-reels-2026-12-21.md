@@ -32,3 +32,22 @@ Las dos ideas resuelven JUSTO los dos bloqueos de Daniel: PC sin GPU, y 3D demas
 - ✅ Extraído y verificado (web). Ideas mapeadas a módulos concretos.
 - ⏳ Falta OK de Daniel: (a) token de Kaggle (una vez), (b) aprobar el binario Forma. Con eso, se
   construyen `kaggle_gpu.py` y `forma3d.py` como módulos de la ARIA única (regla «ARIA es una sola»).
+
+## Corrección (21-dic, tras revisar el repo)
+- **Cerebro de respaldo siempre disponible y sin gastar cel = YA EXISTE**: `brain-router.js` usa
+  claves GRATIS encadenadas (Gemini, Groq, OpenRouter, Cerebras, Mistral) dentro de la app, sin
+  servidor, y rota si una se agota (429). Solo falta **conectar una clave gratis** una vez
+  («usar Gemini gratis» en el cel, 2 min). → responde al "¿no gastaría espacio en el cel?": correcto.
+- **Kaggle NO es cerebro 24/7**: sesión máx ~12 h, 30 h/sem, y exponer API necesita túnel (frágil,
+  contra ToS). Kaggle = **GPU gratis para JOBS pesados**, no un endpoint permanente.
+
+## Qué más se puede hacer con la GPU gratis de Kaggle (investigación)
+ARIA lanza un job a Kaggle (API), espera y baja el resultado. Usos reales:
+1. **Entrenar/afinar a AURA** con el dataset de KODAMA (preferencias + datos) → LoRA de un modelo
+   chico → mejor cerebro propio, sin pagar GPU.
+2. **Avatar de AURA con cara** (LivePortrait/SadTalker): foto + voz de ARIA → video hablando.
+3. **Voz/oído pesado por lote**: transcribir videos largos con Whisper grande, clonar/mejorar voz.
+4. **Generar imágenes/video** (p. ej. para KODAMA o el sitio de nicho) con modelos open.
+5. **Renders 3D** (con Forma o Blender headless) para avatar/assets.
+6. **Indexar/empacar** modelos GGUF para el cerebro local del cel (cuantizar en GPU, bajar listo).
+→ Todo "a pedido": no es 24/7, pero es GPU gratis cuando se necesita, orquestada por ARIA.

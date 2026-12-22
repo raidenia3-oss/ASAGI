@@ -164,6 +164,8 @@ function setActiveSection(sectionName, _directo) {
   const aCasa = !sectionName || sectionName === 'launcher' || sectionName === 'home';
   overlays.forEach((o) => o.classList.toggle('open', !aCasa && o.dataset.panel === sectionName));
   try { if (window._asagiWallUpd) setTimeout(window._asagiWallUpd, 30); } catch (e) {}
+  // Al abrir el chat, se ve el último mensaje entero (antes quedaba la hora tapada por las ideas de abajo).
+  if (sectionName === 'assistant') setTimeout(() => { const ch = document.getElementById('chat'); if (ch) ch.scrollTop = ch.scrollHeight; }, 60);
   if (sectionName === 'assistant' && window._asagiProactivo) setTimeout(() => window._asagiProactivo(true), 400);
   saveState();
 }
@@ -721,6 +723,7 @@ function estadoVivo() {
     else l.push('Pendientes: ninguno.');
   } catch (e) {}
   try { const C = window.AsagiCompras; const f = C ? C.faltantes() : []; if (f.length) l.push('Lista de compras: ' + f.slice(0, 8).map((x) => x.texto).join(', ')); } catch (e) {}
+  try { const PR = window.AsagiPrestamos; const r = PR ? PR.resumenCorto() : ''; if (r) l.push('Préstamos: ' + r); } catch (e) {}
   try { const M = window.AsagiMusica, e2 = M && M.estado && M.estado(); if (e2 && e2.activo && e2.pista) l.push('Música: ' + (e2.sonando ? 'suena' : 'en pausa') + ' «' + e2.pista.titulo + '»'); } catch (e) {}
   try { const c = localStorage.getItem('asagi-ciudad'); l.push('Ciudad: ' + (c || 'Lima')); } catch (e) {}
   return l;
@@ -2146,6 +2149,13 @@ chatForm.addEventListener('submit', async (event) => {
     }
   }
 
+  // Préstamos y deudas (sin internet): «le presté 50 soles a Juan», «Juan me pagó», «quién me debe», «le debo 30 a Ana».
+  // «Juan me pagó» / «le pagué a Ana» solo si esa persona está anotada (si no, la frase sigue a otros módulos).
+  {
+    const PR = window.AsagiPrestamos, c = PR && PR.parsear(text);
+    if (c && (c.tipo !== 'saldar' || PR.existe(c))) { appendMessage('bot', PR.hacer(c)); return; }
+  }
+
   // Lista de compras (sin internet): «agrega pan y leche a la lista», «mi lista de compras», «ya compré pan».
   {
     const CO = window.AsagiCompras, c = CO && CO.parsear(text);
@@ -2234,7 +2244,7 @@ chatForm.addEventListener('submit', async (event) => {
             decir('🖼 Fondo puesto: ' + OV.credito(r) + (ok ? '.' : '. Ojo: no hay espacio para guardarlo.')); };
           if (window._asagiImportarFoto) window._asagiImportarFoto(blob);
         });
-      }).catch(() => decir('No pude conectar con Openverse (¿sin internet?).'));
+      }).catch(() => decir('No pude buscar fondos ahora (¿sin internet?). Prueba en un rato.'));
       return;
     }
     if (c && c.accion === 'sonido') {

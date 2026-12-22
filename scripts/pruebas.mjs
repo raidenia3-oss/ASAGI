@@ -8,8 +8,29 @@ const ok = (c, m) => { total++; if (!c) { fallos++; console.log('FALLA', m); } }
 
 const P = R('piensa.js'), AG = R('agente.js'), U = R('utiles.js'), C = R('calculos.js'), SM = R('sobre-mi.js'), SC = R('sin-cerebro.js'), CO = R('compras.js'), RZ = R('razonamiento.js');
 
+// préstamos y deudas (idea de kaixhdev/lendlog)
+{
+  const PR = R('prestamos.js');
+  const a = PR.parsear('le presté 50 soles a Juan');
+  ok(a && a.tipo === 'anotar' && a.dir === 'me' && a.persona === 'Juan' && a.monto === 50 && a.moneda === 'S/', 'préstamo: le presté 50 soles a Juan');
+  ok(PR.parsear('le presté 100 dólares a la tía Rosa').moneda === 'US$' && PR.parsear('le presté 100 dólares a la tía Rosa').persona === 'la tía Rosa', 'préstamo: dólares y nombre con tilde');
+  ok(PR.parsear('le presté mi taladro a Pedro').cosa === 'taladro', 'préstamo: una cosa');
+  ok(PR.parsear('le debo 30 soles a Ana').dir === 'yo' && PR.parsear('Ana me prestó 30 soles').dir === 'yo', 'préstamo: yo debo');
+  ok(PR.parsear('Juan me pagó').tipo === 'saldar' && PR.parsear('le pagué a Ana').dir === 'yo', 'préstamo: saldar');
+  ok(PR.parsear('quién me debe').tipo === 'ver' && PR.parsear('cuánto me debe Juan').tipo === 'uno', 'préstamo: consultar');
+  ok(PR.parsear('ya pagué internet') === null && PR.parsear('le pagué la luz') === null && PR.parsear('cuánto gasté esta semana') === null && PR.parsear('quien me pago') === null, 'préstamo: no se mete');
+  let r = PR.aplicar([], a, 1);
+  r = PR.aplicar(r.lista, PR.parsear('le presté mi taladro a Juan'), 1);
+  r = PR.aplicar(r.lista, PR.parsear('Juan me pagó 20'), 1);
+  ok(/Aún queda: S\/ 30 \+ taladro/.test(r.texto), 'préstamo: pago parcial');
+  r = PR.aplicar(r.lista, PR.parsear('Juan me devolvió el taladro'), 1);
+  r = PR.aplicar(r.lista, PR.parsear('juan me pagó'), 1);
+  ok(r.lista.length === 0 && /a mano/.test(r.texto), 'préstamo: quedan a mano');
+  ok(/No tenía anotado/.test(PR.aplicar([], PR.parsear('Juan me pagó')).texto), 'préstamo: saldar sin nada anotado');
+}
+
 // memoria de la charla
-const h = P.historial([{ sender: 'user', text: 'cuánto cuesta un iphone' }, { sender: 'bot', text: 'Unos 1000 dólares.' }, { sender: 'user', text: 'y en soles' }], 'y en soles', 8, 280);
+const h =P.historial([{ sender: 'user', text: 'cuánto cuesta un iphone' }, { sender: 'bot', text: 'Unos 1000 dólares.' }, { sender: 'user', text: 'y en soles' }], 'y en soles', 8, 280);
 ok(h.includes('Daniel: cuánto cuesta') && !h.includes('y en soles'), 'historial');
 ok(P.pideHerramienta('USAR: clima mañana en Cusco') === 'clima mañana en Cusco', 'pide herramienta');
 ok(P.separarPlan('PLAN: a\nRESPUESTA: b').respuesta === 'b', 'separa plan');

@@ -660,3 +660,76 @@ body::after {
 .acordeon-pie { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 215, 0, 0.18); text-align: right; }
 .acordeon-pie button { min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255, 215, 0, 0.35); background: transparent; color: #FFD700; font: inherit; font-size: 0.9rem; cursor: pointer; }
 .acordeon-pie button:hover { background: rgba(255, 215, 0, 0.1); }
+
+/* ===================================================================
+   LAUNCHER V2 — rediseño 22-dic-2026 (launcher+wallpaper estilo Niagara/Pixel/iOS)
+   Fondo a pantalla completa (sin borde), dock de vidrio abajo, buscador tipo
+   Pixel, reloj medido, "at a glance" limpio. Mantiene todos los IDs/JS.
+   =================================================================== */
+/* 1) FONDO full-bleed: rompe el padding de .main-panel */
+#launcher-wall, #launcher-photo {
+  position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; z-index: 0 !important;
+}
+#launcher-photo-img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+/* scrims arriba/abajo para legibilidad sobre cualquier foto */
+#launcher::before, #launcher::after { content: ""; position: fixed; left: 0; right: 0; z-index: 1; pointer-events: none; }
+#launcher::before { top: 0; height: 32vh; background: linear-gradient(180deg, rgba(8,4,8,.70), transparent); }
+#launcher::after { bottom: 0; height: 48vh; background: linear-gradient(0deg, rgba(8,4,8,.90), rgba(8,4,8,.35) 55%, transparent); }
+/* subir SOLO el contenido en flujo por encima de los scrims (sin tocar los absolutos: esquinas/hints) */
+.launcher-top, #launcher-grid, #launcher-fav-wrap { position: relative; z-index: 2; }
+/* el "borde" era el border indigo + fondo azul de .app-shell/.main-panel (estilo viejo): fuera */
+html, body { background: #0f060b !important; }
+.app-shell, .main-panel { background: transparent !important; border: none !important; }
+/* el contenido central respira y no se tapa con el dock fijo */
+#launcher-grid, #launcher-fav-wrap { padding-bottom: 190px !important; }
+/* sin apps nativas, nada de texto feo encima del arte: deja respirar el fondo */
+.launcher-empty { display: none !important; }
+
+/* 2) TOP: reloj medido + fecha, alineado a la izquierda, sin amontonar */
+.launcher-top { text-align: left !important; padding: 60px 22px 0 !important; }
+.launcher-clock { font: 700 3.4rem/.95 var(--display) !important; }
+#launcher-date, .launcher-date { margin-top: 6px !important; }
+/* pila: barra fina, discreta */
+.lpila { margin-top: 12px !important; }
+/* 3) chips -> fila "at a glance" de vidrio, a la izquierda */
+.launcher-chips { justify-content: flex-start !important; gap: 8px !important; margin: 14px 0 0 !important; }
+.launcher-chips > * {
+  background: rgba(20,10,16,.5) !important; border: 1px solid rgba(255,255,255,.12) !important;
+  backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important;
+  border-radius: 14px !important; padding: 9px 13px !important;
+}
+
+/* 4) BUSCADOR tipo Pixel, anclado abajo */
+.launcher-search {
+  position: fixed !important; left: 16px !important; right: 16px !important; bottom: 104px !important;
+  width: auto !important; max-width: none !important; margin: 0 !important; z-index: 4 !important;
+  border-radius: 999px !important; padding: 14px 18px !important;
+  background: rgba(20,10,16,.6) !important; backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+}
+/* 5) DOCK de vidrio abajo (los atajos) */
+.home-atajos {
+  position: fixed !important; left: 12px !important; right: 12px !important; bottom: 20px !important; z-index: 4 !important;
+  display: flex !important; gap: 8px !important; justify-content: space-between !important; flex-wrap: nowrap !important;
+  overflow-x: auto !important; -webkit-overflow-scrolling: touch !important;
+  background: rgba(16,8,14,.55) !important; border: 1px solid rgba(255,255,255,.12) !important;
+  backdrop-filter: blur(18px) !important; -webkit-backdrop-filter: blur(18px) !important;
+  border-radius: 24px !important; padding: 11px 11px !important;
+  box-shadow: 0 14px 44px -16px rgba(0,0,0,.75) !important;
+}
+.home-atajos::-webkit-scrollbar { display: none; }
+.home-atajos button {
+  flex: 1 0 20% !important; min-width: 64px !important;
+  background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.1) !important;
+  border-radius: 16px !important; color: var(--papel) !important;
+  font: 600 .68rem/1.2 var(--sans) !important; letter-spacing: .01em !important; padding: 13px 6px !important;
+  display: flex !important; flex-direction: column !important; align-items: center !important; gap: 5px !important;
+}
+.home-atajos button:active { box-shadow: 0 0 0 1.5px var(--oro) !important; }
+
+/* 6) quitar duplicado: el chip Pendientes de arriba (ya está en el dock) */
+.pend-chip { display: none !important; }
+/* 7) hint de hablar: sutil, justo sobre el buscador, legible (en la zona oscura) */
+.home-hint-bottom { bottom: 160px !important; opacity: .7 !important; text-shadow: 0 1px 6px #000, 0 0 12px rgba(0,0,0,.8) !important; }
+/* 8) botones de esquina (Bots / Fondo): un poco más integrados */
+.corner-btn { background: rgba(20,10,16,.5) !important; backdrop-filter: blur(10px) !important; border: 1px solid rgba(255,255,255,.14) !important; }

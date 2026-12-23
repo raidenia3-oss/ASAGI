@@ -674,6 +674,24 @@ class LocalAIBrain:
                         candidatos.append(m)
             except Exception:
                 pass
+            # Auto-descubrimiento: cualquier *.gguf que Daniel deje en las carpetas de modelos
+            # (así sirve un Qwen4/Qwen3 compacto u otro, no solo el nombre fijo). Más nuevo primero.
+            try:
+                import glob as _glob
+                _dirs = [os.path.join(here, "models"),
+                         os.path.join(here, "..", "..", "ARIA_APP", "models"),
+                         os.path.join(os.path.expanduser("~"), ".aria", "models")]
+                _hallados = []
+                for _d in _dirs:
+                    for _g in _glob.glob(os.path.join(_d, "*.gguf")):
+                        if os.path.isfile(_g):
+                            _hallados.append(_g)
+                _hallados.sort(key=lambda p: os.path.getmtime(p), reverse=True)
+                for _g in _hallados:
+                    if _g not in candidatos:
+                        candidatos.append(_g)
+            except Exception:
+                pass
             for c in candidatos:
                 if c and os.path.isfile(c):
                     model_path = c

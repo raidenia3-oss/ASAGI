@@ -1,16 +1,44 @@
 # Para la próxima sesión de Claude (Fable 5.2 u otro)
 
 Léelo junto con `CLAUDE.md` (reglas fijas), `docs/REVISION-Y-RUTA.md` (arquitectura ASAGI+ARIA, problemas de fondo, ruta y referencias) y `docs/MAPA-DEL-PROYECTO.md` (qué hace cada archivo). Daniel habla español, quiere respuestas cortas y **nada manual**.
-Última actualización: 15-nov-2026, al cierre de la sesión de Opus 5.5.
+Última actualización: 22-dic-2026 (madrugada), al cierre de la sesión de Opus 4.8. Ver sección 0 para los pendientes aprobados.
 
-## 0. ARRANCAR APENAS LA PC ESTÉ ENCENDIDA (pedido de Daniel, 9-dic-2026)
-Daniel quiere que apenas se conecte la PC se empiece TODO esto, sin preguntar:
-1. **Mirage = ojos a ASAGI** (lo más importante). Modelo de visión de Cactus Compute: **22 MB / 51M params, Apache-2.0, corre local en el celular SIN Termux** (como el motor nativo). Da detección de objetos, OCR, máscaras y **"Forms"** (esquema→JSON). Integración nativa nueva (otro `.so`/runtime en `capacitor-asagi-brain`); **probar en el emulador MuMu**. Úsalo para boletas y cámara. Repo: github "cactus-compute". La mitad de "Forms" ya está hecha en texto (`formulario.js`).
-2. **Probar de punta a punta en el emulador** que el modelo **baje + corra** (motor nativo llama.cpp v0.7.0 ya en el APK; descarga nativa con servicio en primer plano). Antes la PC estaba apagada y no se pudo.
-3. **ARIA**: portar a Python el **compresor de prompt** (`compresor.js`) y agregar **MarkItDown** (PDF/Word/Excel→markdown) para notas/RAG; luego el intérprete y la salida estructurada que ya están en ASAGI.
-4. **Monetización** (ver `docs/MONETIZACION.md`): montar la(s) propiedad(es) pública(s) con AdSense/afiliados y el login con Google. Empezar por lo que Daniel apruebe ahí.
+## 0. PENDIENTES APROBADOS — HACER CUANDO LA PC ESTÉ ENCENDIDA (Daniel, 22-dic-2026, madrugada)
+Daniel dijo "sí a todo" y apagó la PC cansado. Todo el código ya está en `main` (175/175 pruebas);
+esto son los pasos que NECESITAN la PC/su navegador/su cel, en orden:
 
-Ya hecho en ASAGI el 8-9 dic (en `main`, 134/134 pruebas): `interprete.js` (correr código), `compresor.js` (LLM Lingua), `formulario.js` (salida estructurada tipo Mirage), y **modelo sin Termux** (el motor nativo manda; se apagó el auto-instalador de Termux). sw CACHE v225.
+1. **EMPAREJAR ASAGI↔ARIA por gist (fuera de casa, para siempre).** HOY NO ESTÁN ENLAZADOS
+   (no existe `ARIA_APP/data/enlace_cfg.json`). Es la base de TODO lo demás. Pasos:
+   (a) sacar un **token de GitHub con el navegador de Daniel** (como se hizo con Kaggle: su login está
+       guardado en el navegador integrado); (b) ARIA crea el gist y escribe `enlace_cfg.json` (lo hace
+       ARIA local; escribir ese archivo por remoto puede estar bloqueado como `.env`); (c) **un toque en el
+       cel** (QR o código ENL1-…) para emparejar — único paso manual, ~30 s; (d) dejar ARIA
+       **auto-sincronizando** (timer) y ASAGI mostrando **"ARIA conectada/apagada"** según el último sync.
+   Con el enlace vivo, la clave Gemini y el extractor fluyen solos.
+2. **Clave Gemini (cerebro nube, ya cableado).** Clave gratis ya creada en AI Studio (proyecto *animeverse*)
+   y copiada al portapapeles esa vez; si se perdió, recrearla. ARIA la importa del portapapeles
+   (`clave_ia.importar_de_portapapeles`, detecta formato `AQ.` y `AIzaSy`) al arrancar o con «conecta la
+   clave», y la manda al cel por el enlace. Alternativa directa: pegarla en ASAGI «usar Gemini gratis».
+3. **Kaggle (GPU gratis, ya montado).** Token ya creado; ARIA lo auto-instala al arrancar
+   (`kaggle_gpu` en `_calentar`). Probar en ARIA: «prueba kaggle» y «genera imagen: un bosque al atardecer».
+4. **Magnitude — DECISIÓN PENDIENTE (⚠️ choca con una regla).** Magnitude mejora el cerebro de ARIA, PERO
+   corre un **servidor local (localhost)**, igual que **Ollama, que Daniel PROHIBIÓ** (regla 3: sin
+   HTTP/localhost). Dos caminos: **(a, recomendado)** robar solo la IDEA y correr un modelo **más grande con
+   el llama.cpp que ARIA ya usa** (mmap + offload a RAM/SSD, SIN servidor) → respeta las reglas; **(b)**
+   aprobar una excepción para Magnitude. **Preguntar a Daniel antes de construir.**
+5. **Prism** (descargas rápidas + MCP) y **Forma/Sculta** (motor 3D 1.7 MB para avatar de AURA + 3D de
+   KODAMA): aprobados. Instalar en ARIA vía `extras_pc` y construir wrappers (`aria/forma3d.py`, etc.).
+6. **Unificar ARIA (una sola).** Correr en ARIA «unifica aria» (reporte) y luego «archiva las arias viejas»
+   (mueve, NO borra, a `_ARCHIVO_<fecha>`). Ver `docs/UNIFICACION-ARIA.md` y `docs/ARIA-UNA-SOLA.md`.
+
+Análisis de todos los videos y cómo robar cada idea: `_para_kilo/ideas-videos-completo-2026-12-22.md`.
+
+Hecho esta tanda (dic 16-22, en `main`): Omi (escuchar/resumir + escucha continua + modo reunión),
+subtítulos automáticos y doblaje con whisper+piper+argostranslate (ARIA), **modo ligero** (Cheip OS),
+**Kaggle** (`kaggle_gpu.py` + `kaggle_trabajos.py`: imagen/video/entrena/cara/transcribe/forma3d),
+plomería del **cerebro nube** (`clave_ia.py` + `clave-remota.js`), **unificador** de ARIAs, y regla
+**«ARIA es una sola»** (CLAUDE.md #11). sw CACHE v236. Deps aprobadas: ffmpeg, faster-whisper, piper,
+argostranslate, kaggle (todas en `extras_pc`, auto-instalan).
 
 ## 1. Cómo verificar en 2 minutos
 ```bash

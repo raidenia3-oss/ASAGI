@@ -490,5 +490,58 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   });
   ok(!faltan.length, 'index.html carga todo lo que usa app.js (faltan: ' + faltan.join(', ') + ')'); }
 
+// Persona viva de ASAGI (saludo por hora, reencuentro, racha, carta)
+{ const PE = R('persona.js'); const DIA = 864e5;
+  const noche = new Date(2026, 11, 23, 22, 0), manana = new Date(2026, 11, 23, 8, 0);
+  ok(PE.franja(2) === 'madrugada' && PE.franja(8) === 'manana' && PE.franja(15) === 'tarde' && PE.franja(22) === 'noche', 'persona: franjas horarias');
+  ok(/Soy ASAGI/.test(PE.saludo(manana, 0)), 'persona: primera vez se presenta');
+  ok(/Buenos días/.test(PE.saludo(manana, manana.getTime() - 60000)), 'persona: saludo de mañana');
+  ok(/guardé el sitio|Volviste/.test(PE.saludo(noche, noche.getTime() - 9 * DIA)), 'persona: reencuentro tras ausencia larga');
+  ok(PE.racha(0, manana, 0).racha === 1, 'persona: primera visita racha 1');
+  ok(PE.racha(manana.getTime() - DIA, manana, 4).racha === 5, 'persona: día siguiente suma');
+  ok(PE.racha(manana.getTime() - 3 * DIA, manana, 9).racha === 1, 'persona: hueco reinicia');
+  ok(PE.racha(manana.getTime() - 3600e3, manana, 6).racha === 6, 'persona: mismo día no cambia');
+  ok(PE.racha(manana.getTime() - DIA, manana, 6).hito === true && /semana/.test(PE.carta(7)), 'persona: hito 7 da carta');
+  ok(PE.animo(noche, 0) === 'nocturna' && PE.animo(noche, noche.getTime() - 3 * DIA) === 'reencuentro', 'persona: ánimo'); }
+
+// Focus Timer / Estudia conmigo
+{ const EF = R('enfoque.js');
+  ok(EF.parsear('estudia conmigo').mins === 25, 'enfoque: default 25 min');
+  ok(EF.parsear('enfoque 50').mins === 50 && EF.parsear('pomodoro 15').mins === 15, 'enfoque: minutos a medida');
+  ok(EF.parsear('temporizador de enfoque 40').mins === 40, 'enfoque: temporizador N');
+  ok(EF.parsear('cancela el enfoque').tipo === 'cancelar', 'enfoque: cancelar');
+  ok(EF.parsear('qué hora es') === null, 'enfoque: no se mete en otras frases');
+  ok(EF.plan(25).ms === 1500000 && EF.plan(999).mins === 180 && /enfoque/.test(EF.plan(25).intro), 'enfoque: plan y tope 180'); }
+
+// Juegos de conversación
+{ const JG = R('juegos.js');
+  ok(JG.parsear('dos verdades y una mentira').juego === 'dvm', 'juegos: inicia dos verdades');
+  ok(JG.parsear('qué prefieres').juego === 'qp' && JG.parsear('juguemos').tipo === 'menu', 'juegos: inicia qué prefieres / menú');
+  ok(JG.leeOpcion('la 2') === 1 && JG.leeOpcion('tres') === 2 && JG.leeOpcion('primera') === 0 && JG.leeOpcion('hola') === -1, 'juegos: lee opción');
+  ok(JG.parsear('qué hora es') === null, 'juegos: no captura frases normales');
+  const ini = JG.iniciar('dvm'); ok(/1\.|2\.|3\./.test(ini) && JG.pendiente(), 'juegos: ronda dvm y queda pendiente');
+  const resp = JG.responder('2'); ok(typeof resp === 'string' && /mentira/i.test(resp) && !JG.pendiente(), 'juegos: responde y cierra la ronda');
+  JG.iniciar('qp'); ok(JG.pendiente() && /qu[eé] prefieres/i.test(JG.iniciar('qp')) , 'juegos: ronda qp'); JG.salir(); ok(!JG.pendiente(), 'juegos: salir limpia'); }
+
+// Álbum de racha / stats
+{ const RA = R('racha.js');
+  ok(RA.parsear('mi racha').tipo === 'ver' && RA.parsear('mis estadísticas').tipo === 'ver' && RA.parsear('mi jardín').tipo === 'ver', 'racha: comandos');
+  ok(RA.parsear('qué hora es') === null, 'racha: no captura otras frases');
+  const r7 = RA.render({ racha: 7, record: 12, total: 40 });
+  ok(/7 días seguidos/.test(r7) && /Mejor racha: 12/.test(r7) && /Días conmigo: 40/.test(r7) && /❀/.test(r7), 'racha: render con jardín y stats');
+  ok(/sin racha/.test(RA.render({ racha: 0, record: 0, total: 0 })), 'racha: jardín vacío');
+  ok(/\+5/.test(RA.render({ racha: 35, record: 35, total: 50 })), 'racha: tope de flores +N'); }
+
+// Traer de vuelta un recuerdo
+{ const RC = R('recuerdo.js'); const now = Date.now(), S = now / 1000;
+  ok(RC.parsear('qué recuerdas de mí').tipo === 'traer' && RC.parsear('recuérdame algo').tipo === 'traer', 'recuerdo: comandos');
+  ok(RC.parsear('qué hora es') === null, 'recuerdo: no captura otras frases');
+  ok(RC.hace(S, now) === 'hoy mismo' && RC.hace(S - 3 * 86400, now) === 'hace 3 días' && RC.hace(S - 10 * 86400, now) === 'hace una semana', 'recuerdo: hace legible');
+  ok(RC.elegir([], now) === null, 'recuerdo: vacío devuelve null');
+  const nodos = [{ texto: 'probé llama.cpp', tema: 'código', ts: S - 10 * 86400 }, { texto: 'nota nueva', ts: S - 1 * 3600 }];
+  ok(RC.elegir(nodos, now, () => 0) === nodos[0], 'recuerdo: elección determinista con rnd');
+  ok(/Todavía no tengo recuerdos/.test(RC.frase(null, now)), 'recuerdo: sin datos lo dice');
+  const f = RC.frase(nodos[0], now); ok(/¿Te acuerdas/.test(f) && /probé llama\.cpp/.test(f) && /semana|días/.test(f), 'recuerdo: frase con el texto y el cuándo'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

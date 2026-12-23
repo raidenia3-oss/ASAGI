@@ -9,7 +9,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 5860 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 5929 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
 | `asagi-browser.js` | 190 | ASAGI - Navegador propio del asistente (version "BrowOS" para Asagi). |
@@ -28,6 +28,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `compras.js` | 119 | Lista de compras sin internet ni cerebro (idea de philip211/home-assistant-AI-APK: compras por voz). |
 | `compresor.js` | 90 | ASAGI - Compresor de prompt (idea de LLM Lingua, del video de los 10 repos). |
 | `conexiones.js` | 95 | ASAGI - Hub de conexiones (idea del dashboard del JARVIS del video: un panel con lo que está |
+| `config-enlace.js` | 8 | config-enlace.js — se GENERA en el build del APK desde GitHub Secrets |
 | `conocimiento.js` | 103 | ASAGI - Ingestor de conocimiento: convierte lo que ASAGI "ve" (transcripciones de |
 | `constructor.js` | 42 | ASAGI - Constructor: "construye cualquier cosa". Toma un objetivo en palabras, le pide al cerebro |
 | `contrasena.js` | 65 | Generador de contraseñas sin internet (idea del generador de KeePassDX: https://github.com/Kunzisoft/KeePassDX). |
@@ -41,6 +42,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `dispositivos.js` | 109 | ASAGI - Mapa de dispositivos de confianza (nombres de audífonos/altavoces |
 | `editor.js` | 224 | Editor de imágenes propio de ASAGI (sin librerías; todo en el celular, nada se sube): |
 | `efectos.js` | 129 | Efectos «sakuga» (idea de sakuga-vfx: controles que se mueven como anime), hechos a mano y sin librerías: |
+| `enfoque.js` | 56 | AsagiEnfoque — "Estudia conmigo" / Focus Timer (idea robada de NariYume: Study With Me). |
 | `enjambre.js` | 91 | ASAGI - Enjambre: motor de coreografía de la sala de control. Hace que los bots |
 | `enlace-adb.js` | 190 | ASAGI - Enlace con ARIA por cable USB (adb-carpeta). |
 | `enlace-lan.js` | 189 | ASAGI <-> ARIA directo por WiFi (red local) y Bluetooth. Sin internet, sin tokens, sin servidor externo. |
@@ -69,6 +71,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `intenciones-registro.js` | 303 | Registro central de todas las intenciones de ASAGI. |
 | `intenciones.js` | 28 | Registro de intenciones para ASAGI: cada módulo registra su parsear/ejecutar y el núcleo los prueba en orden. |
 | `interprete.js` | 66 | ASAGI - Intérprete (idea del video de Deep Agents/LangChain): un mini entorno donde se ejecuta |
+| `juegos.js` | 100 | AsagiJuegos — juegos de conversación (idea robada de NariYume: Two Truths & a Lie, |
 | `launcher.js` | 116 | ASAGI - Launcher (lanzadera): reloj + rejilla de apps buscable. La lista de apps y |
 | `lottie-anim.js` | 59 | AsagiLottie — reproductor de animaciones Lottie (After Effects) en ASAGI. |
 | `manos.js` | 238 | ASAGI - Modo manos: ASAGI usa las otras apps del celular por ti (Accesibilidad). |
@@ -94,17 +97,20 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `palette.js` | 143 | ASAGI - Command palette (estilo VengenceUI): busca apps Y comandos con fuzzy match. |
 | `pantalla.js` | 40 | ASAGI - "Ver la pantalla" (como JARVIS): toma una captura del celular con el plugin nativo |
 | `pendientes.js` | 269 | ASAGI - Pendientes: recordatorios/tareas locales (idea del artifact: OpenProject/ |
+| `persona.js` | 73 | AsagiPersona — la "persona viva" de ASAGI. Idea robada de NariYume (compañera con |
 | `personajes.js` | 155 | ASAGI - Aprender de personajes (carpeta personajes/): cómo piensan, sus tácticas y cómo trabajan. |
 | `personalidad.js` | 59 | ASAGI - Personalidad (quien es Asagi). ORIGINAL e inspirada en rasgos, no copia de |
 | `piensa.js` | 175 | ASAGI - Razonamiento mejorado. Antes de que cualquier cerebro (Gemini, Atria, Mistral, |
 | `piloto.js` | 88 | ASAGI - Piloto automático (idea del reel "Override Autopilot", pero local y tuyo). |
 | `precios.js` | 79 | Comparar precios en tiendas del Perú (idea de los navegadores con IA que comparan productos entre pestañas): |
 | `progreso.js` | 163 | Burbujas de progreso por tarea asíncrona con ID único. |
+| `racha.js` | 44 | AsagiRacha — álbum de racha + estadísticas (idea robada de NariYume: scrapbook de flores |
 | `radio.js` | 99 | --- SomaFM radio: 30+ canales sin anuncios, streams MP3 publicos sin key --- |
 | `razonamiento.js` | 82 | ASAGI - Razonamiento (robado de ARIA: planificador coarse-to-fine + certeza no-inventar). |
 | `rea.js` | 96 | ASAGI - REA (Reverse Engineer Anything). Port de investigacion.py de ARIA. |
 | `recetas.js` | 113 | Recetas: convierte cualquier página en un «dato que puedes pedir» (idea de site2cli / browser-to-api: una web → una API), |
 | `recon.js` | 57 | ASAGI - Recon pasivo de dominios (idea OSINT, defensivo). Consulta DNS por |
+| `recuerdo.js` | 62 | AsagiRecuerdo — "traer de vuelta" charlas viejas (idea robada de NariYume: la memoria |
 | `redes.js` | 100 | Redes sociales en ASAGI (Instagram, TikTok, Facebook, X, WhatsApp, Reddit), SOLO LECTURA y sin contraseñas: |
 | `reintento.js` | 79 | ASAGI - Reintento inteligente (idea del JARVIS del video: si un paso falla, ve el MOTIVO |
 | `respaldo.js` | 78 | ASAGI - Respaldo: junta TODO lo que ASAGI guarda en este celular (memoria, pendientes, notas, |
@@ -115,7 +121,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `sin-cerebro.js` | 304 | ASAGI sin cerebro: lo que resuelve SOLA, sin modelo, sin key y sin ARIA. |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
-| `sw.js` | 172 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `sw.js` | 178 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 | `sync-memoria.js` | 143 | ASAGI - Sync de memoria selectiva (lado Asagi). Espejo JS de sync_memoria.py de ARIA. |
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `test_mundo.js` | 36 | Pruebas del espejo Mundo de ASAGI (mundo.js): helpers PUROS, sin Android ni DOM. |

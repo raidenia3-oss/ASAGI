@@ -4623,7 +4623,11 @@ if ('serviceWorker' in navigator) {
     pila.classList.toggle('baja', pct <= 20 && !cargando);
     pila.style.setProperty('--p', pct + '%');
     pila.querySelector('.lpila-num').textContent = (cargando ? '⚡ ' : '▮ ') + pct + '%';
-    pila.querySelector('.lpila-frase').textContent = window.AsagiLauncher.frase(new Date(), pct, cargando);
+    // Al abrir, ASAGI saluda con su persona (~9s); luego vuelve la frase normal de la pila.
+    pila.querySelector('.lpila-frase').textContent =
+      (window._asagiSaludo && Date.now() < window._asagiSaludo.hasta)
+        ? window._asagiSaludo.texto
+        : window.AsagiLauncher.frase(new Date(), pct, cargando);
   }
   async function pintar() {
     let html = '';
@@ -5087,8 +5091,19 @@ if ('serviceWorker' in navigator) {
 
   if (!E.disponible()) { if (info) info.textContent = 'Este WebView no trae cifrado (WebCrypto): el enlace no puede usarse aquí.'; return; }
 
+  // Auto-vinculación (cero toques): si no hay config guardada pero el build trae una
+  // (GitHub Secrets horneados en config-enlace.js como window.ASAGI_ENLACE), se adopta
+  // sola y se guarda. Así ASAGI y ARIA se encuentran solos tras actualizar el APK.
+  function cfgActual() {
+    const c = leer(K_CFG, {});
+    if (c && c.token && c.gist && c.clave) return c;
+    const b = (typeof window !== 'undefined' && window.ASAGI_ENLACE) || null;
+    if (b && b.token && b.gist && b.clave) { escribir(K_CFG, b); return b; }
+    return c || {};
+  }
+
   const cli = E.crearCliente({
-    cfg: () => leer(K_CFG, {}), guardarCfg: (c) => escribir(K_CFG, c),
+    cfg: () => cfgActual(), guardarCfg: (c) => escribir(K_CFG, c),
     leerEstado: () => leer(K_EST, {}), guardarEstado: (e) => escribir(K_EST, e),
   });
   let ultimo = null;                       // ultimo resultado de sincronizar
@@ -5840,4 +5855,22 @@ setTimeout(() => {
       console.log('[WorkManager] musa_tick recibido');
     }
   });
+})();
+
+// --- Persona viva de ASAGI (idea robada de NariYume): saludo + racha + ánimo al abrir ---
+(function initPersona() {
+  try {
+    if (!window.AsagiPersona) return;
+    var P = window.AsagiPersona, now = new Date();
+    var ultima = +(localStorage.getItem('asagi-ultima-visita') || 0);
+    var rachaPrev = +(localStorage.getItem('asagi-racha') || 0);
+    var saludo = P.saludo(now, ultima);
+    var r = P.racha(ultima, now, rachaPrev);
+    var texto = saludo;
+    if (r.hito) { var c = P.carta(r.racha); if (c) texto = saludo + ' — ' + c.replace(/\n/g, ' '); }
+    else if (r.nuevoDia && r.racha > 1) { texto = saludo + ' · racha ' + r.racha + ' días.'; }
+    window._asagiSaludo = { texto: texto, hasta: Date.now() + 9000, animo: P.animo(now, ultima), racha: r.racha };
+    localStorage.setItem('asagi-racha', String(r.racha));
+    localStorage.setItem('asagi-ultima-visita', String(now.getTime()));
+  } catch (e) {}
 })();

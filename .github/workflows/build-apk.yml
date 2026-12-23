@@ -27,6 +27,21 @@ jobs:
         run: node scripts/pruebas.mjs
       - name: ARIA compila (aria/)
         run: python3 -m py_compile aria/*.py aria/ui/*.py
+      # Auto-vínculo ASAGI<->ARIA: hornea la config del enlace desde Secrets (nunca en el repo).
+      # Si no están los 3 secrets, config-enlace.js queda vacío y el enlace sigue como estaba.
+      - name: Hornear config del enlace (desde Secrets)
+        env:
+          ENL_TOKEN: ${{ secrets.ENLACE_TOKEN }}
+          ENL_GIST: ${{ secrets.ENLACE_GIST }}
+          ENL_CLAVE: ${{ secrets.ENLACE_CLAVE }}
+        run: |
+          if [ -n "$ENL_TOKEN" ] && [ -n "$ENL_GIST" ] && [ -n "$ENL_CLAVE" ]; then
+            CFG=$(node -e 'process.stdout.write(JSON.stringify({token:process.env.ENL_TOKEN,gist:process.env.ENL_GIST,clave:process.env.ENL_CLAVE}))')
+            printf ';window.ASAGI_ENLACE=%s;\n' "$CFG" > config-enlace.js
+            echo "Enlace horneado en el build (auto-vínculo activo)."
+          else
+            echo "::notice::Sin secrets ENLACE_*: config-enlace.js queda vacío (sin auto-vínculo)."
+          fi
       - run: npm run build
       - run: |
           if [ ! -d android ]; then npx cap add android; fi

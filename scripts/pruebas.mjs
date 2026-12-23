@@ -496,5 +496,19 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   });
   ok(!faltan.length, 'index.html carga todo lo que usa app.js (faltan: ' + faltan.join(', ') + ')'); }
 
+// Persona viva de ASAGI (saludo por hora, reencuentro, racha, carta)
+{ const PE = R('persona.js'); const DIA = 864e5;
+  const noche = new Date(2026, 11, 23, 22, 0), manana = new Date(2026, 11, 23, 8, 0);
+  ok(PE.franja(2) === 'madrugada' && PE.franja(8) === 'manana' && PE.franja(15) === 'tarde' && PE.franja(22) === 'noche', 'persona: franjas horarias');
+  ok(/Soy ASAGI/.test(PE.saludo(manana, 0)), 'persona: primera vez se presenta');
+  ok(/Buenos días/.test(PE.saludo(manana, manana.getTime() - 60000)), 'persona: saludo de mañana');
+  ok(/guardé el sitio|Volviste/.test(PE.saludo(noche, noche.getTime() - 9 * DIA)), 'persona: reencuentro tras ausencia larga');
+  ok(PE.racha(0, manana, 0).racha === 1, 'persona: primera visita racha 1');
+  ok(PE.racha(manana.getTime() - DIA, manana, 4).racha === 5, 'persona: día siguiente suma');
+  ok(PE.racha(manana.getTime() - 3 * DIA, manana, 9).racha === 1, 'persona: hueco reinicia');
+  ok(PE.racha(manana.getTime() - 3600e3, manana, 6).racha === 6, 'persona: mismo día no cambia');
+  ok(PE.racha(manana.getTime() - DIA, manana, 6).hito === true && /semana/.test(PE.carta(7)), 'persona: hito 7 da carta');
+  ok(PE.animo(noche, 0) === 'nocturna' && PE.animo(noche, noche.getTime() - 3 * DIA) === 'reencuentro', 'persona: ánimo'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

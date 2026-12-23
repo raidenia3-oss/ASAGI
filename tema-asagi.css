@@ -744,11 +744,12 @@ html, body { background: #0f060b !important; }
 }
 @media (prefers-reduced-motion: no-preference){
   /* Entrada escalonada del launcher (reloj → favoritos → rejilla → buscador → dock). */
-  /* «backwards», no «both»: un transform que se queda aplicado convierte a .launcher-top en el marco de
-     los elementos fijos de adentro (el buscador) y el buscador saltaba encima del reloj. */
-  #launcher.active .launcher-top{ animation: asagiSube var(--dur-slow) var(--ease-out) backwards; }
-  #launcher.active #launcher-fav-wrap{ animation: asagiSube var(--dur-slow) var(--ease-out) .06s backwards; }
-  #launcher.active #launcher-grid{ animation: asagiSube var(--dur-slow) var(--ease-out) .10s backwards; }
+  /* OJO: .launcher-top NO lleva transform — contiene a #launcher-search (position:fixed)
+     y un transform lo volvería su bloque contenedor (el buscador saltaría arriba). Solo opacidad. */
+  #launcher.active .launcher-top{ animation: asagiAparece var(--dur-slow) var(--ease-out) both; }
+  #launcher.active #launcher-clock, #launcher.active #launcher-date{ animation: asagiSube var(--dur-slow) var(--ease-out) both; }
+  #launcher.active #launcher-fav-wrap{ animation: asagiSube var(--dur-slow) var(--ease-out) .06s both; }
+  #launcher.active #launcher-grid{ animation: asagiSube var(--dur-slow) var(--ease-out) .10s both; }
   /* elementos FIJOS (buscador y dock): solo opacidad, nunca translate (evita parpadeo de posición). */
   #launcher.active .launcher-search{ animation: asagiAparece var(--dur-slow) var(--ease-out) .14s both; }
   #launcher.active #home-atajos{ animation: asagiAparece var(--dur-slow) var(--ease-out) .18s both; }

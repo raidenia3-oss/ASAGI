@@ -1213,6 +1213,21 @@ chatForm.addEventListener('submit', async (event) => {
       if (EN.activa()) { input.value = ''; EN.responder(text, tareaDecir()); return; }
     }
   }
+  // Juegos de conversación (idea de NariYume): «dos verdades y una mentira», «qué prefieres».
+  // Si hay un juego en curso, la respuesta (1/2/3) se atiende aquí antes que el cerebro.
+  {
+    const JG = window.AsagiJuegos;
+    if (!reesc && JG) {
+      const c = JG.parsear(text);
+      if (c) { input.value = ''; JG.ejecutar(c, (m) => appendMessage('bot', m)); return; }
+      if (JG.pendiente()) { const r = JG.responder(text); if (r) { input.value = ''; appendMessage('bot', r); return; } }
+    }
+  }
+  // Estudia conmigo / Focus Timer (idea de NariYume): «estudia conmigo», «enfoque 25», «pomodoro».
+  {
+    const EF = window.AsagiEnfoque, c = !reesc && EF && EF.parsear(text);
+    if (c) { input.value = ''; EF.ejecutar(c, (m) => appendMessage('bot', m)); return; }
+  }
   // Traspaso celular ↔ PC (memoria unificada de ECC): «sigue en la pc» · «trae lo de la pc»
   {
     const TR = window.AsagiTraspaso, c = !reesc && TR && TR.parsear(text);

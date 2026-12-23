@@ -17,9 +17,12 @@ const TEMAS = {                    // paleta fija de Daniel: carmesí #DC143C, o
   rosa:    [[240, 240, 248], [220, 20, 60], [255, 215, 0], [190, 180, 190]],   // blanco
   ambar:   [[255, 215, 0], [220, 20, 60], [255, 236, 150], [140, 12, 40]],     // fuego
 }
-const MODOS = ['tinta', 'constelacion', 'flujo', 'aurora', 'ondas', 'matrix', 'anime', 'imagen', 'video', 'mundo'];
+const MODOS = ['tinta', 'constelacion', 'flujo', 'aurora', 'ondas', 'matrix', 'anime', 'sello', 'imagen', 'video', 'mundo'];
 // Caracteres para la lluvia ASCII (katakana + dígitos + símbolos), look Matrix.
 const MATRIX_CHARS = 'ｱｶｻﾀﾅﾊﾏﾔﾗ0123456789:.=*+-<>¦|çﾘｸﾂﾇﾍﾐ'.split('');
+// Rampa de densidad y katakana para el modo 'sello' (ojo ASCII).
+const SELLO_RAMPA = ' .,:;irsXA253hMHGS#9B&@';
+const SELLO_KATA = 'ｱｶｻﾀﾅﾊﾏﾔﾗ';
 
 // Retrocompat: COLORES = tema cian.
 const COLORES = TEMAS.cian;
@@ -89,6 +92,8 @@ function crearWallpaper(canvas, opts) {
   const DIST = opts.dist || 118;
   const touch = { x: -999, y: -999, on: false };
   const tilt = { x: 0, y: 0 }; let ultimoTilt = 0;            // parallax por inclinación (giroscopio)
+  // Estado del modo 'sello' (ojo ASCII): iris que sigue el dedo, estilo (tap) y onda (doble-tap)
+  const selloIris = { x: 0, y: 0 }; let selloEstilo = 0, selloBurst = 0, selloUltimoTap = 0;
   let cfgImg = { ajuste: 'cover', x: 50, y: 50 };   // encaje y posición para modo imagen
   // Crossfade entre modos
   let modoAnterior = null, progresoCross = 0, duracionCross = 420, t0Cross = 0;
@@ -570,6 +575,68 @@ function crearWallpaper(canvas, opts) {
     }
   }
 
+  // ---- MODO 'sello' (Sello Carmesí): ojo de arte ASCII que sigue el dedo ----
+  // Idea robada de "CRIMSON SEAL" live wallpaper (@heidi.ascii), rehecha a mano sin librerías.
+  // Toque: el iris sigue el dedo. Tap: cambia el patrón del iris. Doble-tap: onda que estalla.
+  function dibSello() {
+    ctx.fillStyle = '#060305';
+    ctx.fillRect(0, 0, W, H);
+    const cx = W / 2, cy = H * 0.46;
+    const ew = Math.min(W * 0.46, H * 0.30);       // semieje horizontal del ojo
+    const eh = ew * 0.52;                            // semieje vertical
+    const paso = Math.max(10, Math.round(W / 34));  // tamaño de celda ASCII
+    ctx.font = (paso + 2) + 'px ui-monospace, monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    // el iris sigue el toque (lerp + clamp dentro del ojo)
+    let dtx = 0, dty = 0;
+    if (touch.on) { dtx = (touch.x - cx) / ew; dty = (touch.y - cy) / eh; }
+    dtx = Math.max(-0.5, Math.min(0.5, dtx)); dty = Math.max(-0.5, Math.min(0.5, dty));
+    selloIris.x += (dtx - selloIris.x) * 0.12; selloIris.y += (dty - selloIris.y) * 0.12;
+    const ix = cx + selloIris.x * ew * 0.6, iy = cy + selloIris.y * eh * 0.6;
+    const pulso = 1 + 0.06 * Math.sin(t * 2.2);     // latido del iris
+    const ir = eh * 0.82 * pulso, pr = ir * 0.42;
+    // onda del doble-tap
+    let burstR = -1, burstW = 0;
+    if (selloBurst) {
+      const dd = (Date.now() - selloBurst) / 650;
+      if (dd >= 1) selloBurst = 0;
+      else { burstR = dd * Math.max(W, H) * 0.75; burstW = paso * (2.2 - dd * 1.4); }
+    }
+    for (let gy = paso * 0.5; gy < H; gy += paso) {
+      for (let gx = paso * 0.5; gx < W; gx += paso) {
+        const nx = (gx - cx) / ew, ny = (gy - cy) / eh;
+        const lid = 1 - nx * nx;                      // borde del párpado (almendra)
+        const dentro = Math.abs(nx) < 1 && Math.abs(ny) < lid;
+        let inten = 0, color = 1;                     // 0 oscuro · 1 carmesí · 2 oro · 3 blanco
+        if (!dentro) {
+          const n = ruido(gx * 0.03, gy * 0.03, t * 0.15);
+          inten = n > 0.74 ? (n - 0.74) * 1.5 : 0; color = 0;
+        } else {
+          const di = Math.hypot(gx - ix, gy - iy);
+          if (di < pr) { inten = 0.10; color = 0; }
+          else if (di < ir) {
+            const ang = selloEstilo ? Math.atan2(gy - iy, gx - ix) * 3 : 0;
+            const anillo = Math.sin(di * 0.5 - t * 3 + ang);
+            inten = 0.55 + 0.4 * anillo; color = anillo > 0.6 ? 2 : 1;
+          } else { inten = 0.16 + 0.1 * ruido(gx * 0.05, gy * 0.05, t * 0.2); color = 1; }
+          if (Math.abs(Math.abs(ny) - lid) < 0.06) { inten = 0.95; color = 2; }   // contorno dorado
+        }
+        if (burstR >= 0) {
+          const dc = Math.hypot(gx - ix, gy - iy);
+          if (Math.abs(dc - burstR) < burstW) { inten = Math.max(inten, 0.9); color = 3; }
+        }
+        if (inten <= 0.04) continue;
+        let ch = SELLO_RAMPA[Math.min(SELLO_RAMPA.length - 1, Math.floor(inten * (SELLO_RAMPA.length - 1)))];
+        if (color >= 2 && inten > 0.7 && ((gx + gy) % 3 === 0)) ch = SELLO_KATA[Math.floor(gx + gy + t * 4) % SELLO_KATA.length];
+        const c = color === 0 ? [120, 10, 30] : color === 1 ? [220, 20, 60] : color === 2 ? [255, 215, 0] : [240, 240, 248];
+        ctx.globalAlpha = Math.min(1, inten);
+        ctx.fillStyle = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
+        ctx.fillText(ch, gx, gy);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
   // Dibuja un modo concreto en un contexto dado (para crossfade offscreen).
   function dibujarModo(ctxLocal, m) {
     const saved = { fillStyle: ctxLocal.fillStyle, strokeStyle: ctxLocal.strokeStyle, globalAlpha: ctxLocal.globalAlpha, globalCompositeOperation: ctxLocal.globalCompositeOperation };
@@ -579,6 +646,7 @@ function crearWallpaper(canvas, opts) {
     else if (m === 'ondas') dibOndas();
     else if (m === 'matrix') dibMatrix();
     else if (m === 'anime') dibAnime();
+    else if (m === 'sello') dibSello();
     else if (m === 'imagen') dibImagen();
     else if (m === 'video') dibVideo();
     else if (m === 'mundo') dibMundo(ctxLocal);
@@ -690,6 +758,17 @@ function crearWallpaper(canvas, opts) {
   canvas.addEventListener('mousemove', onTouch);
   canvas.addEventListener('touchend', offTouch);
   canvas.addEventListener('mouseleave', offTouch);
+  // Tap (cambia patrón del iris) y doble-tap (onda) para el modo 'sello'.
+  function onTap(e) {
+    const r = canvas.getBoundingClientRect();
+    const pt = (e.changedTouches && e.changedTouches[0]) || e;
+    touch.x = (pt.clientX || 0) - r.left; touch.y = (pt.clientY || 0) - r.top; touch.on = true;
+    const ahora = Date.now();
+    if (ahora - selloUltimoTap < 320) { selloBurst = ahora; selloUltimoTap = 0; }
+    else { selloEstilo = selloEstilo ? 0 : 1; selloUltimoTap = ahora; }
+  }
+  canvas.addEventListener('touchstart', onTap, { passive: true });
+  canvas.addEventListener('mousedown', onTap);
   try { window.addEventListener('deviceorientation', onTilt); } catch (e) {}
 
   return {

@@ -68,6 +68,12 @@ ok(ML.parsear('modo ligero').on === true && ML.parsear('modo normal').on === fal
 ok(ML.parsear('ahorra batería').on === true && ML.parsear('hola') === null, 'modo ligero: variantes y no se mete');
 ok(/ligero/i.test(ML.mensaje(true)) && /normal/i.test(ML.mensaje(false)), 'modo ligero: mensajes');
 
+// Clave de IA remota (ARIA -> ASAGI por el enlace)
+const CR = R('clave-remota.js');
+const _rec = [{ id: 'a', tipo: 'nota', cuerpo: 'hola' }, { id: 'b', tipo: 'clave_ia', cuerpo: ' AIzaKEY ' }];
+ok(CR.nuevaClaveIA(_rec, {}).clave === 'AIzaKEY', 'clave remota: detecta clave_ia');
+ok(CR.nuevaClaveIA(_rec, { b: 1 }) === null, 'clave remota: no repite la ya vista');
+
 ok(U.parsear('traduce buenos días al inglés').a === 'en' && U.parsear('qué significa la vida') === null, 'traducir');
 
 const PE = R('pendientes.js'), base = new Date(2026, 10, 15, 7, 30);

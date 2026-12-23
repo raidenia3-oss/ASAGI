@@ -130,7 +130,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `vista-previa.js` | 70 | ASAGI - Vista previa de acciones (idea del JARVIS del video: antes de dar algo por hecho, |
 | `vistas.js` | 119 | ASAGI - Vistas: buscar en tu bandeja y tu memoria con filtros, y guardar esas búsquedas. |
 | `voz.js` | 160 | ASAGI - Voz + Sigilo. Asagi habla por TTS, pero con DISCRECION: |
-| `wallpaper.js` | 707 | ASAGI - Wallpaper animado (v3): PERSONALIZABLE. |
+| `wallpaper.js` | 786 | ASAGI - Wallpaper animado (v3): PERSONALIZABLE. |
 | `wiki.js` | 71 | Wikipedia en español SIN internet, guardada en la tarjeta SD (la arma ARIA en la PC y ASAGI se la trae por WiFi). |
 | `workmanager.js` | 49 | WorkManager nativo (Java plugin) para ASAGI: vigía/YouTube/Musa en background |
 | `youtube.js` | 290 | YouTube en ASAGI (sin claves de YouTube ni contraseñas): |

@@ -537,5 +537,16 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(/sin racha/.test(RA.render({ racha: 0, record: 0, total: 0 })), 'racha: jardín vacío');
   ok(/\+5/.test(RA.render({ racha: 35, record: 35, total: 50 })), 'racha: tope de flores +N'); }
 
+// Traer de vuelta un recuerdo
+{ const RC = R('recuerdo.js'); const now = Date.now(), S = now / 1000;
+  ok(RC.parsear('qué recuerdas de mí').tipo === 'traer' && RC.parsear('recuérdame algo').tipo === 'traer', 'recuerdo: comandos');
+  ok(RC.parsear('qué hora es') === null, 'recuerdo: no captura otras frases');
+  ok(RC.hace(S, now) === 'hoy mismo' && RC.hace(S - 3 * 86400, now) === 'hace 3 días' && RC.hace(S - 10 * 86400, now) === 'hace una semana', 'recuerdo: hace legible');
+  ok(RC.elegir([], now) === null, 'recuerdo: vacío devuelve null');
+  const nodos = [{ texto: 'probé llama.cpp', tema: 'código', ts: S - 10 * 86400 }, { texto: 'nota nueva', ts: S - 1 * 3600 }];
+  ok(RC.elegir(nodos, now, () => 0) === nodos[0], 'recuerdo: elección determinista con rnd');
+  ok(/Todavía no tengo recuerdos/.test(RC.frase(null, now)), 'recuerdo: sin datos lo dice');
+  const f = RC.frase(nodos[0], now); ok(/¿Te acuerdas/.test(f) && /probé llama\.cpp/.test(f) && /semana|días/.test(f), 'recuerdo: frase con el texto y el cuándo'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

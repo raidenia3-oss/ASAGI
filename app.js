@@ -5094,8 +5094,19 @@ if ('serviceWorker' in navigator) {
 
   if (!E.disponible()) { if (info) info.textContent = 'Este WebView no trae cifrado (WebCrypto): el enlace no puede usarse aquí.'; return; }
 
+  // Auto-vinculación (cero toques): si no hay config guardada pero el build trae una
+  // (GitHub Secrets horneados en config-enlace.js como window.ASAGI_ENLACE), se adopta
+  // sola y se guarda. Así ASAGI y ARIA se encuentran solos tras actualizar el APK.
+  function cfgActual() {
+    const c = leer(K_CFG, {});
+    if (c && c.token && c.gist && c.clave) return c;
+    const b = (typeof window !== 'undefined' && window.ASAGI_ENLACE) || null;
+    if (b && b.token && b.gist && b.clave) { escribir(K_CFG, b); return b; }
+    return c || {};
+  }
+
   const cli = E.crearCliente({
-    cfg: () => leer(K_CFG, {}), guardarCfg: (c) => escribir(K_CFG, c),
+    cfg: () => cfgActual(), guardarCfg: (c) => escribir(K_CFG, c),
     leerEstado: () => leer(K_EST, {}), guardarEstado: (e) => escribir(K_EST, e),
   });
   let ultimo = null;                       // ultimo resultado de sincronizar

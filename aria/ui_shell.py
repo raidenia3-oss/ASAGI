@@ -712,8 +712,9 @@ if _QT:
                     _kg.instalar_credenciales()
                 except Exception:
                     pass
-                try:                 # manda la clave de IA al celular por el enlace (cerebro nube sin tocar nada)
+                try:                 # importa la clave Gemini del portapapeles (si la copié) y la manda al cel por el enlace
                     import clave_ia as _cia
+                    _cia.importar_de_portapapeles()
                     _cia.enviar_si_hay()
                 except Exception:
                     pass
@@ -1307,6 +1308,28 @@ if _QT:
                 self._linea("Correo · API: %s · IMAP: %s · web (sesión de Google): %s.%s" % (
                     "sí" if m["api"] else "no", "sí" if m["imap"] else "no", "sí" if m.get("web") else "no",
                     ("\nÚltima revisión: %d correos." % u["n"]) if u else ""), "aria")
+            return True
+
+        def _cmd_clave(self, t):
+            """Importa la clave de IA copiada al portapapeles y la manda al celular. «conecta la clave»."""
+            import re as _re
+            n = _re.sub(r"\s+", " ", (t or "").strip().lower())
+            if not _re.match(r"^(conecta(r)? (la )?clave|importa(r)? (la )?clave|clave ia)$", n):
+                return False
+            self.entrada.clear(); self._linea(t, "user")
+            try:
+                import clave_ia as _cia
+            except Exception as exc:
+                self._linea("No pude cargar el módulo: %s" % exc, "aria"); return True
+            if _cia.importar_de_portapapeles():
+                self._linea("🔑 Clave de IA importada del portapapeles.", "sys")
+            elif not _cia.tiene_clave():
+                self._linea("No vi una clave Gemini en el portapapeles. Cópiala (botón copiar en AI Studio) y repite «conecta la clave».", "aria"); return True
+            r = _cia.enviar_si_hay()
+            if isinstance(r, dict) and (r.get("ok")):
+                self._linea("✅ Clave lista y enviada al celular por el enlace. El cerebro nube queda disponible sin gastar espacio en el cel.", "aria")
+            else:
+                self._linea("Clave guardada en la PC. La mandaré al celular cuando el enlace esté vinculado.", "aria")
             return True
 
         def _cmd_kaggle(self, t):
@@ -2756,6 +2779,8 @@ if _QT:
             if self._cmd_qr(t):
                 return
             if self._cmd_sesiones(t):
+                return
+            if self._cmd_clave(t):
                 return
             if self._cmd_kaggle(t):
                 return

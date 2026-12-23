@@ -733,3 +733,28 @@ html, body { background: #0f060b !important; }
 .home-hint-bottom { bottom: 160px !important; opacity: .7 !important; text-shadow: 0 1px 6px #000, 0 0 12px rgba(0,0,0,.8) !important; }
 /* 8) botones de esquina (Bots / Fondo): un poco más integrados */
 .corner-btn { background: rgba(20,10,16,.5) !important; backdrop-filter: blur(10px) !important; border: 1px solid rgba(255,255,255,.14) !important; }
+
+/* ===================== MOTION (guía docs/GUIA-DISENO-ANIMACION.md) ===================== */
+/* Tokens de easing/duración — usarlos siempre; nunca lineal (salvo progreso/color). */
+:root{
+  --ease-standard: cubic-bezier(.4,0,.2,1);
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --ease-in: cubic-bezier(.4,0,1,1);
+  --ease-spring: cubic-bezier(.175,.885,.32,1.275);
+  --ease-bounce: cubic-bezier(.34,1.56,.64,1);
+  --dur-fast:.12s; --dur-med:.3s; --dur-slow:.5s;
+}
+@media (prefers-reduced-motion: no-preference){
+  /* Entrada escalonada del launcher (reloj → favoritos → rejilla → buscador → dock). */
+  #launcher.active .launcher-top{ animation: asagiSube var(--dur-slow) var(--ease-out) both; }
+  #launcher.active #launcher-fav-wrap{ animation: asagiSube var(--dur-slow) var(--ease-out) .06s both; }
+  #launcher.active #launcher-grid{ animation: asagiSube var(--dur-slow) var(--ease-out) .10s both; }
+  /* elementos FIJOS (buscador y dock): solo opacidad, nunca translate (evita parpadeo de posición). */
+  #launcher.active .launcher-search{ animation: asagiAparece var(--dur-slow) var(--ease-out) .14s both; }
+  #launcher.active #home-atajos{ animation: asagiAparece var(--dur-slow) var(--ease-out) .18s both; }
+  /* Feedback de resorte al tocar chips y atajos del dock. */
+  #home-atajos button, .launcher-chips > *{ transition: transform var(--dur-fast) var(--ease-spring); }
+  #home-atajos button:active, .launcher-chips > *:active{ transform: scale(.93); }
+}
+@keyframes asagiSube{ from{ opacity:0; transform: translateY(10px);} to{ opacity:1; transform:none;} }
+@keyframes asagiAparece{ from{ opacity:0;} to{ opacity:1;} }

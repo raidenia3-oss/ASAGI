@@ -761,3 +761,9 @@ html, body { background: #0f060b !important; }
 }
 @keyframes asagiSube{ from{ opacity:0; transform: translateY(10px);} to{ opacity:1; transform:none;} }
 @keyframes asagiAparece{ from{ opacity:0;} to{ opacity:1;} }
+
+/* ===== Modo oscuro legible (lección del video 1: "el modo oscuro te está mintiendo") ===== */
+/* El gris apagado de los hints casi no se lee sobre el fondo. Subo contraste + sombra,
+   manteniendo la estética oscura. No usar gris de baja opacidad para texto informativo. */
+.home-hint { color: rgba(240,240,248,.75) !important; text-shadow: 0 1px 6px #000, 0 0 10px rgba(0,0,0,.75) !important; }
+.launcher-empty { color: rgba(240,240,248,.7) !important; text-shadow: 0 1px 6px #000 !important; }

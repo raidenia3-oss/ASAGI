@@ -490,5 +490,38 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   });
   ok(!faltan.length, 'index.html carga todo lo que usa app.js (faltan: ' + faltan.join(', ') + ')'); }
 
+// Persona viva de ASAGI (saludo por hora, reencuentro, racha, carta)
+{ const PE = R('persona.js'); const DIA = 864e5;
+  const noche = new Date(2026, 11, 23, 22, 0), manana = new Date(2026, 11, 23, 8, 0);
+  ok(PE.franja(2) === 'madrugada' && PE.franja(8) === 'manana' && PE.franja(15) === 'tarde' && PE.franja(22) === 'noche', 'persona: franjas horarias');
+  ok(/Soy ASAGI/.test(PE.saludo(manana, 0)), 'persona: primera vez se presenta');
+  ok(/Buenos días/.test(PE.saludo(manana, manana.getTime() - 60000)), 'persona: saludo de mañana');
+  ok(/guardé el sitio|Volviste/.test(PE.saludo(noche, noche.getTime() - 9 * DIA)), 'persona: reencuentro tras ausencia larga');
+  ok(PE.racha(0, manana, 0).racha === 1, 'persona: primera visita racha 1');
+  ok(PE.racha(manana.getTime() - DIA, manana, 4).racha === 5, 'persona: día siguiente suma');
+  ok(PE.racha(manana.getTime() - 3 * DIA, manana, 9).racha === 1, 'persona: hueco reinicia');
+  ok(PE.racha(manana.getTime() - 3600e3, manana, 6).racha === 6, 'persona: mismo día no cambia');
+  ok(PE.racha(manana.getTime() - DIA, manana, 6).hito === true && /semana/.test(PE.carta(7)), 'persona: hito 7 da carta');
+  ok(PE.animo(noche, 0) === 'nocturna' && PE.animo(noche, noche.getTime() - 3 * DIA) === 'reencuentro', 'persona: ánimo'); }
+
+// Focus Timer / Estudia conmigo
+{ const EF = R('enfoque.js');
+  ok(EF.parsear('estudia conmigo').mins === 25, 'enfoque: default 25 min');
+  ok(EF.parsear('enfoque 50').mins === 50 && EF.parsear('pomodoro 15').mins === 15, 'enfoque: minutos a medida');
+  ok(EF.parsear('temporizador de enfoque 40').mins === 40, 'enfoque: temporizador N');
+  ok(EF.parsear('cancela el enfoque').tipo === 'cancelar', 'enfoque: cancelar');
+  ok(EF.parsear('qué hora es') === null, 'enfoque: no se mete en otras frases');
+  ok(EF.plan(25).ms === 1500000 && EF.plan(999).mins === 180 && /enfoque/.test(EF.plan(25).intro), 'enfoque: plan y tope 180'); }
+
+// Juegos de conversación
+{ const JG = R('juegos.js');
+  ok(JG.parsear('dos verdades y una mentira').juego === 'dvm', 'juegos: inicia dos verdades');
+  ok(JG.parsear('qué prefieres').juego === 'qp' && JG.parsear('juguemos').tipo === 'menu', 'juegos: inicia qué prefieres / menú');
+  ok(JG.leeOpcion('la 2') === 1 && JG.leeOpcion('tres') === 2 && JG.leeOpcion('primera') === 0 && JG.leeOpcion('hola') === -1, 'juegos: lee opción');
+  ok(JG.parsear('qué hora es') === null, 'juegos: no captura frases normales');
+  const ini = JG.iniciar('dvm'); ok(/1\.|2\.|3\./.test(ini) && JG.pendiente(), 'juegos: ronda dvm y queda pendiente');
+  const resp = JG.responder('2'); ok(typeof resp === 'string' && /mentira/i.test(resp) && !JG.pendiente(), 'juegos: responde y cierra la ronda');
+  JG.iniciar('qp'); ok(JG.pendiente() && /qu[eé] prefieres/i.test(JG.iniciar('qp')) , 'juegos: ronda qp'); JG.salir(); ok(!JG.pendiente(), 'juegos: salir limpia'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

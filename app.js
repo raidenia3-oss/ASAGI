@@ -1233,6 +1233,11 @@ chatForm.addEventListener('submit', async (event) => {
     const RA = window.AsagiRacha, c = !reesc && RA && RA.parsear(text);
     if (c) { input.value = ''; RA.ejecutar(c, (m) => appendMessage('bot', m)); return; }
   }
+  // Traer de vuelta un recuerdo (idea de NariYume): «qué recuerdas de mí», «recuérdame algo».
+  {
+    const RC = window.AsagiRecuerdo, c = !reesc && RC && RC.parsear(text);
+    if (c) { input.value = ''; RC.ejecutar(c, (m) => appendMessage('bot', m)); return; }
+  }
   // Traspaso celular ↔ PC (memoria unificada de ECC): «sigue en la pc» · «trae lo de la pc»
   {
     const TR = window.AsagiTraspaso, c = !reesc && TR && TR.parsear(text);

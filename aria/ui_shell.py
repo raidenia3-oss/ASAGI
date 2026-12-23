@@ -1338,17 +1338,23 @@ if _QT:
             n = _re.sub(r"\s+", " ", (t or "").strip().lower())
             mimg = _re.match(r"^(?:genera|crea|dibuja)\s+(imagen|foto)\s*[:：]\s*(.+)$", t, _re.I)
             mvid = _re.match(r"^(?:genera|crea)\s+video\s*[:：]\s*(.+)$", t, _re.I)
-            if not mimg and not mvid and not _re.match(r"^(kaggle( estado| gpu)?|prueba(r)? kaggle|estado (de )?kaggle)$", n):
+            # trabajos que parten de un archivo (se pasa una URL accesible):
+            mfile = _re.match(r"^(?:(escala|mejora|sube)(?:\s+(?:la\s+)?(?:imagen|foto|resolucion))?|(interpola|fluidifica)|(foto\s*3d|foto\s*a\s*3d|modelo\s*3d))\s*[:：]?\s*(https?://\S+)$", t, _re.I)
+            if not mimg and not mvid and not mfile and not _re.match(r"^(kaggle( estado| gpu)?|prueba(r)? kaggle|estado (de )?kaggle)$", n):
                 return False
             self.entrada.clear(); self._linea(t, "user")
             try:
                 import kaggle_gpu as _k
             except Exception as exc:
                 self._linea("No pude cargar el módulo de Kaggle: %s" % exc, "aria"); return True
-            if mimg or mvid:
+            if mimg or mvid or mfile:
                 import kaggle_trabajos as _kt
-                tipo = "imagen" if mimg else "video"
-                prompt = (mimg.group(2) if mimg else mvid.group(1)).strip()
+                if mfile:
+                    tipo = "escala" if mfile.group(1) else ("interpolar" if mfile.group(2) else "modelo3d")
+                    arg = mfile.group(4).strip()
+                else:
+                    tipo = "imagen" if mimg else "video"
+                    arg = (mimg.group(2) if mimg else mvid.group(1)).strip()
                 self._linea("Mando el trabajo de %s a la GPU gratis de Kaggle (puede tardar unos minutos)…" % tipo, "sys")
                 import threading as _th2
                 def _hjob():
@@ -1356,7 +1362,8 @@ if _QT:
                     say = (lambda m: cola.put(m)) if cola is not None else (lambda m: self._linea(m, "aria"))
                     if not _k.disponible():
                         say("🧩 Kaggle aún no está listo (falta el token o el paquete). Reintenta en un momento."); return
-                    codigo, titulo = _kt.generar(tipo, prompt=prompt)
+                    # generar() filtra por nombre de parámetro; pasamos todos los posibles
+                    codigo, titulo = _kt.generar(tipo, prompt=arg, img_url=arg, video_url=arg, foto_url=arg)
                     r = _k.lanzar(codigo, titulo=titulo, gpu=True, internet=True)
                     if not r.get("ok"):
                         say("No pude lanzar: " + r.get("error", "")); return

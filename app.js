@@ -4080,7 +4080,7 @@ if ('serviceWorker' in navigator) {
   const rModos = document.getElementById('wall-modos');
   const rTemas = document.getElementById('wall-temas');
   if (!btn || !sheet || !rModos || !rTemas) return;
-  const NOMBRE = { tinta: 'Tinta', constelacion: 'Constelación', flujo: 'Flujo', aurora: 'Aurora', ondas: 'Ondas', matrix: 'Matrix', anime: 'Anime', imagen: 'Mi galería', video: 'Video / GIF', mundo: 'Mapa Mundo' };
+  const NOMBRE = { tinta: 'Tinta', constelacion: 'Constelación', flujo: 'Flujo', aurora: 'Aurora', ondas: 'Ondas', matrix: 'Matrix', anime: 'Anime', sello: 'Sello Carmesí', imagen: 'Mi galería', video: 'Video / GIF', mundo: 'Mapa Mundo' };
 
   // Poner una imagen (data URI) como fondo: se guarda nítida en IndexedDB y se usa en vivo.
   function usarImagen(data) {

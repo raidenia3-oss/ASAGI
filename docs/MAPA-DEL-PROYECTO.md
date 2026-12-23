@@ -69,6 +69,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `intenciones.js` | 28 | Registro de intenciones para ASAGI: cada módulo registra su parsear/ejecutar y el núcleo los prueba en orden. |
 | `interprete.js` | 66 | ASAGI - Intérprete (idea del video de Deep Agents/LangChain): un mini entorno donde se ejecuta |
 | `launcher.js` | 116 | ASAGI - Launcher (lanzadera): reloj + rejilla de apps buscable. La lista de apps y |
+| `lottie-anim.js` | 59 | AsagiLottie — reproductor de animaciones Lottie (After Effects) en ASAGI. |
 | `manos.js` | 238 | ASAGI - Modo manos: ASAGI usa las otras apps del celular por ti (Accesibilidad). |
 | `mapa_mundo.js` | 355 | ASAGI - Mapa mundo procedimental. Espejo JS de mapa_mundo.py de ARIA. |
 | `memoria-ia.js` | 71 | Memoria inteligente (idea de Mem0, "Building Production-Ready AI Agents with Scalable Long-Term Memory"): |
@@ -114,7 +115,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `sin-cerebro.js` | 304 | ASAGI sin cerebro: lo que resuelve SOLA, sin modelo, sin key y sin ARIA. |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
-| `sw.js` | 169 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `sw.js` | 172 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 | `sync-memoria.js` | 143 | ASAGI - Sync de memoria selectiva (lado Asagi). Espejo JS de sync_memoria.py de ARIA. |
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `test_mundo.js` | 36 | Pruebas del espejo Mundo de ASAGI (mundo.js): helpers PUROS, sin Android ni DOM. |
@@ -175,7 +176,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/informe.py` | 192 | ARIA - Informes con fuentes citadas (tarea larga en segundo plano). |
 | `aria/interprete_aria.py` | 80 | ARIA - Intérprete (idea del video de Deep Agents/LangChain). |
 | `aria/kaggle_gpu.py` | 160 | ARIA - GPU gratis de Kaggle (2x T4, ~30 h/semana). NO es un cerebro 24/7: es un OBRERO para |
-| `aria/kaggle_trabajos.py` | 131 | ARIA - Trabajos listos para la GPU gratis de Kaggle (usa kaggle_gpu.py para lanzarlos). |
+| `aria/kaggle_trabajos.py` | 182 | ARIA - Trabajos listos para la GPU gratis de Kaggle (usa kaggle_gpu.py para lanzarlos). |
 | `aria/lan.py` | 474 | ARIA <-> ASAGI por WiFi (LAN) y Bluetooth, sin internet ni tokens. |
 | `aria/limpieza_pc.py` | 84 | ARIA - Limpieza de lo viejo (Daniel, 17-nov-2026: «revisa las cosas viejas y bórralas para que no estorben»). |
 | `aria/manos_pc.py` | 491 | ARIA - Manos en la PC: usa las apps de Windows leyendo su ÁRBOL DE ACCESIBILIDAD |
@@ -205,7 +206,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/ui/isla.py` | 105 | ARIA - Isla (idea de «Dynamic Island for Windows»): pastilla arriba al centro de la pantalla, siempre encima. |
 | `aria/ui/mascota.py` | 194 | ARIA - Mascota de escritorio: su rostro flotando sobre el escritorio, sin ventana. |
 | `aria/ui/rostro_aria.py` | 241 | ARIA - Rostro (cuerpo 'rostro'): cara original de ARIA en QPainter, sin dependencias. |
-| `aria/ui_shell.py` | 3232 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
+| `aria/ui_shell.py` | 3239 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
 | `aria/unificador.py` | 87 | ARIA - Unificador: deja UNA sola ARIA y archiva (no borra) las versiones viejas. |
 | `aria/uso_aria.py` | 133 | ARIA - Panel de uso (equivalente al de ASAGI; idea del dashboard del JARVIS del video): |
 | `aria/video_explicativo.py` | 171 | ARIA - Video explicativo (idea de beatreel): de un guion de texto arma un video con rótulos |

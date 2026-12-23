@@ -2234,7 +2234,7 @@ chatForm.addEventListener('submit', async (event) => {
             decir('🖼 Fondo puesto: ' + OV.credito(r) + (ok ? '.' : '. Ojo: no hay espacio para guardarlo.')); };
           if (window._asagiImportarFoto) window._asagiImportarFoto(blob);
         });
-      }).catch(() => decir('No pude conectar con Openverse (¿sin internet?).'));
+      }).catch(() => decir('No pude buscar fondos ahora (¿sin internet?).'));
       return;
     }
     if (c && c.accion === 'sonido') {

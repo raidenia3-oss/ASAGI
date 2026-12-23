@@ -33,6 +33,7 @@
   reg('Escudo', 'parsear', 'ejecutar', 55); // análisis de enlaces
   reg('Aprende', 'parsear', 'ejecutar', 50); // correcciones
   reg('Iniciativa', 'parsear', 'ejecutar', 50);
+  reg('Animo', 'parsear', 'ejecutar', 49); // diario de ánimo («ánimo 7: …», «cómo ha estado mi ánimo»)
   reg('Recetas', 'parsear', 'ejecutar', 48, [function(m) { return m.nombres ? m.nombres() : []; }]);
   reg('Ojos', 'parsear', 'ejecutar', 45);
   reg('Tipeo', 'parsear', 'abrir', 40);

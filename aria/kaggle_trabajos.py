@@ -9,6 +9,9 @@ Opciones (todas las que pidió Daniel):
   cara        -> avatar que habla (LivePortrait): foto + voz -> video. [v1, necesita foto+audio]
   transcribe  -> Whisper grande sobre un audio/video largo.           [v1, necesita el archivo]
   forma3d     -> modelo 3D con Forma (Rust) desde una descripción.     [v1]
+  escala      -> sube resolución y quita ruido (Real-ESRGAN anime).    [listo, URL de imagen]
+  interpolar  -> video más fluido metiendo frames (RIFE).             [v1, URL de video]
+  modelo3d    -> una foto -> modelo 3D con textura (TripoSR).          [v1, URL de foto]
 """
 
 _SALIDA = "/kaggle/working"
@@ -115,9 +118,57 @@ def forma3d(descripcion):
     )
 
 
+def escala(img_url):
+    """Sube resolución y quita ruido de una imagen (Real-ESRGAN, modelo anime x4). [listo]
+    Idea robada de los reels Real-ESRGAN/waifu2x. Ideal para arte de KODAMA y fotos."""
+    return (
+        "import subprocess,sys,os\n"
+        "subprocess.run(['git','clone','--depth','1','https://github.com/xinntao/Real-ESRGAN'])\n"
+        "os.chdir('Real-ESRGAN')\n"
+        "subprocess.run([sys.executable,'-m','pip','install','-q','basicsr','facexlib','gfpgan'])\n"
+        "subprocess.run([sys.executable,'-m','pip','install','-q','-r','requirements.txt'])\n"
+        "subprocess.run([sys.executable,'setup.py','develop'])\n"
+        "subprocess.run(['wget','-q','-O','in.png'," + _esc(img_url) + "])\n"
+        # modelo '..._anime_6B' = pensado para arte/anime; --outscale 4 = 4x más grande
+        "subprocess.run([sys.executable,'inference_realesrgan.py','-n','RealESRGAN_x4plus_anime_6B','-i','in.png','-o','" + _SALIDA + "','--outscale','4'])\n"
+        "print('OK escalada -> revisa el PNG x4 en la salida')\n"
+    )
+
+
+def interpolar(video_url, factor="4"):
+    """Hace un video más fluido metiendo frames intermedios (RIFE). Sirve para slow-mo o 60fps. [v1]
+    Idea robada del reel RIFE (ECCV2022). factor '4' = 4x más frames."""
+    return (
+        "import subprocess,sys,os\n"
+        "subprocess.run(['git','clone','--depth','1','https://github.com/hzwer/Practical-RIFE'])\n"
+        "os.chdir('Practical-RIFE')\n"
+        "subprocess.run([sys.executable,'-m','pip','install','-q','-r','requirements.txt'])\n"
+        "subprocess.run(['wget','-q','-O','in.mp4'," + _esc(video_url) + "])\n"
+        # la 1a corrida baja los pesos del modelo (train_log); si falla, se baja a mano una vez
+        "subprocess.run([sys.executable,'inference_video.py','--multi'," + _esc(factor) + ",'--video','in.mp4'])\n"
+        "subprocess.run(['bash','-c','cp *_*X_*.mp4 " + _SALIDA + "/ 2>/dev/null || cp *.mp4 " + _SALIDA + "/ 2>/dev/null || true'])\n"
+        "print('OK video fluido -> revisa el mp4 en la salida')\n"
+    )
+
+
+def modelo3d(foto_url):
+    """Convierte UNA foto en un modelo 3D con textura (TripoSR, rápido en T4). [v1]
+    Idea robada de Hunyuan3D. Complementa forma3d (que parte de texto)."""
+    return (
+        "import subprocess,sys,os\n"
+        "subprocess.run(['git','clone','--depth','1','https://github.com/VAST-AI-Research/TripoSR'])\n"
+        "os.chdir('TripoSR')\n"
+        "subprocess.run([sys.executable,'-m','pip','install','-q','-r','requirements.txt'])\n"
+        "subprocess.run(['wget','-q','-O','obj.png'," + _esc(foto_url) + "])\n"
+        "subprocess.run([sys.executable,'run.py','obj.png','--output-dir','" + _SALIDA + "','--model-save-format','obj'])\n"
+        "print('OK 3D -> revisa el .obj con textura en la salida')\n"
+    )
+
+
 GENERADORES = {
     "imagen": imagen, "video": video, "entrena": entrena,
     "cara": cara, "transcribe": transcribe, "forma3d": forma3d,
+    "escala": escala, "interpolar": interpolar, "modelo3d": modelo3d,
 }
 
 

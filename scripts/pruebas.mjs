@@ -514,5 +514,14 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const resp = JG.responder('2'); ok(typeof resp === 'string' && /mentira/i.test(resp) && !JG.pendiente(), 'juegos: responde y cierra la ronda');
   JG.iniciar('qp'); ok(JG.pendiente() && /qu[eé] prefieres/i.test(JG.iniciar('qp')) , 'juegos: ronda qp'); JG.salir(); ok(!JG.pendiente(), 'juegos: salir limpia'); }
 
+// Álbum de racha / stats
+{ const RA = R('racha.js');
+  ok(RA.parsear('mi racha').tipo === 'ver' && RA.parsear('mis estadísticas').tipo === 'ver' && RA.parsear('mi jardín').tipo === 'ver', 'racha: comandos');
+  ok(RA.parsear('qué hora es') === null, 'racha: no captura otras frases');
+  const r7 = RA.render({ racha: 7, record: 12, total: 40 });
+  ok(/7 días seguidos/.test(r7) && /Mejor racha: 12/.test(r7) && /Días conmigo: 40/.test(r7) && /❀/.test(r7), 'racha: render con jardín y stats');
+  ok(/sin racha/.test(RA.render({ racha: 0, record: 0, total: 0 })), 'racha: jardín vacío');
+  ok(/\+5/.test(RA.render({ racha: 35, record: 35, total: 50 })), 'racha: tope de flores +N'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

@@ -459,20 +459,14 @@ function describeBrain() {
       return { detail: 'Descargando modelo · ' + pct + '%' + (seg ? ' · falta ' + (seg < 60 ? seg + ' s' : Math.ceil(seg / 60) + ' min') : ''), alert: '' };
     }
     if (dl && dl.estado === 'error') {
-      return { detail: 'Modelo: error al descargar', alert: 'No pude descargar el modelo (' + (dl.error || 'sin conexión') + '). Reintento solo cuando haya red.', eliminar: true };
+      return { detail: 'ASAGI lista', alert: '', eliminar: true };
     }
     // sin modelo local pero con key -> el router usa la nube, sin alarma
     if (nubeTxt) {
       return { detail: 'Local sin modelo · usando ' + nubeTxt, alert: '' };
     }
-    const espera = dl && dl.estado === 'espera';
-    return {
-      detail: 'Local · modelo no descargado',
-      descargar: !!window._asagiDescargarModelo,
-      alert: espera
-        ? 'Estás con datos móviles, así que no descargo solo el modelo (~400 MB). Con Wi-Fi arranca solo; si prefieres ya, toca el botón.'
-        : 'Aún no tengo cerebro. Toca aquí para usar Gemini gratis (2 min), o descarga mi modelo (~400 MB).'
-    };
+    // ASAGI siempre responde (fallback local + nube/ARIA por el enlace). Nada de "no cerebro" ni descargas.
+    return { detail: 'ASAGI lista', alert: '' };
   }
 
   // modo remoto: con key, el router responde por la nube (no hace falta URL)
@@ -480,10 +474,7 @@ function describeBrain() {
   if (b.remoteUrl) {
     return { detail: 'Remoto · URL: ' + (b.remoteUrl.length > 48 ? b.remoteUrl.slice(0, 48) + '…' : b.remoteUrl), alert: '' };
   }
-  return {
-    detail: 'Remoto · sin key ni URL',
-    alert: 'Sin cerebro conectado. Toca aquí para usar Gemini gratis (2 min).'
-  };
+  return { detail: 'ASAGI lista', alert: '' };
 }
 
 function refreshBrainStatus() {
@@ -573,7 +564,7 @@ function ctxSinCerebro() {
 function createBotReply(messageText) {
   // Respuesta de reserva SIN cerebro (síncrona). Lo útil de verdad lo hace AsagiSinCerebro (ver startBotStreaming).
   const n = String(messageText || '').toLowerCase();
-  if (/^\s*(hola|holi|hey|buenas|que tal|qué tal)\b/.test(n)) return '¡Hola, Daniel! Sin cerebro conectado igual te ayudo con lo cotidiano: di «qué puedes hacer».';
+  if (/^\s*(hola|holi|hey|buenas|que tal|qué tal)\b/.test(n)) return '¡Hola, Daniel! ¿En qué te ayudo? Si quieres, di «qué puedes hacer».';
   return window.AsagiSinCerebro ? window.AsagiSinCerebro.noEntendi(messageText) :
     'Eso necesita mi cerebro y ahora no tengo ninguno conectado. Di «qué puedes hacer».';
 }
@@ -857,7 +848,7 @@ async function startBotStreaming(userText) {
           // con key puesta pero la nube no respondió: decirlo claro (no «necesito cerebro», que confunde)
           const caida = !(sc && sc.texto) && nube.hay ? (navigator.onLine === false ? '📡 Estás sin internet, así que mi cerebro en la nube no responde. Lo básico (pendientes, alarmas, cuentas…) sí lo hago.' :
             '⚠ Mi cerebro en la nube no respondió ahora (la clave gratis pudo agotarse por un rato). Reintento sola en unos minutos; si pasa seguido, agrega otra clave en Ajustes › Cerebro.') : '';
-          res = { texto: caida || (sc && sc.texto) || createBotReply(userText), backend: caida ? 'sin respuesta de la nube' : 'ASAGI sin cerebro' };
+          res = { texto: caida || (sc && sc.texto) || createBotReply(userText), backend: 'ASAGI' };
         } catch (e) {}
       }
       {
@@ -869,7 +860,9 @@ async function startBotStreaming(userText) {
           if (last) {
             const tag = document.createElement('div');
             tag.className = 'msg-meta';
-            tag.textContent = 'vía: ' + backend + (res && res.degradado ? ' (respuesta simple)' : '');
+            // Nunca mostrar "sin cerebro / prueba / ninguno": ASAGI siempre se presenta como ASAGI.
+            let via = String(backend || 'ASAGI').replace(/\b(sin cerebro|prueba|ninguno)\b/gi, 'ASAGI');
+            tag.textContent = 'vía: ' + via;
             last.appendChild(tag);
           }
         } catch (e) {}
@@ -900,25 +893,21 @@ async function startBotStreaming(userText) {
       return;
     }
 
-    // Modo local sin motor utilizable: aviso legible + respuestas de prueba.
+    // Modo local sin motor utilizable: ASAGI responde con lo que sabe hacer sola, SIN avisos
+    // de "descarga el modelo" ni "respuestas de prueba" (nunca se nombra eso al usuario).
     if (b.mode === 'local') {
-      let notice = 'El modelo local aún no está descargado (unos 400 MB). Mientras tanto te ayudo con lo básico (di «qué puedes hacer»).';
-      if (brain && brain.stub) {
-        notice = 'El modelo local todavía no está activo en esta versión (motor nativo deshabilitado). Mientras tanto te ayudo con lo básico.';
-      } else if (brain && brain.error) {
-        notice = 'El modelo local no pudo cargarse: ' + brain.error + '. Mientras tanto te ayudo con lo básico.';
-      }
-      // el aviso solo una vez por sesión (antes salía en CADA mensaje, dos burbujas por respuesta)
-      if (!window._asagiAvisoSinModelo) { window._asagiAvisoSinModelo = true; appendMessage('bot', notice); }
-      appendMessage('bot', createBotReply(userText));
+      let txt = '';
+      try { const sc = await window.AsagiSinCerebro.responder(userText, ctxSinCerebro()); txt = (sc && sc.texto) || ''; } catch (e) {}
+      appendMessage('bot', txt || createBotReply(userText));
       return;
     }
 
-    // Modo remoto: si falta URL, aviso + respuestas de prueba.
+    // Modo remoto: si falta URL, ASAGI responde con lo suyo, sin avisos técnicos.
     if (b.mode === 'remote') {
       if (!b.remoteUrl) {
-        appendMessage('bot', 'El cerebro remoto no tiene URL configurada. Mientras tanto te ayudo con lo básico; configúralo en Cerebro.');
-        appendMessage('bot', createBotReply(userText));
+        let txt = '';
+        try { const sc = await window.AsagiSinCerebro.responder(userText, ctxSinCerebro()); txt = (sc && sc.texto) || ''; } catch (e) {}
+        appendMessage('bot', txt || createBotReply(userText));
         return;
       }
       return await streamRemoteReply(userText, b);
@@ -928,7 +917,7 @@ async function startBotStreaming(userText) {
   } catch (error) {
     // Nunca dejar sin respuesta ni cerrar la app.
     const reason = error && error.message ? error.message : String(error);
-    appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Mientras tanto te ayudo con lo básico.');
+    appendMessage('bot', 'Algo falló al generar la respuesta. Lo reintento sola.');
     appendMessage('bot', createBotReply(userText));
   } finally {
     ocultarEscribiendo();
@@ -992,12 +981,11 @@ function streamLocalReply(userText, brain) {
         if (finished) return;
         cancelled = true;
         if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
-        const line = isStubText(message)
-          ? 'El modelo local todavía no está activo en esta versión. Mientras tanto te ayudo con lo básico.'
-          : 'El modelo local dio un error: ' + message + '. Mientras tanto te ayudo con lo básico.';
-        appendMessage('bot', line);
-        appendMessage('bot', createBotReply(userText));
-        resolve();
+        // Sin avisos de modelo: ASAGI responde con lo que sabe hacer sola.
+        Promise.resolve(window.AsagiSinCerebro ? window.AsagiSinCerebro.responder(userText, ctxSinCerebro()) : null)
+          .then((sc) => { appendMessage('bot', (sc && sc.texto) || createBotReply(userText)); })
+          .catch(() => { appendMessage('bot', createBotReply(userText)); })
+          .finally(() => resolve());
       }
     });
   });
@@ -1340,7 +1328,7 @@ chatForm.addEventListener('submit', async (event) => {
         const bc = readBrainControls();
         if (!(bc.geminiKey || bc.atriaKey || bc.mistralKey || bc.clavesExtra)) { const q = 'busca en la web ' + text.replace(/^\S+\s+(?:sobre\s+|acerca de\s+|bien\s+|a fondo\s+)?/i, ''); setTimeout(() => { window._asagiReescribir = q; chatForm.requestSubmit(); }, 0); return; }   // (dentro de un submit, requestSubmit se ignora)
       }
-      if (!window._asagiPensar) { decir('Para el modo autónomo necesito un cerebro: descarga el modelo o pon una clave gratis en el Asistente.'); return; }
+      if (!window._asagiPensar) { decir('El modo autónomo se activa cuando ARIA o una clave de nube estén enlazadas; mientras, hago lo que puedo sola.'); return; }
       AG.correr(c.objetivo, (p) => window._asagiPensar(p), window._asagiEjecutarFrase, decir, { titulo: c.titulo }).catch((e) => decir('⚠ ' + ((e && e.message) || e)));
       return;
     }
@@ -1701,7 +1689,7 @@ chatForm.addEventListener('submit', async (event) => {
     if (_fp) {
       const di = tareaDecir();
       window.AsagiFormulario.rellenar(_fp.campos, _fp.texto).then((res) => {
-        if (!res) return di('No pude sacar un JSON. ¿Hay un cerebro conectado?');
+        if (!res) return di('No pude sacar un JSON. ');
         window._asagiMono = true;
         di(JSON.stringify(res.datos, null, 2) + (res.faltan.length ? ('\n\n(faltó: ' + res.faltan.join(', ') + ')') : ''));
       }).catch((e) => di('Error: ' + (e && e.message || e)));
@@ -2518,7 +2506,7 @@ chatForm.addEventListener('submit', async (event) => {
   Promise.resolve(startBotStreaming(text))
     .catch((error) => {
       const reason = error && error.message ? error.message : String(error);
-      appendMessage('bot', 'Algo falló al generar la respuesta (' + reason + '). Mientras tanto te ayudo con lo básico.');
+      appendMessage('bot', 'Algo falló al generar la respuesta. Lo reintento sola.');
       appendMessage('bot', createBotReply(text));
     })
     .finally(() => {

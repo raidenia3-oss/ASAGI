@@ -5212,9 +5212,12 @@ if ('serviceWorker' in navigator) {
   }
   let _ultKodamaEnv = 0;   // throttle del envío de KODAMA a ARIA (15 min)
 
+  let _enlFallos = 0, _enlProxima = 0;   // backoff: si no hay conexión, no machaco cada 45s
   async function sincronizar() {
     if (!cli.vinculado()) return null;
     ultimo = await cli.sincronizar();
+    if (ultimo && ultimo.ok) { _enlFallos = 0; _enlProxima = 0; }
+    else { _enlFallos = Math.min(_enlFallos + 1, 6); _enlProxima = Date.now() + Math.min(45000 * Math.pow(2, _enlFallos), 10 * 60000); }
     if (ultimo && ultimo.nuevos) procesar(ultimo.nuevos);
 
     // Exporto memoria selectiva hacia ARIA (dedup por hash; privado no cruza).
@@ -5316,7 +5319,7 @@ if ('serviceWorker' in navigator) {
   pintar();
   // Sondeo: solo con la app a la vista (no gasta bateria ni datos en segundo plano).
   setTimeout(sincronizar, 2500);
-  setInterval(() => { if (!document.hidden) sincronizar(); }, 45000);
+  setInterval(() => { if (!document.hidden && Date.now() >= _enlProxima) sincronizar(); }, 45000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) sincronizar(); });
   window._asagiEnlace = { cli, sincronizar, enviar };      // para pruebas
 })();

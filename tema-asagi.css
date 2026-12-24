@@ -708,19 +708,20 @@ html, body { background: #0f060b !important; }
 /* 5) DOCK de vidrio abajo (los atajos) */
 .home-atajos {
   position: fixed !important; left: 12px !important; right: 12px !important; bottom: 20px !important; z-index: 4 !important;
-  display: flex !important; gap: 8px !important; justify-content: space-between !important; flex-wrap: nowrap !important;
-  overflow-x: auto !important; -webkit-overflow-scrolling: touch !important;
+  display: flex !important; gap: 6px !important; justify-content: space-between !important; flex-wrap: nowrap !important;
+  overflow: hidden !important;
   background: rgba(16,8,14,.55) !important; border: 1px solid rgba(255,255,255,.12) !important;
   backdrop-filter: blur(18px) !important; -webkit-backdrop-filter: blur(18px) !important;
-  border-radius: 24px !important; padding: 11px 11px !important;
+  border-radius: 24px !important; padding: 10px 8px !important;
   box-shadow: 0 14px 44px -16px rgba(0,0,0,.75) !important;
 }
 .home-atajos::-webkit-scrollbar { display: none; }
 .home-atajos button {
-  flex: 1 0 20% !important; min-width: 64px !important;
+  flex: 1 1 0 !important; min-width: 0 !important;
   background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.1) !important;
   border-radius: 16px !important; color: var(--papel) !important;
-  font: 600 .68rem/1.2 var(--sans) !important; letter-spacing: .01em !important; padding: 13px 6px !important;
+  font: 600 .66rem/1.2 var(--sans) !important; letter-spacing: .01em !important; padding: 13px 4px !important;
+  white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
   display: flex !important; flex-direction: column !important; align-items: center !important; gap: 5px !important;
 }
 .home-atajos button:active { box-shadow: 0 0 0 1.5px var(--oro) !important; }

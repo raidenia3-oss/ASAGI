@@ -118,8 +118,6 @@
           </header>
 
           <p id="brain-alert" class="brain-alert" role="status" aria-live="polite" hidden></p>
-          <button id="brain-dl" class="secondary" type="button" hidden>Descargar modelo ahora (~400 MB)</button>
-          <button id="brain-rm-modelo" class="secondary" type="button" hidden>Eliminar modelo y bajar de nuevo</button>
 
           <div id="chat" class="chat" aria-live="polite" aria-label="Conversación con el asistente"></div>
           <div id="typing" class="typing typing-oculto"><span class="lbl">ASAGI escribe…</span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
@@ -171,10 +169,9 @@
             <div class="launcher-empty">Toca para cargar tus apps…<br><small>(requiere el plugin nativo)</small></div>
           </div>
           <div id="home-atajos" class="home-atajos" aria-label="Atajos">
-            <button type="button" data-atajo="#pendientes">✓ Pendientes<span id="atajo-pend" class="atajo-n" hidden></span></button>
             <button type="button" data-atajo="mi día">☀ Mi día</button>
             <button type="button" data-atajo="qué veo hoy">📺 Qué veo</button>
-            <button type="button" data-atajo="sorpréndeme">✨ Sorpréndeme</button>
+            <button type="button" data-atajo="sorpréndeme">✨ Sorpresa</button>
             <button type="button" data-atajo="mis creaciones">🛠 Taller</button>
             <button type="button" data-atajo="editor">🎨 Editor</button>
           </div>
@@ -296,7 +293,6 @@
             <small id="aj-cerebro-estado">Comprobando…</small>
             <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
               <button id="aj-gemini" class="secondary" type="button" style="width:auto;">🔑 Usar Gemini gratis</button>
-              <button id="aj-modelo" class="secondary" type="button" style="width:auto;" hidden>Descargar modelo (~400 MB)</button>
             </div>
             <hr style="border:none;border-top:1px solid var(--line);margin:14px 0;">
             <p>🪞 Cómo soy</p>

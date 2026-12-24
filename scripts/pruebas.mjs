@@ -562,5 +562,57 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(AC.buscarRespuesta(rec, 'zzz') === null, 'aria-cerebro: id inexistente -> null');
   ok(AC.buscarRespuesta([], 'q1') === null && AC.nuevaId().length > 3, 'aria-cerebro: vacío + nuevaId'); }
 
+// KODAMA — motor idle-RPG de mundo abierto (puro, determinista)
+{ const K = R('kodama.js'), MM = R('mapa_mundo.js');
+  // aleatorio determinista
+  ok(K.rnd('x') === K.rnd('x') && K.rnd('x') !== K.rnd('y'), 'kodama: rnd determinista');
+  ok(K.rnd('x') >= 0 && K.rnd('x') < 1, 'kodama: rnd en [0,1)');
+  // poder por nivel
+  ok(K.poder({ nivel: 5 }) > K.poder({ nivel: 1 }), 'kodama: poder sube con nivel');
+  ok(K.poderEquipo({ asagi: { nivel: 2 }, aria: { nivel: 3 }, daniel: { nivel: 1 } }) === K.poder({ nivel: 2 }) + K.poder({ nivel: 3 }) + K.poder({ nivel: 1 }), 'kodama: poder de equipo suma');
+  // subir de nivel al repartir xp
+  const hs = K.repartirXp({ asagi: { nivel: 1, xp: 0 }, aria: { nivel: 1, xp: 0 }, daniel: { nivel: 1, xp: 0 } }, 3 * K.XP_NIVEL);
+  ok(hs.asagi.nivel === 2 && hs.daniel.nivel === 2, 'kodama: repartirXp sube de nivel');
+  // riqueza de bioma
+  ok(K.riqueza('Unlimited Void') > K.riqueza('Forest'), 'kodama: biomas void dan más botín');
+  // progreso offline: topa a CAP_HORAS y es 0 sin tiempo
+  const e0 = K.nuevoEstado(); e0.heroes.asagi.nivel = 5;
+  const ahora = 1700000000000;
+  const g24 = K.progresoOffline(Object.assign({}, e0, { ultTick: ahora - 24 * 3.6e6 }), ahora, MM);
+  ok(g24.horas === K.CAP_HORAS && g24.topado === true && g24.esencia > 0, 'kodama: progreso offline topa a 12 h');
+  const g0 = K.progresoOffline(Object.assign({}, e0, { ultTick: ahora }), ahora, MM);
+  ok(g0.horas === 0 && g0.esencia === 0, 'kodama: sin tiempo, sin botín');
+  // cobrar suma recursos y avanza ultTick
+  const c = K.cobrar(Object.assign({}, e0, { ultTick: ahora - 6 * 3.6e6 }), ahora, MM);
+  ok(c.estado.recursos.esencia > 0 && c.estado.ultTick === ahora && c.ganado.esencia > 0, 'kodama: cobrar suma recursos y avanza reloj');
+  // auto-combate: estructura coherente
+  const ol = K.oleada(e0, 1, MM);
+  ok(typeof ol.gana === 'boolean' && ol.poderEquipo > 0 && ol.botinEsencia >= 0, 'kodama: oleada coherente');
+  // expediciones: iniciar -> esperar -> cobrar
+  const rs = K.regiones(e0, MM); const rid = rs[1] ? rs[1].id : rs[0].id;
+  const e1 = K.iniciarExpedicion(e0, rid, ahora, 4 * 3.6e6);
+  ok(!K.expedicionLista(e1, ahora) && K.expedicionLista(e1, ahora + 5 * 3.6e6), 'kodama: expedición lista tras su duración');
+  const ce = K.cobrarExpedicion(e1, ahora + 5 * 3.6e6, MM);
+  ok(ce.ganado && ce.ganado.esencia > 0 && ce.ganado.reliquias >= 1 && ce.estado.exped === null, 'kodama: cobrar expedición da botín y reliquias');
+  // sincronizar héroes con nivel real de ASAGI / ARIA
+  ok(K.sincronizarAsagi({}, 7).asagi.nivel === 7, 'kodama: sincroniza ASAGI con su nivel real');
+  ok(K.sincronizarAria({}, 4).aria.nivel === 4, 'kodama: sincroniza ARIA desde el enlace');
+  // mundo compartido: mismo seed -> mismas regiones que mapa_mundo
+  ok(K.SEED === 'aura2026', 'kodama: seed compartido con mapa_mundo');
+  // COMBATE por turnos: determinista, con log de eventos y resultado coherente
+  const eF = K.nuevoEstado(); eF.heroes.asagi.nivel = 10; eF.heroes.aria.nivel = 8; eF.heroes.daniel.nivel = 9;
+  const b1 = K.combate(eF, 1, MM), b2 = K.combate(eF, 1, MM);
+  ok(JSON.stringify(b1.eventos) === JSON.stringify(b2.eventos), 'kodama: combate determinista (misma semilla = mismo log)');
+  ok(b1.eventos.length > 1 && b1.eventos[b1.eventos.length - 1].tipo === 'fin', 'kodama: combate termina con evento fin');
+  ok(typeof b1.gana === 'boolean' && b1.enemigo && b1.enemigo.nombre && b1.enemigo.hpMax > 0, 'kodama: combate genera enemigo del bioma');
+  ok(b1.eventos.some(e => e.tipo === 'golpe' && e.de !== 'enemigo'), 'kodama: los héroes atacan en el combate');
+  ok(b1.eventos.every(e => !e.hp || e.hp.enemigo >= 0), 'kodama: hp nunca negativo en los snapshots');
+  // equipo fuerte gana; equipo débil contra bioma rico tiende a perder
+  const fuerte = K.nuevoEstado(); fuerte.heroes.asagi.nivel = 30; fuerte.heroes.aria.nivel = 30; fuerte.heroes.daniel.nivel = 30; fuerte.region = (K.regiones(fuerte, MM)[0] || {}).id;
+  ok(K.combate(fuerte, 1, MM).gana === true, 'kodama: equipo muy fuerte gana');
+  // habilidades presentes (cura/escudo/golpe doble) en combates largos
+  ok(K.familiaEnemigo('Unlimited Void').sprite === 'void' && K.familiaEnemigo('Volcano').sprite === 'golem', 'kodama: enemigo por familia de bioma');
+  ok(K.statsHeroe('asagi', { nivel: 5 }).hpMax > 0 && K.statsHeroe('daniel', { nivel: 5 }).hab === 'golpe doble', 'kodama: stats de héroe con habilidad'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

@@ -69,7 +69,9 @@
     cerebras:   { url: 'https://api.cerebras.ai/v1/chat/completions', modelo: 'gpt-oss-120b' },
     mistral:    { url: 'https://api.mistral.ai/v1/chat/completions', modelo: 'mistral-small-latest' },
     atria:      { url: 'https://api.atria-asi.ai/v1/chat/completions', modelo: 'Atria-Dawn' },
-    github:     { url: 'https://models.github.ai/inference/chat/completions', modelo: 'openai/gpt-4.1-mini' }
+    github:     { url: 'https://models.github.ai/inference/chat/completions', modelo: 'openai/gpt-4.1-mini' },
+    // InternLM / 书生 (Intern Discovery, TokenPlan) — OpenAI-compatible. Key compartida ARIA↔ASAGI.
+    internlm:   { url: 'https://discovery-api.intern-ai.org.cn/v1/chat/completions', modelo: 'Sage-A1.5' }
   };
 
   async function openaiResponder(prov, prompt, key, model){
@@ -175,9 +177,11 @@
           return { texto: texto, backend: (res && res.backend) || chain[i], degradado: degradado };   // degradado solo si un cerebro de verdad falló
         } catch(e){ degradado = true; }
       }
-      // sin ningún cerebro disponible -> respuesta de prueba o eco, marcado honesto
+      // sin ningún cerebro de nube -> se delega al fallback local de ASAGI (sin-cerebro):
+      // se devuelve backend 'prueba' para que app.js responda con lo que ASAGI sabe hacer sola.
+      // Nunca un mensaje de "no hay cerebro / descarga el modelo": ASAGI siempre responde.
       if(this.testFn){ try { return { texto: String(this.testFn(prompt)), backend: 'prueba', degradado: true }; } catch(e){} }
-      return { texto: 'No hay cerebro disponible. Pon una key gratis (Gemini, Groq, OpenRouter, Cerebras, Mistral…) en el Asistente, o descarga el modelo local.', backend: 'ninguno', degradado: true };
+      return { texto: '', backend: 'prueba', degradado: true };
     }
   }
 

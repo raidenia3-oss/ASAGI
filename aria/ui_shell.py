@@ -716,6 +716,7 @@ if _QT:
                     import clave_ia as _cia
                     _cia.importar_de_portapapeles()
                     _cia.enviar_si_hay()
+                    _cia.enviar_claves_extra()   # claves compartidas (InternLM, etc.) -> ASAGI por el enlace
                 except Exception:
                     pass
             import threading as _th0

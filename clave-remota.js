@@ -31,18 +31,36 @@ function _recibidos() {
   return [];
 }
 
+// PURO: decide a dónde va una clave recibida. "internlm: sk-…" / "groq: …" -> clave extra;
+// "gemini: AIza…" o una clave suelta -> key de Gemini. -> {tipo:'extra'|'gemini', valor}
+var PROVS = ['groq', 'openrouter', 'cerebras', 'mistral', 'atria', 'github', 'internlm'];
+function rutaClave(clave) {
+  var s = String(clave || '').trim();
+  var m = s.match(/^([a-z_]+)\s*:\s*(.+)$/i);
+  if (m) {
+    var prov = m[1].toLowerCase();
+    if (prov === 'gemini') return { tipo: 'gemini', valor: m[2].trim() };
+    if (PROVS.indexOf(prov) >= 0) return { tipo: 'extra', valor: prov + ': ' + m[2].trim() };
+  }
+  return { tipo: 'gemini', valor: s };
+}
+
 function revisar() {
   var n = nuevaClaveIA(_recibidos(), _vistos);
   if (n) {
     _vistos[n.id] = 1;
-    try { if (window._asagiGuardarKeyGemini) window._asagiGuardarKeyGemini(n.clave); } catch (e) {}
+    try {
+      var r = rutaClave(n.clave);
+      if (r.tipo === 'extra' && window._asagiGuardarClaveExtra) window._asagiGuardarClaveExtra(r.valor);
+      else if (window._asagiGuardarKeyGemini) window._asagiGuardarKeyGemini(r.valor);
+    } catch (e) {}
   }
 }
 
 if (typeof window !== 'undefined') {
-  window.AsagiClaveRemota = { nuevaClaveIA: nuevaClaveIA, revisar: revisar };
+  window.AsagiClaveRemota = { nuevaClaveIA: nuevaClaveIA, revisar: revisar, rutaClave: rutaClave };
   setTimeout(revisar, 8000);
   setInterval(revisar, 60000);
 }
-if (typeof module !== 'undefined' && module.exports) module.exports = { nuevaClaveIA: nuevaClaveIA };
+if (typeof module !== 'undefined' && module.exports) module.exports = { nuevaClaveIA: nuevaClaveIA, rutaClave: rutaClave };
 })();

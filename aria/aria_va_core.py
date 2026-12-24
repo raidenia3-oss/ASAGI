@@ -870,6 +870,9 @@ class LocalAIBrain:
                                 if str(n.get("tipo")) == "bitacora":
                                     import bitacora as _bt
                                     _bt.guardar(str(n.get("cuerpo") or ""))
+                                elif str(n.get("tipo")) == "pregunta":
+                                    # ASAGI preguntó sin nube: ARIA responde con su modelo local (cerebro de respaldo).
+                                    self._responder_pregunta_enlace(str(n.get("cuerpo") or ""))
                             except Exception:
                                 pass
                         if len(self._enlace_nuevos) > 50:
@@ -886,6 +889,37 @@ class LocalAIBrain:
         t = threading.Thread(target=_loop, name="aria-enlace-vigia", daemon=True)
         t.start()
 
+    def _pensar_texto(self, prompt):
+        """Responde un prompt con el cerebro local de ARIA. -> str (vacío si no puede)."""
+        try:
+            b = getattr(self, "brain", None) or getattr(self, "_engine", None)
+            if b is None:
+                return ""
+            r = b.chat(str(prompt))
+            if isinstance(r, dict):
+                return str(r.get("response") or r.get("text") or r.get("texto") or "")
+            return str(r or "")
+        except Exception:
+            return ""
+
+    def _responder_pregunta_enlace(self, cuerpo):
+        """Recibe {'id','q'} de ASAGI por el enlace, piensa y devuelve {'id','a'} tipo 'respuesta'."""
+        try:
+            d = json.loads(cuerpo) if cuerpo else {}
+            qid, q = str(d.get("id") or ""), str(d.get("q") or "")
+            if not qid or not q:
+                return
+            ans = self._pensar_texto(q)
+            if not ans:
+                return
+            payload = json.dumps({"id": qid, "a": ans}, ensure_ascii=False)
+            if _ENLACE_ADB_OK and _enlace_adb is not None:
+                _enlace_adb.enviar(payload, tipo="respuesta")
+            else:
+                _enlace.enviar(payload, tipo="respuesta")
+        except Exception:
+            pass
+
     def _lan_iniciar(self):
         """Escucha a ASAGI (solo dispositivos con la clave). Si ARIA piensa rapido, contesta en el acto."""
         if getattr(self, "_lan_srv", None) is not None:
@@ -899,6 +933,12 @@ class LocalAIBrain:
             self._enlace_nuevos = []
 
         def _al_recibir(c):
+            if c.get("t") == "pregunta":         # ASAGI sin nube: ARIA responde al instante con su modelo local
+                try:
+                    ans = self._pensar_texto(str(c.get("q") or ""))
+                    return {"ok": bool(ans), "a": ans} if ans else {"ok": False}
+                except Exception as exc:
+                    return {"ok": False, "error": str(exc)}
             if c.get("t") == "nivel":            # ASAGI cuenta su nivel; ARIA responde con el suyo
                 try:
                     import json as _j

@@ -1,4 +1,4 @@
-# Mapa del proyecto (generado el 2026-12-23)
+# Mapa del proyecto (generado el 2026-12-24)
 
 Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scripts/mapa-proyecto.mjs`.
 
@@ -9,14 +9,14 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 5926 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 5906 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
 | `asagi-browser.js` | 190 | ASAGI - Navegador propio del asistente (version "BrowOS" para Asagi). |
 | `avatar.js` | 289 | ASAGI - Avatar fusionado de 3 personajes: |
 | `bandeja.js` | 138 | ASAGI - Bandeja: segundo cerebro local (idea vista: INGEST + "no encaja" + ATENCION). |
 | `bots.js` | 281 | ASAGI - Grok bots: despliega varios bots especializados para ayudarte en cualquier |
-| `brain-router.js` | 198 | Clasifica la dificultad del prompt para elegir backend. |
+| `brain-router.js` | 200 | Clasifica la dificultad del prompt para elegir backend. |
 | `buscar-mis-cosas.js` | 75 | «Busca en mis cosas» (idea de Khoj: un asistente que busca en TUS datos, no en internet). |
 | `calculos.js` | 115 | Cálculos de todos los días, sin internet ni cerebro (ideas de Dicio y Leon, asistentes libres): |
 | `celular.js` | 132 | ASAGI - Acceso a TODO el celular vía Termux:API (sin dependencias nuevas). Lee/actúa sobre el |
@@ -152,7 +152,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/aria_browser.py` | 144 | ARIA - Navegador propio (perfil dedicado de Chromium). |
 | `aria/aria_main.py` | 98 | ARIA — punto de entrada único (una sola app). |
 | `aria/aria_mcp.py` | 147 | ARIA como servidor MCP por stdio (para Kilo, Claude Desktop o cualquier agente con MCP). |
-| `aria/aria_va_core.py` | 3553 | ARIA Virtual Assistant — Núcleo 100% local, un solo proceso. |
+| `aria/aria_va_core.py` | 3581 | ARIA Virtual Assistant — Núcleo 100% local, un solo proceso. |
 | `aria/arranque_pc.py` | 174 | ARIA - Que al prender la PC (y al buscar «ARIA» en Inicio) se abra la ARIA de verdad. |
 | `aria/bitacora.py` | 116 | Bitacora de ARIA: lo que aprendio/hizo cada dia, para que ASAGI lo lea en la manana. |
 | `aria/bots_agenda.py` | 514 | ARIA - Bots que HACEN cosas (agenda + equipo). Convive con bot_factory.py (bots-proceso de Kilo). |
@@ -163,6 +163,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/conexiones_aria.py` | 93 | ARIA - Hub de conexiones (equivalente al de ASAGI; idea del dashboard del JARVIS del video): |
 | `aria/cookies_pc.py` | 222 | ARIA - Usar las sesiones de TU Chrome (Daniel, 18-nov-2026): que ARIA entre a las páginas ya conectada, |
 | `aria/correo.py` | 461 | ARIA - Tu Gmail: lo revisa, resume, saca pendientes y aprende (contactos, temas, tu estilo). |
+| `aria/descargar_modelo.py` | 96 | ARIA — descarga automática del modelo local (GGUF) para el cerebro offline. |
 | `aria/desktop_ui.py` | 3661 | ARIA Desktop UI - PyQt5 window with orb visual, chat, and IPC client. |
 | `aria/dictado_pc.py` | 245 | ARIA - Dictado en cualquier programa (idea de OpenWhispr), sin internet. |
 | `aria/editor_video.py` | 623 | ARIA - Editor de video propio (usa ffmpeg; aprobado por Daniel el 16-nov-2026). Todo en la PC, nada se sube. |

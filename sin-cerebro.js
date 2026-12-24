@@ -160,7 +160,7 @@ function ayudaTexto(tema, conCerebro) {
   if (tema && AYUDA[tema]) return AYUDA[tema][0] + ' — toca una para usarla:\n' + AYUDA[tema][1].map(function (f) { return '• «' + f + '»'; }).join('\n');
   return 'Puedo ayudarte con esto (toca un tema):\n' +
     Object.keys(AYUDA).map(function (k) { return AYUDA[k][0].split(' ')[0] + ' «ayuda ' + (AYUDA_NOMBRE[k] || 'de ' + k) + '»'; }).join('\n') +
-    (conCerebro ? '\nY de cualquier otra cosa, pregúntame normal: pienso, uso mis herramientas y te respondo.' : '\nPara charlar de todo: descarga mi modelo o pon una clave gratis de Gemini en Ajustes.');
+    '\nY de cualquier otra cosa, pregúntame normal: pienso, uso mis herramientas y te respondo.';
 }
 
 function charla(clave, ahora) {
@@ -224,7 +224,7 @@ async function responder(texto, ctx) {
       if (!acc) return { texto: 'Para llamar necesito la app instalada (APK).' };
       if (o.numero) { var rm = await acc({ tipo: 'marcar', numero: o.numero }); return { texto: rm && rm.ok ? '📞 Te dejé el número ' + o.numero + ' listo en el marcador; toca llamar.' : '⚠ No pude abrir el marcador.' }; }
       await acc({ tipo: 'contactos' });
-      return { texto: '📞 Aún no leo tus contactos sin cerebro; te abrí Contactos para que elijas a ' + o.quien + '. (También: «llama a 987654321».)' };
+      return { texto: '📞 Te abrí Contactos para que elijas a ' + o.quien + '. (También: «llama a 987654321».)' };
     case 'abrir': {
       var apps = ctx.apps || [], hit = null;
       o.app.split('|').some(function (nom) {
@@ -293,8 +293,8 @@ async function responder(texto, ctx) {
 }
 
 function noEntendi(texto) {
-  return 'Para eso necesito cerebro. Toca «conecta gemini» (gratis, 2 min) o descarga mi modelo en Ajustes. ' +
-    'Mientras, mira «qué puedes hacer» sin cerebro.';
+  return 'Eso todavía no lo tengo a la mano. Prueba con «qué puedes hacer» y dime de otra forma; ' +
+    'lo cotidiano (pendientes, alarmas, cuentas, buscar, estudiar) lo hago al toque.';
 }
 
 var API = { entender: entender, responder: responder, parsearHora: parsearHora, parsearDuracion: parsearDuracion, aCuenta: aCuenta,

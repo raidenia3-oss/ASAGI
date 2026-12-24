@@ -175,9 +175,11 @@
           return { texto: texto, backend: (res && res.backend) || chain[i], degradado: degradado };   // degradado solo si un cerebro de verdad falló
         } catch(e){ degradado = true; }
       }
-      // sin ningún cerebro disponible -> respuesta de prueba o eco, marcado honesto
+      // sin ningún cerebro de nube -> se delega al fallback local de ASAGI (sin-cerebro):
+      // se devuelve backend 'prueba' para que app.js responda con lo que ASAGI sabe hacer sola.
+      // Nunca un mensaje de "no hay cerebro / descarga el modelo": ASAGI siempre responde.
       if(this.testFn){ try { return { texto: String(this.testFn(prompt)), backend: 'prueba', degradado: true }; } catch(e){} }
-      return { texto: 'No hay cerebro disponible. Pon una key gratis (Gemini, Groq, OpenRouter, Cerebras, Mistral…) en el Asistente, o descarga el modelo local.', backend: 'ninguno', degradado: true };
+      return { texto: '', backend: 'prueba', degradado: true };
     }
   }
 

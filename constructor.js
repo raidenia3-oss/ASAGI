@@ -24,7 +24,7 @@ function prompt(objetivo) {
 
 // Construye: cerebro -> (código -> intérprete) o plan. -> string para mostrar
 async function construir(objetivo) {
-  if (typeof window === 'undefined' || !window._asagiPensar) return 'No hay cerebro conectado para construir.';
+  if (typeof window === 'undefined' || !window._asagiPensar) return 'Para construir necesito a ARIA o una clave de nube enlazada.';
   var aviso = esDelicado(objetivo) ? '⚠️ Esto toca algo público/irreversible: lo preparo, pero publicar/enviar/pagar/borrar lo confirmas tú.\n\n' : '';
   var r = await window._asagiPensar(prompt(objetivo));
   var fence = String(r || '').match(/```(?:js|javascript)?\s*([\s\S]*?)```/i);

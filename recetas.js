@@ -69,7 +69,7 @@ async function extraer(url, cs) {
   if (P) { try { datos = leerCampos(cs, await P(prompt(cs, txt))); } catch (e) {} }
   if (!datos) {
     var PR = window.AsagiPrecios, v = PR ? PR.precioPrincipal(PR.precios(txt)) : null;
-    if (!v) return { ok: false, error: P ? 'No encontré esos datos en la página.' : 'Para sacar datos a medida necesito un cerebro conectado («conecta gemini»).' };
+    if (!v) return { ok: false, error: P ? 'No encontré esos datos en la página.' : 'Para sacar datos a medida necesito a ARIA o una clave de nube enlazada.' };
     datos = {}; datos[cs[0]] = 'S/ ' + v;
   }
   var out = {}; Object.keys(datos).forEach(function (c) { out[c] = datos[c] ? { v: datos[c], visto: aparece(datos[c], txt) } : null; });

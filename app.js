@@ -349,6 +349,14 @@ window._asagiGuardarClaveExtra = function (linea) {
   saveState(); refreshBrainStatus();
 };
 
+// Auto-recuperación del cerebro: al volver el internet, reactiva todas las claves que se
+// habían enfriado (p. ej. por la caída de red), para que el cerebro vuelva solo al instante.
+window._asagiReactivarClaves = function () {
+  try { localStorage.removeItem('asagi-keys-frio'); } catch (e) {}
+  try { if (typeof refreshBrainStatus === 'function') refreshBrainStatus(); } catch (e) {}
+};
+try { window.addEventListener('online', function () { window._asagiReactivarClaves(); }); } catch (e) {}
+
 function readBrainControls() {
   return {
     mode: state.brain.mode,
@@ -836,6 +844,14 @@ async function startBotStreaming(userText) {
           try { await window.AsagiUtiles.ejecutar(cu, (t) => { txt += (txt ? '\n' : '') + t; }); } catch (e) {}
           if (txt) res = { texto: txt, backend: cu.accion === 'quees' ? 'Wikipedia' : 'sin cerebro' };
         }
+      }
+      // Cerebro de respaldo: sin nube, si el enlace está vinculado, le pregunto a ARIA (modelo local).
+      if (res && res.backend === 'prueba' && window.AsagiAriaCerebro && window.AsagiAriaCerebro.vinculado()) {
+        try {
+          if (typeof showReplyStatus === 'function') showReplyStatus('Le pregunto a ARIA…');
+          const a = await window.AsagiAriaCerebro.preguntar(userText, { timeout: 6000 });
+          if (a) res = { texto: a, backend: 'ARIA' };
+        } catch (e) {}
       }
       if (res && res.backend === 'prueba' && window.AsagiSinCerebro) {
         try {

@@ -563,5 +563,13 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(CR.rutaClave('gemini: AIzaX').tipo === 'gemini' && CR.rutaClave('gemini: AIzaX').valor === 'AIzaX', 'claves: gemini con prefijo');
   ok(CR.rutaClave('AIzaSyABC').tipo === 'gemini' && CR.rutaClave('AIzaSyABC').valor === 'AIzaSyABC', 'claves: suelta = gemini'); }
 
+// Cerebro de respaldo (ARIA por el enlace)
+{ const AC = R('aria-cerebro.js');
+  const rec = [{ tipo: 'respuesta', cuerpo: JSON.stringify({ id: 'q1', a: 'hola desde ARIA' }) },
+               { tipo: 'respuesta', cuerpo: JSON.stringify({ id: 'q2', a: 'otra' }) }];
+  ok(AC.buscarRespuesta(rec, 'q1') === 'hola desde ARIA', 'aria-cerebro: encuentra respuesta por id');
+  ok(AC.buscarRespuesta(rec, 'zzz') === null, 'aria-cerebro: id inexistente -> null');
+  ok(AC.buscarRespuesta([], 'q1') === null && AC.nuevaId().length > 3, 'aria-cerebro: vacío + nuevaId'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

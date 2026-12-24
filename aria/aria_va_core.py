@@ -41,6 +41,13 @@ except Exception:  # noqa: BLE001
     _enlace_adb = None
     _ENLACE_ADB_OK = False
 
+try:
+    import kodama as _kodama   # juego idle-RPG compartido ARIA↔ASAGI
+    _KODAMA_OK = True
+except Exception:  # noqa: BLE001
+    _kodama = None
+    _KODAMA_OK = False
+
 ARIA_APP = Path(__file__).resolve().parent
 PROJECT_ROOT = ARIA_APP.parent
 
@@ -873,6 +880,12 @@ class LocalAIBrain:
                                 elif str(n.get("tipo")) == "pregunta":
                                     # ASAGI preguntó sin nube: ARIA responde con su modelo local (cerebro de respaldo).
                                     self._responder_pregunta_enlace(str(n.get("cuerpo") or ""))
+                                elif str(n.get("tipo")) == "kodama" and _KODAMA_OK:
+                                    # ASAGI mandó su estado del juego: ARIA lo fusiona (mundo compartido).
+                                    try:
+                                        _kodama.recibir(str(ARIA_APP), json.loads(str(n.get("cuerpo") or "{}")))
+                                    except Exception:
+                                        pass
                             except Exception:
                                 pass
                         if len(self._enlace_nuevos) > 50:
@@ -883,6 +896,8 @@ class LocalAIBrain:
                                 cb()
                             except Exception:
                                 pass
+                    # KODAMA: ARIA sube su héroe por el tiempo encendida y se lo manda a ASAGI solo (throttle ~30 min).
+                    self._kodama_tick()
                 except Exception:
                     pass
 
@@ -920,6 +935,25 @@ class LocalAIBrain:
         except Exception:
             pass
 
+    def _kodama_tick(self):
+        """KODAMA: sube el héroe de ARIA por el tiempo encendida y lo manda a ASAGI solo (throttle)."""
+        if not _KODAMA_OK:
+            return
+        try:
+            payload = _kodama.tick_uptime(str(ARIA_APP), 300 / 3600.0)  # +5 min de uptime
+            self._kodama_cnt = getattr(self, "_kodama_cnt", 0) + 1
+            prev = getattr(self, "_kodama_nivel_env", -1)
+            nivel = payload.get("aria_nivel", 0)
+            if self._kodama_cnt % 6 == 0 or nivel != prev:   # ~cada 30 min o al subir de nivel
+                self._kodama_nivel_env = nivel
+                cuerpo = json.dumps(payload, ensure_ascii=False)
+                if _ENLACE_ADB_OK and _enlace_adb is not None:
+                    _enlace_adb.enviar(cuerpo, tipo="kodama")
+                elif _ENLACE_OK and _enlace is not None and _enlace.vinculado():
+                    _enlace.enviar(cuerpo, tipo="kodama")
+        except Exception:
+            pass
+
     def _lan_iniciar(self):
         """Escucha a ASAGI (solo dispositivos con la clave). Si ARIA piensa rapido, contesta en el acto."""
         if getattr(self, "_lan_srv", None) is not None:
@@ -933,6 +967,12 @@ class LocalAIBrain:
             self._enlace_nuevos = []
 
         def _al_recibir(c):
+            if c.get("t") == "kodama" and _KODAMA_OK:   # ASAGI manda su juego; ARIA fusiona y devuelve el suyo (sync al instante)
+                try:
+                    _kodama.recibir(str(ARIA_APP), c)
+                    return _kodama.tick_uptime(str(ARIA_APP), 0)
+                except Exception:
+                    return {"ok": True}
             if c.get("t") == "pregunta":         # ASAGI sin nube: ARIA responde al instante con su modelo local
                 try:
                     ans = self._pensar_texto(str(c.get("q") or ""))

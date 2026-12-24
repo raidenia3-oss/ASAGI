@@ -9,7 +9,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 5896 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 5944 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `aria-cerebro.js` | 74 | AsagiAriaCerebro — cerebro de respaldo: si ASAGI se queda sin nube, le pregunta a ARIA |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
@@ -72,7 +72,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `intenciones.js` | 28 | Registro de intenciones para ASAGI: cada módulo registra su parsear/ejecutar y el núcleo los prueba en orden. |
 | `interprete.js` | 66 | ASAGI - Intérprete (idea del video de Deep Agents/LangChain): un mini entorno donde se ejecuta |
 | `juegos.js` | 100 | AsagiJuegos — juegos de conversación (idea robada de NariYume: Two Truths & a Lie, |
-| `kodama.js` | 307 | KODAMA — idle-RPG de mundo abierto COMPARTIDO entre ARIA y ASAGI. |
+| `kodama.js` | 609 | KODAMA — idle-RPG de mundo abierto COMPARTIDO entre ARIA y ASAGI. |
 | `launcher.js` | 116 | ASAGI - Launcher (lanzadera): reloj + rejilla de apps buscable. La lista de apps y |
 | `lottie-anim.js` | 59 | AsagiLottie — reproductor de animaciones Lottie (After Effects) en ASAGI. |
 | `manos.js` | 238 | ASAGI - Modo manos: ASAGI usa las otras apps del celular por ti (Accesibilidad). |
@@ -154,7 +154,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/aria_browser.py` | 144 | ARIA - Navegador propio (perfil dedicado de Chromium). |
 | `aria/aria_main.py` | 98 | ARIA — punto de entrada único (una sola app). |
 | `aria/aria_mcp.py` | 147 | ARIA como servidor MCP por stdio (para Kilo, Claude Desktop o cualquier agente con MCP). |
-| `aria/aria_va_core.py` | 3621 | ARIA Virtual Assistant — Núcleo 100% local, un solo proceso. |
+| `aria/aria_va_core.py` | 3669 | ARIA Virtual Assistant — Núcleo 100% local, un solo proceso. |
 | `aria/arranque_pc.py` | 174 | ARIA - Que al prender la PC (y al buscar «ARIA» en Inicio) se abra la ARIA de verdad. |
 | `aria/bitacora.py` | 116 | Bitacora de ARIA: lo que aprendio/hizo cada dia, para que ASAGI lo lea en la manana. |
 | `aria/bots_agenda.py` | 514 | ARIA - Bots que HACEN cosas (agenda + equipo). Convive con bot_factory.py (bots-proceso de Kilo). |
@@ -186,7 +186,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/interprete_aria.py` | 80 | ARIA - Intérprete (idea del video de Deep Agents/LangChain). |
 | `aria/kaggle_gpu.py` | 160 | ARIA - GPU gratis de Kaggle (2x T4, ~30 h/semana). NO es un cerebro 24/7: es un OBRERO para |
 | `aria/kaggle_trabajos.py` | 182 | ARIA - Trabajos listos para la GPU gratis de Kaggle (usa kaggle_gpu.py para lanzarlos). |
-| `aria/kodama.py` | 245 | KODAMA — motor del idle-RPG de mundo abierto, lado ARIA (PC). |
+| `aria/kodama.py` | 330 | KODAMA — motor del idle-RPG de mundo abierto, lado ARIA (PC). |
 | `aria/lan.py` | 474 | ARIA <-> ASAGI por WiFi (LAN) y Bluetooth, sin internet ni tokens. |
 | `aria/limpieza_pc.py` | 84 | ARIA - Limpieza de lo viejo (Daniel, 17-nov-2026: «revisa las cosas viejas y bórralas para que no estorben»). |
 | `aria/manos_pc.py` | 491 | ARIA - Manos en la PC: usa las apps de Windows leyendo su ÁRBOL DE ACCESIBILIDAD |

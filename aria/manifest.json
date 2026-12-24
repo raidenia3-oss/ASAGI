@@ -226,6 +226,10 @@
    ],
    "sha256": "3a5788d3c1ba001b5a037c64c473af5532eac377953e0fbb6d49d5b2c183ca20"
   },
+  "kodama.py": {
+   "previos": [],
+   "sha256": "49769933217f88a5fedf7e0c175a9cf78d4bc89dc918a4a269ee2f30e3bc4417"
+  },
   "limpieza_pc.py": {
    "previos": [],
    "sha256": "2ba6edaf65455a1046f8ef5b624dd73403bc0213ff1f8afc2e015e0d758b5501"

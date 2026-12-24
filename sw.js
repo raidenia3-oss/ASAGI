@@ -22,6 +22,7 @@ const APP_SHELL = [
   './diagrama.js',
   './enlace-qr.js',
   './mundo.js',
+  './kodama.js',
   './celular.js',
   './diseno.js',
   './skills-carpeta.js',

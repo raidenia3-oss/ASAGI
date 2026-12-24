@@ -1607,6 +1607,11 @@ chatForm.addEventListener('submit', async (event) => {
     window.AsagiMundo.abrir();
     return;
   }
+  // KODAMA: juego idle-RPG de mundo abierto compartido con ARIA (el equipo explora solo).
+  if (/^\s*(kodama|mundo idle|juego idle|juego|jugar|idle rpg)\s*$/i.test(text) && window.AsagiKodama) {
+    window.AsagiKodama.abrir();
+    return;
+  }
   // Panel de uso (dashboard estilo JARVIS: conversaciones, mensajes, % por voz, últimos 7 días).
   if (window.AsagiUso && window.AsagiUso.parsear(text)) { window.AsagiUso.abrir(); return; }
   // Hub de conexiones (lo conectado en color, lo que falta en gris).

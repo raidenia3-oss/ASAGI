@@ -563,5 +563,43 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(AC.buscarRespuesta(rec, 'zzz') === null, 'aria-cerebro: id inexistente -> null');
   ok(AC.buscarRespuesta([], 'q1') === null && AC.nuevaId().length > 3, 'aria-cerebro: vacío + nuevaId'); }
 
+// KODAMA — motor idle-RPG de mundo abierto (puro, determinista)
+{ const K = R('kodama.js'), MM = R('mapa_mundo.js');
+  // aleatorio determinista
+  ok(K.rnd('x') === K.rnd('x') && K.rnd('x') !== K.rnd('y'), 'kodama: rnd determinista');
+  ok(K.rnd('x') >= 0 && K.rnd('x') < 1, 'kodama: rnd en [0,1)');
+  // poder por nivel
+  ok(K.poder({ nivel: 5 }) > K.poder({ nivel: 1 }), 'kodama: poder sube con nivel');
+  ok(K.poderEquipo({ asagi: { nivel: 2 }, aria: { nivel: 3 }, daniel: { nivel: 1 } }) === K.poder({ nivel: 2 }) + K.poder({ nivel: 3 }) + K.poder({ nivel: 1 }), 'kodama: poder de equipo suma');
+  // subir de nivel al repartir xp
+  const hs = K.repartirXp({ asagi: { nivel: 1, xp: 0 }, aria: { nivel: 1, xp: 0 }, daniel: { nivel: 1, xp: 0 } }, 3 * K.XP_NIVEL);
+  ok(hs.asagi.nivel === 2 && hs.daniel.nivel === 2, 'kodama: repartirXp sube de nivel');
+  // riqueza de bioma
+  ok(K.riqueza('Unlimited Void') > K.riqueza('Forest'), 'kodama: biomas void dan más botín');
+  // progreso offline: topa a CAP_HORAS y es 0 sin tiempo
+  const e0 = K.nuevoEstado(); e0.heroes.asagi.nivel = 5;
+  const ahora = 1700000000000;
+  const g24 = K.progresoOffline(Object.assign({}, e0, { ultTick: ahora - 24 * 3.6e6 }), ahora, MM);
+  ok(g24.horas === K.CAP_HORAS && g24.topado === true && g24.esencia > 0, 'kodama: progreso offline topa a 12 h');
+  const g0 = K.progresoOffline(Object.assign({}, e0, { ultTick: ahora }), ahora, MM);
+  ok(g0.horas === 0 && g0.esencia === 0, 'kodama: sin tiempo, sin botín');
+  // cobrar suma recursos y avanza ultTick
+  const c = K.cobrar(Object.assign({}, e0, { ultTick: ahora - 6 * 3.6e6 }), ahora, MM);
+  ok(c.estado.recursos.esencia > 0 && c.estado.ultTick === ahora && c.ganado.esencia > 0, 'kodama: cobrar suma recursos y avanza reloj');
+  // auto-combate: estructura coherente
+  const ol = K.oleada(e0, 1, MM);
+  ok(typeof ol.gana === 'boolean' && ol.poderEquipo > 0 && ol.botinEsencia >= 0, 'kodama: oleada coherente');
+  // expediciones: iniciar -> esperar -> cobrar
+  const rs = K.regiones(e0, MM); const rid = rs[1] ? rs[1].id : rs[0].id;
+  const e1 = K.iniciarExpedicion(e0, rid, ahora, 4 * 3.6e6);
+  ok(!K.expedicionLista(e1, ahora) && K.expedicionLista(e1, ahora + 5 * 3.6e6), 'kodama: expedición lista tras su duración');
+  const ce = K.cobrarExpedicion(e1, ahora + 5 * 3.6e6, MM);
+  ok(ce.ganado && ce.ganado.esencia > 0 && ce.ganado.reliquias >= 1 && ce.estado.exped === null, 'kodama: cobrar expedición da botín y reliquias');
+  // sincronizar héroes con nivel real de ASAGI / ARIA
+  ok(K.sincronizarAsagi({}, 7).asagi.nivel === 7, 'kodama: sincroniza ASAGI con su nivel real');
+  ok(K.sincronizarAria({}, 4).aria.nivel === 4, 'kodama: sincroniza ARIA desde el enlace');
+  // mundo compartido: mismo seed -> mismas regiones que mapa_mundo
+  ok(K.SEED === 'aura2026', 'kodama: seed compartido con mapa_mundo'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

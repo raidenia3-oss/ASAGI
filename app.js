@@ -337,6 +337,18 @@ window._asagiGuardarKeyGemini = function (k) {
   saveState(); refreshBrainStatus();
 };
 
+// Key compartida: ARIA puede mandar por el enlace cualquier clave de proveedor
+// ("internlm: sk-…", "groq: gsk_…", etc.); ASAGI la guarda en las claves extra y el
+// router la usa. Así ARIA y ASAGI comparten el mismo cerebro de nube sin que Daniel pegue nada.
+window._asagiGuardarClaveExtra = function (linea) {
+  linea = String(linea || '').trim(); if (!linea || linea.indexOf(':') < 0) return;
+  const lineas = (state.brain.clavesExtra || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+  if (!lineas.includes(linea)) lineas.push(linea);
+  state.brain.clavesExtra = lineas.join('\n');
+  if (brainClavesExtra) brainClavesExtra.value = state.brain.clavesExtra;
+  saveState(); refreshBrainStatus();
+};
+
 function readBrainControls() {
   return {
     mode: state.brain.mode,

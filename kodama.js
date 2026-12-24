@@ -257,6 +257,27 @@ function sincronizarAria(heroes, nivelAria) {
   return out;
 }
 
+// --- sincronización automática ARIA↔ASAGI por el enlace ---
+// payload que un lado manda al otro (tipo 'kodama'). PURO.
+function payloadSync(estado, quien) {
+  var h = estado.heroes || {};
+  return { t: 'kodama', de: quien || 'asagi',
+    aria_nivel: (h.aria || {}).nivel || 1, asagi_nivel: (h.asagi || {}).nivel || 1,
+    recursos: estado.recursos || { esencia: 0, oro: 0, reliquias: 0 }, ultTick: estado.ultTick || 0 };
+}
+// fusiona un payload entrante en el estado local SIN perder ni duplicar (recursos = máximo). PURO.
+function fusionar(estado, payload) {
+  if (!payload) return estado;
+  var n = _clon(estado);
+  if (payload.aria_nivel) n.heroes = sincronizarAria(n.heroes, payload.aria_nivel);
+  if (payload.asagi_nivel && payload.de === 'asagi') n.heroes = sincronizarAsagi(n.heroes, payload.asagi_nivel);
+  if (payload.recursos) {
+    var r = n.recursos || { esencia: 0, oro: 0, reliquias: 0 }, p = payload.recursos;
+    n.recursos = { esencia: Math.max(r.esencia || 0, p.esencia || 0), oro: Math.max(r.oro || 0, p.oro || 0), reliquias: Math.max(r.reliquias || 0, p.reliquias || 0) };
+  }
+  return n;
+}
+
 // --- estado inicial ---
 function nuevoEstado(seed) {
   return {
@@ -579,6 +600,7 @@ var API = {
   H_NOMBRE: H_NOMBRE, H_HAB: H_HAB,
   iniciarExpedicion: iniciarExpedicion, expedicionLista: expedicionLista, cobrarExpedicion: cobrarExpedicion,
   sincronizarAsagi: sincronizarAsagi, sincronizarAria: sincronizarAria, nuevoEstado: nuevoEstado,
+  payloadSync: payloadSync, fusionar: fusionar,
   abrir: abrir, cerrar: cerrarUI
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

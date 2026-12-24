@@ -701,8 +701,18 @@ class LocalAIBrain:
 
         def _bg():
             try:
+                _mp = model_path
+                # Si no hay archivo de modelo, ARIA lo descarga sola (una vez) y lo usa.
+                if not (_mp and os.path.isfile(_mp)):
+                    try:
+                        import descargar_modelo as _dm
+                        _baj = _dm.asegurar(here, log=lambda m: print("[VA] " + m, flush=True))
+                        if _baj and os.path.isfile(_baj):
+                            _mp = _baj
+                    except Exception as _e:
+                        print("[VA] no se pudo descargar el modelo: %s" % _e, flush=True)
                 from brain_engine import LlamaEngine
-                eng = LlamaEngine(model_path)
+                eng = LlamaEngine(_mp)
                 eng.load()
                 if eng.available:
                     self._engine = eng

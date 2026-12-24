@@ -674,6 +674,24 @@ class LocalAIBrain:
                         candidatos.append(m)
             except Exception:
                 pass
+            # Auto-descubrimiento: cualquier *.gguf que Daniel deje en las carpetas de modelos
+            # (así sirve un Qwen4/Qwen3 compacto u otro, no solo el nombre fijo). Más nuevo primero.
+            try:
+                import glob as _glob
+                _dirs = [os.path.join(here, "models"),
+                         os.path.join(here, "..", "..", "ARIA_APP", "models"),
+                         os.path.join(os.path.expanduser("~"), ".aria", "models")]
+                _hallados = []
+                for _d in _dirs:
+                    for _g in _glob.glob(os.path.join(_d, "*.gguf")):
+                        if os.path.isfile(_g):
+                            _hallados.append(_g)
+                _hallados.sort(key=lambda p: os.path.getmtime(p), reverse=True)
+                for _g in _hallados:
+                    if _g not in candidatos:
+                        candidatos.append(_g)
+            except Exception:
+                pass
             for c in candidatos:
                 if c and os.path.isfile(c):
                     model_path = c
@@ -683,8 +701,18 @@ class LocalAIBrain:
 
         def _bg():
             try:
+                _mp = model_path
+                # Si no hay archivo de modelo, ARIA lo descarga sola (una vez) y lo usa.
+                if not (_mp and os.path.isfile(_mp)):
+                    try:
+                        import descargar_modelo as _dm
+                        _baj = _dm.asegurar(here, log=lambda m: print("[VA] " + m, flush=True))
+                        if _baj and os.path.isfile(_baj):
+                            _mp = _baj
+                    except Exception as _e:
+                        print("[VA] no se pudo descargar el modelo: %s" % _e, flush=True)
                 from brain_engine import LlamaEngine
-                eng = LlamaEngine(model_path)
+                eng = LlamaEngine(_mp)
                 eng.load()
                 if eng.available:
                     self._engine = eng

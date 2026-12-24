@@ -8,6 +8,7 @@ import re
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
 _FLAG = os.path.join(_DIR, ".clave_ia_enviada")
+_FLAG_EXTRA = os.path.join(_DIR, ".claves_extra_enviadas")
 _ENV = os.path.join(_DIR, ".env")
 _RE_GEMINI = re.compile(r"(?:AIzaSy[0-9A-Za-z_\-]{30,45}|AQ\.[0-9A-Za-z_\-]{30,60})")
 
@@ -85,3 +86,68 @@ def enviar_si_hay():
         except Exception:
             pass
     return r if isinstance(r, dict) else {"ok": False, "error": "respuesta inesperada"}
+
+
+def _leer_claves_extra():
+    """Lee data/claves_ia.json -> {proveedor: key}. Fuera del repo (solo en la PC)."""
+    import json
+    rutas = [os.path.join(_DIR, "..", "data", "claves_ia.json"),
+             os.path.join(_DIR, "data", "claves_ia.json"),
+             os.path.join(os.path.expanduser("~"), ".aria", "claves_ia.json")]
+    for r in rutas:
+        try:
+            if os.path.isfile(r):
+                d = json.load(open(r, encoding="utf-8"))
+                if isinstance(d, dict):
+                    return {str(k).lower(): str(v).strip() for k, v in d.items() if v}
+        except Exception:
+            pass
+    return {}
+
+
+def clave_extra(proveedor):
+    """Devuelve la key compartida de un proveedor (p.ej. 'internlm') para que ARIA también la use."""
+    return _leer_claves_extra().get(str(proveedor).lower(), "")
+
+
+def enviar_claves_extra():
+    """Manda por el enlace cada clave de proveedor de claves_ia.json ('internlm: sk-…'),
+    una sola vez por clave. ASAGI la aplica sola a sus claves extra. -> dict."""
+    try:
+        import enlace
+    except Exception as exc:
+        return {"ok": False, "error": "falta enlace: %s" % exc}
+    claves = _leer_claves_extra()
+    if not claves:
+        return {"ok": False, "error": "sin claves extra"}
+    try:
+        if not enlace.vinculado():
+            return {"ok": False, "error": "enlace no vinculado"}
+    except Exception as exc:
+        return {"ok": False, "error": str(exc)}
+    enviadas = set()
+    try:
+        if os.path.isfile(_FLAG_EXTRA):
+            enviadas = set(open(_FLAG_EXTRA, encoding="utf-8").read().split())
+    except Exception:
+        pass
+    out = {}
+    for prov, key in claves.items():
+        h = prov + ":" + hashlib.sha256(key.encode("utf-8")).hexdigest()[:12]
+        if h in enviadas:
+            out[prov] = "ya enviada"
+            continue
+        try:
+            r = enlace.enviar(prov + ": " + key, tipo="clave_ia")
+            if isinstance(r, dict) and r.get("ok"):
+                enviadas.add(h)
+                out[prov] = "enviada"
+            else:
+                out[prov] = "fallo"
+        except Exception as exc:
+            out[prov] = "error: %s" % exc
+    try:
+        open(_FLAG_EXTRA, "w", encoding="utf-8").write("\n".join(sorted(enviadas)))
+    except Exception:
+        pass
+    return {"ok": True, "detalle": out}

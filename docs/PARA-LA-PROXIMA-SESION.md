@@ -3,6 +3,9 @@
 Léelo junto con `CLAUDE.md` (reglas fijas), `docs/REVISION-Y-RUTA.md` (arquitectura ASAGI+ARIA, problemas de fondo, ruta y referencias) y `docs/MAPA-DEL-PROYECTO.md` (qué hace cada archivo). Daniel habla español, quiere respuestas cortas y **nada manual**.
 Última actualización: 22-dic-2026 (madrugada), al cierre de la sesión de Opus 4.8. Ver sección 0 para los pendientes aprobados.
 
+## KODAMA — juego idle-RPG de mundo abierto (EMPEZADO 24-dic-2026, Opus 4.8)
+Motor puro determinista: `kodama.js` (ASAGI) + espejo `aria/kodama.py` (ARIA), **paridad `rnd` exacta** (FNV-1a+mulberry32) → mismo seed `aura2026` = mismo mundo en PC y celu. Mundo = `mapa_mundo`. Loop: progreso idle offline con tope 12 h, 3 héroes (ASAGI sube con su nivel real `niveles.js`, ARIA con su uptime, Daniel jugando), auto-combate por bioma y expediciones 4 h/8 h. Pantalla jugable en paleta fija; comando **«kodama»** / «mundo idle». 233/233 pruebas (15 nuevas). Falta por retomar: (a) portar `mapa_mundo.py` a `aria/` para regiones por bioma idénticas (hoy ARIA usa el respaldo sintético); (b) wirear `payload_sync`/tipo 'kodama' en el enlace (`aria_va_core`) para que ARIA reporte su héroe y recursos a ASAGI; (c) arte/combate más rico (pausado esperando assets 3D/pixel). Distinto de `mundo.js` (ese es el mapa-launcher JJK que ejecuta capacidades reales; KODAMA es el juego idle).
+
 ## 0. PENDIENTES APROBADOS — HACER CUANDO LA PC ESTÉ ENCENDIDA (Daniel, 22-dic-2026, madrugada)
 Daniel dijo "sí a todo" y apagó la PC cansado. Todo el código ya está en `main` (175/175 pruebas);
 esto son los pasos que NECESITAN la PC/su navegador/su cel, en orden:

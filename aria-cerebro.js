@@ -18,24 +18,36 @@
     return null;
   }
 
-  function _canal() {
-    var fs = [window.AsagiEnlaceLan, window._asagiLan, window.AsagiEnlace];  // LAN primero (rápido)
+  // Canales en orden de preferencia: LAN (instantáneo) y luego gist (cualquier red).
+  function _canales() {
+    var fs = [window.AsagiEnlaceLan, window._asagiLan, window.AsagiEnlace], out = [], vistos = [];
     for (var i = 0; i < fs.length; i++) {
       var f = fs[i];
-      if (f && typeof f.enviar === 'function' && typeof f.recibidos === 'function') return f;
+      if (f && typeof f.enviar === 'function' && typeof f.recibidos === 'function' && vistos.indexOf(f) < 0) { out.push(f); vistos.push(f); }
+    }
+    return out;
+  }
+
+  function vinculado() {
+    var cs = _canales();
+    for (var i = 0; i < cs.length; i++) {
+      try { if (typeof cs[i].vinculado !== 'function' || cs[i].vinculado()) return true; } catch (e) {}
+    }
+    return false;
+  }
+
+  // Pregunta a ARIA probando cada canal (LAN→gist) hasta que uno responda. -> texto|null
+  async function preguntar(prompt, opts) {
+    opts = opts || {};
+    var canales = opts.canal ? [opts.canal] : _canales();
+    for (var k = 0; k < canales.length; k++) {
+      var r = await _preguntarEn(canales[k], prompt, opts);
+      if (r) return r;
     }
     return null;
   }
 
-  function vinculado() {
-    var c = _canal();
-    try { return !!(c && (typeof c.vinculado === 'function' ? c.vinculado() : true)); } catch (e) { return false; }
-  }
-
-  // Pregunta a ARIA y espera su respuesta hasta `timeout` ms. -> texto|null
-  async function preguntar(prompt, opts) {
-    opts = opts || {};
-    var c = opts.canal || _canal();
+  async function _preguntarEn(c, prompt, opts) {
     if (!c) return null;
     var id = nuevaId();
     try {

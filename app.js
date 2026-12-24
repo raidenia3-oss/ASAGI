@@ -1216,6 +1216,31 @@ chatForm.addEventListener('submit', async (event) => {
       if (EN.activa()) { input.value = ''; EN.responder(text, tareaDecir()); return; }
     }
   }
+  // Juegos de conversación (idea de NariYume): «dos verdades y una mentira», «qué prefieres».
+  // Si hay un juego en curso, la respuesta (1/2/3) se atiende aquí antes que el cerebro.
+  {
+    const JG = window.AsagiJuegos;
+    if (!reesc && JG) {
+      const c = JG.parsear(text);
+      if (c) { input.value = ''; JG.ejecutar(c, (m) => appendMessage('bot', m)); return; }
+      if (JG.pendiente()) { const r = JG.responder(text); if (r) { input.value = ''; appendMessage('bot', r); return; } }
+    }
+  }
+  // Estudia conmigo / Focus Timer (idea de NariYume): «estudia conmigo», «enfoque 25», «pomodoro».
+  {
+    const EF = window.AsagiEnfoque, c = !reesc && EF && EF.parsear(text);
+    if (c) { input.value = ''; EF.ejecutar(c, (m) => appendMessage('bot', m)); return; }
+  }
+  // Álbum de racha / stats (idea de NariYume): «mi racha», «mis estadísticas», «mi jardín».
+  {
+    const RA = window.AsagiRacha, c = !reesc && RA && RA.parsear(text);
+    if (c) { input.value = ''; RA.ejecutar(c, (m) => appendMessage('bot', m)); return; }
+  }
+  // Traer de vuelta un recuerdo (idea de NariYume): «qué recuerdas de mí», «recuérdame algo».
+  {
+    const RC = window.AsagiRecuerdo, c = !reesc && RC && RC.parsear(text);
+    if (c) { input.value = ''; RC.ejecutar(c, (m) => appendMessage('bot', m)); return; }
+  }
   // Traspaso celular ↔ PC (memoria unificada de ECC): «sigue en la pc» · «trae lo de la pc»
   {
     const TR = window.AsagiTraspaso, c = !reesc && TR && TR.parsear(text);
@@ -4622,7 +4647,11 @@ if ('serviceWorker' in navigator) {
     pila.classList.toggle('baja', pct <= 20 && !cargando);
     pila.style.setProperty('--p', pct + '%');
     pila.querySelector('.lpila-num').textContent = (cargando ? '⚡ ' : '▮ ') + pct + '%';
-    pila.querySelector('.lpila-frase').textContent = window.AsagiLauncher.frase(new Date(), pct, cargando);
+    // Al abrir, ASAGI saluda con su persona (~9s); luego vuelve la frase normal de la pila.
+    pila.querySelector('.lpila-frase').textContent =
+      (window._asagiSaludo && Date.now() < window._asagiSaludo.hasta)
+        ? window._asagiSaludo.texto
+        : window.AsagiLauncher.frase(new Date(), pct, cargando);
   }
   async function pintar() {
     let html = '';
@@ -5850,4 +5879,33 @@ setTimeout(() => {
       console.log('[WorkManager] musa_tick recibido');
     }
   });
+})();
+
+// --- Persona viva de ASAGI (idea robada de NariYume): saludo + racha + ánimo al abrir ---
+(function initPersona() {
+  try {
+    if (!window.AsagiPersona) return;
+    var P = window.AsagiPersona, now = new Date();
+    var ultima = +(localStorage.getItem('asagi-ultima-visita') || 0);
+    var rachaPrev = +(localStorage.getItem('asagi-racha') || 0);
+    var saludo = P.saludo(now, ultima);
+    var r = P.racha(ultima, now, rachaPrev);
+    var texto = saludo;
+    if (r.hito) { var c = P.carta(r.racha); if (c) texto = saludo + ' — ' + c.replace(/\n/g, ' '); }
+    else if (r.nuevoDia && r.racha > 1) { texto = saludo + ' · racha ' + r.racha + ' días.'; }
+    var animo = P.animo(now, ultima);
+    window._asagiSaludo = { texto: texto, hasta: Date.now() + 9000, animo: animo, racha: r.racha };
+    localStorage.setItem('asagi-racha', String(r.racha));
+    localStorage.setItem('asagi-ultima-visita', String(now.getTime()));
+    // Contadores para el álbum de racha / stats (solo cuentan en un día nuevo).
+    if (r.nuevoDia) {
+      var total = +(localStorage.getItem('asagi-dias-total') || 0) + 1;
+      localStorage.setItem('asagi-dias-total', String(total));
+    }
+    var rec = Math.max(+(localStorage.getItem('asagi-racha-record') || 0), r.racha);
+    localStorage.setItem('asagi-racha-record', String(rec));
+    // Engancha el ánimo al avatar del asistente (idea de NariYume: se anima al volver).
+    var mapa = { reencuentro: 'feliz', despierta: 'reposo', enfocada: 'seria', nocturna: 'seria' };
+    setTimeout(function () { if (window._asagiAvatarEstado) window._asagiAvatarEstado(mapa[animo] || 'reposo'); }, 400);
+  } catch (e) {}
 })();

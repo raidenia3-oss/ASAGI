@@ -146,7 +146,7 @@ async function enviarAria(o) {
 }
 // Crea y guarda. Devuelve {ok, n, obra} o {ok:false, error}.
 async function crear(tipo, tema) {
-  var P = window._asagiPensar; if (!P) return { ok: false, error: 'Para crear necesito un cerebro conectado: "conecta gemini" (gratis).' };
+  var P = window._asagiPensar; if (!P) return { ok: false, error: 'Para crear necesito a ARIA o una clave de nube enlazada.' };
   var o = null;
   for (var i = 0; i < 2 && !o; i++) { try { o = leerJSON(tipo, await P(promptCrear(tipo, tema) + (i ? '\nIMPORTANTE: solo el JSON, nada más.' : ''))); } catch (e) {} }
   if (!o) return { ok: false, error: 'No me salió bien esta vez (el cerebro no devolvió algo usable). Intenta de nuevo o con un tema más concreto.' };

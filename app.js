@@ -485,11 +485,10 @@ function refreshBrainStatus() {
   const info = describeBrain();
   // Ajustes › Cerebro: el mismo estado, en palabras simples, con los botones para arreglarlo
   try {
-    const est = document.getElementById('aj-cerebro-estado'), bg = document.getElementById('aj-gemini'), bm = document.getElementById('aj-modelo');
+    const est = document.getElementById('aj-cerebro-estado'), bg = document.getElementById('aj-gemini');
     const b = readBrainControls(), hayNube = !!(b.geminiKey || b.atriaKey || b.mistralKey || b.clavesExtra);
-    if (est) est.textContent = hayNube ? '✅ Pienso con la nube (' + info.detail.replace(/^.*usando\s*|^Remoto · /, '') + '). Funciona con internet.' : (/descargando/i.test(info.detail) ? '⏳ ' + info.detail : '⚠ Sin cerebro: solo hago lo básico. Elige una opción:');
+    if (est) est.textContent = hayNube ? '✅ Pienso con la nube (' + info.detail.replace(/^.*usando\s*|^Remoto · /, '') + '). Funciona con internet.' : '✅ Lista. Para respuestas más potentes, conéctame a la nube o a ARIA.';
     if (bg) { bg.textContent = hayNube ? '🔑 Agregar otra key de Gemini' : '🔑 Usar Gemini gratis'; if (!bg._ok) { bg._ok = true; bg.addEventListener('click', () => window.AsagiGeminiGuia && window.AsagiGeminiGuia.abrir()); } }
-    if (bm) { bm.hidden = !info.descargar; if (!bm._ok) { bm._ok = true; bm.addEventListener('click', () => { const d = document.getElementById('brain-dl'); if (d) d.click(); }); } }
   } catch (e) {}
   brainHeader.setAttribute('aria-label', 'Cerebro ' + info.detail);
   if (brainHint) {
@@ -511,33 +510,6 @@ function refreshBrainStatus() {
     }
     brainAlert.hidden = !info.alert || cerrado === info.alert;
     brainAlert.classList.toggle('abre-guia', /gemini/i.test(info.alert || ''));
-  }
-  const dlBtn = document.getElementById('brain-dl');
-  if (dlBtn) {
-    dlBtn.hidden = !info.descargar;
-    if (!dlBtn._ok) {
-      dlBtn._ok = true;
-      dlBtn.addEventListener('click', () => {
-        dlBtn.hidden = true;
-        window._asagiModelo = { estado: 'descargando', bytes: 0, total: 0, error: '' };
-        try { window._asagiDescargarModelo(); } catch (e) {}
-        refreshBrainStatus();
-      });
-    }
-  }
-  // Botón: eliminar modelo corrupto y bajar de nuevo
-  const rmBtn = document.getElementById('brain-rm-modelo');
-  if (rmBtn) {
-    rmBtn.hidden = !info.eliminar;
-    if (!rmBtn._ok) {
-      rmBtn._ok = true;
-      rmBtn.addEventListener('click', () => {
-        rmBtn.hidden = true;
-        try { window._asagiEliminarModelo(); } catch (e) {}
-        window._asagiModelo = { estado: '', bytes: 0, total: 0, error: '' };
-        refreshBrainStatus();
-      });
-    }
   }
 }
 
@@ -1630,6 +1602,11 @@ chatForm.addEventListener('submit', async (event) => {
   // El Mundo: pantalla-juego (grado real, dominios que ejecutan, misiones, apps).
   if (/^\s*(mundo|abre el mundo|mapa del mundo|mundo asagi|el mundo|abrir mundo)\s*$/i.test(text) && window.AsagiMundo) {
     window.AsagiMundo.abrir();
+    return;
+  }
+  // KODAMA: juego idle-RPG de mundo abierto compartido con ARIA (el equipo explora solo).
+  if (/^\s*(kodama|mundo idle|juego idle|juego|jugar|idle rpg)\s*$/i.test(text) && window.AsagiKodama) {
+    window.AsagiKodama.abrir();
     return;
   }
   // Panel de uso (dashboard estilo JARVIS: conversaciones, mensajes, % por voz, últimos 7 días).
@@ -2895,7 +2872,6 @@ renderBrainControls();
     if (!countEl) return;
     const n = P.contarPendientes(lista);
     countEl.textContent = n; countEl.hidden = n === 0;
-    const an = document.getElementById("atajo-pend"); if (an) { an.textContent = n; an.hidden = n === 0; }
   }
 
   function pintar() {
@@ -5864,7 +5840,6 @@ setTimeout(() => {
   }
   c.addEventListener('click', (e) => {
     const b = e.target.closest('[data-atajo]'); if (!b) return;
-    if (b.getAttribute('data-atajo') === '#pendientes') { const po = document.getElementById('pend-open'); if (po) po.click(); return; }
     setActiveSection('assistant');
     const i = document.getElementById('message-input'); i.value = b.getAttribute('data-atajo');
     setTimeout(() => { try { chatForm.requestSubmit(); } catch (err) {} setTimeout(nuevo, 800); }, 250);

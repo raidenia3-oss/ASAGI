@@ -9,8 +9,9 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 5905 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 5921 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
+| `aria-cerebro.js` | 74 | AsagiAriaCerebro — cerebro de respaldo: si ASAGI se queda sin nube, le pregunta a ARIA |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
 | `asagi-browser.js` | 190 | ASAGI - Navegador propio del asistente (version "BrowOS" para Asagi). |
 | `avatar.js` | 289 | ASAGI - Avatar fusionado de 3 personajes: |
@@ -121,7 +122,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `sin-cerebro.js` | 304 | ASAGI sin cerebro: lo que resuelve SOLA, sin modelo, sin key y sin ARIA. |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
-| `sw.js` | 178 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `sw.js` | 179 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 | `sync-memoria.js` | 143 | ASAGI - Sync de memoria selectiva (lado Asagi). Espejo JS de sync_memoria.py de ARIA. |
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `test_mundo.js` | 36 | Pruebas del espejo Mundo de ASAGI (mundo.js): helpers PUROS, sin Android ni DOM. |
@@ -152,13 +153,13 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/aria_browser.py` | 144 | ARIA - Navegador propio (perfil dedicado de Chromium). |
 | `aria/aria_main.py` | 98 | ARIA — punto de entrada único (una sola app). |
 | `aria/aria_mcp.py` | 147 | ARIA como servidor MCP por stdio (para Kilo, Claude Desktop o cualquier agente con MCP). |
-| `aria/aria_va_core.py` | 3581 | ARIA Virtual Assistant — Núcleo 100% local, un solo proceso. |
+| `aria/aria_va_core.py` | 3621 | ARIA Virtual Assistant — Núcleo 100% local, un solo proceso. |
 | `aria/arranque_pc.py` | 174 | ARIA - Que al prender la PC (y al buscar «ARIA» en Inicio) se abra la ARIA de verdad. |
 | `aria/bitacora.py` | 116 | Bitacora de ARIA: lo que aprendio/hizo cada dia, para que ASAGI lo lea en la manana. |
 | `aria/bots_agenda.py` | 514 | ARIA - Bots que HACEN cosas (agenda + equipo). Convive con bot_factory.py (bots-proceso de Kilo). |
 | `aria/brain_engine.py` | 112 | ARIA brain engine: LLM local dentro del proceso (llama.cpp). |
 | `aria/claude_pc.py` | 141 | ARIA - Pedirle trabajos a Claude Code (el agente de programación) cuando algo le queda grande. |
-| `aria/clave_ia.py` | 87 | ARIA - Manda la clave de IA (Gemini) al celular por el enlace cifrado, para que ASAGI tenga |
+| `aria/clave_ia.py` | 153 | ARIA - Manda la clave de IA (Gemini) al celular por el enlace cifrado, para que ASAGI tenga |
 | `aria/componentes.py` | 122 | ARIA - «componentes»: todo lo que ARIA tiene cargado, a la vista (idea Linux From Scratch: |
 | `aria/conexiones_aria.py` | 93 | ARIA - Hub de conexiones (equivalente al de ASAGI; idea del dashboard del JARVIS del video): |
 | `aria/cookies_pc.py` | 222 | ARIA - Usar las sesiones de TU Chrome (Daniel, 18-nov-2026): que ARIA entre a las páginas ya conectada, |
@@ -213,7 +214,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/ui/isla.py` | 105 | ARIA - Isla (idea de «Dynamic Island for Windows»): pastilla arriba al centro de la pantalla, siempre encima. |
 | `aria/ui/mascota.py` | 194 | ARIA - Mascota de escritorio: su rostro flotando sobre el escritorio, sin ventana. |
 | `aria/ui/rostro_aria.py` | 241 | ARIA - Rostro (cuerpo 'rostro'): cara original de ARIA en QPainter, sin dependencias. |
-| `aria/ui_shell.py` | 3239 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
+| `aria/ui_shell.py` | 3240 | ARIA - Shell cyberpunk-Linux estilo 'rice' (Hyprland-like). |
 | `aria/unificador.py` | 87 | ARIA - Unificador: deja UNA sola ARIA y archiva (no borra) las versiones viejas. |
 | `aria/uso_aria.py` | 133 | ARIA - Panel de uso (equivalente al de ASAGI; idea del dashboard del JARVIS del video): |
 | `aria/video_explicativo.py` | 171 | ARIA - Video explicativo (idea de beatreel): de un guion de texto arma un video con rótulos |

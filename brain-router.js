@@ -70,8 +70,8 @@
     mistral:    { url: 'https://api.mistral.ai/v1/chat/completions', modelo: 'mistral-small-latest' },
     atria:      { url: 'https://api.atria-asi.ai/v1/chat/completions', modelo: 'Atria-Dawn' },
     github:     { url: 'https://models.github.ai/inference/chat/completions', modelo: 'openai/gpt-4.1-mini' },
-    // InternLM (书生·浦语) — plan gratis, OpenAI-compatible. Key compartida ARIA↔ASAGI.
-    internlm:   { url: 'https://internlm-chat.intern-ai.org.cn/puyu/api/v1/chat/completions', modelo: 'internlm3-latest' }
+    // InternLM / 书生 (Intern Discovery, TokenPlan) — OpenAI-compatible. Key compartida ARIA↔ASAGI.
+    internlm:   { url: 'https://discovery-api.intern-ai.org.cn/v1/chat/completions', modelo: 'Sage-A1.5' }
   };
 
   async function openaiResponder(prov, prompt, key, model){

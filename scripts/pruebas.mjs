@@ -534,5 +534,12 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(/Todavía no tengo recuerdos/.test(RC.frase(null, now)), 'recuerdo: sin datos lo dice');
   const f = RC.frase(nodos[0], now); ok(/¿Te acuerdas/.test(f) && /probé llama\.cpp/.test(f) && /semana|días/.test(f), 'recuerdo: frase con el texto y el cuándo'); }
 
+// Key compartida ARIA↔ASAGI: ruteo de claves recibidas por el enlace
+{ const CR = R('clave-remota.js');
+  ok(CR.rutaClave('internlm: sk-abc').tipo === 'extra' && CR.rutaClave('internlm: sk-abc').valor === 'internlm: sk-abc', 'claves: internlm va a extra');
+  ok(CR.rutaClave('groq: gsk_x').tipo === 'extra', 'claves: groq va a extra');
+  ok(CR.rutaClave('gemini: AIzaX').tipo === 'gemini' && CR.rutaClave('gemini: AIzaX').valor === 'AIzaX', 'claves: gemini con prefijo');
+  ok(CR.rutaClave('AIzaSyABC').tipo === 'gemini' && CR.rutaClave('AIzaSyABC').valor === 'AIzaSyABC', 'claves: suelta = gemini'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

@@ -674,6 +674,16 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(/enlace|PC/i.test(await KI.enviar('y', null)), 'kilo: sin enlace, lo dice claro');
   ok(/kilo/i.test(KI.ayuda()), 'kilo: ayuda explica el comando'); }
 
+// Panel del enlace: estado del canal + cola de Kilo
+{ const PE = R('panel-enlace.js');
+  ok(PE.parsear('estado del enlace').accion === 'panel' && PE.parsear('cola de kilo').accion === 'panel', 'panel: entiende «estado del enlace» y «cola de kilo»');
+  ok(!PE.parsear('hola') && !PE.parsear('kilo: arregla'), 'panel: no se dispara con otro texto');
+  const con = PE.formato({ conectado: true, canal: 'WiFi', kilo: { ok: true, pend: 2, hechos: 3, cola: ['a.md', 'b.md'] } });
+  ok(/Canal: WiFi/.test(con) && /Cola de Kilo: 2 pendientes · 3 hechas/.test(con) && /– a/.test(con), 'panel: formatea canal y cola de Kilo');
+  ok(/Sin enlace/.test(PE.formato({ conectado: false })), 'panel: avisa cuando no hay enlace');
+  const t = await PE.estado({ conectado: true, canal: 'WiFi', lan: { enviar: async () => ({ ok: true, resp: { ok: true, pend: 1, hechos: 0, cola: ['x.md'] } }) } });
+  ok(/1 pendiente · 0 hechas/.test(t), 'panel: consulta la cola por el enlace'); }
+
 // brain-router: proveedores gratis nuevos (nvidia, cohere, zhipu) aceptados por el parser
 { const BR = R('brain-router.js');
   const cl = BR.parsearClaves ? BR.parsearClaves('nvidia: nvapi-abc\ncohere: co-xyz\nzhipu: zp-123\ngroq: gsk_1') : [];

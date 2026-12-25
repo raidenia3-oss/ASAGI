@@ -621,5 +621,19 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   // un payload de ASAGI no debe bajar el nivel de ASAGI local salvo que venga de asagi
   ok(K.fusionar(base, { t: 'kodama', de: 'aria', asagi_nivel: 40 }).heroes.asagi.nivel === base.heroes.asagi.nivel, 'kodama sync: nivel ASAGI solo cambia si el payload es de asagi'); }
 
+// Dinero — detección y análisis de apps de dinero (honesto)
+{ const D = R('dinero.js');
+  const apps = [{ label: 'Yape', package: 'com.bcp.innovacxion.yapeapp' }, { label: 'PayPal', package: 'com.paypal.android.p2pmobile' }, { label: 'Binance', package: 'com.binance.dev' }, { label: 'Upwork', package: 'com.upwork.android' }, { label: 'RollerCoin', package: 'com.rollercoin.app' }, { label: 'WhatsApp', package: 'com.whatsapp' }];
+  const det = D.detectar(apps);
+  ok(det.length === 5, 'dinero: detecta las 5 apps de dinero (ignora WhatsApp)');
+  ok(det.some(d => d.nombre === 'Yape' && d.c === 'banca') && det.some(d => d.nombre === 'Binance' && d.c === 'cripto'), 'dinero: clasifica por categoría');
+  ok(D.clasificar({ label: 'WhatsApp', package: 'com.whatsapp' }) === null, 'dinero: no marca apps que no son de dinero');
+  const txt = D.analizar(det);
+  ok(/banean|rompe sus reglas/i.test(txt), 'dinero: avisa honestamente que no automatiza juegos de recompensas');
+  ok(/sin tu confirmacion|sin que lo confirmes|sin tu ok/i.test(txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')), 'dinero: deja lo público bajo confirmación');
+  ok(/anime|adsense|kodama/i.test(D.plan()), 'dinero: trae el plan de monetización AURA');
+  ok(D.parsear('dinero').accion === 'analizar' && D.parsear('plan de dinero').accion === 'plan' && !D.parsear('hola'), 'dinero: entiende las órdenes');
+  ok(/No veo apps de dinero/i.test(D.analizar([])), 'dinero: sin apps, lo dice y sugiere el plan'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

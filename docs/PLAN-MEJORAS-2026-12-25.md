@@ -19,14 +19,14 @@ Dueño: **[Claude]** lo hago yo · **[ARIA]** corre sola en la PC · **[Kilo]** 
 
 ## 2. ARIA (PC, sin GPU)
 - **P0 [ARIA/Daniel]** Cerebro: Phi-4-mini 3.8B / Qwen3 4B como modelo por defecto; Qwen3 8B como modo "calidad" opcional (más lento). Sin dependencia nueva (llama.cpp). Daniel aprueba el modelo.
-- **P1 [Claude]** Exponer en ASAGI lo que solo ARIA puede (resumen de video con subtítulos, informes largos, crear webs, Gmail) — ya existen en ARIA; falta el comando/puente desde el celular.
+- ~~Exponer en ASAGI lo que solo ARIA puede (resumen de video, informes, crear webs, Gmail)~~ ✅ ya estaban (navegador.js/correo); **añadido el comando «kilo: …» desde el celular** (kilo-celular.js) para mandarle tareas a Kilo por el enlace.
 - **P1 [Kilo]** Orb visual `nucleo_v2.py` (PyQt5 puro, QPainter/animación), paleta fija, relojes 12h. Verificación en vivo = Kilo.
 - **P2 [Claude]** ARIA en CI: correr las auto-pruebas de los módulos puros de `aria/` (kodama, kilo_pc, clave_ia) en GitHub Actions, no solo compilar.
 - **P2 [ARIA]** Memoria SQLite+FTS5: verificar arranque con el flag encendido (hoy apagado).
 
 ## 3. Enlace ASAGI↔ARIA (ya robusto)
 - **Hecho:** auto-emparejado, auto-sync (gist 45s con backoff, LAN 15s), envíos encolados offline, KODAMA por ambos canales, claves auto-reenviadas, puente a Kilo con auto-sanación y aviso.
-- **P2 [Claude]** Comando «kilo: …» desde el celular para que Daniel mande tareas a Kilo él mismo.
+- ~~Comando «kilo: …» desde el celular~~ ✅ (kilo-celular.js, 283/283 pruebas).
 - **P2 [Claude]** Panel de estado del enlace en ASAGI (último sync, canal activo, cola de Kilo).
 
 ## 4. KODAMA (juego idle — también monetiza)

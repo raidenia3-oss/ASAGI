@@ -119,8 +119,10 @@
    "sha256": "010ca4071f610d2202ff65e96869367e8bc00254b71816b5f9c9a84d4c128399"
   },
   "descargar_modelo.py": {
-   "previos": [],
-   "sha256": "2dcb37854a4d0fa0292302fa990461c15330bda3efe0b51c954e6041617af08d"
+   "previos": [
+    "2dcb37854a4d0fa0292302fa990461c15330bda3efe0b51c954e6041617af08d"
+   ],
+   "sha256": "7693614dfca42df44548c60ae1ffda68d24f4f119ec83ec477aa49c50762f40c"
   },
   "desktop_ui.py": {
    "previos": [

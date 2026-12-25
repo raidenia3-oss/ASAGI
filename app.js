@@ -2173,6 +2173,22 @@ chatForm.addEventListener('submit', async (event) => {
     return;
   }
 
+  // Kilo (agente en VS Code de la PC): «kilo: …», «pídele a kilo …», «mándale a kilo …».
+  {
+    const KI = window.AsagiKilo, c = !reesc && KI && KI.parsear(text);
+    if (c) { KI.hacer(c, tareaDecir(), window._asagiLan).catch((e) => tareaDecir()('⚠ ' + ((e && e.message) || e))); return; }
+  }
+
+  // Panel del enlace: «estado del enlace», «cola de kilo» -> canal activo + cola de Kilo.
+  {
+    const PE = window.AsagiPanelEnlace, c = !reesc && PE && PE.parsear(text);
+    if (c) {
+      const conectado = !!(window.AsagiAriaCerebro && window.AsagiAriaCerebro.vinculado && window.AsagiAriaCerebro.vinculado());
+      PE.hacer(c, tareaDecir(), { lan: window._asagiLan, conectado: conectado, canal: 'WiFi/USB (LAN)' }).catch((e) => tareaDecir()('⚠ ' + ((e && e.message) || e)));
+      return;
+    }
+  }
+
   // «busca en mis cosas X» / «dónde anoté X» (idea de Khoj): en mis datos, no en internet.
   {
     const BM = window.AsagiBuscarMio, c = !reesc && BM && BM.parsear(text);

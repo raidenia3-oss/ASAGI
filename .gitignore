@@ -41,3 +41,7 @@ config/keys.json
 artifacts/*.apk
 __pycache__/
 aria/data/
+
+# Runtime del puente ARIA→Kilo (se generan en la PC)
+_para_kilo/_kilo_log.txt
+_para_kilo/.kilo_estado.json

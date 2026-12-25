@@ -1,0 +1,120 @@
+/* AnimeVerse — hub de anime (noticias + rankings) con gamificación (KODAMA).
+   Diseño "noche carmesí": oscuro, premium, energía de tráiler. Lo llena ARIA. */
+:root{
+  --tinta:#0b0710; --tinta2:#120a16; --carmin:#DC143C; --carmin-b:#ff466a; --oro:#FFD700;
+  --papel:#F2EEF6; --humo:#9a8ea6; --linea:rgba(255,255,255,.08); --tarjeta:#150d1c;
+  --sombra:0 18px 48px rgba(0,0,0,.55); --rad:16px;
+  --sans:'Inter',system-ui,sans-serif; --disp:'Bebas Neue',Impact,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+    radial-gradient(1100px 560px at 82% -8%,rgba(220,20,60,.16),transparent 60%),
+    radial-gradient(900px 520px at 0% 108%,rgba(60,20,90,.22),transparent 55%),
+    var(--tinta);
+  color:var(--papel);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.cont{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);
+  background:rgba(11,7,16,.72);border-bottom:1px solid var(--linea)}
+.nav .cont{display:flex;align-items:center;gap:22px;height:64px}
+.marca{font-family:var(--disp);font-size:30px;letter-spacing:2px;line-height:1}
+.marca b{color:var(--carmin-b)} .marca i{color:var(--oro);font-style:normal}
+.nav nav{display:flex;gap:20px;margin-left:auto;font-size:14px;font-weight:600;color:var(--humo)}
+.nav nav a:hover{color:var(--papel)}
+.nav .cta{background:linear-gradient(180deg,var(--carmin),#8a0b22);color:#fff;
+  border:1px solid var(--oro);padding:8px 16px;border-radius:999px;font-weight:700;font-size:13px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--linea)}
+.hero .cont{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
+  padding-top:64px;padding-bottom:64px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:12px;
+  letter-spacing:2px;text-transform:uppercase;color:var(--oro)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--oro)}
+.hero h1{font-family:var(--disp);font-weight:400;letter-spacing:1px;line-height:.92;
+  font-size:clamp(44px,8vw,86px);margin:14px 0 10px}
+.hero h1 span{background:linear-gradient(100deg,var(--carmin-b),var(--oro));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--humo);font-size:18px;max-width:46ch}
+.hero .acc{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:999px;
+  padding:12px 22px;cursor:pointer;border:1px solid transparent;font-size:15px}
+.btn.pri{background:linear-gradient(180deg,var(--carmin),#8a0b22);color:#fff;border-color:var(--oro)}
+.btn.sec{background:transparent;border-color:var(--linea);color:var(--papel)}
+.btn:hover{transform:translateY(-1px)}
+.hero-art{aspect-ratio:3/4;border-radius:var(--rad);border:1px solid var(--linea);
+  background:linear-gradient(160deg,#241030,#0d0714);box-shadow:var(--sombra);position:relative;
+  display:flex;align-items:flex-end;padding:22px;overflow:hidden}
+.hero-art::before{content:"見";position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--disp);font-size:300px;color:rgba(220,20,60,.12);line-height:1}
+.hero-art .badge{position:relative;background:rgba(11,7,16,.72);border:1px solid var(--oro);
+  border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px)}
+.hero-art .badge small{color:var(--oro);font-weight:700;letter-spacing:1px;font-size:11px}
+.hero-art .badge div{font-family:var(--disp);font-size:26px;letter-spacing:1px}
+
+/* Secciones */
+section{padding:56px 0}
+.stit{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+.stit h2{font-family:var(--disp);font-weight:400;letter-spacing:1px;font-size:clamp(28px,5vw,44px);margin:0}
+.stit .mas{margin-left:auto;font-size:13px;font-weight:700;color:var(--oro)}
+
+/* Rankings */
+.rank{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--rad);
+  overflow:hidden;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,215,0,.4)}
+.card .cv{aspect-ratio:3/4;background:linear-gradient(160deg,#2a1338,#0e0816);position:relative}
+.card .cv .n{position:absolute;top:10px;left:10px;font-family:var(--disp);font-size:34px;
+  color:var(--oro);text-shadow:0 2px 8px rgba(0,0,0,.6);line-height:1}
+.card .cv .score{position:absolute;bottom:10px;right:10px;background:rgba(11,7,16,.8);
+  border:1px solid var(--carmin);border-radius:8px;padding:3px 8px;font-weight:800;color:var(--carmin-b);font-size:13px}
+.card .b{padding:12px 14px}
+.card .b h3{margin:0 0 4px;font-size:15px;line-height:1.3}
+.card .b span{color:var(--humo);font-size:12px}
+
+/* Noticias */
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.post{display:flex;flex-direction:column;background:var(--tarjeta);border:1px solid var(--linea);
+  border-radius:var(--rad);overflow:hidden;transition:transform .15s,border-color .15s}
+.post:hover{transform:translateY(-4px);border-color:rgba(255,215,0,.4)}
+.post .cv{aspect-ratio:16/9;background:linear-gradient(135deg,#3a1030,#0e0816);position:relative}
+.post .tag{position:absolute;top:10px;left:10px;background:var(--carmin);color:#fff;font-weight:700;
+  font-size:11px;letter-spacing:1px;padding:3px 9px;border-radius:999px}
+.post .b{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.post .b h3{margin:0;font-size:17px;line-height:1.3}
+.post .b p{margin:0;color:var(--humo);font-size:14px}
+.post .b time{color:var(--oro);font-size:12px;font-weight:600;margin-top:auto}
+.vacio{color:var(--humo);border:1px dashed var(--linea);border-radius:var(--rad);padding:28px;text-align:center}
+
+/* KODAMA callout (gamificación) */
+.kodama{background:linear-gradient(120deg,#1a0a16,#0e0816);border:1px solid rgba(255,215,0,.25);
+  border-radius:22px;padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:1.2fr .8fr;
+  gap:30px;align-items:center;box-shadow:var(--sombra)}
+.kodama h2{font-family:var(--disp);font-size:clamp(30px,5vw,52px);margin:0 0 8px;letter-spacing:1px}
+.kodama h2 em{color:#7CFC9B;font-style:normal}/* nota: solo en el sitio público, no en las apps */
+.kodama p{color:var(--humo);margin:0 0 18px;max-width:48ch}
+.kodama .glyph{font-family:var(--disp);font-size:clamp(90px,20vw,190px);color:var(--oro);
+  text-align:center;line-height:.8;opacity:.9}
+
+/* Slots de monetización (placeholders claros, sin datos falsos) */
+.ad{margin:12px 0;border:1px dashed rgba(255,215,0,.35);border-radius:12px;padding:14px;
+  text-align:center;color:var(--humo);font-size:12px;letter-spacing:1px}
+.afil{background:rgba(220,20,60,.08);border:1px solid rgba(220,20,60,.3);border-radius:12px;
+  padding:14px 16px;margin:16px 0}
+.afil b{color:var(--oro)}
+
+/* Footer */
+footer{border-top:1px solid var(--linea);padding:36px 0;color:var(--humo);font-size:13px}
+footer .cont{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+footer .marca{font-size:22px}
+
+@media(max-width:760px){
+  .hero .cont{grid-template-columns:1fr;gap:28px}
+  .hero-art{max-width:320px;margin:0 auto}
+  .kodama{grid-template-columns:1fr;text-align:center}
+  .nav nav{display:none}
+}

@@ -898,6 +898,14 @@ class LocalAIBrain:
                                 pass
                     # KODAMA: ARIA sube su héroe por el tiempo encendida y se lo manda a ASAGI solo (throttle ~30 min).
                     self._kodama_tick()
+                    # Claves de IA compartidas: reintenta mandarlas a ASAGI hasta que lleguen (auto-sanador).
+                    self._mant_cnt = getattr(self, "_mant_cnt", 0) + 1
+                    if self._mant_cnt % 6 == 1:   # ~cada 30 min
+                        try:
+                            import clave_ia as _cia
+                            _cia.enviar_claves_extra()
+                        except Exception:
+                            pass
                 except Exception:
                     pass
 

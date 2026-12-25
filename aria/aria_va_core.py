@@ -948,7 +948,8 @@ class LocalAIBrain:
         if not _KODAMA_OK:
             return
         try:
-            payload = _kodama.tick_uptime(str(ARIA_APP), 300 / 3600.0)  # +5 min de uptime
+            _kodama.tick_uptime(str(ARIA_APP), 300 / 3600.0)                 # +5 min de uptime
+            payload, _res = _kodama.auto_batalla(str(ARIA_APP), int(time.time()))  # ARIA juega una batalla sola
             self._kodama_cnt = getattr(self, "_kodama_cnt", 0) + 1
             prev = getattr(self, "_kodama_nivel_env", -1)
             nivel = payload.get("aria_nivel", 0)

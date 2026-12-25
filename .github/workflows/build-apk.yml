@@ -27,6 +27,8 @@ jobs:
         run: node scripts/pruebas.mjs
       - name: ARIA compila (aria/)
         run: python3 -m py_compile aria/*.py aria/ui/*.py
+      - name: Pruebas ARIA (módulos puros de aria/)
+        run: python3 scripts/pruebas_aria.py
       # Auto-vínculo ASAGI<->ARIA: hornea la config del enlace desde Secrets (nunca en el repo).
       # Si no están los 3 secrets, config-enlace.js queda vacío y el enlace sigue como estaba.
       - name: Hornear config del enlace (desde Secrets)

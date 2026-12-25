@@ -8,7 +8,7 @@ Dueño: **[Claude]** lo hago yo · **[ARIA]** corre sola en la PC · **[Kilo]** 
 1. **P0 [Daniel/Kilo]** Activar GPU gratis de Kaggle (`kaggle.json`) — ya encolado para Kilo. Desbloquea todo lo pesado de ARIA.
 2. **P0 [ARIA/Daniel]** Subir el cerebro local de ARIA: de Qwen2.5-1.5B → **Phi-4-mini 3.8B** o **Qwen3 4B** (Q4_K_M). Mismo llama.cpp, solo otro `.gguf`; `descargar_modelo.py` lo baja solo. Enorme salto de calidad en CPU.
 3. **P0 [Claude]** Monetización afiliados-primero: armar el sitio de anime (GitHub Pages) con enlaces de afiliado + Adsterra (sin barrera). AdSense queda para cuando haya tráfico.
-4. **P1 [Claude]** KODAMA: contenido y retención (jefes por región, reliquias que suben stats, recompensa diaria) — ya es jugable; falta profundidad y que empuje al sitio.
+4. ~~KODAMA: contenido y retención~~ ✅ jefe semanal por región, árbol de mejoras (oro+reliquias), recompensa diaria con racha, y dataset de juego para AURA — paridad JS↔Py, 273/273 pruebas.
 5. **P1 [Kilo]** Orb visual de ARIA (`nucleo_v2.py`) — lo único que no puedo verificar en vivo.
 
 ## 1. ASAGI (celular, 4 GB RAM)
@@ -19,14 +19,14 @@ Dueño: **[Claude]** lo hago yo · **[ARIA]** corre sola en la PC · **[Kilo]** 
 
 ## 2. ARIA (PC, sin GPU)
 - **P0 [ARIA/Daniel]** Cerebro: Phi-4-mini 3.8B / Qwen3 4B como modelo por defecto; Qwen3 8B como modo "calidad" opcional (más lento). Sin dependencia nueva (llama.cpp). Daniel aprueba el modelo.
-- **P1 [Claude]** Exponer en ASAGI lo que solo ARIA puede (resumen de video con subtítulos, informes largos, crear webs, Gmail) — ya existen en ARIA; falta el comando/puente desde el celular.
+- ~~Exponer en ASAGI lo que solo ARIA puede (resumen de video, informes, crear webs, Gmail)~~ ✅ ya estaban (navegador.js/correo); **añadido el comando «kilo: …» desde el celular** (kilo-celular.js) para mandarle tareas a Kilo por el enlace.
 - **P1 [Kilo]** Orb visual `nucleo_v2.py` (PyQt5 puro, QPainter/animación), paleta fija, relojes 12h. Verificación en vivo = Kilo.
 - **P2 [Claude]** ARIA en CI: correr las auto-pruebas de los módulos puros de `aria/` (kodama, kilo_pc, clave_ia) en GitHub Actions, no solo compilar.
 - **P2 [ARIA]** Memoria SQLite+FTS5: verificar arranque con el flag encendido (hoy apagado).
 
 ## 3. Enlace ASAGI↔ARIA (ya robusto)
 - **Hecho:** auto-emparejado, auto-sync (gist 45s con backoff, LAN 15s), envíos encolados offline, KODAMA por ambos canales, claves auto-reenviadas, puente a Kilo con auto-sanación y aviso.
-- **P2 [Claude]** Comando «kilo: …» desde el celular para que Daniel mande tareas a Kilo él mismo.
+- ~~Comando «kilo: …» desde el celular~~ ✅ (kilo-celular.js, 283/283 pruebas).
 - **P2 [Claude]** Panel de estado del enlace en ASAGI (último sync, canal activo, cola de Kilo).
 
 ## 4. KODAMA (juego idle — también monetiza)

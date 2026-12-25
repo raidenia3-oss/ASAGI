@@ -238,9 +238,10 @@
   "kodama.py": {
    "previos": [
     "49769933217f88a5fedf7e0c175a9cf78d4bc89dc918a4a269ee2f30e3bc4417",
-    "aeec2b0d476555c96c823abacfac9ccf8c002323346b7f5221c7e0f7a6a76226"
+    "aeec2b0d476555c96c823abacfac9ccf8c002323346b7f5221c7e0f7a6a76226",
+    "dc68cfd91db29bd47150375583ddd91e66fbf4959a4379f67bf0757dbc5d139f"
    ],
-   "sha256": "dc68cfd91db29bd47150375583ddd91e66fbf4959a4379f67bf0757dbc5d139f"
+   "sha256": "80beeaaa2ba1b31f9c350039f6ca4990bc9c630cea3be280d7ae5ed9ee8f78fe"
   },
   "limpieza_pc.py": {
    "previos": [],

@@ -48,6 +48,13 @@ except Exception:  # noqa: BLE001
     _kodama = None
     _KODAMA_OK = False
 
+try:
+    import kilo_pc as _kilo    # puente ARIA -> Kilo (VS Code): deja prompts/cola a Kilo
+    _KILO_OK = True
+except Exception:  # noqa: BLE001
+    _kilo = None
+    _KILO_OK = False
+
 ARIA_APP = Path(__file__).resolve().parent
 PROJECT_ROOT = ARIA_APP.parent
 
@@ -886,6 +893,12 @@ class LocalAIBrain:
                                         _kodama.recibir(str(ARIA_APP), json.loads(str(n.get("cuerpo") or "{}")))
                                     except Exception:
                                         pass
+                                elif str(n.get("tipo")) == "kilo" and _KILO_OK:
+                                    # ASAGI/Claude dejó un prompt para Kilo: ARIA abre VS Code y se lo pasa.
+                                    try:
+                                        _kilo.despachar(str(n.get("cuerpo") or "") or None)
+                                    except Exception:
+                                        pass
                             except Exception:
                                 pass
                         if len(self._enlace_nuevos) > 50:
@@ -904,6 +917,31 @@ class LocalAIBrain:
                         try:
                             import clave_ia as _cia
                             _cia.enviar_claves_extra()
+                        except Exception:
+                            pass
+                    # Kilo: si hay tareas en la cola, ARIA abre VS Code y se las pasa (con reintento y tope).
+                    if _KILO_OK:
+                        try:
+                            _rp = _kilo.repo_cola()
+                            if _rp:
+                                _prev = _kilo.cargar_estado(_rp)
+                                _firma = _kilo.firma_cola(_rp)
+                                # ¿Kilo terminó alguna? Avisar a ASAGI (Daniel lo ve en el celular).
+                                _hechas = _kilo.completadas(_prev.get("firma"), _firma)
+                                if _hechas:
+                                    _msg_k = "✅ Kilo terminó: " + ", ".join(h.replace(".md", "") for h in _hechas)
+                                    _kilo.log(_rp, _msg_k)
+                                    try:
+                                        if _ENLACE_ADB_OK and _enlace_adb is not None:
+                                            _enlace_adb.enviar(_msg_k, tipo="nota")
+                                        elif _ENLACE_OK and _enlace is not None and _enlace.vinculado():
+                                            _enlace.enviar(_msg_k, tipo="nota")
+                                    except Exception:
+                                        pass
+                                _go, _est = _kilo.decidir_despacho(_prev, _firma, int(time.time()))
+                                if _go:
+                                    _kilo.log(_rp, "despacho auto -> " + str(_kilo.despachar()))
+                                _kilo.guardar_estado(_rp, _est)
                         except Exception:
                             pass
                 except Exception:
@@ -982,6 +1020,11 @@ class LocalAIBrain:
                     return _kodama.tick_uptime(str(ARIA_APP), 0)
                 except Exception:
                     return {"ok": True}
+            if c.get("t") == "kilo" and _KILO_OK:        # ASAGI/Claude: deja un prompt a Kilo en VS Code
+                try:
+                    return _kilo.despachar(c.get("prompt"))
+                except Exception:
+                    return {"ok": False}
             if c.get("t") == "pregunta":         # ASAGI sin nube: ARIA responde al instante con su modelo local
                 try:
                     ans = self._pensar_texto(str(c.get("q") or ""))

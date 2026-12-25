@@ -71,7 +71,11 @@
     atria:      { url: 'https://api.atria-asi.ai/v1/chat/completions', modelo: 'Atria-Dawn' },
     github:     { url: 'https://models.github.ai/inference/chat/completions', modelo: 'openai/gpt-4.1-mini' },
     // InternLM / 书生 (Intern Discovery, TokenPlan) — OpenAI-compatible. Key compartida ARIA↔ASAGI.
-    internlm:   { url: 'https://discovery-api.intern-ai.org.cn/v1/chat/completions', modelo: 'Sage-A1.5' }
+    internlm:   { url: 'https://discovery-api.intern-ai.org.cn/v1/chat/completions', modelo: 'Sage-A1.5' },
+    // Más planes gratis (idea de freellmapi: muchos proveedores con relevo). OpenAI-compatibles.
+    nvidia:     { url: 'https://integrate.api.nvidia.com/v1/chat/completions', modelo: 'meta/llama-3.3-70b-instruct' },
+    cohere:     { url: 'https://api.cohere.ai/compatibility/v1/chat/completions', modelo: 'command-r-08-2024' },
+    zhipu:      { url: 'https://api.z.ai/api/paas/v4/chat/completions', modelo: 'glm-4.5-flash' }
   };
 
   async function openaiResponder(prov, prompt, key, model){

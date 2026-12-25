@@ -1,0 +1,11 @@
+{
+  "articulos": [
+    {
+      "titulo": "Bienvenido a AnimeVerse",
+      "resumen": "Noticias de anime, rankings de temporada y un RPG idle — todo curado por AURA.",
+      "tag": "AnimeVerse",
+      "fecha": "2026-12-25",
+      "url": "articulo/bienvenida.html"
+    }
+  ]
+}

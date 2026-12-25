@@ -151,3 +151,11 @@ def enviar_claves_extra():
     except Exception:
         pass
     return {"ok": True, "detalle": out}
+
+
+if __name__ == "__main__":
+    # Auto-prueba PURA (sin red, sin GUI, sin tocar nada): solo lectura de claves extra.
+    assert isinstance(_leer_claves_extra(), dict), "claves extra es un dict"
+    assert clave_extra("proveedor-inexistente") == "", "clave_extra vacía si no hay"
+    assert clave_extra("NVIDIA") == clave_extra("nvidia"), "clave_extra ignora mayúsculas"
+    print("clave_ia.py OK — lectura de claves extra (pura)")

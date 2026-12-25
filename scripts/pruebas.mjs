@@ -614,7 +614,36 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(fv.aria_victorias === 7 && fv.aria_ultima.enemigo === 'Golem de Magma', 'kodama sync: fusiona victorias y última batalla de ARIA');
   ok(K.payloadSync(fv, 'asagi').aria_victorias === 7, 'kodama sync: payload incluye victorias');
   // un payload de ASAGI no debe bajar el nivel de ASAGI local salvo que venga de asagi
-  ok(K.fusionar(base, { t: 'kodama', de: 'aria', asagi_nivel: 40 }).heroes.asagi.nivel === base.heroes.asagi.nivel, 'kodama sync: nivel ASAGI solo cambia si el payload es de asagi'); }
+  ok(K.fusionar(base, { t: 'kodama', de: 'aria', asagi_nivel: 40 }).heroes.asagi.nivel === base.heroes.asagi.nivel, 'kodama sync: nivel ASAGI solo cambia si el payload es de asagi');
+  // Mejoras: árbol de oro+reliquias que sube stats de todo el equipo
+  const em = K.nuevoEstado(); em.recursos = { esencia: 0, oro: 500, reliquias: 5 };
+  ok(K.puedeMejorar(em, 'atk').ok && K.costoMejora('atk', 0).oro === 50, 'kodama: puede mejorar con recursos');
+  const mr = K.mejorar(em, 'atk');
+  ok(mr.ok && mr.estado.mejoras.atk === 1 && mr.estado.recursos.oro === 450 && mr.estado.recursos.reliquias === 4, 'kodama: mejorar gasta oro+reliquias y sube tier');
+  ok(!K.mejorar(K.nuevoEstado(), 'atk').ok, 'kodama: sin recursos no se mejora');
+  ok(K.statsHeroe('asagi', { nivel: 5 }, { atk: 5 }).atk > K.statsHeroe('asagi', { nivel: 5 }).atk, 'kodama: la mejora de ataque sube el atk en combate');
+  // Recompensa diaria con racha (día en UTC, igual que Python)
+  const d1 = K.reclamarDiaria(K.nuevoEstado(), 1700000000000);
+  ok(d1.ganado && d1.racha === 1 && d1.estado.recursos.oro > 0, 'kodama: primera recompensa diaria');
+  ok(K.reclamarDiaria(d1.estado, 1700000000000).ya === true, 'kodama: no se reclama dos veces el mismo día');
+  ok(K.reclamarDiaria(d1.estado, 1700000000000 + 86400000).racha === 2, 'kodama: la racha sube al día siguiente');
+  ok(K.reclamarDiaria(d1.estado, 1700000000000 + 3 * 86400000).racha === 1, 'kodama: la racha se reinicia tras un hueco');
+  // Jefe semanal por región (más duro, uno por semana)
+  const reg0 = K.regionActual(K.nuevoEstado(), MM);
+  ok(K.jefeDisponible(K.nuevoEstado(), reg0, 1700000000000), 'kodama: jefe semanal disponible al inicio');
+  const marc = K.marcarJefe(K.nuevoEstado(), reg0, 1700000000000);
+  ok(!K.jefeDisponible(marc, reg0, 1700000000000) && K.jefeDisponible(marc, reg0, 1700000000000 + 8 * 86400000), 'kodama: el jefe vuelve la semana siguiente');
+  const ejf = K.nuevoEstado(); for (const k of K.HEROES) ejf.heroes[k].nivel = 10;
+  const bJefe = K.combate(ejf, 1, MM, { jefe: true }), bNorm = K.combate(ejf, 1, MM);
+  ok(bJefe.enemigo.hpMax > bNorm.enemigo.hpMax * 2 && bJefe.jefe === true, 'kodama: el jefe triplica la vida del enemigo');
+  // Dataset de juego para AURA
+  const ds0 = K.registrarDataset(K.nuevoEstado(), { t: 1, quien: 'daniel', enemigo: 'X', gana: true });
+  ok(ds0.dataset.length === 1, 'kodama: registrarDataset agrega un registro');
+  const fds = K.fusionarDataset(ds0.dataset, [{ t: 1, quien: 'daniel', enemigo: 'X', gana: true }, { t: 2, quien: 'aria', enemigo: 'Y' }]);
+  ok(fds.length === 2, 'kodama: fusionarDataset deduplica por quien:t:enemigo');
+  ok(K.payloadSync(mr.estado, 'asagi').mejoras.atk === 1, 'kodama sync: el payload lleva las mejoras');
+  const fud = K.fusionar(K.nuevoEstado(), { t: 'kodama', de: 'asagi', mejoras: { atk: 3, hp: 0, spd: 0 }, dataset: [{ t: 9, quien: 'daniel', enemigo: 'Z' }] });
+  ok(fud.mejoras.atk === 3 && fud.dataset.length === 1, 'kodama sync: fusiona mejoras (máximo) y dataset'); }
 
 // Dinero — detección y análisis de apps de dinero (honesto)
 { const D = R('dinero.js');

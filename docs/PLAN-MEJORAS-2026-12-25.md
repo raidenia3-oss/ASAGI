@@ -8,7 +8,7 @@ Dueño: **[Claude]** lo hago yo · **[ARIA]** corre sola en la PC · **[Kilo]** 
 1. **P0 [Daniel/Kilo]** Activar GPU gratis de Kaggle (`kaggle.json`) — ya encolado para Kilo. Desbloquea todo lo pesado de ARIA.
 2. **P0 [ARIA/Daniel]** Subir el cerebro local de ARIA: de Qwen2.5-1.5B → **Phi-4-mini 3.8B** o **Qwen3 4B** (Q4_K_M). Mismo llama.cpp, solo otro `.gguf`; `descargar_modelo.py` lo baja solo. Enorme salto de calidad en CPU.
 3. **P0 [Claude]** Monetización afiliados-primero: armar el sitio de anime (GitHub Pages) con enlaces de afiliado + Adsterra (sin barrera). AdSense queda para cuando haya tráfico.
-4. **P1 [Claude]** KODAMA: contenido y retención (jefes por región, reliquias que suben stats, recompensa diaria) — ya es jugable; falta profundidad y que empuje al sitio.
+4. ~~KODAMA: contenido y retención~~ ✅ jefe semanal por región, árbol de mejoras (oro+reliquias), recompensa diaria con racha, y dataset de juego para AURA — paridad JS↔Py, 273/273 pruebas.
 5. **P1 [Kilo]** Orb visual de ARIA (`nucleo_v2.py`) — lo único que no puedo verificar en vivo.
 
 ## 1. ASAGI (celular, 4 GB RAM)

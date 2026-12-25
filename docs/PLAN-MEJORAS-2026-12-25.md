@@ -56,3 +56,14 @@ Dueño: **[Claude]** lo hago yo · **[ARIA]** corre sola en la PC · **[Kilo]** 
 
 ## 8. Orden sugerido de ejecución
 1. (Kilo) Kaggle token → GPU. 2. (ARIA/Daniel) Subir modelo del cerebro. 3. (Claude) Esqueleto del sitio de anime + afiliados. 4. (Claude) KODAMA contenido/retención. 5. (Kilo) Orb de ARIA. 6. (Claude) Exponer capacidades de ARIA en el celular + comando «kilo:». 7. (Claude) CI con pruebas Python + panel de enlace.
+
+## 9. Capacidad estrella: generar video/anime (meta de Daniel) — [actualizado 25-dic]
+Objetivo: que AURA cree tráilers/anime (ej. "Kakumei: Sang Azur", PoissonLabo) solo con que Daniel lo vea.
+Investigado (free, 2026):
+- **Open-source (sin costo por video, necesitan GPU):** WAN 2.2/2.7, LTX-Video (rápido/ligero), Open-Sora, HunyuanVideo, Mochi, CogVideoX. Como la PC no tiene GPU → se corren en la **GPU gratis de Kaggle/Colab** (P0 del plan). Camino P1 [Claude/Kilo]: receta de video en `aria/kaggle_trabajos.py` (ya tiene escala/interpolar/foto3d) usando LTX-Video (barato) para clips, WAN para calidad.
+- **Hosted gratis (necesitan cuenta → [Daniel/Kilo]):** Google AI Studio (Veo 3.1) = el mejor gratis 2026; Kling (fuerte para anime, 720p sin marca de agua en free); Dreamina/Seedance, PixVerse (créditos diarios). Útil para clips sueltos sin montar GPU.
+- **Flujo AURA de anime:** guion (cerebro) → imágenes base (ya hay generación de imagen) → image-to-video (LTX/WAN en Kaggle, o Kling) → montaje/sonido (ffmpeg, ya aprobado) → publicar. ARIA orquesta; KODAMA/anime-site consumen el contenido.
+- Depende de: GPU gratis activa (token Kaggle, ya encolado) + subir el cerebro (hecho) para mejores guiones.
+
+## 10. Diseño: por qué "se ve mal" y hacia dónde (comparando con otros proyectos)
+Pendiente de una pasada seria [Claude]: comparar ASAGI con launchers/asistentes top (Niagara, Nothing, iOS/Pixel, apps de IA premium) y subir el nivel visual. Señales a atacar (de las referencias): jerarquía tipográfica real, menos botones/toggles, espaciado generoso, un "momento" visual por pantalla, consistencia de la paleta fija, micro-interacciones sobrias. ARIA: orb vivo (Kilo). Próximo paso concreto: rediseño por pantallas (home ya; luego Ajustes y el panel de ARIA) con capturas antes/después.

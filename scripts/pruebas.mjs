@@ -630,5 +630,12 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(D.parsear('dinero').accion === 'analizar' && D.parsear('plan de dinero').accion === 'plan' && !D.parsear('hola'), 'dinero: entiende las órdenes');
   ok(/No veo apps de dinero/i.test(D.analizar([])), 'dinero: sin apps, lo dice y sugiere el plan'); }
 
+// brain-router: proveedores gratis nuevos (nvidia, cohere, zhipu) aceptados por el parser
+{ const BR = R('brain-router.js');
+  const cl = BR.parsearClaves ? BR.parsearClaves('nvidia: nvapi-abc\ncohere: co-xyz\nzhipu: zp-123\ngroq: gsk_1') : [];
+  const provs = cl.map(c => c.prov);
+  ok(provs.includes('nvidia') && provs.includes('cohere') && provs.includes('zhipu') && provs.includes('groq'), 'cerebro: acepta los proveedores gratis nuevos');
+  ok(!(BR.parsearClaves('inventado: xxx').length), 'cerebro: ignora proveedores desconocidos'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

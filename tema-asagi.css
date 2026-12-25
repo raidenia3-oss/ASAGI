@@ -97,7 +97,7 @@ html, body { font-family: var(--sans); color: var(--papel); }
   font: 600 0.52rem/1 var(--mono); letter-spacing: 0.3em; color: var(--oro); opacity: 0.8;
 }
 .message.user {
-  background: rgba(23, 8, 14, 0.72) !important;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(23, 8, 14, 0.82)) !important;
   color: var(--papel) !important;
   font-weight: 400;
   border: 1px solid rgba(255, 215, 0, 0.42);
@@ -190,7 +190,10 @@ html, body { font-family: var(--sans); color: var(--papel); }
 
 /* ---------- Ergonomía (revisión "como persona" en el emulador) ---------- */
 /* todo lo que se toca mide al menos 44 px: dedo, no cursor */
-.ov-back { min-width: 64px !important; min-height: 44px !important; }
+.ov-back { min-width: 64px !important; min-height: 44px !important;
+  background: transparent !important; border: none !important;
+  color: rgba(240, 240, 248, 0.5) !important; font-size: 20px !important; }
+.ov-back:active { background: rgba(240, 240, 248, 0.08) !important; color: var(--papel) !important; }
 #pend-open, #reset-chat, .enj-acciones button, .enj-aportes button { min-height: 44px; }
 .nivel-chip { min-height: 44px; justify-content: center; }
 /* contador de pendientes: si está en 0 no se muestra (antes salía un "0" rojo) */

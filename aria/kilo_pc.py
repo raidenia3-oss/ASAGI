@@ -101,6 +101,12 @@ def decidir_despacho(estado, firma, ahora, espera_seg=480, max_intentos=3):
     return False, estado
 
 
+def completadas(firma_prev, firma_actual):
+    """Tareas que estaban pendientes y ya no (Kilo las terminó y movió a hechos/). PURO."""
+    act = set(firma_actual or [])
+    return [f for f in (firma_prev or []) if f not in act]
+
+
 def log(repo, msg):
     """Deja rastro de cada despacho en `_para_kilo/_kilo_log.txt` (para que Daniel/Kilo vean qué pasó)."""
     try:
@@ -220,4 +226,6 @@ if __name__ == "__main__":
     assert not go4, "tope de intentos -> no roba foco en bucle"
     go5, e5 = decidir_despacho(e1, [], 2000)   # cola vacía -> resetea
     assert not go5 and e5["intentos"] == 0, "cola vacía -> reset"
-    print("kilo_pc.py OK — cola + auto-sanación + puente a Kilo (GUI solo en Windows en vivo)")
+    assert completadas(["a.md", "b.md"], ["b.md"]) == ["a.md"], "detecta tareas completadas"
+    assert completadas(["a.md"], ["a.md"]) == [], "sin completadas si nada cambió"
+    print("kilo_pc.py OK — cola + auto-sanación + aviso + puente a Kilo (GUI solo en Windows en vivo)")

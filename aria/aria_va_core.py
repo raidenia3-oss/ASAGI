@@ -924,8 +924,21 @@ class LocalAIBrain:
                         try:
                             _rp = _kilo.repo_cola()
                             if _rp:
+                                _prev = _kilo.cargar_estado(_rp)
                                 _firma = _kilo.firma_cola(_rp)
-                                _go, _est = _kilo.decidir_despacho(_kilo.cargar_estado(_rp), _firma, int(time.time()))
+                                # ¿Kilo terminó alguna? Avisar a ASAGI (Daniel lo ve en el celular).
+                                _hechas = _kilo.completadas(_prev.get("firma"), _firma)
+                                if _hechas:
+                                    _msg_k = "✅ Kilo terminó: " + ", ".join(h.replace(".md", "") for h in _hechas)
+                                    _kilo.log(_rp, _msg_k)
+                                    try:
+                                        if _ENLACE_ADB_OK and _enlace_adb is not None:
+                                            _enlace_adb.enviar(_msg_k, tipo="nota")
+                                        elif _ENLACE_OK and _enlace is not None and _enlace.vinculado():
+                                            _enlace.enviar(_msg_k, tipo="nota")
+                                    except Exception:
+                                        pass
+                                _go, _est = _kilo.decidir_despacho(_prev, _firma, int(time.time()))
                                 if _go:
                                     _kilo.log(_rp, "despacho auto -> " + str(_kilo.despachar()))
                                 _kilo.guardar_estado(_rp, _est)

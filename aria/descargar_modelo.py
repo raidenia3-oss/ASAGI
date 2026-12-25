@@ -10,11 +10,22 @@ import os
 import sys
 import urllib.request
 
-# Modelo recomendado (compacto, CPU, sin GPU). El nombre coincide con el default que ya
-# busca aria_va_core, así que al terminar queda listo sin tocar nada más.
-NOMBRE = "qwen2.5-1.5b-instruct-q4.gguf"
-URL = ("https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/"
-       "qwen2.5-1.5b-instruct-q4_k_m.gguf?download=true")
+# Modelos candidatos en orden de preferencia (mejor calidad en CPU primero). ARIA baja el PRIMERO
+# que descargue bien; el último es el respaldo conocido (siempre funciona), así el cerebro nunca queda vacío.
+# Todos corren en CPU sin GPU y los auto-descubre aria_va_core (busca cualquier *.gguf).
+MODELOS = [
+    # Qwen3-4B: gran salto de calidad, ~2.4 GB, buen tok/s en CPU moderna.
+    ("qwen3-4b-instruct-q4_k_m.gguf",
+     "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf?download=true"),
+    # Phi-4-mini (3.8B): el "punto dulce" de CPU (15–25 tok/s), ~2.5 GB.
+    ("phi-4-mini-instruct-q4_k_m.gguf",
+     "https://huggingface.co/unsloth/Phi-4-mini-instruct-GGUF/resolve/main/Phi-4-mini-instruct-Q4_K_M.gguf?download=true"),
+    # Respaldo conocido (lo que ya usaba): Qwen2.5-1.5B, ~1.1 GB. Garantiza cerebro.
+    ("qwen2.5-1.5b-instruct-q4.gguf",
+     "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf?download=true"),
+]
+# Compatibilidad: algunos módulos antiguos importan NOMBRE/URL.
+NOMBRE, URL = MODELOS[0]
 _UA = "ARIA-ASAGI/1.0 (+local-brain)"
 
 
@@ -82,12 +93,19 @@ def descargar(dest, url=URL, log=print):
 
 
 def asegurar(here, log=print):
-    """Si no hay modelo local, lo descarga (en el hilo que llama). Devuelve ruta o None."""
+    """Si no hay modelo local, baja el mejor candidato que descargue bien. Devuelve ruta o None."""
     if hay_modelo(here):
         return None
-    dest = os.path.join(_carpeta_destino(here), NOMBRE)
-    log("[modelo] no hay cerebro local; descargando %s (~1.1 GB, una sola vez)…" % NOMBRE)
-    return descargar(dest, log=log)
+    carpeta = _carpeta_destino(here)
+    for nombre, url in MODELOS:
+        dest = os.path.join(carpeta, nombre)
+        log("[modelo] no hay cerebro local; probando %s (una sola vez)…" % nombre)
+        r = descargar(dest, url=url, log=log)
+        if r:
+            return r
+        log("[modelo] no se pudo con %s; intento el siguiente candidato…" % nombre)
+    log("[modelo] ningún candidato se pudo descargar; reintentaré en el próximo arranque.")
+    return None
 
 
 if __name__ == "__main__":

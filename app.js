@@ -1633,6 +1633,8 @@ chatForm.addEventListener('submit', async (event) => {
     window.AsagiKodama.abrir();
     return;
   }
+  // Dinero: detecta y analiza tus apps de dinero del celular y trae el plan de monetización (honesto).
+  if (window.AsagiDinero) { const cdin = window.AsagiDinero.parsear(text); if (cdin) { window.AsagiDinero.ejecutar(cdin, (m) => appendMessage('bot', m)); return; } }
   // Panel de uso (dashboard estilo JARVIS: conversaciones, mensajes, % por voz, últimos 7 días).
   if (window.AsagiUso && window.AsagiUso.parsear(text)) { window.AsagiUso.abrir(); return; }
   // Hub de conexiones (lo conectado en color, lo que falta en gris).
@@ -5222,9 +5224,12 @@ if ('serviceWorker' in navigator) {
   }
   let _ultKodamaEnv = 0;   // throttle del envío de KODAMA a ARIA (15 min)
 
+  let _enlFallos = 0, _enlProxima = 0;   // backoff: si no hay conexión, no machaco cada 45s
   async function sincronizar() {
     if (!cli.vinculado()) return null;
     ultimo = await cli.sincronizar();
+    if (ultimo && ultimo.ok) { _enlFallos = 0; _enlProxima = 0; }
+    else { _enlFallos = Math.min(_enlFallos + 1, 6); _enlProxima = Date.now() + Math.min(45000 * Math.pow(2, _enlFallos), 10 * 60000); }
     if (ultimo && ultimo.nuevos) procesar(ultimo.nuevos);
 
     // Exporto memoria selectiva hacia ARIA (dedup por hash; privado no cruza).
@@ -5326,7 +5331,7 @@ if ('serviceWorker' in navigator) {
   pintar();
   // Sondeo: solo con la app a la vista (no gasta bateria ni datos en segundo plano).
   setTimeout(sincronizar, 2500);
-  setInterval(() => { if (!document.hidden) sincronizar(); }, 45000);
+  setInterval(() => { if (!document.hidden && Date.now() >= _enlProxima) sincronizar(); }, 45000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) sincronizar(); });
   window._asagiEnlace = { cli, sincronizar, enviar };      // para pruebas
 })();

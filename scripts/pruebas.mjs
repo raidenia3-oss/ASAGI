@@ -616,6 +616,10 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(K.fusionar(base, null) === base, 'kodama sync: payload nulo no rompe');
   const pay = K.payloadSync(fus, 'asagi');
   ok(pay.t === 'kodama' && pay.de === 'asagi' && pay.aria_nivel === 9 && pay.recursos.esencia === 50, 'kodama sync: payloadSync bien formado');
+  // ARIA juega sola: las victorias y la última batalla llegan a ASAGI
+  const fv = K.fusionar(base, { t: 'kodama', de: 'aria', aria_victorias: 7, aria_ultima: { gana: true, enemigo: 'Golem de Magma' } });
+  ok(fv.aria_victorias === 7 && fv.aria_ultima.enemigo === 'Golem de Magma', 'kodama sync: fusiona victorias y última batalla de ARIA');
+  ok(K.payloadSync(fv, 'asagi').aria_victorias === 7, 'kodama sync: payload incluye victorias');
   // un payload de ASAGI no debe bajar el nivel de ASAGI local salvo que venga de asagi
   ok(K.fusionar(base, { t: 'kodama', de: 'aria', asagi_nivel: 40 }).heroes.asagi.nivel === base.heroes.asagi.nivel, 'kodama sync: nivel ASAGI solo cambia si el payload es de asagi'); }
 

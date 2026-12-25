@@ -1,0 +1,12 @@
+{
+  "_nota": "EJEMPLO para mostrar el diseño. ARIA reemplaza esto con el ranking REAL de la temporada (investigado) antes de publicar.",
+  "temporada": "Ejemplo",
+  "anime": [
+    { "titulo": "Serie estelar de la temporada", "meta": "Acción · Estudio X", "score": "9.1", "url": "#" },
+    { "titulo": "El regreso más esperado", "meta": "Fantasía · Estudio Y", "score": "8.9", "url": "#" },
+    { "titulo": "La sorpresa del trimestre", "meta": "Drama · Estudio Z", "score": "8.7", "url": "#" },
+    { "titulo": "Comedia que arrasa", "meta": "Comedia · Estudio W", "score": "8.5", "url": "#" },
+    { "titulo": "Película de culto", "meta": "Película · Estudio V", "score": "8.4", "url": "#" },
+    { "titulo": "Joya de nicho", "meta": "Seinen · Estudio U", "score": "8.2", "url": "#" }
+  ]
+}

@@ -353,6 +353,28 @@ window._asagiReactivarClaves = function () {
   try { localStorage.removeItem('asagi-keys-frio'); } catch (e) {}
   try { if (typeof refreshBrainStatus === 'function') refreshBrainStatus(); } catch (e) {}
 };
+
+// KODAMA automático: ARIA manda su héroe/recursos por el enlace (tipo 'kodama') y ASAGI
+// los fusiona en el juego SOLO, sin que Daniel abra nada. Mismo seed = mismo mundo.
+window._asagiKodamaLeer = function () {
+  try { const r = JSON.parse(localStorage.getItem('asagi-kodama') || 'null'); if (r && r.v) return r; } catch (e) {}
+  return window.AsagiKodama ? window.AsagiKodama.nuevoEstado() : null;
+};
+window._asagiKodamaRecibir = function (payload) {
+  if (!window.AsagiKodama) return;
+  try {
+    if (typeof payload === 'string') payload = JSON.parse(payload);
+    if (!payload || payload.t !== 'kodama') return;
+    const s = window._asagiKodamaLeer(); if (!s) return;
+    const n = window.AsagiKodama.fusionar(s, payload);
+    localStorage.setItem('asagi-kodama', JSON.stringify(n));
+  } catch (e) {}
+};
+window._asagiKodamaPayload = function () {
+  if (!window.AsagiKodama) return null;
+  const s = window._asagiKodamaLeer(); if (!s) return null;
+  return window.AsagiKodama.payloadSync(s, 'asagi');
+};
 try { window.addEventListener('online', function () { window._asagiReactivarClaves(); }); } catch (e) {}
 
 function readBrainControls() {
@@ -2754,6 +2776,8 @@ renderBrainControls();
           appendMessage('bot', '📊 ' + (p.resp || 'Nivel actualizado'));
         } else if (p.t === 'estado') {
           appendMessage('bot', '📈 ' + (p.resp || 'Estado actualizado'));
+        } else if (p.t === 'kodama') {
+          try { window._asagiKodamaRecibir(p); } catch (e) {}   // sync del juego, en silencio
         } else {
           appendMessage('bot', '📡 Push ARIA: ' + JSON.stringify(p));
         }
@@ -2775,6 +2799,15 @@ renderBrainControls();
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) pararPoll(); else iniciarPoll(); });
   iniciarPoll();
+  // KODAMA por LAN (rápido en WiFi): mando mi estado del juego y fusiono el de ARIA. Cada 10 min.
+  setInterval(async () => {
+    if (document.hidden) return;
+    try {
+      const pk = window._asagiKodamaPayload && window._asagiKodamaPayload(); if (!pk) return;
+      const r = await cli.enviar(pk);
+      if (r && (r.t === 'kodama' || r.aria_nivel)) window._asagiKodamaRecibir(r);
+    } catch (e) {}
+  }, 10 * 60000);
   // Wikipedia sin internet: si ARIA ya la tiene lista y aquí falta, me la traigo sola por WiFi
   // (al abrir la app y cada 20 min con la app a la vista; reanuda si se corta).
   window._asagiWikiTraer = async (avisar) => {
@@ -5169,16 +5202,22 @@ if ('serviceWorker' in navigator) {
             }
           }
         } catch (e) {}
+      } else if (n.tipo === 'kodama') {
+        try { window._asagiKodamaRecibir(n.cuerpo); } catch (e) {}
       } else {
         if (window._asagiAviso) window._asagiAviso('ARIA: ' + n.cuerpo, false, '📡');
         try { if (window.asagiSpeakPrivado) window.asagiSpeakPrivado('ARIA dice: ' + n.cuerpo); } catch (e) {}
       }
     }
   }
+  let _ultKodamaEnv = 0;   // throttle del envío de KODAMA a ARIA (15 min)
 
+  let _enlFallos = 0, _enlProxima = 0;   // backoff: si no hay conexión, no machaco cada 45s
   async function sincronizar() {
     if (!cli.vinculado()) return null;
     ultimo = await cli.sincronizar();
+    if (ultimo && ultimo.ok) { _enlFallos = 0; _enlProxima = 0; }
+    else { _enlFallos = Math.min(_enlFallos + 1, 6); _enlProxima = Date.now() + Math.min(45000 * Math.pow(2, _enlFallos), 10 * 60000); }
     if (ultimo && ultimo.nuevos) procesar(ultimo.nuevos);
 
     // Exporto memoria selectiva hacia ARIA (dedup por hash; privado no cruza).
@@ -5193,6 +5232,15 @@ if ('serviceWorker' in navigator) {
         if (exp.ok && exp.bundle && (exp.bundle.nodos.length || exp.bundle.lecciones.length)) {
           await cli.enviar('memoria-sync', JSON.stringify(exp.bundle));
         }
+      }
+    } catch (e) {}
+
+    // KODAMA: le mando mi estado del juego a ARIA (throttle 15 min) para que el mundo esté sincronizado.
+    try {
+      const ahoraK = Date.now();
+      if (ahoraK - _ultKodamaEnv > 15 * 60000) {
+        const pk = window._asagiKodamaPayload && window._asagiKodamaPayload();
+        if (pk) { _ultKodamaEnv = ahoraK; await cli.enviar('kodama', JSON.stringify(pk)); }
       }
     } catch (e) {}
 
@@ -5273,7 +5321,7 @@ if ('serviceWorker' in navigator) {
   pintar();
   // Sondeo: solo con la app a la vista (no gasta bateria ni datos en segundo plano).
   setTimeout(sincronizar, 2500);
-  setInterval(() => { if (!document.hidden) sincronizar(); }, 45000);
+  setInterval(() => { if (!document.hidden && Date.now() >= _enlProxima) sincronizar(); }, 45000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) sincronizar(); });
   window._asagiEnlace = { cli, sincronizar, enviar };      // para pruebas
 })();

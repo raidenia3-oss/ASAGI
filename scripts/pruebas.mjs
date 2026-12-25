@@ -594,7 +594,32 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(K.sincronizarAsagi({}, 7).asagi.nivel === 7, 'kodama: sincroniza ASAGI con su nivel real');
   ok(K.sincronizarAria({}, 4).aria.nivel === 4, 'kodama: sincroniza ARIA desde el enlace');
   // mundo compartido: mismo seed -> mismas regiones que mapa_mundo
-  ok(K.SEED === 'aura2026', 'kodama: seed compartido con mapa_mundo'); }
+  ok(K.SEED === 'aura2026', 'kodama: seed compartido con mapa_mundo');
+  // COMBATE por turnos: determinista, con log de eventos y resultado coherente
+  const eF = K.nuevoEstado(); eF.heroes.asagi.nivel = 10; eF.heroes.aria.nivel = 8; eF.heroes.daniel.nivel = 9;
+  const b1 = K.combate(eF, 1, MM), b2 = K.combate(eF, 1, MM);
+  ok(JSON.stringify(b1.eventos) === JSON.stringify(b2.eventos), 'kodama: combate determinista (misma semilla = mismo log)');
+  ok(b1.eventos.length > 1 && b1.eventos[b1.eventos.length - 1].tipo === 'fin', 'kodama: combate termina con evento fin');
+  ok(typeof b1.gana === 'boolean' && b1.enemigo && b1.enemigo.nombre && b1.enemigo.hpMax > 0, 'kodama: combate genera enemigo del bioma');
+  ok(b1.eventos.some(e => e.tipo === 'golpe' && e.de !== 'enemigo'), 'kodama: los héroes atacan en el combate');
+  ok(b1.eventos.every(e => !e.hp || e.hp.enemigo >= 0), 'kodama: hp nunca negativo en los snapshots');
+  // equipo fuerte gana; equipo débil contra bioma rico tiende a perder
+  const fuerte = K.nuevoEstado(); fuerte.heroes.asagi.nivel = 30; fuerte.heroes.aria.nivel = 30; fuerte.heroes.daniel.nivel = 30; fuerte.region = (K.regiones(fuerte, MM)[0] || {}).id;
+  ok(K.combate(fuerte, 1, MM).gana === true, 'kodama: equipo muy fuerte gana');
+  // habilidades presentes (cura/escudo/golpe doble) en combates largos
+  ok(K.familiaEnemigo('Unlimited Void').sprite === 'void' && K.familiaEnemigo('Volcano').sprite === 'golem', 'kodama: enemigo por familia de bioma');
+  ok(K.statsHeroe('asagi', { nivel: 5 }).hpMax > 0 && K.statsHeroe('daniel', { nivel: 5 }).hab === 'golpe doble', 'kodama: stats de héroe con habilidad');
+  // SYNC automático ARIA↔ASAGI por el enlace
+  const base = K.nuevoEstado(); base.heroes.aria.nivel = 1; base.recursos = { esencia: 50, oro: 10, reliquias: 0 };
+  const pAria = { t: 'kodama', de: 'aria', aria_nivel: 9, recursos: { esencia: 20, oro: 5, reliquias: 2 } };
+  const fus = K.fusionar(base, pAria);
+  ok(fus.heroes.aria.nivel === 9, 'kodama sync: fusiona el nivel del héroe ARIA');
+  ok(fus.recursos.esencia === 50 && fus.recursos.reliquias === 2, 'kodama sync: recursos = máximo (sin perder ni duplicar)');
+  ok(K.fusionar(base, null) === base, 'kodama sync: payload nulo no rompe');
+  const pay = K.payloadSync(fus, 'asagi');
+  ok(pay.t === 'kodama' && pay.de === 'asagi' && pay.aria_nivel === 9 && pay.recursos.esencia === 50, 'kodama sync: payloadSync bien formado');
+  // un payload de ASAGI no debe bajar el nivel de ASAGI local salvo que venga de asagi
+  ok(K.fusionar(base, { t: 'kodama', de: 'aria', asagi_nivel: 40 }).heroes.asagi.nivel === base.heroes.asagi.nivel, 'kodama sync: nivel ASAGI solo cambia si el payload es de asagi'); }
 
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

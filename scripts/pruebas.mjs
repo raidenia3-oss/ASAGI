@@ -680,6 +680,31 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(D.parsear('dinero').accion === 'analizar' && D.parsear('plan de dinero').accion === 'plan' && !D.parsear('hola'), 'dinero: entiende las órdenes');
   ok(/No veo apps de dinero/i.test(D.analizar([])), 'dinero: sin apps, lo dice y sugiere el plan'); }
 
+// Kilo desde el celular: comando «kilo: …» que viaja por el enlace a ARIA
+{ const KI = R('kilo-celular.js');
+  ok(KI.parsear('kilo: arregla el login').accion === 'tarea' && KI.parsear('kilo: arregla el login').prompt === 'arregla el login', 'kilo: «kilo: …» se parsea como tarea');
+  ok(KI.parsear('pídele a kilo que agregue pruebas').prompt === 'agregue pruebas', 'kilo: «pídele a kilo que …»');
+  ok(KI.parsear('mándale a kilo documentar kodama').prompt === 'documentar kodama', 'kilo: «mándale a kilo …»');
+  ok(KI.parsear('kilo').accion === 'ayuda', 'kilo: «kilo» solo pide ayuda');
+  ok(!KI.parsear('hola') && !KI.parsear('kilos de arroz'), 'kilo: no confunde texto normal');
+  let enviado = null; const cliOk = { enviar: async (p) => { enviado = p; return { ok: true, resp: { ok: true } }; } };
+  const t1 = await KI.enviar('arregla X', cliOk);
+  ok(enviado && enviado.t === 'kilo' && enviado.prompt === 'arregla X', 'kilo: envía {t:kilo, prompt} por el enlace');
+  ok(/se lo dej/i.test(t1), 'kilo: confirma cuando ARIA lo recibe');
+  ok(/cola/i.test(await KI.enviar('y', { enviar: async () => ({ ok: true, resp: { ok: false, error: 'no VS Code' } }) })), 'kilo: si Kilo no está listo, la deja en la cola (sin pedir pasos manuales)');
+  ok(/enlace|PC/i.test(await KI.enviar('y', null)), 'kilo: sin enlace, lo dice claro');
+  ok(/kilo/i.test(KI.ayuda()), 'kilo: ayuda explica el comando'); }
+
+// Panel del enlace: estado del canal + cola de Kilo
+{ const PE = R('panel-enlace.js');
+  ok(PE.parsear('estado del enlace').accion === 'panel' && PE.parsear('cola de kilo').accion === 'panel', 'panel: entiende «estado del enlace» y «cola de kilo»');
+  ok(!PE.parsear('hola') && !PE.parsear('kilo: arregla'), 'panel: no se dispara con otro texto');
+  const con = PE.formato({ conectado: true, canal: 'WiFi', kilo: { ok: true, pend: 2, hechos: 3, cola: ['a.md', 'b.md'] } });
+  ok(/Canal: WiFi/.test(con) && /Cola de Kilo: 2 pendientes · 3 hechas/.test(con) && /– a/.test(con), 'panel: formatea canal y cola de Kilo');
+  ok(/Sin enlace/.test(PE.formato({ conectado: false })), 'panel: avisa cuando no hay enlace');
+  const t = await PE.estado({ conectado: true, canal: 'WiFi', lan: { enviar: async () => ({ ok: true, resp: { ok: true, pend: 1, hechos: 0, cola: ['x.md'] } }) } });
+  ok(/1 pendiente · 0 hechas/.test(t), 'panel: consulta la cola por el enlace'); }
+
 // brain-router: proveedores gratis nuevos (nvidia, cohere, zhipu) aceptados por el parser
 { const BR = R('brain-router.js');
   const cl = BR.parsearClaves ? BR.parsearClaves('nvidia: nvapi-abc\ncohere: co-xyz\nzhipu: zp-123\ngroq: gsk_1') : [];

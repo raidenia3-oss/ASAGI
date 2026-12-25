@@ -20,6 +20,8 @@ var NIVEL_MAX = 60;
 var HEROES = ['asagi', 'aria', 'daniel'];
 var H_NOMBRE = { asagi: 'ASAGI', aria: 'ARIA', daniel: 'Daniel' };
 var H_HAB = { asagi: 'cura', aria: 'escudo', daniel: 'golpe doble' }; // habilidad por héroe
+var MEJORAS = ['atk', 'hp', 'spd'];   // árbol de mejoras (reliquias+oro suben a TODO el equipo)
+var MEJORA_MAX = 10;
 
 // --- aleatorio determinista: string -> 0..1 (FNV-1a + mulberry32). Mismo en JS y Python. ---
 function _fnv(str) {
@@ -149,29 +151,36 @@ function familiaEnemigo(bioma) {
   return { nombre: 'Sombra Maldita', sprite: 'sombra' };
 }
 
-// --- stats de combate de un héroe (derivados de su poder/nivel). PURO. ---
-function statsHeroe(k, h) {
-  var p = poder(h), nivel = (h && h.nivel) || 1;
-  return { k: k, nombre: H_NOMBRE[k] || k, hab: H_HAB[k], nivel: nivel,
-    hpMax: 30 + p * 3, hp: 30 + p * 3, atk: p, spd: 10 + nivel, vivo: true, escudo: 0 };
+// --- bono de combate según el árbol de mejoras. PURO. ---
+function _bonus(mej) {
+  mej = mej || {};
+  return { atk: 1 + 0.08 * (mej.atk || 0), hp: 1 + 0.10 * (mej.hp || 0), spd: (mej.spd || 0) };
 }
-// --- enemigo del combate (según región + poder del equipo + bioma). PURO. ---
-function enemigoDe(estado, reg, semilla) {
+// --- stats de combate de un héroe (derivados de su poder/nivel + mejoras). PURO. ---
+function statsHeroe(k, h, mej) {
+  var p = poder(h), nivel = (h && h.nivel) || 1, b = _bonus(mej);
+  var hpm = Math.round((30 + p * 3) * b.hp);
+  return { k: k, nombre: H_NOMBRE[k] || k, hab: H_HAB[k], nivel: nivel,
+    hpMax: hpm, hp: hpm, atk: Math.round(p * b.atk), spd: 10 + nivel + b.spd, vivo: true, escudo: 0 };
+}
+// --- enemigo del combate (según región + poder del equipo + bioma). opts.jefe = jefe semanal. PURO. ---
+function enemigoDe(estado, reg, semilla, opts) {
   var bioma = reg ? reg.bioma : '', r = riqueza(bioma);
   var p = poderEquipo(estado.heroes);
   var fam = familiaEnemigo(bioma);
   var variacion = 0.85 + rnd((estado.seed || SEED) + ':enm:' + (reg ? reg.id : 0) + ':' + semilla) * 0.4;
-  var hp = Math.round(p * 2.4 * (0.7 + r * 0.3) * variacion);
-  return { nombre: fam.nombre, sprite: fam.sprite, bioma: bioma,
-    hpMax: hp, hp: hp, atk: Math.max(2, Math.round(p * 0.22 * (0.8 + r * 0.3))), spd: 12, vivo: true };
+  var jefe = !!(opts && opts.jefe);
+  var hp = Math.round(p * 2.4 * (0.7 + r * 0.3) * variacion * (jefe ? 3.0 : 1.0));
+  return { nombre: (jefe ? 'Jefe: ' : '') + fam.nombre, sprite: fam.sprite, bioma: bioma, jefe: jefe,
+    hpMax: hp, hp: hp, atk: Math.max(2, Math.round(p * 0.22 * (0.8 + r * 0.3) * (jefe ? 1.5 : 1))), spd: 12, vivo: true };
 }
 
 // --- COMBATE por turnos completo. Determinista. Devuelve log de eventos para animar. PURO. ---
 // eventos: {tipo:'golpe'|'habilidad'|'cae'|'fin', de, a, dano, crit, cura, escudo, hp:{...}}
-function combate(estado, semilla, MM) {
+function combate(estado, semilla, MM, opts) {
   var reg = regionActual(estado, MM);
-  var equipo = HEROES.filter(function (k) { return estado.heroes[k]; }).map(function (k) { return statsHeroe(k, estado.heroes[k]); });
-  var enemigo = enemigoDe(estado, reg, semilla);
+  var equipo = HEROES.filter(function (k) { return estado.heroes[k]; }).map(function (k) { return statsHeroe(k, estado.heroes[k], estado.mejoras); });
+  var enemigo = enemigoDe(estado, reg, semilla, opts);
   var eventos = [], turno = 0, MAXT = 40;
   function vivos() { return equipo.filter(function (h) { return h.vivo; }); }
   function snapshot() { var o = { enemigo: Math.max(0, enemigo.hp) }; equipo.forEach(function (h) { o[h.k] = Math.max(0, h.hp); }); return o; }
@@ -210,11 +219,13 @@ function combate(estado, semilla, MM) {
     turno++;
   }
   var gana = !enemigo.vivo;
+  var jefe = !!(opts && opts.jefe);
   var r = riqueza(reg ? reg.bioma : '');
-  var botin = gana ? Math.round(enemigo.hpMax * (0.35 + r * 0.25)) : 0;
+  var botin = gana ? Math.round(enemigo.hpMax * (0.35 + r * 0.25) * (jefe ? 1.3 : 1)) : 0;
+  var botinReliquias = (gana && jefe) ? (2 + Math.floor(r)) : 0;
   var xp = gana ? Math.round(enemigo.hpMax * 0.3) : Math.round(enemigo.hpMax * 0.08);
   eventos.push({ tipo: 'fin', gana: gana, hp: snapshot() });
-  return { gana: gana, enemigo: enemigo, equipoFin: equipo, eventos: eventos, turnos: turno, botinEsencia: botin, xp: xp, region: reg };
+  return { gana: gana, jefe: jefe, enemigo: enemigo, equipoFin: equipo, eventos: eventos, turnos: turno, botinEsencia: botin, botinReliquias: botinReliquias, xp: xp, region: reg };
 }
 
 // --- expediciones: manda al equipo a una región por `dura` ms → botín al cobrar. PURO. ---
@@ -264,7 +275,8 @@ function payloadSync(estado, quien) {
   return { t: 'kodama', de: quien || 'asagi',
     aria_nivel: (h.aria || {}).nivel || 1, asagi_nivel: (h.asagi || {}).nivel || 1,
     recursos: estado.recursos || { esencia: 0, oro: 0, reliquias: 0 }, ultTick: estado.ultTick || 0,
-    aria_victorias: estado.aria_victorias || 0, aria_ultima: estado.aria_ultima || null };
+    aria_victorias: estado.aria_victorias || 0, aria_ultima: estado.aria_ultima || null,
+    mejoras: estado.mejoras || { atk: 0, hp: 0, spd: 0 }, dataset: (estado.dataset || []).slice(-10) };
 }
 // fusiona un payload entrante en el estado local SIN perder ni duplicar (recursos = máximo). PURO.
 function fusionar(estado, payload) {
@@ -278,7 +290,79 @@ function fusionar(estado, payload) {
   }
   if (payload.aria_victorias != null) n.aria_victorias = Math.max(n.aria_victorias || 0, payload.aria_victorias);
   if (payload.aria_ultima) n.aria_ultima = payload.aria_ultima;
+  if (payload.mejoras) {
+    var m = n.mejoras || { atk: 0, hp: 0, spd: 0 }, pm = payload.mejoras;
+    n.mejoras = { atk: Math.max(m.atk || 0, pm.atk || 0), hp: Math.max(m.hp || 0, pm.hp || 0), spd: Math.max(m.spd || 0, pm.spd || 0) };
+  }
+  if (payload.dataset) n.dataset = fusionarDataset(n.dataset, payload.dataset);
   return n;
+}
+
+// ========= MEJORAS · DIARIA · JEFES · DATASET (contenido + retención) — todo PURO =========
+
+// --- árbol de mejoras: reliquias+oro suben los stats de TODO el equipo. ---
+function costoMejora(cual, tier) { return { oro: 50 * (tier + 1) * (tier + 1), reliquias: tier + 1 }; }
+function puedeMejorar(estado, cual) {
+  var mej = estado.mejoras || {}, tier = mej[cual] || 0;
+  if (tier >= MEJORA_MAX) return { ok: false, razon: 'max', costo: null, tier: tier };
+  var c = costoMejora(cual, tier), rec = estado.recursos || {};
+  var ok = (rec.oro || 0) >= c.oro && (rec.reliquias || 0) >= c.reliquias;
+  return { ok: ok, razon: ok ? '' : 'recursos', costo: c, tier: tier };
+}
+function mejorar(estado, cual) {
+  var p = puedeMejorar(estado, cual);
+  if (!p.ok) return { estado: estado, ok: false, razon: p.razon, costo: p.costo };
+  var n = _clon(estado);
+  n.recursos.oro -= p.costo.oro; n.recursos.reliquias -= p.costo.reliquias;
+  n.mejoras = n.mejoras || { atk: 0, hp: 0, spd: 0 };
+  n.mejoras[cual] = (n.mejoras[cual] || 0) + 1;
+  return { estado: n, ok: true, costo: p.costo, tier: n.mejoras[cual] };
+}
+
+// --- recompensa diaria con racha. Día en UTC para que JS y Python coincidan. ---
+function _dia(ms) { return new Date(ms).toISOString().slice(0, 10); }
+function diariaDisponible(estado, ahora) { return (estado.diaria || {}).ultDia !== _dia(ahora); }
+function reclamarDiaria(estado, ahora) {
+  if (!diariaDisponible(estado, ahora)) return { estado: estado, ganado: null, ya: true };
+  var d = estado.diaria || { ultDia: null, racha: 0 };
+  var racha = (d.ultDia === _dia(ahora - 86400000)) ? (d.racha || 0) + 1 : 1;
+  var mult = Math.min(racha, 7);
+  var g = { oro: 100 * mult, esencia: 60 * mult, reliquias: 1 + Math.floor(racha / 7) };
+  var n = _clon(estado), rec = n.recursos || { esencia: 0, oro: 0, reliquias: 0 };
+  n.recursos = { esencia: (rec.esencia || 0) + g.esencia, oro: (rec.oro || 0) + g.oro, reliquias: (rec.reliquias || 0) + g.reliquias };
+  n.diaria = { ultDia: _dia(ahora), racha: racha };
+  return { estado: n, ganado: g, ya: false, racha: racha };
+}
+
+// --- jefe semanal por región: uno por semana y región, más duro y mejor botín. ---
+function _semana(ms) { return Math.floor((Math.floor(ms / 86400000) + 4) / 7); }
+function claveJefe(estado, reg, ahora) { return _semana(ahora) + ':' + (reg ? reg.id : 0); }
+function jefeDisponible(estado, reg, ahora) { return !(estado.jefes || {})[claveJefe(estado, reg, ahora)]; }
+function marcarJefe(estado, reg, ahora) {
+  var n = _clon(estado); n.jefes = n.jefes || {}; n.jefes[claveJefe(estado, reg, ahora)] = ahora;
+  var ks = Object.keys(n.jefes); if (ks.length > 24) { ks.sort(); for (var i = 0; i < ks.length - 24; i++) delete n.jefes[ks[i]]; }
+  return n;
+}
+
+// --- dataset de juego para AURA: cada combate deja un registro estructurado (idea de Daniel). ---
+function entradaDataset(estado, res, quien) {
+  var reg = res.region || {};
+  return { t: res.t || 0, quien: quien || 'daniel', reg: (reg.id != null ? reg.id : null),
+    bioma: (res.enemigo && res.enemigo.bioma) || reg.bioma || '', poder: poderEquipo(estado.heroes),
+    enemigo: res.enemigo ? res.enemigo.nombre : (res.enemigoNombre || ''), enemHp: res.enemigo ? res.enemigo.hpMax : 0,
+    jefe: !!res.jefe, gana: !!res.gana, turnos: res.turnos || 0, xp: res.xp || 0 };
+}
+function registrarDataset(estado, entrada, cap) {
+  var n = _clon(estado), ds = (n.dataset || []).slice(); ds.push(entrada);
+  cap = cap || 50; if (ds.length > cap) ds = ds.slice(ds.length - cap);
+  n.dataset = ds; return n;
+}
+function fusionarDataset(a, b, cap) {
+  var vistos = {}, out = [];
+  (a || []).concat(b || []).forEach(function (e) { var id = (e.quien || '') + ':' + (e.t || 0) + ':' + (e.enemigo || ''); if (!vistos[id]) { vistos[id] = 1; out.push(e); } });
+  out.sort(function (x, y) { return (x.t || 0) - (y.t || 0); });
+  cap = cap || 50; if (out.length > cap) out = out.slice(out.length - cap);
+  return out;
 }
 
 // --- estado inicial ---
@@ -287,7 +371,9 @@ function nuevoEstado(seed) {
     v: 1, seed: seed || SEED,
     heroes: { asagi: { nivel: 1, xp: 0 }, aria: { nivel: 1, xp: 0 }, daniel: { nivel: 1, xp: 0 } },
     recursos: { esencia: 0, oro: 0, reliquias: 0 },
-    region: null, exped: null, ultTick: 0
+    mejoras: { atk: 0, hp: 0, spd: 0 },
+    region: null, exped: null, ultTick: 0,
+    diaria: { ultDia: null, racha: 0 }, jefes: {}, dataset: []
   };
 }
 
@@ -323,6 +409,8 @@ function _cssUI() {
   + '.kod .btn{font-weight:700;letter-spacing:.4px;border:1px solid #FFD700;background:linear-gradient(180deg,#DC143C,#7a0b20);color:#F0F0F8;border-radius:11px;padding:10px 14px;cursor:pointer;font:inherit}.kod .btn.alt{border-color:#FFD700;background:linear-gradient(180deg,#8a6a10,#3a2a06)}.kod .btn.red{border-color:#DC143C;background:linear-gradient(180deg,#8a1428,#3a0810)}.kod .btn:disabled{opacity:.5;cursor:default}'
   + '.kod .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.kod .row>.btn{flex:1;min-width:120px}'
   + '.kod .regsel{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.kod .regsel::-webkit-scrollbar{display:none}.kod .rb{flex:none;border:1px solid #2a1820;background:#160812;color:#F0F0F8;border-radius:10px;padding:8px 11px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}.kod .rb.on{border-color:#FFD700;color:#FFD700}'
+  + '.kod .diaria{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,215,0,.5);border-radius:13px;background:linear-gradient(100deg,rgba(220,20,60,.16),rgba(255,215,0,.08));padding:11px 13px}.kod .diaria .dt{flex:1;min-width:0}.kod .diaria .dt b{color:#FFD700;font-size:14px;display:block}.kod .diaria .dt span{font-size:12px;color:#cdbcc6}'
+  + '.kod .mej{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.kod .mejb{border:1px solid #2a1820;border-radius:12px;background:#160812;padding:10px 7px;text-align:center;cursor:pointer;color:#F0F0F8;font:inherit}.kod .mejb:disabled{opacity:.45;cursor:default}.kod .mejb .mt{font-weight:700;font-size:13px;color:#FFD700}.kod .mejb .mv{font-size:11px;color:#9a8a95;margin:3px 0}.kod .mejb .mc{font-size:10.5px;color:#7b6b73}'
   + '.kod .foot{font-size:11.5px;color:#6b5560;text-align:center;line-height:1.5}';
   document.head.appendChild(s);
 }
@@ -336,6 +424,12 @@ function _pintar() {
   // recursos
   var rec = s.recursos || {};
   H.push('<div class="rec"><div class="r"><b>' + _n(rec.esencia) + '</b><span>Esencia</span></div><div class="r"><b>' + _n(rec.oro) + '</b><span>Oro</span></div><div class="r"><b>' + _n(rec.reliquias) + '</b><span>Reliquias</span></div></div>');
+  // recompensa diaria (racha)
+  var dDisp = diariaDisponible(s, Date.now());
+  var racha = (s.diaria && s.diaria.racha) || 0;
+  var rachaTxt = racha ? ('racha ' + racha + ' día' + (racha === 1 ? '' : 's')) : 'empieza tu racha';
+  H.push('<div class="diaria"><div class="dt"><b>🎁 Recompensa diaria</b><span>' + (dDisp ? 'disponible hoy · ' + rachaTxt : 'vuelve mañana · ' + rachaTxt) + '</span></div>'
+    + '<button class="btn' + (dDisp ? '' : ' alt') + '" data-k="diaria"' + (dDisp ? '' : ' disabled') + '>' + (dDisp ? 'Reclamar' : 'Reclamada') + '</button></div>');
   // equipo
   H.push('<div class="card"><div class="ct">⚔ Tu equipo · explora solo mientras no estás</div><div class="party">');
   HEROES.forEach(function (k) {
@@ -346,10 +440,23 @@ function _pintar() {
   H.push('</div>');
   if (s.aria_victorias) { var u = s.aria_ultima; H.push('<div style="margin-top:9px;font-size:11.5px;color:#9a8a95;text-align:center">🖥️ ARIA juega sola en la PC: ' + _n(s.aria_victorias) + ' victoria' + (s.aria_victorias === 1 ? '' : 's') + (u ? ' · última: ' + (u.gana ? '🏆' : '✖') + ' vs ' + _esc(u.enemigo) : '') + '</div>'); }
   H.push('</div>');
+  // árbol de mejoras (reliquias + oro suben a TODO el equipo)
+  var ML = { atk: '⚔ Ataque', hp: '❤ Vida', spd: '⚡ Velocidad' };
+  H.push('<div class="card"><div class="ct">🔧 Mejoras del equipo · gasta oro + reliquias</div><div class="mej">');
+  MEJORAS.forEach(function (cu) {
+    var pm = puedeMejorar(s, cu), tier = (s.mejoras || {})[cu] || 0;
+    var cTxt = pm.costo ? (_n(pm.costo.oro) + ' oro · ' + _n(pm.costo.reliquias) + ' rel.') : 'máximo';
+    H.push('<button class="mejb" data-k="mejora" data-id="' + cu + '"' + (pm.ok ? '' : ' disabled') + '>'
+      + '<div class="mt">' + ML[cu] + '</div><div class="mv">nivel ' + tier + '/' + MEJORA_MAX + '</div><div class="mc">' + cTxt + '</div></button>');
+  });
+  H.push('</div></div>');
   // región actual + explorar
   H.push('<div class="card"><div class="ct">🗺 Región · ' + (reg ? _esc(reg.nombre) : '—') + '</div>'
     + '<div class="reg"><div class="bioma"><b>' + _esc(reg ? (reg.bioma || 'Tierra incógnita') : '—') + '</b><span>rinde ~' + _n(t.esencia) + ' esencia/h · poder equipo ' + _n(poderEquipo(s.heroes)) + '</span></div>'
     + '<button class="btn" data-k="explorar">Explorar ⚔</button></div>');
+  // jefe semanal de la región
+  if (jefeDisponible(s, reg, Date.now())) H.push('<div class="row" style="margin-top:9px"><button class="btn red" data-k="jefe">👑 Jefe semanal de esta región</button></div>');
+  else H.push('<div style="margin-top:8px;font-size:11.5px;color:#7b6b73;text-align:center">👑 Jefe semanal ya derrotado aquí · vuelve la próxima semana</div>');
   // selector de región
   var rs = regiones(s, MM);
   H.push('<div class="regsel">' + rs.map(function (r) { return '<button class="rb' + (reg && r.id === reg.id ? ' on' : '') + '" data-k="reg" data-id="' + r.id + '">' + _esc(r.nombre) + '</button>'; }).join('') + '</div></div>');
@@ -387,7 +494,10 @@ function abrir() {
     var k = el.getAttribute('data-k'), MM = _MM();
     if (k === 'cerrar') { cerrarUI(); return; }
     if (k === 'reg') { _estado.region = _idReg(el.getAttribute('data-id')); _guardar(_estado); _msg = ''; _pintar(); return; }
-    if (k === 'explorar') { _batalla(); return; }
+    if (k === 'explorar') { _batalla(false); return; }
+    if (k === 'jefe') { _batalla(true); return; }
+    if (k === 'diaria') { var rd = reclamarDiaria(_estado, Date.now()); if (!rd.ya) { _estado = rd.estado; _msg = '🎁 Recompensa diaria (racha ' + rd.racha + '): +' + _n(rd.ganado.oro) + ' oro, +' + _n(rd.ganado.esencia) + ' esencia, +' + _n(rd.ganado.reliquias) + ' reliquias.'; _guardar(_estado); _pintar(); } return; }
+    if (k === 'mejora') { var mr = mejorar(_estado, el.getAttribute('data-id')); if (mr.ok) { _estado = mr.estado; _msg = 'Mejora aplicada: ' + el.getAttribute('data-id') + ' → nivel ' + mr.tier + '.'; } else { _msg = (mr.razon === 'max') ? 'Esa mejora ya está al máximo.' : 'Te faltan recursos para esa mejora (oro + reliquias).'; } _guardar(_estado); _pintar(); return; }
     if (k === 'exp-4' || k === 'exp-8') { var reg = regionActual(_estado, MM); _estado = iniciarExpedicion(_estado, reg ? reg.id : null, Date.now(), (k === 'exp-8' ? 8 : 4) * 3.6e6); _guardar(_estado); _msg = 'Expedición en marcha. Vuelve más tarde por un botín grande.'; _pintar(); return; }
     if (k === 'cobrar-exp') { var ce = cobrarExpedicion(_estado, Date.now(), MM); _estado = ce.estado; if (ce.ganado) _msg = 'Botín de expedición: +' + _n(ce.ganado.esencia) + ' esencia, +' + _n(ce.ganado.oro) + ' oro, +' + _n(ce.ganado.reliquias) + ' reliquias.'; _guardar(_estado); _pintar(); return; }
   });
@@ -481,11 +591,11 @@ function _barra(c, x, y, w, frac, label, grande) {
 
 var POS = { asagi: { x: 42, y: 118 }, aria: { x: 72, y: 138 }, daniel: { x: 100, y: 122 }, enemigo: { x: 232, y: 128 } };
 
-function _batalla() {
+function _batalla(jefe) {
   if (typeof document === 'undefined') return;
   _cssBat();
   var MM = _MM(), s = _estado;
-  var res = combate(s, Date.now(), MM);
+  var res = combate(s, Date.now(), MM, jefe ? { jefe: true } : null);
   var fam = res.enemigo.sprite;
   var reduce = false; try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   var ov = document.createElement('div'); ov.className = 'kodbat'; document.body.appendChild(ov);
@@ -549,13 +659,17 @@ function _batalla() {
   function _fin() {
     terminado = true;
     _estado.recursos.esencia = (_estado.recursos.esencia || 0) + res.botinEsencia;
+    if (res.botinReliquias) _estado.recursos.reliquias = (_estado.recursos.reliquias || 0) + res.botinReliquias;
     _estado.heroes = repartirXp(_estado.heroes, res.xp);
+    if (res.jefe && res.gana) _estado = marcarJefe(_estado, res.region, Date.now());
+    _estado = registrarDataset(_estado, entradaDataset(_estado, Object.assign({ t: Date.now() }, res), 'daniel'));
     _guardar(_estado);
-    _msg = res.gana ? ('¡Victoria sobre ' + res.enemigo.nombre + '! +' + _n(res.botinEsencia) + ' esencia, +' + _n(res.xp) + ' xp (' + res.turnos + ' turnos).')
-      : (res.enemigo.nombre + ' te venció. Sube de nivel usando a ASAGI/ARIA o prueba otra región. +' + _n(res.xp) + ' xp.');
+    var relTxt = res.botinReliquias ? (', +' + _n(res.botinReliquias) + ' reliquias') : '';
+    _msg = res.gana ? ('¡Victoria sobre ' + res.enemigo.nombre + '! +' + _n(res.botinEsencia) + ' esencia' + relTxt + ', +' + _n(res.xp) + ' xp (' + res.turnos + ' turnos).')
+      : (res.enemigo.nombre + ' te venció. Sube de nivel usando a ASAGI/ARIA, mejora el equipo o prueba otra región. +' + _n(res.xp) + ' xp.');
     var banner = document.createElement('div'); banner.className = 'kb-fin ' + (res.gana ? 'win' : 'lose');
     banner.innerHTML = '<div class="kb-fin-t">' + (res.gana ? '🏆 ¡VICTORIA!' : '☠ Derrota') + '</div>'
-      + '<div class="kb-fin-s">' + (res.gana ? '+' + _n(res.botinEsencia) + ' esencia · +' + _n(res.xp) + ' xp' : '+' + _n(res.xp) + ' xp') + '</div>'
+      + '<div class="kb-fin-s">' + (res.gana ? '+' + _n(res.botinEsencia) + ' esencia' + (res.botinReliquias ? ' · +' + _n(res.botinReliquias) + ' reliquias' : '') + ' · +' + _n(res.xp) + ' xp' : '+' + _n(res.xp) + ' xp') + '</div>'
       + '<button class="btn" id="kb-cont">Continuar</button>';
     ov.querySelector('.kb-in').appendChild(banner);
     banner.querySelector('#kb-cont').addEventListener('click', function () { if (ov.parentNode) ov.remove(); _pintar(); });
@@ -606,6 +720,11 @@ var API = {
   iniciarExpedicion: iniciarExpedicion, expedicionLista: expedicionLista, cobrarExpedicion: cobrarExpedicion,
   sincronizarAsagi: sincronizarAsagi, sincronizarAria: sincronizarAria, nuevoEstado: nuevoEstado,
   payloadSync: payloadSync, fusionar: fusionar,
+  MEJORAS: MEJORAS, MEJORA_MAX: MEJORA_MAX,
+  costoMejora: costoMejora, puedeMejorar: puedeMejorar, mejorar: mejorar,
+  diariaDisponible: diariaDisponible, reclamarDiaria: reclamarDiaria,
+  jefeDisponible: jefeDisponible, claveJefe: claveJefe, marcarJefe: marcarJefe,
+  entradaDataset: entradaDataset, registrarDataset: registrarDataset, fusionarDataset: fusionarDataset,
   abrir: abrir, cerrar: cerrarUI
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

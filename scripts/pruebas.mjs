@@ -610,7 +610,36 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(K.combate(fuerte, 1, MM).gana === true, 'kodama: equipo muy fuerte gana');
   // habilidades presentes (cura/escudo/golpe doble) en combates largos
   ok(K.familiaEnemigo('Unlimited Void').sprite === 'void' && K.familiaEnemigo('Volcano').sprite === 'golem', 'kodama: enemigo por familia de bioma');
-  ok(K.statsHeroe('asagi', { nivel: 5 }).hpMax > 0 && K.statsHeroe('daniel', { nivel: 5 }).hab === 'golpe doble', 'kodama: stats de héroe con habilidad'); }
+  ok(K.statsHeroe('asagi', { nivel: 5 }).hpMax > 0 && K.statsHeroe('daniel', { nivel: 5 }).hab === 'golpe doble', 'kodama: stats de héroe con habilidad');
+  // SYNC automático ARIA↔ASAGI por el enlace
+  const base = K.nuevoEstado(); base.heroes.aria.nivel = 1; base.recursos = { esencia: 50, oro: 10, reliquias: 0 };
+  const pAria = { t: 'kodama', de: 'aria', aria_nivel: 9, recursos: { esencia: 20, oro: 5, reliquias: 2 } };
+  const fus = K.fusionar(base, pAria);
+  ok(fus.heroes.aria.nivel === 9, 'kodama sync: fusiona el nivel del héroe ARIA');
+  ok(fus.recursos.esencia === 50 && fus.recursos.reliquias === 2, 'kodama sync: recursos = máximo (sin perder ni duplicar)');
+  ok(K.fusionar(base, null) === base, 'kodama sync: payload nulo no rompe');
+  const pay = K.payloadSync(fus, 'asagi');
+  ok(pay.t === 'kodama' && pay.de === 'asagi' && pay.aria_nivel === 9 && pay.recursos.esencia === 50, 'kodama sync: payloadSync bien formado');
+  // ARIA juega sola: las victorias y la última batalla llegan a ASAGI
+  const fv = K.fusionar(base, { t: 'kodama', de: 'aria', aria_victorias: 7, aria_ultima: { gana: true, enemigo: 'Golem de Magma' } });
+  ok(fv.aria_victorias === 7 && fv.aria_ultima.enemigo === 'Golem de Magma', 'kodama sync: fusiona victorias y última batalla de ARIA');
+  ok(K.payloadSync(fv, 'asagi').aria_victorias === 7, 'kodama sync: payload incluye victorias');
+  // un payload de ASAGI no debe bajar el nivel de ASAGI local salvo que venga de asagi
+  ok(K.fusionar(base, { t: 'kodama', de: 'aria', asagi_nivel: 40 }).heroes.asagi.nivel === base.heroes.asagi.nivel, 'kodama sync: nivel ASAGI solo cambia si el payload es de asagi'); }
+
+// Dinero — detección y análisis de apps de dinero (honesto)
+{ const D = R('dinero.js');
+  const apps = [{ label: 'Yape', package: 'com.bcp.innovacxion.yapeapp' }, { label: 'PayPal', package: 'com.paypal.android.p2pmobile' }, { label: 'Binance', package: 'com.binance.dev' }, { label: 'Upwork', package: 'com.upwork.android' }, { label: 'RollerCoin', package: 'com.rollercoin.app' }, { label: 'WhatsApp', package: 'com.whatsapp' }];
+  const det = D.detectar(apps);
+  ok(det.length === 5, 'dinero: detecta las 5 apps de dinero (ignora WhatsApp)');
+  ok(det.some(d => d.nombre === 'Yape' && d.c === 'banca') && det.some(d => d.nombre === 'Binance' && d.c === 'cripto'), 'dinero: clasifica por categoría');
+  ok(D.clasificar({ label: 'WhatsApp', package: 'com.whatsapp' }) === null, 'dinero: no marca apps que no son de dinero');
+  const txt = D.analizar(det);
+  ok(/banean|rompe sus reglas/i.test(txt), 'dinero: avisa honestamente que no automatiza juegos de recompensas');
+  ok(/sin tu confirmacion|sin que lo confirmes|sin tu ok/i.test(txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')), 'dinero: deja lo público bajo confirmación');
+  ok(/anime|adsense|kodama/i.test(D.plan()), 'dinero: trae el plan de monetización AURA');
+  ok(D.parsear('dinero').accion === 'analizar' && D.parsear('plan de dinero').accion === 'plan' && !D.parsear('hola'), 'dinero: entiende las órdenes');
+  ok(/No veo apps de dinero/i.test(D.analizar([])), 'dinero: sin apps, lo dice y sugiere el plan'); }
 
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

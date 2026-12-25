@@ -257,6 +257,30 @@ function sincronizarAria(heroes, nivelAria) {
   return out;
 }
 
+// --- sincronización automática ARIA↔ASAGI por el enlace ---
+// payload que un lado manda al otro (tipo 'kodama'). PURO.
+function payloadSync(estado, quien) {
+  var h = estado.heroes || {};
+  return { t: 'kodama', de: quien || 'asagi',
+    aria_nivel: (h.aria || {}).nivel || 1, asagi_nivel: (h.asagi || {}).nivel || 1,
+    recursos: estado.recursos || { esencia: 0, oro: 0, reliquias: 0 }, ultTick: estado.ultTick || 0,
+    aria_victorias: estado.aria_victorias || 0, aria_ultima: estado.aria_ultima || null };
+}
+// fusiona un payload entrante en el estado local SIN perder ni duplicar (recursos = máximo). PURO.
+function fusionar(estado, payload) {
+  if (!payload) return estado;
+  var n = _clon(estado);
+  if (payload.aria_nivel) n.heroes = sincronizarAria(n.heroes, payload.aria_nivel);
+  if (payload.asagi_nivel && payload.de === 'asagi') n.heroes = sincronizarAsagi(n.heroes, payload.asagi_nivel);
+  if (payload.recursos) {
+    var r = n.recursos || { esencia: 0, oro: 0, reliquias: 0 }, p = payload.recursos;
+    n.recursos = { esencia: Math.max(r.esencia || 0, p.esencia || 0), oro: Math.max(r.oro || 0, p.oro || 0), reliquias: Math.max(r.reliquias || 0, p.reliquias || 0) };
+  }
+  if (payload.aria_victorias != null) n.aria_victorias = Math.max(n.aria_victorias || 0, payload.aria_victorias);
+  if (payload.aria_ultima) n.aria_ultima = payload.aria_ultima;
+  return n;
+}
+
 // --- estado inicial ---
 function nuevoEstado(seed) {
   return {
@@ -319,7 +343,9 @@ function _pintar() {
     H.push('<div class="hero"><div class="ic">' + ICON[k] + '</div><div class="hn">' + NOMBRE[k] + '</div><div class="lv">Nv ' + h.nivel + '</div>'
       + '<div class="xp"><i style="width:' + Math.round((h.xp / XP_NIVEL) * 100) + '%"></i></div><div class="pw">poder ' + _n(poder(h)) + '</div></div>');
   });
-  H.push('</div></div>');
+  H.push('</div>');
+  if (s.aria_victorias) { var u = s.aria_ultima; H.push('<div style="margin-top:9px;font-size:11.5px;color:#9a8a95;text-align:center">🖥️ ARIA juega sola en la PC: ' + _n(s.aria_victorias) + ' victoria' + (s.aria_victorias === 1 ? '' : 's') + (u ? ' · última: ' + (u.gana ? '🏆' : '✖') + ' vs ' + _esc(u.enemigo) : '') + '</div>'); }
+  H.push('</div>');
   // región actual + explorar
   H.push('<div class="card"><div class="ct">🗺 Región · ' + (reg ? _esc(reg.nombre) : '—') + '</div>'
     + '<div class="reg"><div class="bioma"><b>' + _esc(reg ? (reg.bioma || 'Tierra incógnita') : '—') + '</b><span>rinde ~' + _n(t.esencia) + ' esencia/h · poder equipo ' + _n(poderEquipo(s.heroes)) + '</span></div>'
@@ -579,6 +605,7 @@ var API = {
   H_NOMBRE: H_NOMBRE, H_HAB: H_HAB,
   iniciarExpedicion: iniciarExpedicion, expedicionLista: expedicionLista, cobrarExpedicion: cobrarExpedicion,
   sincronizarAsagi: sincronizarAsagi, sincronizarAria: sincronizarAria, nuevoEstado: nuevoEstado,
+  payloadSync: payloadSync, fusionar: fusionar,
   abrir: abrir, cerrar: cerrarUI
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

@@ -213,14 +213,180 @@ def nuevo_estado(seed=None):
     }
 
 
-def payload_sync(estado):
-    """Lo que ARIA le manda a ASAGI por el enlace (tipo 'kodama'): su heroe y recursos compartidos."""
+def payload_sync(estado, quien="aria"):
+    """Lo que un lado le manda al otro por el enlace (tipo 'kodama'). Espejo de payloadSync() en kodama.js."""
+    h = estado.get("heroes", {})
+    log = estado.get("aria_log", [])
     return {
-        "t": "kodama",
-        "aria_nivel": (estado["heroes"].get("aria") or {}).get("nivel", 1),
-        "recursos": estado.get("recursos", {}),
+        "t": "kodama", "de": quien,
+        "aria_nivel": (h.get("aria") or {}).get("nivel", 1),
+        "asagi_nivel": (h.get("asagi") or {}).get("nivel", 1),
+        "recursos": estado.get("recursos", {"esencia": 0, "oro": 0, "reliquias": 0}),
         "ultTick": estado.get("ultTick", 0),
+        "aria_victorias": estado.get("aria_victorias", 0),
+        "aria_ultima": (log[-1] if log else None),
     }
+
+
+def fusionar(estado, payload):
+    """Fusiona un payload entrante sin perder ni duplicar (recursos = maximo). Espejo de fusionar() en kodama.js."""
+    if not payload:
+        return estado
+    n = _clon(estado)
+    if payload.get("aria_nivel"):
+        n["heroes"] = sincronizar_aria(n["heroes"], payload["aria_nivel"])
+    if payload.get("asagi_nivel") and payload.get("de") == "asagi":
+        n["heroes"] = sincronizar_asagi(n["heroes"], payload["asagi_nivel"])
+    if payload.get("recursos"):
+        r = n.get("recursos") or {"esencia": 0, "oro": 0, "reliquias": 0}
+        p = payload["recursos"]
+        n["recursos"] = {
+            "esencia": max(r.get("esencia", 0), p.get("esencia", 0)),
+            "oro": max(r.get("oro", 0), p.get("oro", 0)),
+            "reliquias": max(r.get("reliquias", 0), p.get("reliquias", 0)),
+        }
+    if payload.get("aria_victorias") is not None:
+        n["aria_victorias"] = max(n.get("aria_victorias", 0), payload["aria_victorias"])
+    if payload.get("aria_ultima"):
+        n["aria_ultima"] = payload["aria_ultima"]
+    return n
+
+
+def ruta_estado(carpeta):
+    import os
+    return os.path.join(carpeta, "data", "kodama.json")
+
+
+def cargar(carpeta):
+    try:
+        with open(ruta_estado(carpeta), "r", encoding="utf-8") as f:
+            r = json.load(f)
+        if r and r.get("v"):
+            return r
+    except Exception:
+        pass
+    return nuevo_estado()
+
+
+def guardar(carpeta, estado):
+    import os
+    try:
+        p = ruta_estado(carpeta)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(estado, f, ensure_ascii=False)
+        return True
+    except Exception:
+        return False
+
+
+def avanzar_y_payload(carpeta, horas_encendida):
+    """ARIA sube su heroe por el tiempo encendida, guarda y devuelve el payload para mandar a ASAGI."""
+    s = cargar(carpeta)
+    s["heroes"] = sincronizar_aria(s["heroes"], nivel_por_uptime(horas_encendida))
+    guardar(carpeta, s)
+    return payload_sync(s, "aria")
+
+
+def familia_enemigo(bioma):
+    import re
+    b = str(bioma or "").lower()
+    if re.search(r"void|rift|inverse|unlimited", b):
+        return "Vacio Errante"
+    if re.search(r"volcano|iron mountain|tempest", b):
+        return "Golem de Magma"
+    if re.search(r"forest|ethereal|sky|sanctuary", b):
+        return "Espiritu del Bosque"
+    return "Sombra Maldita"
+
+
+def stats_heroe(k, h):
+    p = poder(h)
+    nivel = (h or {}).get("nivel", 1)
+    return {"k": k, "hpMax": 30 + p * 3, "hp": 30 + p * 3, "atk": p, "spd": 10 + nivel, "vivo": True}
+
+
+def enemigo_de(estado, reg, semilla):
+    bioma = reg.get("bioma", "") if reg else ""
+    r = riqueza(bioma)
+    p = poder_equipo(estado["heroes"])
+    var = 0.85 + rnd(str(estado.get("seed", SEED)) + ":enm:" + str(reg.get("id") if reg else 0) + ":" + str(semilla)) * 0.4
+    hp = _round(p * 2.4 * (0.7 + r * 0.3) * var)
+    return {"nombre": familia_enemigo(bioma), "hpMax": hp, "hp": hp,
+            "atk": max(2, _round(p * 0.22 * (0.8 + r * 0.3))), "spd": 12, "vivo": True}
+
+
+def combate_solo(estado, semilla, mm=None):
+    """Combate del equipo vs un enemigo del bioma, sin log (ARIA lo corre en segundo plano). PURO."""
+    reg = region_actual(estado, mm)
+    equipo = [stats_heroe(k, estado["heroes"][k]) for k in HEROES if estado["heroes"].get(k)]
+    enemigo = enemigo_de(estado, reg, semilla)
+    turno, MAXT = 0, 40
+
+    def dado(etq):
+        return rnd(str(estado.get("seed", SEED)) + ":cmb:" + str(reg.get("id") if reg else 0) + ":" + str(semilla) + ":" + etq + ":" + str(turno))
+
+    def pega(atk, etq):
+        base = atk * (0.8 + dado(etq + "d") * 0.4)
+        crit = dado(etq + "c") < 0.16
+        return max(1, _round(base * (1.8 if crit else 1)))
+
+    while enemigo["vivo"] and any(h["vivo"] for h in equipo) and turno < MAXT:
+        for i, h in enumerate(sorted([x for x in equipo if x["vivo"]], key=lambda x: -x["spd"])):
+            if not enemigo["vivo"]:
+                break
+            enemigo["hp"] -= pega(h["atk"], "h%d" % i)
+            if enemigo["hp"] <= 0:
+                enemigo["vivo"] = False
+        if not enemigo["vivo"]:
+            break
+        obj = sorted([x for x in equipo if x["vivo"]], key=lambda x: -x["hp"])
+        if obj:
+            obj[0]["hp"] -= pega(enemigo["atk"], "e")
+            if obj[0]["hp"] <= 0:
+                obj[0]["vivo"] = False
+        turno += 1
+    gana = not enemigo["vivo"]
+    xp = _round(enemigo["hpMax"] * (0.3 if gana else 0.08))
+    return {"gana": gana, "xp": xp, "turnos": turno, "enemigo": enemigo["nombre"]}
+
+
+def auto_batalla(carpeta, semilla, mm=None):
+    """ARIA juega KODAMA sola: el equipo pelea; con victorias ARIA sube más (además del uptime). Devuelve (payload, resultado)."""
+    s = cargar(carpeta)
+    res = combate_solo(s, semilla, mm)
+    if res["gana"]:
+        s["aria_victorias"] = s.get("aria_victorias", 0) + 1
+    s["heroes"] = sincronizar_aria(s["heroes"], _nivel_aria(s))   # tiempo + victorias
+    log = s.get("aria_log", [])
+    log.append({"t": int(__import__("time").time()), "gana": res["gana"], "enemigo": res["enemigo"]})
+    s["aria_log"] = log[-20:]
+    guardar(carpeta, s)
+    return payload_sync(s, "aria"), res
+
+
+def _nivel_aria(s):
+    """Nivel del heroe ARIA = por tiempo encendida + bono por victorias en combate."""
+    return min(NIVEL_MAX, nivel_por_uptime(s.get("aria_horas", 0)) + s.get("aria_victorias", 0) // 4)
+
+
+def tick_uptime(carpeta, horas_delta):
+    """Suma el tiempo que ARIA lleva encendida (persistente) y sube su heroe. Devuelve el payload para ASAGI."""
+    s = cargar(carpeta)
+    s["aria_horas"] = s.get("aria_horas", 0) + max(0, horas_delta)
+    s["heroes"] = sincronizar_aria(s["heroes"], _nivel_aria(s))
+    guardar(carpeta, s)
+    return payload_sync(s, "aria")
+
+
+def recibir(carpeta, payload):
+    """ASAGI (u otro) mando su estado: lo fusiona y guarda. Devuelve True si cambio."""
+    s = cargar(carpeta)
+    n = fusionar(s, payload)
+    if n != s:
+        guardar(carpeta, n)
+        return True
+    return False
 
 
 if __name__ == "__main__":
@@ -242,4 +408,25 @@ if __name__ == "__main__":
     _, ge = cobrar_expedicion(e1, 1700000000000 + 5 * 3600000)
     assert ge and ge["esencia"] > 0 and ge["reliquias"] >= 1, "cobrar exped"
     assert nivel_por_uptime(3.5) == 4, "uptime->nivel"
-    print("kodama.py OK — motor idle paridad con kodama.js")
+    # sync: fusionar y payload (paridad con kodama.js)
+    base = nuevo_estado(); base["recursos"] = {"esencia": 50, "oro": 10, "reliquias": 0}
+    fus = fusionar(base, {"t": "kodama", "de": "aria", "aria_nivel": 9, "recursos": {"esencia": 20, "oro": 5, "reliquias": 2}})
+    assert fus["heroes"]["aria"]["nivel"] == 9, "fusiona nivel ARIA"
+    assert fus["recursos"]["esencia"] == 50 and fus["recursos"]["reliquias"] == 2, "recursos = maximo"
+    assert fusionar(base, {"t": "kodama", "de": "aria", "asagi_nivel": 40})["heroes"]["asagi"]["nivel"] == base["heroes"]["asagi"]["nivel"], "nivel ASAGI solo si de=asagi"
+    pay = payload_sync(fus, "aria")
+    assert pay["t"] == "kodama" and pay["de"] == "aria" and pay["aria_nivel"] == 9, "payload_sync bien formado"
+    # combate: ARIA juega sola
+    rs = combate_solo(nuevo_estado(), 1)
+    assert isinstance(rs["gana"], bool) and rs["xp"] >= 0 and rs["enemigo"], "combate_solo coherente"
+    fuerte = nuevo_estado()
+    for k in HEROES:
+        fuerte["heroes"][k]["nivel"] = 30
+    assert combate_solo(fuerte, 1)["gana"], "equipo fuerte gana combate_solo"
+    import tempfile
+    d = tempfile.mkdtemp()
+    pay2, r2 = auto_batalla(d, 1)
+    assert pay2["t"] == "kodama" and "gana" in r2, "auto_batalla devuelve payload y resultado"
+    s2 = cargar(d)
+    assert "aria_log" in s2, "auto_batalla guarda el log de batallas"
+    print("kodama.py OK — motor idle + combate + sync, paridad con kodama.js")

@@ -17,7 +17,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `avatar.js` | 289 | ASAGI - Avatar fusionado de 3 personajes: |
 | `bandeja.js` | 138 | ASAGI - Bandeja: segundo cerebro local (idea vista: INGEST + "no encaja" + ATENCION). |
 | `bots.js` | 281 | ASAGI - Grok bots: despliega varios bots especializados para ayudarte en cualquier |
-| `brain-router.js` | 202 | Clasifica la dificultad del prompt para elegir backend. |
+| `brain-router.js` | 206 | Clasifica la dificultad del prompt para elegir backend. |
 | `buscar-mis-cosas.js` | 75 | «Busca en mis cosas» (idea de Khoj: un asistente que busca en TUS datos, no en internet). |
 | `calculos.js` | 115 | Cálculos de todos los días, sin internet ni cerebro (ideas de Dicio y Leon, asistentes libres): |
 | `celular.js` | 132 | ASAGI - Acceso a TODO el celular vía Termux:API (sin dependencias nuevas). Lee/actúa sobre el |
@@ -73,7 +73,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `intenciones.js` | 28 | Registro de intenciones para ASAGI: cada módulo registra su parsear/ejecutar y el núcleo los prueba en orden. |
 | `interprete.js` | 66 | ASAGI - Intérprete (idea del video de Deep Agents/LangChain): un mini entorno donde se ejecuta |
 | `juegos.js` | 100 | AsagiJuegos — juegos de conversación (idea robada de NariYume: Two Truths & a Lie, |
-| `kodama.js` | 609 | KODAMA — idle-RPG de mundo abierto COMPARTIDO entre ARIA y ASAGI. |
+| `kodama.js` | 733 | KODAMA — idle-RPG de mundo abierto COMPARTIDO entre ARIA y ASAGI. |
 | `launcher.js` | 116 | ASAGI - Launcher (lanzadera): reloj + rejilla de apps buscable. La lista de apps y |
 | `lectura.js` | 91 | Para leer después (idea de Readeck / ReadeckApp, «read it later» para Android): guardas un enlace sin leerlo ahora |
 | `lottie-anim.js` | 59 | AsagiLottie — reproductor de animaciones Lottie (After Effects) en ASAGI. |
@@ -155,7 +155,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/aria_browser.py` | 144 | ARIA - Navegador propio (perfil dedicado de Chromium). |
 | `aria/aria_main.py` | 98 | ARIA — punto de entrada único (una sola app). |
 | `aria/aria_mcp.py` | 147 | ARIA como servidor MCP por stdio (para Kilo, Claude Desktop o cualquier agente con MCP). |
-| `aria/aria_va_core.py` | 3669 | ARIA Virtual Assistant — Núcleo 100% local, un solo proceso. |
+| `aria/aria_va_core.py` | 3713 | ARIA Virtual Assistant — Núcleo 100% local, un solo proceso. |
 | `aria/arranque_pc.py` | 174 | ARIA - Que al prender la PC (y al buscar «ARIA» en Inicio) se abra la ARIA de verdad. |
 | `aria/bitacora.py` | 116 | Bitacora de ARIA: lo que aprendio/hizo cada dia, para que ASAGI lo lea en la manana. |
 | `aria/bots_agenda.py` | 514 | ARIA - Bots que HACEN cosas (agenda + equipo). Convive con bot_factory.py (bots-proceso de Kilo). |
@@ -166,7 +166,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/conexiones_aria.py` | 93 | ARIA - Hub de conexiones (equivalente al de ASAGI; idea del dashboard del JARVIS del video): |
 | `aria/cookies_pc.py` | 222 | ARIA - Usar las sesiones de TU Chrome (Daniel, 18-nov-2026): que ARIA entre a las páginas ya conectada, |
 | `aria/correo.py` | 461 | ARIA - Tu Gmail: lo revisa, resume, saca pendientes y aprende (contactos, temas, tu estilo). |
-| `aria/descargar_modelo.py` | 96 | ARIA — descarga automática del modelo local (GGUF) para el cerebro offline. |
+| `aria/descargar_modelo.py` | 114 | ARIA — descarga automática del modelo local (GGUF) para el cerebro offline. |
 | `aria/desktop_ui.py` | 3661 | ARIA Desktop UI - PyQt5 window with orb visual, chat, and IPC client. |
 | `aria/dictado_pc.py` | 245 | ARIA - Dictado en cualquier programa (idea de OpenWhispr), sin internet. |
 | `aria/editor_video.py` | 623 | ARIA - Editor de video propio (usa ffmpeg; aprobado por Daniel el 16-nov-2026). Todo en la PC, nada se sube. |
@@ -187,7 +187,8 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/interprete_aria.py` | 80 | ARIA - Intérprete (idea del video de Deep Agents/LangChain). |
 | `aria/kaggle_gpu.py` | 160 | ARIA - GPU gratis de Kaggle (2x T4, ~30 h/semana). NO es un cerebro 24/7: es un OBRERO para |
 | `aria/kaggle_trabajos.py` | 182 | ARIA - Trabajos listos para la GPU gratis de Kaggle (usa kaggle_gpu.py para lanzarlos). |
-| `aria/kodama.py` | 330 | KODAMA — motor del idle-RPG de mundo abierto, lado ARIA (PC). |
+| `aria/kilo_pc.py` | 231 | ARIA -> Kilo: le deja a Kilo Code (dentro de VS Code) un prompt con lo que debe hacer. |
+| `aria/kodama.py` | 600 | KODAMA — motor del idle-RPG de mundo abierto, lado ARIA (PC). |
 | `aria/lan.py` | 474 | ARIA <-> ASAGI por WiFi (LAN) y Bluetooth, sin internet ni tokens. |
 | `aria/limpieza_pc.py` | 84 | ARIA - Limpieza de lo viejo (Daniel, 17-nov-2026: «revisa las cosas viejas y bórralas para que no estorben»). |
 | `aria/manos_pc.py` | 491 | ARIA - Manos en la PC: usa las apps de Windows leyendo su ÁRBOL DE ACCESIBILIDAD |

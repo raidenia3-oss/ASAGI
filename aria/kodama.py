@@ -209,8 +209,111 @@ def nuevo_estado(seed=None):
         "v": 1, "seed": seed or SEED,
         "heroes": {"asagi": {"nivel": 1, "xp": 0}, "aria": {"nivel": 1, "xp": 0}, "daniel": {"nivel": 1, "xp": 0}},
         "recursos": {"esencia": 0, "oro": 0, "reliquias": 0},
+        "mejoras": {"atk": 0, "hp": 0, "spd": 0},
         "region": None, "exped": None, "ultTick": 0,
+        "diaria": {"ultDia": None, "racha": 0}, "jefes": {}, "dataset": [],
     }
+
+
+# ===== MEJORAS · DIARIA · JEFES · DATASET (espejo exacto de kodama.js) — PURO =====
+MEJORAS = ["atk", "hp", "spd"]
+MEJORA_MAX = 10
+
+
+def costo_mejora(cual, tier):
+    return {"oro": 50 * (tier + 1) * (tier + 1), "reliquias": tier + 1}
+
+
+def _bonus(mej):
+    mej = mej or {}
+    return {"atk": 1 + 0.08 * mej.get("atk", 0), "hp": 1 + 0.10 * mej.get("hp", 0), "spd": mej.get("spd", 0)}
+
+
+def puede_mejorar(estado, cual):
+    mej = estado.get("mejoras") or {}
+    tier = mej.get(cual, 0)
+    if tier >= MEJORA_MAX:
+        return {"ok": False, "razon": "max", "costo": None, "tier": tier}
+    c = costo_mejora(cual, tier)
+    rec = estado.get("recursos") or {}
+    ok = rec.get("oro", 0) >= c["oro"] and rec.get("reliquias", 0) >= c["reliquias"]
+    return {"ok": ok, "razon": "" if ok else "recursos", "costo": c, "tier": tier}
+
+
+def mejorar(estado, cual):
+    p = puede_mejorar(estado, cual)
+    if not p["ok"]:
+        return estado, False
+    n = _clon(estado)
+    n["recursos"]["oro"] -= p["costo"]["oro"]
+    n["recursos"]["reliquias"] -= p["costo"]["reliquias"]
+    n["mejoras"] = n.get("mejoras") or {"atk": 0, "hp": 0, "spd": 0}
+    n["mejoras"][cual] = n["mejoras"].get(cual, 0) + 1
+    return n, True
+
+
+def _dia(ms):
+    return time.strftime("%Y-%m-%d", time.gmtime(ms / 1000.0))
+
+
+def diaria_disponible(estado, ahora_ms):
+    return (estado.get("diaria") or {}).get("ultDia") != _dia(ahora_ms)
+
+
+def reclamar_diaria(estado, ahora_ms):
+    if not diaria_disponible(estado, ahora_ms):
+        return estado, None
+    d = estado.get("diaria") or {"ultDia": None, "racha": 0}
+    racha = (d.get("racha", 0) + 1) if d.get("ultDia") == _dia(ahora_ms - 86400000) else 1
+    mult = min(racha, 7)
+    g = {"oro": 100 * mult, "esencia": 60 * mult, "reliquias": 1 + racha // 7}
+    n = _clon(estado)
+    rec = n.get("recursos") or {"esencia": 0, "oro": 0, "reliquias": 0}
+    n["recursos"] = {"esencia": rec.get("esencia", 0) + g["esencia"], "oro": rec.get("oro", 0) + g["oro"],
+                     "reliquias": rec.get("reliquias", 0) + g["reliquias"]}
+    n["diaria"] = {"ultDia": _dia(ahora_ms), "racha": racha}
+    return n, {"ganado": g, "racha": racha}
+
+
+def _semana(ms):
+    return (ms // 86400000 + 4) // 7
+
+
+def clave_jefe(estado, reg, ahora_ms):
+    return str(_semana(ahora_ms)) + ":" + str(reg.get("id") if reg else 0)
+
+
+def jefe_disponible(estado, reg, ahora_ms):
+    return not (estado.get("jefes") or {}).get(clave_jefe(estado, reg, ahora_ms))
+
+
+def marcar_jefe(estado, reg, ahora_ms):
+    n = _clon(estado)
+    n["jefes"] = n.get("jefes") or {}
+    n["jefes"][clave_jefe(estado, reg, ahora_ms)] = ahora_ms
+    ks = sorted(n["jefes"].keys())
+    for k in ks[:-24]:
+        del n["jefes"][k]
+    return n
+
+
+def registrar_dataset(estado, entrada, cap=50):
+    n = _clon(estado)
+    ds = list(n.get("dataset") or [])
+    ds.append(entrada)
+    n["dataset"] = ds[-cap:]
+    return n
+
+
+def fusionar_dataset(a, b, cap=50):
+    vistos, out = set(), []
+    for e in (a or []) + (b or []):
+        idv = str(e.get("quien", "")) + ":" + str(e.get("t", 0)) + ":" + str(e.get("enemigo", ""))
+        if idv not in vistos:
+            vistos.add(idv)
+            out.append(e)
+    out.sort(key=lambda x: x.get("t", 0))
+    return out[-cap:]
 
 
 def payload_sync(estado, quien="aria"):
@@ -225,6 +328,8 @@ def payload_sync(estado, quien="aria"):
         "ultTick": estado.get("ultTick", 0),
         "aria_victorias": estado.get("aria_victorias", 0),
         "aria_ultima": (log[-1] if log else None),
+        "mejoras": estado.get("mejoras", {"atk": 0, "hp": 0, "spd": 0}),
+        "dataset": (estado.get("dataset") or [])[-10:],
     }
 
 
@@ -249,6 +354,13 @@ def fusionar(estado, payload):
         n["aria_victorias"] = max(n.get("aria_victorias", 0), payload["aria_victorias"])
     if payload.get("aria_ultima"):
         n["aria_ultima"] = payload["aria_ultima"]
+    if payload.get("mejoras"):
+        m = n.get("mejoras") or {"atk": 0, "hp": 0, "spd": 0}
+        pm = payload["mejoras"]
+        n["mejoras"] = {"atk": max(m.get("atk", 0), pm.get("atk", 0)), "hp": max(m.get("hp", 0), pm.get("hp", 0)),
+                        "spd": max(m.get("spd", 0), pm.get("spd", 0))}
+    if payload.get("dataset"):
+        n["dataset"] = fusionar_dataset(n.get("dataset"), payload["dataset"])
     return n
 
 
@@ -300,27 +412,30 @@ def familia_enemigo(bioma):
     return "Sombra Maldita"
 
 
-def stats_heroe(k, h):
+def stats_heroe(k, h, mej=None):
     p = poder(h)
     nivel = (h or {}).get("nivel", 1)
-    return {"k": k, "hpMax": 30 + p * 3, "hp": 30 + p * 3, "atk": p, "spd": 10 + nivel, "vivo": True}
+    b = _bonus(mej)
+    hpm = _round((30 + p * 3) * b["hp"])
+    return {"k": k, "hpMax": hpm, "hp": hpm, "atk": _round(p * b["atk"]), "spd": 10 + nivel + b["spd"], "vivo": True}
 
 
-def enemigo_de(estado, reg, semilla):
+def enemigo_de(estado, reg, semilla, opts=None):
     bioma = reg.get("bioma", "") if reg else ""
     r = riqueza(bioma)
     p = poder_equipo(estado["heroes"])
     var = 0.85 + rnd(str(estado.get("seed", SEED)) + ":enm:" + str(reg.get("id") if reg else 0) + ":" + str(semilla)) * 0.4
-    hp = _round(p * 2.4 * (0.7 + r * 0.3) * var)
-    return {"nombre": familia_enemigo(bioma), "hpMax": hp, "hp": hp,
-            "atk": max(2, _round(p * 0.22 * (0.8 + r * 0.3))), "spd": 12, "vivo": True}
+    jefe = bool(opts and opts.get("jefe"))
+    hp = _round(p * 2.4 * (0.7 + r * 0.3) * var * (3.0 if jefe else 1.0))
+    return {"nombre": ("Jefe: " if jefe else "") + familia_enemigo(bioma), "bioma": bioma, "jefe": jefe,
+            "hpMax": hp, "hp": hp, "atk": max(2, _round(p * 0.22 * (0.8 + r * 0.3) * (1.5 if jefe else 1))), "spd": 12, "vivo": True}
 
 
-def combate_solo(estado, semilla, mm=None):
+def combate_solo(estado, semilla, mm=None, opts=None):
     """Combate del equipo vs un enemigo del bioma, sin log (ARIA lo corre en segundo plano). PURO."""
     reg = region_actual(estado, mm)
-    equipo = [stats_heroe(k, estado["heroes"][k]) for k in HEROES if estado["heroes"].get(k)]
-    enemigo = enemigo_de(estado, reg, semilla)
+    equipo = [stats_heroe(k, estado["heroes"][k], estado.get("mejoras")) for k in HEROES if estado["heroes"].get(k)]
+    enemigo = enemigo_de(estado, reg, semilla, opts)
     turno, MAXT = 0, 40
 
     def dado(etq):
@@ -348,19 +463,30 @@ def combate_solo(estado, semilla, mm=None):
         turno += 1
     gana = not enemigo["vivo"]
     xp = _round(enemigo["hpMax"] * (0.3 if gana else 0.08))
-    return {"gana": gana, "xp": xp, "turnos": turno, "enemigo": enemigo["nombre"]}
+    return {"gana": gana, "jefe": enemigo["jefe"], "xp": xp, "turnos": turno,
+            "enemigo": enemigo["nombre"], "bioma": enemigo["bioma"], "enemHp": enemigo["hpMax"],
+            "reg": (reg.get("id") if reg else None)}
 
 
 def auto_batalla(carpeta, semilla, mm=None):
     """ARIA juega KODAMA sola: el equipo pelea; con victorias ARIA sube más (además del uptime). Devuelve (payload, resultado)."""
     s = cargar(carpeta)
-    res = combate_solo(s, semilla, mm)
+    ahora_ms = int(time.time() * 1000)
+    reg = region_actual(s, mm)
+    jefe = jefe_disponible(s, reg, ahora_ms)   # ARIA intenta el jefe semanal de su región
+    res = combate_solo(s, semilla, mm, {"jefe": True} if jefe else None)
     if res["gana"]:
         s["aria_victorias"] = s.get("aria_victorias", 0) + 1
+        if res["jefe"]:
+            s = marcar_jefe(s, reg, ahora_ms)
+            s["recursos"]["reliquias"] = s["recursos"].get("reliquias", 0) + 2
     s["heroes"] = sincronizar_aria(s["heroes"], _nivel_aria(s))   # tiempo + victorias
     log = s.get("aria_log", [])
-    log.append({"t": int(__import__("time").time()), "gana": res["gana"], "enemigo": res["enemigo"]})
+    log.append({"t": int(time.time()), "gana": res["gana"], "enemigo": res["enemigo"]})
     s["aria_log"] = log[-20:]
+    s = registrar_dataset(s, {"t": int(time.time()), "quien": "aria", "reg": res["reg"], "bioma": res["bioma"],
+                              "poder": poder_equipo(s["heroes"]), "enemigo": res["enemigo"], "enemHp": res["enemHp"],
+                              "jefe": res["jefe"], "gana": res["gana"], "turnos": res["turnos"], "xp": res["xp"]})
     guardar(carpeta, s)
     return payload_sync(s, "aria"), res
 
@@ -429,4 +555,46 @@ if __name__ == "__main__":
     assert pay2["t"] == "kodama" and "gana" in r2, "auto_batalla devuelve payload y resultado"
     s2 = cargar(d)
     assert "aria_log" in s2, "auto_batalla guarda el log de batallas"
-    print("kodama.py OK — motor idle + combate + sync, paridad con kodama.js")
+    assert "dataset" in s2 and len(s2["dataset"]) >= 1, "auto_batalla arma dataset para AURA"
+    # mejoras (árbol esencia/oro)
+    em = nuevo_estado(); em["recursos"] = {"esencia": 0, "oro": 500, "reliquias": 5}
+    assert puede_mejorar(em, "atk")["ok"], "puede mejorar con recursos"
+    em2, ok = mejorar(em, "atk")
+    assert ok and em2["mejoras"]["atk"] == 1 and em2["recursos"]["oro"] == 450, "mejorar gasta oro y sube tier"
+    pobre = nuevo_estado()
+    assert not puede_mejorar(pobre, "atk")["ok"] and mejorar(pobre, "atk")[1] is False, "sin recursos no mejora"
+    # las mejoras suben los stats de combate
+    base_at = stats_heroe("asagi", {"nivel": 5}, None)["atk"]
+    mejor_at = stats_heroe("asagi", {"nivel": 5}, {"atk": 5})["atk"]
+    assert mejor_at > base_at, "mejora atk sube el ataque"
+    # recompensa diaria con racha
+    e0 = nuevo_estado()
+    dia1, g1 = reclamar_diaria(e0, 1700000000000)
+    assert g1 and g1["racha"] == 1 and dia1["recursos"]["oro"] > 0, "primera diaria"
+    assert reclamar_diaria(dia1, 1700000000000)[1] is None, "no se reclama dos veces el mismo día"
+    dia2, g2 = reclamar_diaria(dia1, 1700000000000 + 86400000)
+    assert g2 and g2["racha"] == 2, "racha sube al día siguiente"
+    dia3, g3 = reclamar_diaria(dia1, 1700000000000 + 3 * 86400000)
+    assert g3 and g3["racha"] == 1, "racha se reinicia si hay hueco"
+    # jefe semanal por región
+    reg0 = region_actual(nuevo_estado())
+    assert jefe_disponible(nuevo_estado(), reg0, 1700000000000), "jefe disponible al inicio"
+    marc = marcar_jefe(nuevo_estado(), reg0, 1700000000000)
+    assert not jefe_disponible(marc, reg0, 1700000000000), "jefe ya derrotado esta semana"
+    assert jefe_disponible(marc, reg0, 1700000000000 + 8 * 86400000), "jefe vuelve la próxima semana"
+    # el jefe es más duro que el enemigo normal
+    ef = nuevo_estado()
+    for k in HEROES:
+        ef["heroes"][k]["nivel"] = 10
+    assert enemigo_de(ef, reg0, 1, {"jefe": True})["hpMax"] > enemigo_de(ef, reg0, 1)["hpMax"] * 2, "jefe triplica vida"
+    # dataset: registrar y fusionar sin duplicar
+    ds0 = registrar_dataset(nuevo_estado(), {"t": 1, "quien": "daniel", "enemigo": "X", "gana": True})
+    assert len(ds0["dataset"]) == 1, "registrar_dataset agrega"
+    fus_ds = fusionar_dataset(ds0["dataset"], [{"t": 1, "quien": "daniel", "enemigo": "X", "gana": True}, {"t": 2, "quien": "aria", "enemigo": "Y"}])
+    assert len(fus_ds) == 2, "fusionar_dataset deduplica por quien:t:enemigo"
+    # payload/fusión llevan mejoras y dataset
+    ps = payload_sync(em2, "asagi")
+    assert ps["mejoras"]["atk"] == 1, "payload lleva mejoras"
+    fu = fusionar(nuevo_estado(), {"t": "kodama", "de": "asagi", "mejoras": {"atk": 3, "hp": 0, "spd": 0}, "dataset": [{"t": 9, "quien": "daniel", "enemigo": "Z"}]})
+    assert fu["mejoras"]["atk"] == 3 and len(fu["dataset"]) == 1, "fusionar trae mejoras (máximo) y dataset"
+    print("kodama.py OK — motor idle + combate + mejoras/diaria/jefes/dataset, paridad con kodama.js")

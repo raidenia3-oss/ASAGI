@@ -48,6 +48,13 @@ except Exception:  # noqa: BLE001
     _kodama = None
     _KODAMA_OK = False
 
+try:
+    import kilo_pc as _kilo    # puente ARIA -> Kilo (VS Code): deja prompts/cola a Kilo
+    _KILO_OK = True
+except Exception:  # noqa: BLE001
+    _kilo = None
+    _KILO_OK = False
+
 ARIA_APP = Path(__file__).resolve().parent
 PROJECT_ROOT = ARIA_APP.parent
 
@@ -886,6 +893,12 @@ class LocalAIBrain:
                                         _kodama.recibir(str(ARIA_APP), json.loads(str(n.get("cuerpo") or "{}")))
                                     except Exception:
                                         pass
+                                elif str(n.get("tipo")) == "kilo" and _KILO_OK:
+                                    # ASAGI/Claude dejó un prompt para Kilo: ARIA abre VS Code y se lo pasa.
+                                    try:
+                                        _kilo.despachar(str(n.get("cuerpo") or "") or None)
+                                    except Exception:
+                                        pass
                             except Exception:
                                 pass
                         if len(self._enlace_nuevos) > 50:
@@ -904,6 +917,16 @@ class LocalAIBrain:
                         try:
                             import clave_ia as _cia
                             _cia.enviar_claves_extra()
+                        except Exception:
+                            pass
+                    # Kilo: si aparecen tareas NUEVAS en la cola, ARIA abre VS Code y se las pasa a Kilo.
+                    if _KILO_OK:
+                        try:
+                            _rp = _kilo.repo_cola()
+                            _np = len(_kilo.pendientes(_rp)) if _rp else 0
+                            if _np > getattr(self, "_kilo_pend", 0) and _np > 0:
+                                _kilo.despachar()   # TRIGGER: Kilo procesa la cola
+                            self._kilo_pend = _np
                         except Exception:
                             pass
                 except Exception:
@@ -982,6 +1005,11 @@ class LocalAIBrain:
                     return _kodama.tick_uptime(str(ARIA_APP), 0)
                 except Exception:
                     return {"ok": True}
+            if c.get("t") == "kilo" and _KILO_OK:        # ASAGI/Claude: deja un prompt a Kilo en VS Code
+                try:
+                    return _kilo.despachar(c.get("prompt"))
+                except Exception:
+                    return {"ok": False}
             if c.get("t") == "pregunta":         # ASAGI sin nube: ARIA responde al instante con su modelo local
                 try:
                     ans = self._pensar_texto(str(c.get("q") or ""))

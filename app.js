@@ -1244,6 +1244,12 @@ chatForm.addEventListener('submit', async (event) => {
     const RA = window.AsagiRacha, c = !reesc && RA && RA.parsear(text);
     if (c) { input.value = ''; RA.ejecutar(c, (m) => appendMessage('bot', m)); return; }
   }
+  // «La última vez que…» (idea de GapWise): «anota que hoy regué las plantas», «hace cuánto que no me corto el pelo», «mis últimas veces».
+  {
+    const UV = window.AsagiUltimaVez, c = !reesc && UV && UV.parsear(text);
+    const r = c && UV.hacer(c);
+    if (r) { input.value = ''; appendMessage('bot', r); return; }
+  }
   // Traer de vuelta un recuerdo (idea de NariYume): «qué recuerdas de mí», «recuérdame algo».
   {
     const RC = window.AsagiRecuerdo, c = !reesc && RC && RC.parsear(text);
@@ -3041,22 +3047,25 @@ renderBrainControls();
     function construir() {
       const ahora = Date.now();
       const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-      const nuevos = [];
+      const nuevos = [], ids = [];
       for (var i = 0; i < lista.length; i++) {
         var it = lista[i];
         if (reportados.has(it.id)) continue;
         if (!it.hecho && it.creado >= hoy.getTime()) {
           nuevos.push(it.texto + (it.cuando ? ' (' + it.etiqueta + ')' : ''));
-          reportados.add(it.id);
+          ids.push(it.id);
         }
       }
-      guardar();
-      return nuevos.length ? 'Hoy en el celular: ' + nuevos.join('; ') : null;
+      return nuevos.length ? { texto: 'Hoy en el celular: ' + nuevos.join('; '), ids: ids } : null;
     }
+    // Automático y callado: si no hay enlace con ARIA no escribe nada en el chat,
+    // y solo marca como reportado lo que de verdad salió (así se manda cuando haya enlace).
     async function enviar() {
       var res = construir();
       if (!res || !window._asagiEnlaceEnviar) return;
-      try { await window._asagiEnlaceEnviar(res); } catch (e) {}
+      try {
+        if (await window._asagiEnlaceEnviar(res.texto, { silencioso: true })) { res.ids.forEach(function (id) { reportados.add(id); }); guardar(); }
+      } catch (e) {}
     }
     setTimeout(enviar, 30000);
     setInterval(enviar, 24 * 60 * 60 * 1000);
@@ -5259,13 +5268,16 @@ if ('serviceWorker' in navigator) {
   }
 
   // Desde el chat: "dile a ARIA que ..."
-  window._asagiEnlaceEnviar = async function (texto) {
+  // opts.silencioso: envíos automáticos (bitácora) que no deben escribir en el chat. Devuelve true si salió.
+  window._asagiEnlaceEnviar = async function (texto, opts) {
+    const callado = !!(opts && opts.silencioso);
     if (!cli.vinculado()) {
-      appendMessage('bot', 'Aún no estoy enlazada con ARIA. Ábrelo en Estado → Enlace con ARIA.');
-      return;
+      if (!callado) appendMessage('bot', 'Aún no estoy enlazada con ARIA. Ábrelo en Estado → Enlace con ARIA.');
+      return false;
     }
     const r = await enviar('nota', texto);
-    appendMessage('bot', r.ok ? '📡 Enviado a ARIA: ' + texto : '📡 ' + r.texto);
+    if (!callado) appendMessage('bot', r.ok ? '📡 Enviado a ARIA: ' + texto : '📡 ' + r.texto);
+    return !!r.ok;
   };
 
   const token = $('enl-token'), codigo = $('enl-codigo'), msg = $('enl-msg');

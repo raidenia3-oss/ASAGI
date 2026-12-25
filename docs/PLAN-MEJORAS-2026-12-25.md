@@ -21,7 +21,7 @@ Dueño: **[Claude]** lo hago yo · **[ARIA]** corre sola en la PC · **[Kilo]** 
 - **P0 [ARIA/Daniel]** Cerebro: Phi-4-mini 3.8B / Qwen3 4B como modelo por defecto; Qwen3 8B como modo "calidad" opcional (más lento). Sin dependencia nueva (llama.cpp). Daniel aprueba el modelo.
 - ~~Exponer en ASAGI lo que solo ARIA puede (resumen de video, informes, crear webs, Gmail)~~ ✅ ya estaban (navegador.js/correo); **añadido el comando «kilo: …» desde el celular** (kilo-celular.js) para mandarle tareas a Kilo por el enlace.
 - **P1 [Kilo]** Orb visual `nucleo_v2.py` (PyQt5 puro, QPainter/animación), paleta fija, relojes 12h. Verificación en vivo = Kilo.
-- **P2 [Claude]** ARIA en CI: correr las auto-pruebas de los módulos puros de `aria/` (kodama, kilo_pc, clave_ia) en GitHub Actions, no solo compilar.
+- ~~ARIA en CI: auto-pruebas de los módulos puros de aria/ (kodama, kilo_pc, clave_ia)~~ ✅ `scripts/pruebas_aria.py` corre en build-apk.yml tras py_compile; si falla, no hay APK.
 - **P2 [ARIA]** Memoria SQLite+FTS5: verificar arranque con el flag encendido (hoy apagado).
 
 ## 3. Enlace ASAGI↔ARIA (ya robusto)

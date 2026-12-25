@@ -1629,6 +1629,8 @@ chatForm.addEventListener('submit', async (event) => {
     window.AsagiKodama.abrir();
     return;
   }
+  // Dinero: detecta y analiza tus apps de dinero del celular y trae el plan de monetización (honesto).
+  if (window.AsagiDinero) { const cdin = window.AsagiDinero.parsear(text); if (cdin) { window.AsagiDinero.ejecutar(cdin, (m) => appendMessage('bot', m)); return; } }
   // Panel de uso (dashboard estilo JARVIS: conversaciones, mensajes, % por voz, últimos 7 días).
   if (window.AsagiUso && window.AsagiUso.parsear(text)) { window.AsagiUso.abrir(); return; }
   // Hub de conexiones (lo conectado en color, lo que falta en gris).

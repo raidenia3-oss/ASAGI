@@ -919,14 +919,16 @@ class LocalAIBrain:
                             _cia.enviar_claves_extra()
                         except Exception:
                             pass
-                    # Kilo: si aparecen tareas NUEVAS en la cola, ARIA abre VS Code y se las pasa a Kilo.
+                    # Kilo: si hay tareas en la cola, ARIA abre VS Code y se las pasa (con reintento y tope).
                     if _KILO_OK:
                         try:
                             _rp = _kilo.repo_cola()
-                            _np = len(_kilo.pendientes(_rp)) if _rp else 0
-                            if _np > getattr(self, "_kilo_pend", 0) and _np > 0:
-                                _kilo.despachar()   # TRIGGER: Kilo procesa la cola
-                            self._kilo_pend = _np
+                            if _rp:
+                                _firma = _kilo.firma_cola(_rp)
+                                _go, _est = _kilo.decidir_despacho(_kilo.cargar_estado(_rp), _firma, int(time.time()))
+                                if _go:
+                                    _kilo.log(_rp, "despacho auto -> " + str(_kilo.despachar()))
+                                _kilo.guardar_estado(_rp, _est)
                         except Exception:
                             pass
                 except Exception:

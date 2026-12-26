@@ -469,6 +469,33 @@ class OrbWidget(QWidget):
         self._color = aspect_color(aspect, self._state)
         self.update()
 
+    def responder_hablando(self, fallback_ms: int = 2500):
+        """Pulsa en 'responding' MIENTRAS la voz real suena (voz_local.hablando()),
+        como Rin/NariYume. Si la voz está apagada, usa el temporizador de respaldo.
+        Así el orb no se apaga a mitad de una frase larga de voz premium."""
+        self.set_state("responding")
+
+        def _voz_activa():
+            try:
+                import voz_local
+                return voz_local.hablando()
+            except Exception:
+                return False
+
+        def _reposo():
+            if self._state == "responding":
+                self.set_state("idle")
+
+        def _vigilar(restante):
+            if _voz_activa():
+                QTimer.singleShot(200, lambda: _vigilar(fallback_ms))  # sigue hablando
+            elif restante > 0:
+                QTimer.singleShot(200, lambda: _vigilar(restante - 200))  # espera a que arranque
+            else:
+                _reposo()
+
+        QTimer.singleShot(200, lambda: _vigilar(fallback_ms))
+
     def set_state(self, state: str):
         self._state = state
         self._color = aspect_color(self._aspect, state)
@@ -1501,11 +1528,11 @@ class ChatWindow(QMainWindow):
             pass
         # También sale en la OSD: lo que ARIA hace sola tiene que verse.
         self._append_osd(text)
-        self.orb.set_state("responding")
+        self.orb.responder_hablando(2500)
         self.status_dot.setStyleSheet(f"color: {C_ACCENT_CYAN_BRIGHT}; font-size: 10px;")
         self.status_label.setText("Hablando sola...")
         self.status_label.setStyleSheet(f"color: {C_ACCENT_CYAN_BRIGHT}; font-size: 11px; font-family: 'Segoe UI';")
-        QTimer.singleShot(2500, lambda: (self.orb.set_state("idle"),
+        QTimer.singleShot(2500, lambda: (
             self.status_dot.setStyleSheet(f"color: {C_SUCCESS}; font-size: 10px;"),
             self.status_label.setText("Listo"),
             self.status_label.setStyleSheet(f"color: {C_TEXT_SECONDARY}; font-size: 11px; font-family: 'Segoe UI';")))
@@ -2726,8 +2753,7 @@ class EvolutionPanel(QWidget):
                 }) if False else None
                 # Simular sacrifice (lógica real está en el núcleo Python)
                 self._append_osd(f"Sacrifice: {chain['name']} → {chain['next'] or 'completa'}")
-                self.orb.set_state("responding")
-                QTimer.singleShot(1200, lambda: self.orb.set_state("idle"))
+                self.orb.responder_hablando(1200)
                 self._refresh()
                 return
         self._append_osd("No hay sacrifice disponible en este momento")

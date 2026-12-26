@@ -2557,6 +2557,29 @@ ensureWelcomeMessage();
 setActiveSection('launcher');            // siempre arranca en la casa
 renderBrainControls();
 
+// --- Vínculo visible: chip bajo el avatar (confianza que crece con el uso, tono de equipo) ---
+(function initVinculo() {
+  const chip = document.getElementById('vinculo-chip');
+  const txt = document.getElementById('vinculo-txt');
+  const bar = document.getElementById('vinculo-bar');
+  if (!chip || !window.AsagiVinculo) return;
+  const leer = () => { try { return JSON.parse(localStorage.getItem('asagi-vinculo') || '{}'); } catch (e) { return {}; } };
+  function refrescar() {
+    try {
+      const pr = window.AsagiVinculo.progreso((leer().puntos) || 0);
+      txt.textContent = 'VÍNCULO · ' + pr.nivel.nombre.toUpperCase();
+      bar.style.width = Math.round((pr.fraccion || 0) * 100) + '%';
+      chip.title = pr.siguiente
+        ? ('Vínculo: ' + pr.nivel.nombre + '. Faltan ' + pr.faltan + ' para "' + pr.siguiente.nombre + '". Crece cuando vuelves cada día.')
+        : ('Vínculo al máximo: ' + pr.nivel.nombre + '.');
+      chip.hidden = false;
+    } catch (_) {}
+  }
+  window._asagiVinculoRefrescar = refrescar;
+  chip.addEventListener('click', () => { try { if (window._asagiAvatarEstado) { window._asagiAvatarEstado('feliz'); setTimeout(() => window._asagiAvatarEstado('reposo'), 1800); } } catch (_) {} refrescar(); });
+  refrescar();
+})();
+
 // --- Avatar vivo del asistente: respira, piensa y mueve la boca al hablar ---
 (function initAvatar() {
   if (!window.AsagiAvatar) return;
@@ -2567,8 +2590,9 @@ renderBrainControls();
   let av = null;
   try { av = window.AsagiAvatar.crearAvatar(cv); } catch (e) { return; }
   window._asagiAvatar = av;
+  const wrap = document.getElementById('avatar-wrap');
   window._asagiAvatarEstado = function (e) {
-    try { av.setEstado(e); if (lbl) lbl.textContent = NOM[e] || e; } catch (_) {}
+    try { av.setEstado(e); if (lbl) lbl.textContent = NOM[e] || e; if (wrap) wrap.dataset.estado = e; } catch (_) {}
   };
   // Refleja el habla real (speechSynthesis) en la etiqueta, sin forzar estado.
   setInterval(function () {

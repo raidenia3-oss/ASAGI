@@ -85,8 +85,16 @@ def _piper_ok():
         return False
 
 
+def _nube_ok():
+    try:
+        import voz_nube
+        return voz_nube.listo()
+    except Exception:
+        return False
+
+
 def disponible():
-    if _piper_ok():
+    if _nube_ok() or _piper_ok():
         return True
     try:
         import pyttsx3  # noqa: F401
@@ -177,6 +185,28 @@ def hablar(texto, personaje="aria", rol="default"):
         with _lock:
             if mi != _gen:
                 return
+            # Voz premium de nube (ElevenLabs/Gemini por el Gateway) si hay key; si
+            # falla (sin red, modelo caido), cae a Piper y luego a SAPI. Nunca sin voz.
+            if _nube_ok():
+                try:
+                    import voz_nube
+                    _hablando_ahora[0] = True
+                    vel = _ritmo_para(personaje, rol) / 175.0
+                    sono = False
+                    for f in frases(texto):
+                        if mi != _gen:
+                            break
+                        if voz_nube.decir_frase(f, sigue=lambda: mi == _gen, velocidad=vel):
+                            sono = True
+                        else:
+                            sono = False
+                            break
+                    if sono:
+                        return
+                except Exception:
+                    pass
+                finally:
+                    _hablando_ahora[0] = False
             # Voz natural (Piper) si ya se instaló; si falla, sigue con la de Windows.
             if _piper_ok():
                 try:

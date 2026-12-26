@@ -223,6 +223,22 @@ chat.addEventListener('click', (e) => {
   } else { inp.value = f; chatForm.requestSubmit(); }
 });
 
+// Caja con la contraseña generada + botón Copiar. Tras cerrar ASAGI ya no existe (nunca se guardó).
+function cajaSecreto(id) {
+  const v = (window._asagiSecretos || {})[id], caja = document.createElement('div');
+  caja.className = 'secreto-caja';
+  if (!v) { caja.classList.add('ido'); caja.textContent = 'Ya no se muestra: no la guardé.'; return caja; }
+  const val = document.createElement('code'); val.className = 'secreto-valor'; val.textContent = v;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'secreto-copiar'; b.textContent = 'Copiar';
+  b.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    try { await navigator.clipboard.writeText(v); b.textContent = 'Copiada ✓'; }
+    catch (err) { try { const r = document.createRange(); r.selectNodeContents(val); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e2) {} b.textContent = 'Mantén presionado para copiar'; }
+  });
+  caja.appendChild(val); caja.appendChild(b);
+  return caja;
+}
+
 function renderMessages() {
   // con conversación empezada, la cabecera se compacta para dar espacio al chat
   try {
@@ -246,6 +262,7 @@ function renderMessages() {
     else textEl.textContent = _txt;
     if (message.img) { const im = document.createElement('img'); im.src = message.img; im.alt = 'captura de pantalla'; im.className = 'msg-img'; im.loading = 'lazy'; textEl.appendChild(im); }
     bubble.appendChild(textEl);
+    if (message.secreto) bubble.appendChild(cajaSecreto(message.id));
     // mensajes largos de ASAGI: se ven ~14 líneas y un «Ver más» (el chat no se vuelve una pared de texto)
     if (message.sender === 'bot' && !message.herr && !message.mono && (_txt.split('\n').length > 16 || _txt.length > 1100)) {
       window._asagiAbiertos = window._asagiAbiertos || {};
@@ -653,13 +670,15 @@ function soltarAvisos() {
   } catch (e) {}
 }
 setTimeout(soltarAvisos, 20000); setInterval(soltarAvisos, 10 * 60000);
-function appendMessage(sender, text) {
+function appendMessage(sender, text, opts) {
   const message = {
     id: uid(),
     sender,
     text,
     time: horaCorta()
   };
+  // un secreto (contraseña generada) vive SOLO en la RAM: no va al historial, ni a la memoria, ni a la voz
+  if (opts && opts.secreto) { message.secreto = true; (window._asagiSecretos = window._asagiSecretos || {})[message.id] = String(opts.secreto); }
   // resultado de una herramienta que ASAGI usó sola (clima, búsqueda…): se muestra compacto
   if (sender === 'bot' && window._asagiHerr > 0) message.herr = true;
   if (sender === 'bot' && window._asagiMono > 0) { message.mono = true; window._asagiMono--; }
@@ -1706,6 +1725,13 @@ chatForm.addEventListener('submit', async (event) => {
       return;
     }
   }
+  // Contraseñas sin internet (idea de KeePassDX): «genera una contraseña», «frase clave», «pin de 6». No se guardan.
+  // Va ANTES del Constructor: si no, «hazme una contraseña» se iba a construir código.
+  {
+    const PW = window.AsagiContrasena, c = PW && PW.parsear(text);
+    if (c) { const g = PW.generar(c); appendMessage('bot', PW.texto(c, g), { secreto: g.valor }); return; }
+  }
+
   // Constructor: «construye/créame/hazme X» -> el cerebro arma código y el intérprete lo corre (o un plan).
   // (antes del constructor: «arma mi menú…» no es «construye algo»)
   // Menú de la semana (sin internet): «el lunes cocino lomo saltado», «qué cocino hoy», «mi menú», «arma mi menú de la semana».
@@ -2284,7 +2310,7 @@ chatForm.addEventListener('submit', async (event) => {
     if (c && c.accion === 'parar') { OV.parar(); appendMessage('bot', '🔇 Listo, sonido apagado.'); return; }
     if (c && c.accion === 'fondos') {
       const decir = tareaDecir();
-      decir('🔎 Busco fondos libres de «' + c.q + '»…');
+      decir('🔎 Busco fondos libres de “' + c.q + '”…');
       OV.imagenes(c.q).then((rs) => {
         if (!rs.length) { decir('No encontré fondos de «' + c.q + '». Prueba con otra palabra (en inglés suele haber más).'); return; }
         OV.mostrarFondos(c.q, rs, async (r) => {

@@ -3097,8 +3097,23 @@ window.addEventListener('beforeunload', () => {
 });
 
 if ('serviceWorker' in navigator) {
+  // Auto-actualización de la PWA/web: cuando el repo cambia (nuevo sw.js), el SW nuevo
+  // toma el control y la app se recarga SOLA una vez. Así cada cambio del repo se aplica
+  // sin que Daniel reinstale ni toque nada. (En el APK, el OTA de actualizador.js hace lo suyo.)
+  const _habiaControl = !!navigator.serviceWorker.controller;
+  let _recargando = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (_recargando || !_habiaControl) return;   // salta la primera instalación (sin control previo)
+    _recargando = true;
+    try { location.reload(); } catch (e) {}
+  });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
+    navigator.serviceWorker.register('./sw.js').then((reg) => {
+      if (!reg) return;
+      try { reg.update(); } catch (e) {}
+      // revisa si hay versión nueva cada 30 min mientras la app está abierta
+      setInterval(() => { try { reg.update(); } catch (e) {} }, 30 * 60 * 1000);
+    }).catch(() => {
       // El registro falla silenciosamente si el entorno no lo permite.
     });
   });

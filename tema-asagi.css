@@ -675,6 +675,10 @@ body::after {
 .acordeon-header.abierto::after { transform: rotate(180deg); }
 .acordeon-body { padding: 0 14px 12px; max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
 .acordeon-body.abierto { max-height: 2000px; }
+/* cerrado no deja una franja suelta debajo del título (el relleno de abajo se veía como barra) */
+.acordeon-body:not(.abierto) { padding-bottom: 0; }
+/* la tilde de las mayúsculas (RÁPIDOS, DÍA) no se corta arriba: el contenedor tiene overflow hidden */
+.panel-header-text .eyebrow { line-height: 1.5; }
 .acordeon-pie { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 215, 0, 0.18); text-align: right; }
 .acordeon-pie button { min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255, 215, 0, 0.35); background: transparent; color: #FFD700; font: inherit; font-size: 0.9rem; cursor: pointer; }
 .acordeon-pie button:hover { background: rgba(255, 215, 0, 0.1); }

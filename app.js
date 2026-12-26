@@ -1244,6 +1244,11 @@ chatForm.addEventListener('submit', async (event) => {
     const RA = window.AsagiRacha, c = !reesc && RA && RA.parsear(text);
     if (c) { input.value = ''; RA.ejecutar(c, (m) => appendMessage('bot', m)); return; }
   }
+  // Lista de deseos y regalos (idea de cmintey/wishlist): «quiero comprar audífonos de 150 soles», «mis deseos», «regalo para mamá: perfume 80 soles».
+  {
+    const DE = window.AsagiDeseos, c = !reesc && DE && DE.parsear(text);
+    if (c) { input.value = ''; appendMessage('bot', DE.hacer(c)); return; }
+  }
   // Traer de vuelta un recuerdo (idea de NariYume): «qué recuerdas de mí», «recuérdame algo».
   {
     const RC = window.AsagiRecuerdo, c = !reesc && RC && RC.parsear(text);

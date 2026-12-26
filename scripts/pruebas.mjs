@@ -535,6 +535,20 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(/sin racha/.test(RA.render({ racha: 0, record: 0, total: 0 })), 'racha: jardín vacío');
   ok(/\+5/.test(RA.render({ racha: 35, record: 35, total: 50 })), 'racha: tope de flores +N'); }
 
+// Lista de deseos y regalos (idea de cmintey/wishlist)
+{ const DE = R('deseos.js');
+  const a = DE.parsear('quiero comprar audífonos de 150 soles'); ok(a.tipo === 'agregar' && a.texto === 'audífonos' && a.precio === 150, 'deseos: agrega con precio');
+  const g = DE.parsear('regalo para mamá: perfume 80 soles'); ok(g.para === 'mamá' && g.texto === 'perfume' && g.precio === 80, 'deseos: regalo para alguien');
+  ok(DE.parsear('regalo para mi papá una billetera de S/ 60').precio === 60, 'deseos: precio con S/');
+  ok(DE.parsear('quiero comprar la play 5').precio === null, 'deseos: número que no es precio');
+  ok(DE.parsear('mis deseos').tipo === 'ver' && DE.parsear('qué le regalo a mamá').para === 'mamá', 'deseos: ver');
+  ok(DE.parsear('ya compré pan') === null && DE.parsear('hay que comprar leche') === null && DE.parsear('qué hora es') === null, 'deseos: no pisa la lista de compras');
+  let l = []; const run = (f) => { const r = DE.aplicar(l, DE.parsear(f), 1); l = r.lista; return r.texto; };
+  run('quiero comprar audífonos de 150 soles'); run('regalo para mamá: perfume 80 soles'); run('quiero comprar una mochila');
+  const v = run('mis deseos'); ok(/\(3\)/.test(v) && /Total: S\/ 230 \(1 sin precio\)/.test(v) && /Audífonos — S\/ 150/.test(v), 'deseos: lista con total');
+  ok(/¡Deseo cumplido: perfume para mamá!/.test(run('ya compré el regalo de mamá')), 'deseos: regalo cumplido');
+  ok(/Quité «mochila»/.test(run('quita mochila de mis deseos')) && /\(1\)/.test(run('mis deseos')), 'deseos: quitar'); }
+
 // Traer de vuelta un recuerdo
 { const RC = R('recuerdo.js'); const now = Date.now(), S = now / 1000;
   ok(RC.parsear('qué recuerdas de mí').tipo === 'traer' && RC.parsear('recuérdame algo').tipo === 'traer', 'recuerdo: comandos');

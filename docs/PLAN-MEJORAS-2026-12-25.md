@@ -27,7 +27,7 @@ Dueño: **[Claude]** lo hago yo · **[ARIA]** corre sola en la PC · **[Kilo]** 
 ## 3. Enlace ASAGI↔ARIA (ya robusto)
 - **Hecho:** auto-emparejado, auto-sync (gist 45s con backoff, LAN 15s), envíos encolados offline, KODAMA por ambos canales, claves auto-reenviadas, puente a Kilo con auto-sanación y aviso.
 - ~~Comando «kilo: …» desde el celular~~ ✅ (kilo-celular.js, 283/283 pruebas).
-- **P2 [Claude]** Panel de estado del enlace en ASAGI (último sync, canal activo, cola de Kilo).
+- ~~Panel de estado del enlace en ASAGI (canal activo, cola de Kilo)~~ ✅ comando «estado del enlace»/«cola de kilo» (panel-enlace.js) + handler `kilo-estado` en ARIA.
 
 ## 4. KODAMA (juego idle — también monetiza)
 - **P1 [Claude]** Contenido: jefes por región (semanal), reliquias que suben stats (ya hay recurso 'reliquias'), árbol de mejoras con esencia/oro.

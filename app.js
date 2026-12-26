@@ -2594,8 +2594,9 @@ renderBrainControls();
   let av = null;
   try { av = window.AsagiAvatar.crearAvatar(cv); } catch (e) { return; }
   window._asagiAvatar = av;
+  const wrap = document.getElementById('avatar-wrap');
   window._asagiAvatarEstado = function (e) {
-    try { av.setEstado(e); if (lbl) lbl.textContent = NOM[e] || e; } catch (_) {}
+    try { av.setEstado(e); if (lbl) lbl.textContent = NOM[e] || e; if (wrap) wrap.dataset.estado = e; } catch (_) {}
   };
   // Refleja el habla real (speechSynthesis) en la etiqueta, sin forzar estado.
   setInterval(function () {

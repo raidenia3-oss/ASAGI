@@ -725,7 +725,10 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(!(BR.parsearClaves('inventado: xxx').length), 'cerebro: ignora proveedores desconocidos');
   // Vercel AI Gateway: proveedor unificado (una clave → Gemini Flash y más)
   ok(BR.PROVEEDORES && BR.PROVEEDORES.vercel && /ai-gateway\.vercel\.sh/.test(BR.PROVEEDORES.vercel.url), 'cerebro: existe el proveedor Vercel AI Gateway');
-  ok(BR.parsearClaves('vercel: vck_abc123').some(c => c.prov === 'vercel'), 'cerebro: acepta la clave del AI Gateway'); }
+  ok(BR.parsearClaves('vercel: vck_abc123').some(c => c.prov === 'vercel'), 'cerebro: acepta la clave del AI Gateway');
+  // Con la key de Vercel, el router suma Nemotron (1M contexto, gratis) sin key nueva
+  const nube = BR.armarNube({ clavesExtra: 'vercel: vck_abc123' }, {});
+  ok(nube && typeof nube.remotoFn === 'function' && nube.hay >= 2, 'cerebro: Nemotron entra con la key de Vercel (sin key nueva)'); }
 
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

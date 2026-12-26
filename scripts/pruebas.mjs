@@ -694,7 +694,10 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const cl = BR.parsearClaves ? BR.parsearClaves('nvidia: nvapi-abc\ncohere: co-xyz\nzhipu: zp-123\ngroq: gsk_1') : [];
   const provs = cl.map(c => c.prov);
   ok(provs.includes('nvidia') && provs.includes('cohere') && provs.includes('zhipu') && provs.includes('groq'), 'cerebro: acepta los proveedores gratis nuevos');
-  ok(!(BR.parsearClaves('inventado: xxx').length), 'cerebro: ignora proveedores desconocidos'); }
+  ok(!(BR.parsearClaves('inventado: xxx').length), 'cerebro: ignora proveedores desconocidos');
+  // Vercel AI Gateway: proveedor unificado (una clave → Gemini Flash y más)
+  ok(BR.PROVEEDORES && BR.PROVEEDORES.vercel && /ai-gateway\.vercel\.sh/.test(BR.PROVEEDORES.vercel.url), 'cerebro: existe el proveedor Vercel AI Gateway');
+  ok(BR.parsearClaves('vercel: vck_abc123').some(c => c.prov === 'vercel'), 'cerebro: acepta la clave del AI Gateway'); }
 
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

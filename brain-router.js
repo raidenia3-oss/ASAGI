@@ -145,7 +145,11 @@
     const lista = function(v){ return String(v || '').split(/[,\s]+/).map(function(x){ return x.trim(); }).filter(Boolean); };
     const extra = parsearClaves(b.clavesExtra);
     const gem = lista(b.geminiKey).map(function(k){ return { prov:'gemini', key:k, modelo:'' }; }).concat(extra.filter(function(c){ return c.prov === 'gemini'; }));
-    const rem = lista(b.mistralKey).map(function(k){ return { prov:'mistral', key:k, modelo:(opts && opts.modeloMistral) || '' }; })
+    // Con la MISMA key de Vercel, suma a Nemotron (open-weights, 1M de contexto) como primer
+    // cerebro de nube para tareas difíciles: la versión Lightning Free no gasta créditos.
+    const vck = (extra.find(function(c){ return c.prov === 'vercel' && !c.modelo; }) || {}).key;
+    const nemo = vck ? [{ prov:'vercel', key: vck, modelo: (opts && opts.modeloNemotron) || 'nvidia/nemotron-3.5-lightning-free' }] : [];
+    const rem = nemo.concat(lista(b.mistralKey).map(function(k){ return { prov:'mistral', key:k, modelo:(opts && opts.modeloMistral) || '' }; }))
       .concat(extra.filter(function(c){ return c.prov !== 'gemini'; }))
       .concat(lista(b.atriaKey).map(function(k){ return { prov:'atria', key:k, modelo:'' }; }));
     // si un lado no tiene keys, usa las del otro como respaldo

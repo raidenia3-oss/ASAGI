@@ -495,6 +495,18 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(PE.racha(manana.getTime() - DIA, manana, 6).hito === true && /semana/.test(PE.carta(7)), 'persona: hito 7 da carta');
   ok(PE.animo(noche, 0) === 'nocturna' && PE.animo(noche, noche.getTime() - 3 * DIA) === 'reencuentro', 'persona: ánimo'); }
 
+// Vínculo: confianza que crece lento (slow burn), tono de equipo, paridad con Python
+{ const V = R('vinculo.js'); const T0 = 1700000000000;
+  ok(V.nivel(0).id === 'nueva' && V.nivel(20).id === 'enlace' && V.nivel(300).id === 'nucleo', 'vínculo: niveles por puntos');
+  let e = V.nuevo(); for (let i = 0; i < 10; i++) e = V.sumar(e, T0, 1).estado;
+  ok(e.puntos === V.TOPE_DIA, 'vínculo: tope diario (sube lento)');
+  ok(V.sumar(e, T0 + V.DIA, 3).estado.puntos === V.TOPE_DIA + 3, 'vínculo: al día siguiente suma otra vez');
+  const sub = V.sumar({ puntos: 19, ultDia: null, ganadoHoy: 0 }, T0, 1);
+  ok(sub.subioNivel === true && sub.nivel.id === 'enlace', 'vínculo: detecta subida de nivel');
+  ok(V.tono(0) && V.tono(300) && V.tono(0) !== V.tono(300), 'vínculo: tono por nivel');
+  ok(V.reset().puntos === 0, 'vínculo: reset borra (editable, como Rin)');
+  ok(V.progreso(30).siguiente.id === 'confianza' && V.progreso(30).fraccion > 0 && V.progreso(30).fraccion < 1, 'vínculo: progreso al siguiente nivel'); }
+
 // Focus Timer / Estudia conmigo
 { const EF = R('enfoque.js');
   ok(EF.parsear('estudia conmigo').mins === 25, 'enfoque: default 25 min');

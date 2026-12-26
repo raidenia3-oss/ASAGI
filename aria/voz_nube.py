@@ -28,14 +28,46 @@ except Exception:
 _BASE = "https://ai-gateway.vercel.sh/v1/audio/speech"
 _lock = threading.Lock()
 
-# Candidatos por defecto, en orden de preferencia (calidad -> gratis). El primero que
-# devuelve audio se guarda como preferido. Voz ElevenLabs "Rachel" (multilingue, sirve
-# para espanol); Gemini "Kore"; fish-audio gratis sin voz fija.
+# Candidatos de modelo, en orden de preferencia (calidad -> gratis). El primero que
+# devuelve audio se recuerda. La VOZ se elige por personaje (abajo), no es fija.
 _CANDIDATOS = [
-    {"model": "elevenlabs/eleven-multilingual-v2", "voice": "21m00Tcm4TlvDq8ikWAM"},
-    {"model": "google/gemini-3.8-flash-tts", "voice": "Kore"},
-    {"model": "fish-audio/s3-pro-free", "voice": ""},
+    {"model": "elevenlabs/eleven-multilingual-v2"},
+    {"model": "google/gemini-3.8-flash-tts"},
+    {"model": "fish-audio/s3-pro-free"},
 ]
+
+# Voz premium por personaje/rol (los mismos personajes de voz_local.py), por modelo.
+# ElevenLabs: voice_id de voces stock. Gemini: nombres de voces prearmadas.
+# fish-audio: sin seleccion fija (usa su voz por defecto).
+_VOCES = {
+    "elevenlabs/eleven-multilingual-v2": {
+        ("aria", "ciel"): "21m00Tcm4TlvDq8ikWAM",        # Rachel - serena, estandar
+        ("aria", "gran_sabio"): "AZnzlk1XvdvUeBnXmlld",  # Domi - firme, autoritaria (el Gran Sabio)
+        ("aria", "raphael"): "AZnzlk1XvdvUeBnXmlld",     # Domi - firme
+        ("aria", "echidna"): "EXAVITQu4vr4xnSDxMaL",     # Bella - suave, susurrante
+        ("aria", "iroha"): "MF3mGyEYCl7XYWbV9V6O",       # Elli - joven, juguetona
+        ("aria", "default"): "21m00Tcm4TlvDq8ikWAM",     # Rachel
+        ("asagi", "lieselotte"): "AZnzlk1XvdvUeBnXmlld", # Domi - seria
+        ("asagi", "asagi_aiba"): "EXAVITQu4vr4xnSDxMaL", # Bella - cercana
+        ("asagi", "levi_kazama"): "TxGEqnHWrfWFTfGW9XjX",# Josh - masculina, alegre
+        ("asagi", "default"): "21m00Tcm4TlvDq8ikWAM",    # Rachel
+    },
+    "google/gemini-3.8-flash-tts": {
+        ("aria", "ciel"): "Kore", ("aria", "gran_sabio"): "Charon",
+        ("aria", "raphael"): "Charon", ("aria", "echidna"): "Aoede",
+        ("aria", "iroha"): "Leda", ("aria", "default"): "Kore",
+        ("asagi", "lieselotte"): "Kore", ("asagi", "asagi_aiba"): "Aoede",
+        ("asagi", "levi_kazama"): "Puck", ("asagi", "default"): "Kore",
+    },
+}
+
+
+def _voz_para(modelo, personaje, rol):
+    mapa = _VOCES.get(modelo)
+    if not mapa:
+        return ""
+    p, r = (personaje or "aria").lower(), (rol or "default").lower()
+    return mapa.get((p, r)) or mapa.get((p, "default")) or mapa.get(("aria", "default")) or ""
 
 
 def _dir_datos():
@@ -119,26 +151,29 @@ def _pedir(modelo, voz, texto, key, timeout=20):
     return audio
 
 
-def sintetizar(texto, ruta, timeout=20):
-    """Escribe un archivo de audio con la frase. Devuelve el (modelo,voz) usado o None."""
+def sintetizar(texto, ruta, personaje="aria", rol="default", timeout=20):
+    """Escribe un archivo de audio con la frase, con la voz del personaje. Devuelve el
+    candidato usado o None."""
     key = _key()
     if not key:
         return None
     for cand in _candidatos():
+        modelo = cand.get("model")
+        voz = _voz_para(modelo, personaje, rol)
         try:
-            audio = _pedir(cand.get("model"), cand.get("voice", ""), texto, key, timeout)
+            audio = _pedir(modelo, voz, texto, key, timeout)
         except Exception:
             continue
         with open(ruta, "wb") as f:
             f.write(audio)
         cfg = _cfg()
-        cfg["ultimo_ok"] = cand
+        cfg["ultimo_ok"] = {"model": modelo}
         _guardar_cfg(cfg)
         return cand
     return None
 
 
-def decir_frase(texto, sigue=lambda: True, velocidad=1.0):
+def decir_frase(texto, sigue=lambda: True, velocidad=1.0, personaje="aria", rol="default"):
     """Sintetiza por la nube y reproduce. Devuelve True si sono; False para que
     voz_local caiga a Piper/SAPI. `sigue() -> False` corta la reproduccion."""
     texto = (texto or "").strip()
@@ -149,7 +184,7 @@ def decir_frase(texto, sigue=lambda: True, velocidad=1.0):
         fd, ruta = tempfile.mkstemp(suffix=".wav", prefix="aria_nube_")
         os.close(fd)
         try:
-            if sintetizar(texto, ruta) is None:
+            if sintetizar(texto, ruta, personaje, rol) is None:
                 return False
             if not sigue():
                 return True
@@ -182,6 +217,12 @@ if __name__ == "__main__":
     assert isinstance(_CANDIDATOS, list) and _CANDIDATOS
     cands = _candidatos()
     assert cands and all("model" in c for c in cands)
+    # Voz por personaje: distinta para echidna (susurrante) vs iroha (juguetona), y fallback.
+    el = "elevenlabs/eleven-multilingual-v2"
+    assert _voz_para(el, "aria", "echidna") != _voz_para(el, "aria", "iroha"), "cada personaje, su voz"
+    assert _voz_para(el, "asagi", "levi_kazama") != _voz_para(el, "aria", "ciel"), "ASAGI distinto de ARIA"
+    assert _voz_para(el, "aria", "desconocido"), "rol desconocido cae a la voz por defecto"
+    assert _voz_para("modelo/inexistente", "aria", "ciel") == "", "modelo sin mapa -> sin voz fija"
     # Sin key -> no listo, decir_frase devuelve False sin reventar.
     if not _key():
         assert listo() is False

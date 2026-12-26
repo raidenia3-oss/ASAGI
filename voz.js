@@ -70,6 +70,7 @@ function _vozEs() {
 
 // Corta la voz al instante (web + nativo). Impura. La usa el "barge-in" y app.js al enviar.
 function detener() {
+  try { if (typeof window !== 'undefined' && window._asagiAudioNube) { window._asagiAudioNube.pause(); window._asagiAudioNube = null; } } catch (e) {}
   try { if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
   try { var N = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiHablar;
     if (N) (N.detener || N.parar || N.stop || function () {}).call(N); } catch (e) {}
@@ -95,6 +96,78 @@ function _armarInterrupcion() {
 // Habla el texto si corresponde. Impura (usa el sintetizador).
 //   opts: { habilitado, sigilo, audifonos, lang, rate, pitch, speak }
 //   speak(texto,opts) opcional; si no, usa window.speechSynthesis.
+// Lee la clave del Vercel AI Gateway que ya guarda brain-router (misma del cerebro).
+function _claveGateway() {
+  try {
+    var st = JSON.parse(localStorage.getItem('asagi-state-v2') || '{}');
+    var lineas = ((st.brain && st.brain.clavesExtra) || '').split('\n');
+    for (var i = 0; i < lineas.length; i++) {
+      var m = lineas[i].trim().match(/^vercel[\s:=]+(\S+)/i);
+      if (m) return m[1];
+    }
+  } catch (e) {}
+  return '';
+}
+
+function _vozNubeCfg() { try { return JSON.parse(localStorage.getItem('asagi-voz-nube') || '{}'); } catch (e) { return {}; } }
+
+// Voz premium por el Gateway (ElevenLabs/Gemini), misma calidad que Rin/NariYume.
+// Devuelve promesa: si falla (sin red, sin audio), se cae a la voz local.
+function _hablarNube(texto, opts, key) {
+  return new Promise(function (resolve, reject) {
+    if (typeof fetch === 'undefined' || typeof Audio === 'undefined') return reject();
+    var cfg = _vozNubeCfg();
+    var modelo = opts.gatewayModel || cfg.model || 'elevenlabs/eleven-multilingual-v2';
+    var voz = opts.gatewayVoice || cfg.voice || 'EXAVITQu4vr4xnSDxMaL'; // Bella: cercana (ASAGI)
+    fetch('https://ai-gateway.vercel.sh/v1/audio/speech', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: modelo, input: texto, voice: voz, response_format: 'mp3' })
+    }).then(function (r) {
+      var ct = (r.headers.get('Content-Type') || '').toLowerCase();
+      if (!r.ok || ct.indexOf('json') >= 0) return reject();
+      return r.blob();
+    }).then(function (b) {
+      if (!b || !b.size) return reject();
+      var a = new Audio(URL.createObjectURL(b));
+      window._asagiAudioNube = a;
+      window._asagiHablando = true;
+      a.onended = function () { window._asagiHablando = false; try { URL.revokeObjectURL(a.src); } catch (e) {} resolve(); };
+      a.onerror = function () { window._asagiHablando = false; reject(); };
+      try { localStorage.setItem('asagi-voz-nube', JSON.stringify({ model: modelo, voice: voz })); } catch (e) {}
+      a.play().then(undefined, function () { window._asagiHablando = false; reject(); });
+    }).catch(function () { window._asagiHablando = false; reject(); });
+  });
+}
+
+// Voz local: lector nativo de Android o speechSynthesis de la WebView. Devuelve true si habló.
+function _hablarLocal(texto, opts) {
+  var N = typeof window !== 'undefined' && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiHablar;
+  if (N) {
+    window._asagiHablando = true;
+    N.hablar({ texto: texto, velocidad: opts.rate || 1 }).then(function () { window._asagiHablando = false; }, function () { window._asagiHablando = false; });
+    return true;
+  }
+  if (typeof window !== 'undefined' && window.speechSynthesis) {
+    const trozos = trocear(texto);
+    const voz = _vozEs();
+    window.speechSynthesis.cancel();
+    window._asagiHablando = true;
+    trozos.forEach(function (tr, i) {
+      const u = new window.SpeechSynthesisUtterance(tr);
+      u.lang = opts.lang || 'es-ES';
+      if (voz) u.voice = voz;
+      u.rate = opts.rate || 1;
+      u.pitch = opts.pitch || 1;
+      if (i === trozos.length - 1) u.onend = function () { window._asagiHablando = false; };
+      window.speechSynthesis.speak(u);
+    });
+    if (!trozos.length) window._asagiHablando = false;
+    return true;
+  }
+  return false;
+}
+
 function hablar(texto, opts = {}) {
   const estado = {
     habilitado: !!opts.habilitado,
@@ -105,29 +178,17 @@ function hablar(texto, opts = {}) {
     return { hablado: false, motivo: motivo(estado) };
   }
   try {
-    var N = typeof window !== 'undefined' && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AsagiHablar;
     if (typeof opts.speak === 'function') {
       opts.speak(texto, opts);
-    } else if (N) {                       // app instalada: lector de voz de Android (la WebView no trae uno)
-      window._asagiHablando = true;
-      N.hablar({ texto: texto, velocidad: opts.rate || 1 }).then(function () { window._asagiHablando = false; }, function () { window._asagiHablando = false; });
-    } else if (typeof window !== 'undefined' && window.speechSynthesis) {
-      const trozos = trocear(texto);                 // por frases: fluye natural, no se corta a media idea
-      const voz = _vozEs();
-      window.speechSynthesis.cancel();               // corta lo anterior y empieza limpio
-      window._asagiHablando = true;
-      trozos.forEach(function (tr, i) {
-        const u = new window.SpeechSynthesisUtterance(tr);
-        u.lang = opts.lang || 'es-ES';
-        if (voz) u.voice = voz;
-        u.rate = opts.rate || 1;
-        u.pitch = opts.pitch || 1;
-        if (i === trozos.length - 1) u.onend = function () { window._asagiHablando = false; };
-        window.speechSynthesis.speak(u);             // se encolan y suenan en orden
-      });
-      if (!trozos.length) window._asagiHablando = false;
     } else {
-      return { hablado: false, motivo: 'sin sintetizador de voz' };
+      // Escalera "nunca sin voz": nube premium -> nativo/speechSynthesis.
+      var key = opts.gatewayKey || _claveGateway();
+      if (key && !opts.soloLocal) {
+        window._asagiHablando = true;                 // el avatar reacciona ya mientras llega el audio
+        _hablarNube(texto, opts, key).catch(function () { _hablarLocal(texto, opts); });
+      } else if (!_hablarLocal(texto, opts)) {
+        return { hablado: false, motivo: 'sin sintetizador de voz' };
+      }
     }
   } catch (e) {
     return { hablado: false, motivo: 'error de voz: ' + (e && e.message || e) };

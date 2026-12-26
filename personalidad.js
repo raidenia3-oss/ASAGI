@@ -37,6 +37,14 @@ function tono(ctx = {}) {
   if (ctx.animo === 'bajo') {
     partes.push('Daniel parece desanimado: se calida y breve, sin forzar.');
   }
+  // Vínculo: la cercanía del tono crece con el tiempo de uso (equipo, no romance).
+  try {
+    var V = (typeof window !== 'undefined' && window.AsagiVinculo) ||
+            (typeof require !== 'undefined' && require('./vinculo.js'));
+    var pts = (ctx.vinculo != null) ? ctx.vinculo :
+              (V && typeof localStorage !== 'undefined' ? Number((JSON.parse(localStorage.getItem('asagi-vinculo') || '{}')).puntos) || 0 : 0);
+    if (V) partes.push(V.tono(pts));
+  } catch (e) {}
   return partes.join(' ');
 }
 

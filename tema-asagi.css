@@ -704,7 +704,7 @@ html, body { background: #0f060b !important; }
 .launcher-empty { display: none !important; }
 
 /* 2) TOP: reloj medido + fecha, alineado a la izquierda, sin amontonar */
-.launcher-top { text-align: left !important; padding: 60px 22px 0 !important; }
+.launcher-top { text-align: left !important; padding: 88px 22px 0 !important; } /* deja aire bajo «Bots»/«Fondo» */
 .launcher-clock { font: 700 3.4rem/.95 var(--display) !important; }
 #launcher-date, .launcher-date { margin-top: 6px !important; }
 /* pila: barra fina, discreta */

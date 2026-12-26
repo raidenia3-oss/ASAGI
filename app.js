@@ -600,7 +600,7 @@ function tareaDecir() {
     }
     if (/…\s*$/.test(t)) {
       const msg = { id: uid(), sender: 'bot', text: t, time: horaCorta(), prog: true };
-      id = msg.id; state.messages.push(msg); window._asagiUltimoMsg = Date.now(); saveState(); renderMessages();
+      id = msg.id; state.messages.push(msg); window._asagiUltimoMsg = Date.now(); showReplyStatus(null); saveState(); renderMessages();
       // regla de los 4 minutos: si la tarea se atasca, lo digo en vez de dejarte esperando
       const mio = msg.id, visto = () => { const x = state.messages.find((y) => y.id === mio); if (!x || !x.prog) return; if (Date.now() - (x.mov || 0) < 235000) { setTimeout(visto, 60000); return; } x.prog = false; x.text = String(x.text).replace(/…\s*$/, '') + '\n⌛ Esto se atascó. Pídemelo de nuevo (si era en la web, revisa tu internet).'; id = null; saveState(); renderMessages(); };
       msg.mov = Date.now(); setTimeout(visto, 240000);
@@ -1203,6 +1203,8 @@ chatForm.addEventListener('submit', async (event) => {
   const text = reesc || input.value.trim();
 
   if (!text) return;
+  // si Daniel sigue escribiendo, la hoja de fondos (Openverse) no se queda tapando el chat
+  if (!reesc) { try { if (window.AsagiOpenverse && window.AsagiOpenverse.cerrar) window.AsagiOpenverse.cerrar(); } catch (e) {} }
 
   if (window.AsagiVoz && window.AsagiVoz.detener) { try { window.AsagiVoz.detener(); } catch (e) {} }
 
@@ -1543,6 +1545,16 @@ chatForm.addEventListener('submit', async (event) => {
     const PR = window.AsagiPrecios, c = !reesc && PR && PR.parsear(text);
     const decir = tareaDecir();
     if (c) { PR.comparar(c.q, decir).catch((e) => decir('🛒 No pude: ' + ((e && e.message) || e))); return; }
+  }
+  // Para leer después (idea de Readeck): «guarda para leer después https://…» · «mi lista de lectura» · «lee el 2» · «ya leí el 2».
+  {
+    const LE = window.AsagiLectura, c = !reesc && LE && LE.parsear(text, LE.recien());
+    if (c) {
+      const decir = tareaDecir(), r = LE.ejecutar(c), CP = window.AsagiCompartir;
+      if (r.url && CP && CP.recibir) { decir(r.texto); CP.recibir(r.url, '', tareaDecir()).catch(() => {}); }
+      else decir(r.url ? r.texto + '\n' + r.url : r.texto);
+      return;
+    }
   }
   // «resume este enlace https://…» (lee la página con el escudo y la resume)
   {
@@ -2256,7 +2268,8 @@ chatForm.addEventListener('submit', async (event) => {
     if (c && c.accion === 'buscar') {
       const decir = tareaDecir();
       W.buscar(c.q).then((rs) => decir(rs.length ? W.resumen(rs[0]) + (rs.length > 1 ? '\n\nTambién: ' + rs.slice(1).map((r) => r.titulo).join(', ') : '')
-        : 'No la encontré en tu Wikipedia sin internet' + (window._asagiWikiLista ? '.' : ' (¿ya la preparaste? Di «prepara wikipedia» con ARIA en el mismo WiFi).')));
+        : 'No la encontré en tu Wikipedia sin internet' + (window._asagiWikiLista ? '.' : ' (¿ya la preparaste? Di «prepara wikipedia» con ARIA en el mismo WiFi).') +
+          '\nCon internet: «qué es ' + c.q + '».'));
       return;
     }
     if (c && c.accion === 'preparar') {
@@ -2287,6 +2300,8 @@ chatForm.addEventListener('submit', async (event) => {
       decir('🔎 Busco fondos libres de «' + c.q + '»…');
       OV.imagenes(c.q).then((rs) => {
         if (!rs.length) { decir('No encontré fondos de «' + c.q + '». Prueba con otra palabra (en inglés suele haber más).'); return; }
+        // cerrar el «Busco…» (si no, a los 4 min decía «se atascó» aunque ya habían salido las fotos)
+        decir('🖼 Encontré ' + rs.length + ' fondos de «' + c.q + '». Toca uno para ponerlo.');
         OV.mostrarFondos(c.q, rs, async (r) => {
           const blob = await OV.blobDe(r);
           window._asagiFondoListo = (ok) => { window._asagiFondoListo = null; setActiveSection('launcher');
@@ -3047,7 +3062,7 @@ renderBrainControls();
   function mostrarAviso(texto, sono, icono) {
     if (!aviso || !avisoTxt) return;
     avisoTxt.textContent = (icono || '⏰') + ' ' + texto;
-    if (avisoModo) avisoModo.textContent = sono ? '🎧' : 'en silencio';
+    if (avisoModo) avisoModo.textContent = sono ? '🎧' : (!icono || icono === '⏰') ? 'en silencio' : '';   // «en silencio» solo en recordatorios
     aviso.hidden = false;
     clearTimeout(avisoTimer);
     avisoTimer = setTimeout(() => { aviso.hidden = true; }, 12000);

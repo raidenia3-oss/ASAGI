@@ -535,6 +535,22 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(/sin racha/.test(RA.render({ racha: 0, record: 0, total: 0 })), 'racha: jardín vacío');
   ok(/\+5/.test(RA.render({ racha: 35, record: 35, total: 50 })), 'racha: tope de flores +N'); }
 
+// «La última vez que…» (idea de GapWise)
+{ const UV = R('ultima-vez.js'); const D = 86400000, t0 = new Date(2026, 11, 1, 10).getTime();
+  ok(UV.parsear('anota que hoy regué las plantas').tipo === 'marcar' && UV.parsear('última vez: corte de pelo').texto === 'corte de pelo', 'ultimavez: marcar');
+  ok(UV.parsear('anota que hoy tengo reunión a las 5') === null && UV.parsear('registra que hoy gasté 20 soles') === null, 'ultimavez: no pisa pendientes ni gastos');
+  ok(UV.parsear('hace cuánto que no me corto el pelo').tipo === 'consultar' && UV.parsear('cuándo fue la última vez que regué las plantas').tipo === 'consultar', 'ultimavez: consultar');
+  ok(UV.parsear('mis últimas veces').tipo === 'ver' && UV.parsear('qué hora es') === null && UV.parsear('ya pagué internet') === null, 'ultimavez: ver y no pisa otras');
+  let l = []; const run = (f, ahora) => { const r = UV.aplicar(l, UV.parsear(f), ahora); l = r.lista; return r.texto; };
+  ok(/Anotado: regué las plantas \(hoy\)/.test(run('anota que hoy regué las plantas', t0)), 'ultimavez: primera vez');
+  ok(/vez anterior fue hace 7 días.*cada semana/.test(run('anota que hoy regué las plantas', t0 + 7 * D)), 'ultimavez: aprende el ritmo');
+  ok(/hace 9 días.*ya te pasaste 2 días/.test(run('hace cuánto que no riego las plantas', t0 + 16 * D)), 'ultimavez: atrasado según ritmo');
+  run('última vez: corte de pelo', t0 + 10 * D);
+  ok(/hace 6 días/.test(run('hace cuánto que no me corto el pelo', t0 + 16 * D)), 'ultimavez: encuentra por palabras');
+  ok(/\(2\):\n• Regué las plantas/.test(run('mis últimas veces', t0 + 16 * D)), 'ultimavez: lista, lo atrasado primero');
+  ok(UV.aplicar(l, UV.parsear('la última vez que Perú fue al mundial'), t0).texto === '', 'ultimavez: pregunta general pasa al resto');
+  ok(/Olvidé/.test(run('olvida la última vez de corte de pelo', t0)) && l.length === 1, 'ultimavez: olvidar'); }
+
 // Traer de vuelta un recuerdo
 { const RC = R('recuerdo.js'); const now = Date.now(), S = now / 1000;
   ok(RC.parsear('qué recuerdas de mí').tipo === 'traer' && RC.parsear('recuérdame algo').tipo === 'traer', 'recuerdo: comandos');

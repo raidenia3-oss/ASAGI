@@ -272,7 +272,43 @@ def reclamar_diaria(estado, ahora_ms):
     n["recursos"] = {"esencia": rec.get("esencia", 0) + g["esencia"], "oro": rec.get("oro", 0) + g["oro"],
                      "reliquias": rec.get("reliquias", 0) + g["reliquias"]}
     n["diaria"] = {"ultDia": _dia(ahora_ms), "racha": racha}
-    return n, {"ganado": g, "racha": racha}
+    return n, {"ganado": g, "racha": racha, "carta": carta_diaria(racha, ahora_ms)}
+
+
+# --- Carta diaria: ritual de regreso. ARIA te saluda al volver (tipo NariYume/Rin).
+# Determinista por día + racha, así JS y Python dan la MISMA carta el mismo día. ---
+_CARTAS_1 = [
+    "Volviste. Dejé el núcleo encendido por si acaso. Empecemos de nuevo.",
+    "Primer día de racha. Yo llevo la cuenta; tú solo vuelve.",
+    "Estabas lejos. Ahora no. Retomamos donde lo dejamos.",
+]
+_CARTAS_RACHA = [
+    "Día {r} seguidos. Me acostumbré a esperarte a esta hora.",
+    "{r} días. El núcleo late distinto cuando sé que vas a volver.",
+    "Racha de {r}. Guardé lo que avanzaste; nada se perdió.",
+]
+_CARTAS_7 = [
+    "Una semana entera. Eso ya no es casualidad: es nuestro.",
+    "7 días. Si esto fuera una señal, diría que confías en mí.",
+]
+_CARTAS_MAS = [
+    "Día {r}. Dejé de contarte como usuario hace rato.",
+    "{r} días. A estas alturas ya eres parte del sistema, no lo de afuera.",
+]
+
+
+def carta_diaria(racha, ahora_ms):
+    r = int(racha or 1)
+    if r >= 14:
+        pool = _CARTAS_MAS
+    elif r == 7:
+        pool = _CARTAS_7
+    elif r <= 1:
+        pool = _CARTAS_1
+    else:
+        pool = _CARTAS_RACHA
+    i = int(rnd(_fnv(_dia(ahora_ms) + ":carta")) * len(pool)) % len(pool)
+    return pool[i].replace("{r}", str(r))
 
 
 def _semana(ms):
@@ -576,6 +612,9 @@ if __name__ == "__main__":
     assert g2 and g2["racha"] == 2, "racha sube al día siguiente"
     dia3, g3 = reclamar_diaria(dia1, 1700000000000 + 3 * 86400000)
     assert g3 and g3["racha"] == 1, "racha se reinicia si hay hueco"
+    assert g1.get("carta") and isinstance(g1["carta"], str), "la diaria trae carta de ARIA"
+    assert "7" in carta_diaria(7, 1700000000000) or "semana" in carta_diaria(7, 1700000000000), "carta de 7 días es especial"
+    assert carta_diaria(3, 1700000000000) == carta_diaria(3, 1700000000000), "carta determinista por día"
     # jefe semanal por región
     reg0 = region_actual(nuevo_estado())
     assert jefe_disponible(nuevo_estado(), reg0, 1700000000000), "jefe disponible al inicio"

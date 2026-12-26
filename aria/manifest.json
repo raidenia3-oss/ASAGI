@@ -32,7 +32,6 @@
   },
   "aria_va_core.py": {
    "previos": [
-    "5775d509ca5e7f47be410751adb7c48d57c29730a06e2cc5c2c079fc0d88a1ea",
     "698bf7ec5d344b06e868120d16cdf3c81bc8e993d7e7dd47dc2dbe08bad0dcba",
     "d62bdc7bfaefdc9160355c7fe4a5c91f7d3a701bbf62bcc1283b0662544bcc61",
     "d7f02c8d6aa07fb7c6403f4be7734d298382d79cc12cad29649823f39451c206",
@@ -51,9 +50,10 @@
     "871779b986db6b3752749c0f52b9a8d7697a3f2ad25d87f2d2471230db8d8dfa",
     "a09756bcd160b303a8fe86badc7d072b108fc5dbfbb716e0e7a4278d7fa54892",
     "26c446554d81f330730e5b285b125bfbb902353796f0b83f1bf42377c10d613f",
-    "f842677c2754ecbe8d1dd09ff8942a24a3dafe8e6dab9c3f99710d3b74d5d2ae"
+    "f842677c2754ecbe8d1dd09ff8942a24a3dafe8e6dab9c3f99710d3b74d5d2ae",
+    "3e4f283497e868aa343cc5d1b6c764f809a0b70046772d42ca8c3a0b92933547"
    ],
-   "sha256": "3e4f283497e868aa343cc5d1b6c764f809a0b70046772d42ca8c3a0b92933547"
+   "sha256": "de9f8f423b5cb3765eba3c7c73577e3b742532b2fe26cc16d3816ea6c63789f4"
   },
   "arranque_pc.py": {
    "previos": [
@@ -295,6 +295,10 @@
   "notas_rag.py": {
    "previos": [],
    "sha256": "75ebab574cd018e56929cb1b6f2b7d9a4d915f6232f15df2f2c2b0f95017ede9"
+  },
+  "nube_gateway.py": {
+   "previos": [],
+   "sha256": "bebd51578b0264fa92d5eba7b237389a176c778aefbb1356ece3e5e2aff76def"
   },
   "openverse_pc.py": {
    "previos": [],

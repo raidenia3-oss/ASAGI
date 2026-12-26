@@ -55,6 +55,15 @@ except Exception:  # noqa: BLE001
     _kilo = None
     _KILO_OK = False
 
+try:
+    import nube_gateway as _nube_gateway   # cerebro nube unificado (Vercel AI Gateway)
+    import clave_ia as _clave_ia
+    _GATEWAY_OK = True
+except Exception:  # noqa: BLE001
+    _nube_gateway = None
+    _clave_ia = None
+    _GATEWAY_OK = False
+
 ARIA_APP = Path(__file__).resolve().parent
 PROJECT_ROOT = ARIA_APP.parent
 
@@ -951,7 +960,19 @@ class LocalAIBrain:
         t.start()
 
     def _pensar_texto(self, prompt):
-        """Responde un prompt con el cerebro local de ARIA. -> str (vacío si no puede)."""
+        """Responde un prompt. Primero el AI Gateway (nube, trabajo pesado fuera de la PC);
+        si no hay clave/internet, el cerebro local de ARIA de respaldo. -> str (vacío si no puede)."""
+        # 1) Cerebro nube unificado (Vercel AI Gateway) — una clave, Gemini Flash
+        try:
+            if _GATEWAY_OK and _clave_ia is not None and _nube_gateway is not None:
+                _key = _clave_ia.clave_extra("vercel")
+                if _key:
+                    a = _nube_gateway.responder(str(prompt), _key)
+                    if a:
+                        return a
+        except Exception:
+            pass
+        # 2) Cerebro local (respaldo offline)
         try:
             b = getattr(self, "brain", None) or getattr(self, "_engine", None)
             if b is None:

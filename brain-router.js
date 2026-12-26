@@ -64,6 +64,8 @@
   // Proveedores compatibles con OpenAI. Cada uno con su plan gratis; si una key se agota (429) o
   // es rechazada (401/403) se "enfría" y se pasa sola a la siguiente.
   const PROVEEDORES = {
+    // Vercel AI Gateway: UNA clave → muchos modelos (Gemini Flash y más). Unifica el cerebro. OpenAI-compatible.
+    vercel:     { url: 'https://ai-gateway.vercel.sh/v1/chat/completions', modelo: 'google/gemini-2.5-flash-lite' },
     groq:       { url: 'https://api.groq.com/openai/v1/chat/completions', modelo: 'llama-3.3-70b-versatile' },
     openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', modelo: 'meta-llama/llama-3.3-70b-instruct:free' },
     cerebras:   { url: 'https://api.cerebras.ai/v1/chat/completions', modelo: 'gpt-oss-120b' },

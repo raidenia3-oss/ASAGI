@@ -517,6 +517,18 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(PE.racha(manana.getTime() - DIA, manana, 6).hito === true && /semana/.test(PE.carta(7)), 'persona: hito 7 da carta');
   ok(PE.animo(noche, 0) === 'nocturna' && PE.animo(noche, noche.getTime() - 3 * DIA) === 'reencuentro', 'persona: ánimo'); }
 
+// Vínculo: confianza que crece lento (slow burn), tono de equipo, paridad con Python
+{ const V = R('vinculo.js'); const T0 = 1700000000000;
+  ok(V.nivel(0).id === 'nueva' && V.nivel(20).id === 'enlace' && V.nivel(300).id === 'nucleo', 'vínculo: niveles por puntos');
+  let e = V.nuevo(); for (let i = 0; i < 10; i++) e = V.sumar(e, T0, 1).estado;
+  ok(e.puntos === V.TOPE_DIA, 'vínculo: tope diario (sube lento)');
+  ok(V.sumar(e, T0 + V.DIA, 3).estado.puntos === V.TOPE_DIA + 3, 'vínculo: al día siguiente suma otra vez');
+  const sub = V.sumar({ puntos: 19, ultDia: null, ganadoHoy: 0 }, T0, 1);
+  ok(sub.subioNivel === true && sub.nivel.id === 'enlace', 'vínculo: detecta subida de nivel');
+  ok(V.tono(0) && V.tono(300) && V.tono(0) !== V.tono(300), 'vínculo: tono por nivel');
+  ok(V.reset().puntos === 0, 'vínculo: reset borra (editable, como Rin)');
+  ok(V.progreso(30).siguiente.id === 'confianza' && V.progreso(30).fraccion > 0 && V.progreso(30).fraccion < 1, 'vínculo: progreso al siguiente nivel'); }
+
 // Focus Timer / Estudia conmigo
 { const EF = R('enfoque.js');
   ok(EF.parsear('estudia conmigo').mins === 25, 'enfoque: default 25 min');
@@ -650,6 +662,11 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(K.reclamarDiaria(d1.estado, 1700000000000).ya === true, 'kodama: no se reclama dos veces el mismo día');
   ok(K.reclamarDiaria(d1.estado, 1700000000000 + 86400000).racha === 2, 'kodama: la racha sube al día siguiente');
   ok(K.reclamarDiaria(d1.estado, 1700000000000 + 3 * 86400000).racha === 1, 'kodama: la racha se reinicia tras un hueco');
+  // Carta diaria (ritual de regreso tipo NariYume/Rin), determinista por día+racha
+  ok(typeof d1.carta === 'string' && d1.carta.length > 0, 'kodama: la diaria trae carta de ARIA');
+  ok(K.cartaDiaria(3, 1700000000000) === K.cartaDiaria(3, 1700000000000), 'kodama: carta determinista por día');
+  ok(/7|semana/.test(K.cartaDiaria(7, 1700000000000)), 'kodama: carta de 7 días es especial');
+  ok(K.cartaDiaria(14, 1700000000000).length > 0 && K.cartaDiaria(1, 1700000000000).length > 0, 'kodama: carta en todos los hitos');
   // Jefe semanal por región (más duro, uno por semana)
   const reg0 = K.regionActual(K.nuevoEstado(), MM);
   ok(K.jefeDisponible(K.nuevoEstado(), reg0, 1700000000000), 'kodama: jefe semanal disponible al inicio');
@@ -714,7 +731,10 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(!(BR.parsearClaves('inventado: xxx').length), 'cerebro: ignora proveedores desconocidos');
   // Vercel AI Gateway: proveedor unificado (una clave → Gemini Flash y más)
   ok(BR.PROVEEDORES && BR.PROVEEDORES.vercel && /ai-gateway\.vercel\.sh/.test(BR.PROVEEDORES.vercel.url), 'cerebro: existe el proveedor Vercel AI Gateway');
-  ok(BR.parsearClaves('vercel: vck_abc123').some(c => c.prov === 'vercel'), 'cerebro: acepta la clave del AI Gateway'); }
+  ok(BR.parsearClaves('vercel: vck_abc123').some(c => c.prov === 'vercel'), 'cerebro: acepta la clave del AI Gateway');
+  // Con la key de Vercel, el router suma Nemotron (1M contexto, gratis) sin key nueva
+  const nube = BR.armarNube({ clavesExtra: 'vercel: vck_abc123' }, {});
+  ok(nube && typeof nube.remotoFn === 'function' && nube.hay >= 2, 'cerebro: Nemotron entra con la key de Vercel (sin key nueva)'); }
 
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

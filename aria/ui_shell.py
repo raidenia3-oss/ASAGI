@@ -522,6 +522,7 @@ if _QT:
                 self._rostro = None
             self._timer = QTimer(self); self._timer.timeout.connect(self._tick)
             self._timer.start(30)
+            self._voz_tomo = False  # True mientras la voz real controla el orb
 
         def set_modo(self, modo):
             self.modo = modo if (modo != "rostro" or self._rostro is not None) else "nucleo"
@@ -538,6 +539,18 @@ if _QT:
         def _tick(self):
             if not self.isVisible() or not _ventana_activa(self):
                 return
+            # Sincroniza con la voz real: pulsa 'hablando' mientras ARIA suena (Rin/NariYume).
+            try:
+                import voz_local
+                if voz_local.hablando():
+                    if self._estado != "hablando":
+                        self._estado = "hablando"; self._voz_tomo = True
+                elif self._voz_tomo:
+                    self._voz_tomo = False
+                    if self._estado == "hablando":
+                        self._estado = "reposo"
+            except Exception:
+                pass
             self._t += 0.03
             self.update()
 

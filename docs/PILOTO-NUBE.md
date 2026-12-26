@@ -1,0 +1,54 @@
+# Piloto en la nube — seguir el trabajo con la PC apagada
+
+ARIA vive en la PC de Daniel; cuando la PC está apagada, ARIA y Kilo no corren. El **Piloto
+en la nube** mantiene el trabajo avanzando igual, usando lo que SÍ corre sin la PC:
+GitHub Actions (gratis), el repo, Vercel y el cerebro de nube.
+
+## Qué corre sin la PC
+- **GitHub Actions** (`.github/workflows/piloto-nube.yml`): un cron que se dispara solo.
+- **El runner** (`scripts/piloto-nube.mjs`): un solo comando que hace el mantenimiento y la bitácora.
+- **Claude en CI** (`anthropics/claude-code-action`, con el secret `CLAUDE_CODE_OAUTH_TOKEN`):
+  avanza **una** tarea de nube por corrida y abre un **PR** (nunca toca `main` con cambios de código).
+
+## Dos niveles (por seguridad)
+1. **Mantenimiento automático → directo a `main`** (sin Claude, sin riesgo): corre
+   `pruebas.mjs`, `build-web.mjs` y `aria_manifest.py`; si solo cambian cosas mecánicas
+   (manifest, `dist/`), las sube. Si las pruebas fallan, NO sube nada.
+2. **Avance de tareas → a un PR** (con Claude, si hay token): toma una tarea marcada
+   `piloto: nube` de `_para_kilo/COLA/`, la implementa en una rama y abre un PR para que
+   Daniel lo revise. Nada se mergea solo.
+
+## Reglas del piloto (manda CLAUDE.md)
+- **Solo tareas de nube.** No toca lo que necesita la PC (ARIA PyQt5), Android Studio (AIRIS),
+  GPU (Kaggle) ni las cuentas de Daniel.
+- **Nada público solo.** No publica, envía, paga ni borra: eso queda para Daniel (regla 9).
+- **No mergea.** Abre PR; Daniel decide.
+- **Pruebas verdes o nada.** Si `node scripts/pruebas.mjs` falla, no sube ni abre PR.
+- **Código de ataque/ofensivo:** no se toca (regla 10).
+- **Sin claves en el repo:** van como GitHub Secrets.
+
+## Etiqueta de cada tarea en `_para_kilo/COLA/`
+Primera línea del archivo, un comentario HTML:
+- `<!-- piloto: nube -->`   → la puede avanzar el piloto (código/pruebas/web/docs/deploy).
+- `<!-- piloto: pc -->`     → necesita la PC de Daniel (ARIA en vivo). Para Kilo.
+- `<!-- piloto: android -->`→ necesita Android Studio. Para Kilo.
+- `<!-- piloto: gpu -->`    → necesita GPU (Kaggle). Para Kilo.
+- `<!-- piloto: daniel -->` → necesita una cuenta o un paso de Daniel.
+Sin etiqueta se trata como `pc` (no se toca), por prudencia.
+
+## Cómo encenderlo (una sola vez)
+- El secret `CLAUDE_CODE_OAUTH_TOKEN` ya existe (lo usa `claude-revision.yml`). Con eso basta.
+- Se puede disparar a mano desde la pestaña **Actions → Piloto en la nube → Run workflow**,
+  o esperar al cron.
+
+## Probarlo en cualquier lado
+`node scripts/piloto-nube.mjs` — hace el mantenimiento y escribe la bitácora de abajo.
+
+<!-- BITACORA (lo nuevo va arriba; el runner inserta aquí) -->
+
+### 2026-12-26 19:01 UTC (2026-12-26 14:01 Lima) · ✅ sano · be40fb4
+- Pruebas: OK — ✓ 302/302 pruebas
+- Web: Archivos: 144
+- Manifest ARIA: OK
+- Cola → nube: 0 · para Kilo (pc/android/gpu): 4
+  - Para el piloto: (ninguna)

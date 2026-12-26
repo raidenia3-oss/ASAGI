@@ -1,3 +1,4 @@
+<!-- piloto: gpu -->
 # TAREA: Activar la GPU gratis de Kaggle para ARIA (bajar kaggle.json)
 
 **Por qué a Kilo:** Claude generó el token en la cuenta de Kaggle de Daniel (login raidenia3@gmail.com,

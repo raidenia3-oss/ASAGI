@@ -3,6 +3,7 @@
 Dueño: Daniel (Lima, Perú). Habla en español; respuestas cortas y directas, sin tecnicismos innecesarios.
 
 ## Empieza aquí
+- **Piloto en la nube** (`docs/PILOTO-NUBE.md`): cuando la PC está apagada, un cron de GitHub Actions mantiene el repo sano y avanza tareas marcadas `<!-- piloto: nube -->` en `_para_kilo/COLA/` abriendo PRs (nada se mergea solo). Las tareas que necesitan PC/Android/GPU/cuenta se etiquetan `pc`/`android`/`gpu`/`daniel` y quedan para Kilo/Daniel.
 - Lee `docs/PARA-LA-PROXIMA-SESION.md` (estado, cómo verificar, detalles de usuario por arreglar) y `docs/REVISION-Y-RUTA.md` (ASAGI+ARIA: arquitectura, problemas de fondo, ruta para expandir, referencias). `docs/MAPA-DEL-PROYECTO.md` dice qué hace cada archivo: úsalo en vez de leer el código entero.
 
 ## Qué es esto

@@ -1,0 +1,85 @@
+name: Piloto en la nube
+# Mantiene el trabajo de ASAGI/ARIA avanzando cuando la PC de Daniel está apagada.
+# Nivel 1 (siempre): mantenimiento mecánico -> main. Nivel 2 (si hay tareas de nube y token):
+# Claude avanza UNA tarea y abre un PR. Nada se mergea solo. Reglas: docs/PILOTO-NUBE.md.
+on:
+  schedule:
+    - cron: '17 */6 * * *'   # cada 6 h (UTC); minuto 17 para no caer en la hora en punto
+  workflow_dispatch:
+concurrency:
+  group: piloto-nube
+  cancel-in-progress: false
+jobs:
+  piloto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # --- Nivel 1: mantenimiento de nube (pruebas + web + manifest + bitácora) ---
+      - name: Piloto (mantenimiento + bitácora)
+        id: piloto
+        run: node scripts/piloto-nube.mjs
+
+      - name: Subir cambios mecánicos a main
+        if: ${{ always() && steps.piloto.outputs.sano == 'si' }}
+        run: |
+          git config user.name "piloto-nube[bot]"
+          git config user.email "piloto@users.noreply.github.com"
+          git add aria/manifest.json dist docs/PILOTO-NUBE.md 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Sin cambios mecánicos." >> "$GITHUB_STEP_SUMMARY"
+          else
+            git commit -m "piloto: mantenimiento automático (PC apagada) [skip ci]"
+            git push
+            echo "Mantenimiento subido a main." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # --- ¿Hay token de Claude? ---
+      - name: ¿Hay credencial de Claude?
+        id: cred
+        env:
+          T: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: if [ -z "$T" ]; then echo "ok=no" >> "$GITHUB_OUTPUT"; else echo "ok=si" >> "$GITHUB_OUTPUT"; fi
+
+      # --- Nivel 2: Claude avanza UNA tarea de nube y abre un PR (solo si hay tareas de nube) ---
+      - uses: anthropics/claude-code-action@v1
+        if: ${{ steps.cred.outputs.ok == 'si' && steps.piloto.outputs.tareas_nube != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Eres el Piloto en la nube de ASAGI/ARIA. La PC de Daniel está apagada. Lee CLAUDE.md y
+            docs/PILOTO-NUBE.md y respeta sus reglas al pie de la letra.
+
+            Toma la PRIMERA tarea marcada "<!-- piloto: nube -->" en _para_kilo/COLA/ (la indicada
+            es: ${{ steps.piloto.outputs.primera_nube }}). Impleméntala TÚ, solo con lo que corre en
+            la nube (código, pruebas, build web, docs, deploy por push). NO toques nada de PC (ARIA
+            PyQt5), Android Studio, GPU/Kaggle ni cuentas de Daniel. NADA público (no publicar, no
+            enviar, no pagar, no borrar): eso queda para Daniel.
+
+            Antes de terminar: `node scripts/pruebas.mjs` DEBE pasar; si tocas aria/, corre
+            `python3 -m py_compile` en esos archivos y regenera el manifest. Si registras un módulo JS
+            nuevo, hazlo en index.html, scripts/build-web.mjs y sw.js (sube CACHE_NAME).
+
+            Crea una rama `piloto/<fecha>-<tema>`, haz commit SOLO si las pruebas pasan, y abre un PR
+            con `gh pr create` en español, corto, explicando qué avanzaste y qué falta. NO hagas merge.
+            Si la tarea en realidad necesita la PC/Android/GPU/cuenta, NO la implementes: cámbiale la
+            etiqueta a la correcta, deja una nota al final del archivo y abre el PR solo con ese cambio.
+            Si ves código de ataque u ofensivo, no lo toques (regla 10).
+          claude_args: |
+            --max-turns 30
+            --allowedTools "Read,Grep,Glob,Edit,Write,Bash(node --check:*),Bash(node scripts/pruebas.mjs:*),Bash(node scripts/build-web.mjs:*),Bash(python3 -m py_compile:*),Bash(python3 scripts/aria_manifest.py:*),Bash(git switch:*),Bash(git checkout:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(gh pr create:*)"

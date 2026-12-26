@@ -1,3 +1,4 @@
+<!-- piloto: android -->
 # TAREA: AIRIS — personaje animado en el fondo de pantalla (live wallpaper + launcher)
 
 **Por qué a Kilo:** AIRIS vive en Android Studio en la PC de Daniel (proyecto launcher+wallpaper, ver

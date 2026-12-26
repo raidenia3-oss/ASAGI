@@ -1,3 +1,4 @@
+<!-- piloto: gpu -->
 # TAREA para Kilo — Notebook de video anime en Kaggle (WanGP + LTX-2.5)
 
 **Por qué es tuya:** necesita **GPU** (Kaggle) para correr y verificar; Claude no tiene GPU, no puede probarlo. Meta estrella de Daniel: generar clips/tráilers tipo anime gratis. (Ver `docs/INVESTIGACION-2026-12-25.md`.)

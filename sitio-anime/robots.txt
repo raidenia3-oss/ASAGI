@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://raidenia3-oss.github.io/ASAGI/sitemap.xml

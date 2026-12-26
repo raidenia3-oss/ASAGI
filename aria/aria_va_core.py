@@ -1025,6 +1025,14 @@ class LocalAIBrain:
                     return _kilo.despachar(c.get("prompt"))
                 except Exception:
                     return {"ok": False}
+            if c.get("t") == "kilo-estado" and _KILO_OK:  # ASAGI pide el estado de la cola de Kilo (panel de enlace)
+                try:
+                    rp = _kilo.repo_cola()
+                    pend = _kilo.pendientes(rp) if rp else []
+                    hech = _kilo.hechos(rp) if rp else []
+                    return {"ok": True, "cola": [os.path.basename(p) for p in pend][:10], "pend": len(pend), "hechos": len(hech)}
+                except Exception as exc:
+                    return {"ok": False, "error": str(exc)}
             if c.get("t") == "pregunta":         # ASAGI sin nube: ARIA responde al instante con su modelo local
                 try:
                     ans = self._pensar_texto(str(c.get("q") or ""))

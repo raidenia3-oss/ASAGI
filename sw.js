@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asagi-pwa-v268';
+const CACHE_NAME = 'asagi-pwa-v270';
 const APP_SHELL = [
   './',
   './index.html',
@@ -80,6 +80,7 @@ const APP_SHELL = [
   './navegador-lector.js',
   './navegador.js',
   './kilo-celular.js',
+  './panel-enlace.js',
   './openverse.js',
   './osint.js',
   './wiki.js',

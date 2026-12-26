@@ -364,6 +364,19 @@ function cartaDiaria(racha, ahora) {
   return pool[i].replace('{r}', String(r));
 }
 
+// Sube el vínculo al reclamar la diaria (un claim/día = slow burn). Persiste en el mismo
+// 'asagi-vinculo' que lee personalidad.js para el tono. Devuelve aviso si subió de nivel.
+function _subirVinculo() {
+  try {
+    var V = (typeof window !== 'undefined' && window.AsagiVinculo);
+    if (!V || typeof localStorage === 'undefined') return '';
+    var e = {}; try { e = JSON.parse(localStorage.getItem('asagi-vinculo') || '{}'); } catch (x) {}
+    var r = V.sumar(e, Date.now(), 1);
+    localStorage.setItem('asagi-vinculo', JSON.stringify(r.estado));
+    return r.subioNivel ? ('\n🔗 Vínculo: ' + r.nivel.nombre + '.') : '';
+  } catch (x) { return ''; }
+}
+
 // --- jefe semanal por región: uno por semana y región, más duro y mejor botín. ---
 function _semana(ms) { return Math.floor((Math.floor(ms / 86400000) + 4) / 7); }
 function claveJefe(estado, reg, ahora) { return _semana(ahora) + ':' + (reg ? reg.id : 0); }
@@ -526,7 +539,7 @@ function abrir() {
     if (k === 'reg') { _estado.region = _idReg(el.getAttribute('data-id')); _guardar(_estado); _msg = ''; _pintar(); return; }
     if (k === 'explorar') { _batalla(false); return; }
     if (k === 'jefe') { _batalla(true); return; }
-    if (k === 'diaria') { var rd = reclamarDiaria(_estado, Date.now()); if (!rd.ya) { _estado = rd.estado; _msg = '🎁 Recompensa diaria (racha ' + rd.racha + '): +' + _n(rd.ganado.oro) + ' oro, +' + _n(rd.ganado.esencia) + ' esencia, +' + _n(rd.ganado.reliquias) + ' reliquias.' + (rd.carta ? '\n💌 ' + rd.carta : ''); _guardar(_estado); _pintar(); } return; }
+    if (k === 'diaria') { var rd = reclamarDiaria(_estado, Date.now()); if (!rd.ya) { _estado = rd.estado; _msg = '🎁 Recompensa diaria (racha ' + rd.racha + '): +' + _n(rd.ganado.oro) + ' oro, +' + _n(rd.ganado.esencia) + ' esencia, +' + _n(rd.ganado.reliquias) + ' reliquias.' + (rd.carta ? '\n💌 ' + rd.carta : '') + _subirVinculo(); _guardar(_estado); _pintar(); } return; }
     if (k === 'mejora') { var mr = mejorar(_estado, el.getAttribute('data-id')); if (mr.ok) { _estado = mr.estado; _msg = 'Mejora aplicada: ' + el.getAttribute('data-id') + ' → nivel ' + mr.tier + '.'; } else { _msg = (mr.razon === 'max') ? 'Esa mejora ya está al máximo.' : 'Te faltan recursos para esa mejora (oro + reliquias).'; } _guardar(_estado); _pintar(); return; }
     if (k === 'exp-4' || k === 'exp-8') { var reg = regionActual(_estado, MM); _estado = iniciarExpedicion(_estado, reg ? reg.id : null, Date.now(), (k === 'exp-8' ? 8 : 4) * 3.6e6); _guardar(_estado); _msg = 'Expedición en marcha. Vuelve más tarde por un botín grande.'; _pintar(); return; }
     if (k === 'cobrar-exp') { var ce = cobrarExpedicion(_estado, Date.now(), MM); _estado = ce.estado; if (ce.ganado) _msg = 'Botín de expedición: +' + _n(ce.ganado.esencia) + ' esencia, +' + _n(ce.ganado.oro) + ' oro, +' + _n(ce.ganado.reliquias) + ' reliquias.'; _guardar(_estado); _pintar(); return; }

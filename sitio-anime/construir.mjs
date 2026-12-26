@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 const RAIZ = dirname(fileURLToPath(import.meta.url));
 const DIR = join(RAIZ, 'contenido');
 const SAL = join(RAIZ, 'articulo');
+const SITIO = 'https://raidenia3-oss.github.io/ASAGI';   // base para canonical/sitemap/OG
 
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function inline(s){
@@ -37,11 +38,28 @@ function frontmatter(txt){
 }
 function slug(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60); }
 
-function pagina(meta, cuerpoHtml){
+function pagina(meta, cuerpoHtml, sl){
+  const url = SITIO + '/articulo/' + sl + '.html';
+  const ld = JSON.stringify({ '@context':'https://schema.org','@type':'Article',
+    headline: meta.titulo||'', description: meta.resumen||'', datePublished: meta.fecha||'',
+    inLanguage:'es', mainEntityOfPage: url, image: SITIO+'/og.png',
+    author:{'@type':'Organization',name:'AURA'}, publisher:{'@type':'Organization',name:'AnimeVerse'} });
   return `<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(meta.titulo||'Artículo')} — AnimeVerse</title>
 <meta name="description" content="${esc(meta.resumen||'')}">
+<link rel="canonical" href="${url}">
+<meta name="theme-color" content="#0b0710">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AnimeVerse">
+<meta property="og:title" content="${esc(meta.titulo||'')}">
+<meta property="og:description" content="${esc(meta.resumen||'')}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITIO}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITIO}/og.png">
+<script type="application/ld+json">${ld}</script>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../estilo.css">
 <style>article{max-width:760px;margin:0 auto;padding:40px 0}article h1{font-family:var(--disp);font-weight:400;font-size:clamp(34px,6vw,60px);line-height:1;margin:.2em 0}article h2{font-family:var(--disp);font-weight:400;font-size:28px;margin:1.4em 0 .4em;color:var(--oro)}article p,article li{font-size:18px;color:#d9d2e2}article a{color:var(--carmin-b)}.meta{color:var(--humo);font-size:13px;letter-spacing:1px;text-transform:uppercase}</style>
@@ -69,12 +87,23 @@ function construir(){
     if(!f.endsWith('.md')) continue;
     const {meta,cuerpo}=frontmatter(readFileSync(join(DIR,f),'utf8'));
     const sl=meta.slug||slug(meta.titulo||f.replace(/\.md$/,''));
-    writeFileSync(join(SAL,sl+'.html'), pagina(meta, md2html(cuerpo)));
+    writeFileSync(join(SAL,sl+'.html'), pagina(meta, md2html(cuerpo), sl));
     articulos.push({ titulo:meta.titulo||sl, resumen:meta.resumen||'', tag:meta.tag||'Anime',
       fecha:meta.fecha||'', url:'articulo/'+sl+'.html' });
   }
   articulos.sort((a,b)=> (b.fecha||'').localeCompare(a.fecha||''));
   writeFileSync(join(RAIZ,'articulos.json'), JSON.stringify({articulos},null,2));
-  console.log('AnimeVerse: '+articulos.length+' artículo(s) construido(s).');
+
+  // robots.txt + sitemap.xml (para que Google indexe → tráfico)
+  const hoy = new Date().toISOString().slice(0,10);
+  const urls = [{loc: SITIO + '/', fecha: hoy}].concat(
+    articulos.map(a => ({ loc: SITIO + '/' + a.url, fecha: a.fecha || hoy })));
+  const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + urls.map(u => '  <url><loc>'+u.loc+'</loc><lastmod>'+u.fecha+'</lastmod></url>').join('\n')
+    + '\n</urlset>\n';
+  writeFileSync(join(RAIZ,'sitemap.xml'), sitemap);
+  writeFileSync(join(RAIZ,'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: ' + SITIO + '/sitemap.xml\n');
+  console.log('AnimeVerse: '+articulos.length+' artículo(s) + sitemap ('+urls.length+' urls) + robots.');
 }
 construir();

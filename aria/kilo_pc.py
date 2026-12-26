@@ -59,6 +59,11 @@ def pendientes(repo):
     return sorted(glob.glob(os.path.join(cola_dir(repo), "*.md")))
 
 
+def hechos(repo):
+    """Tareas ya completadas por Kilo (movidas a _para_kilo/hechos). PURO."""
+    return sorted(glob.glob(os.path.join(repo, "_para_kilo", "hechos", "*.md")))
+
+
 def firma_cola(repo):
     """Nombres de los .md pendientes (para detectar cambios en la cola). PURO."""
     return [os.path.basename(p) for p in pendientes(repo)]
@@ -212,6 +217,7 @@ if __name__ == "__main__":
     assert os.path.isfile(r) and pendientes(d) == [r], "encolar/pendientes"
     r2 = encolar(d, "# TAREA ya con título\n\npaso 1", "mi-tarea")
     assert r2.endswith("mi-tarea.md") and len(pendientes(d)) == 2, "encolar con nombre"
+    assert hechos(d) == [], "sin hechos al inicio"
     assert TRIGGER and CMD_KILO and REPOS_CANDIDATOS, "constantes"
     # decidir_despacho: auto-sanación
     f = firma_cola(d)

@@ -2181,6 +2181,16 @@ chatForm.addEventListener('submit', async (event) => {
     if (c) { KI.hacer(c, tareaDecir(), window._asagiLan).catch((e) => tareaDecir()('⚠ ' + ((e && e.message) || e))); return; }
   }
 
+  // Panel del enlace: «estado del enlace», «cola de kilo» -> canal activo + cola de Kilo.
+  {
+    const PE = window.AsagiPanelEnlace, c = !reesc && PE && PE.parsear(text);
+    if (c) {
+      const conectado = !!(window.AsagiAriaCerebro && window.AsagiAriaCerebro.vinculado && window.AsagiAriaCerebro.vinculado());
+      PE.hacer(c, tareaDecir(), { lan: window._asagiLan, conectado: conectado, canal: 'WiFi/USB (LAN)' }).catch((e) => tareaDecir()('⚠ ' + ((e && e.message) || e)));
+      return;
+    }
+  }
+
   // «busca en mis cosas X» / «dónde anoté X» (idea de Khoj): en mis datos, no en internet.
   {
     const BM = window.AsagiBuscarMio, c = !reesc && BM && BM.parsear(text);
@@ -3096,8 +3106,23 @@ window.addEventListener('beforeunload', () => {
 });
 
 if ('serviceWorker' in navigator) {
+  // Auto-actualización de la PWA/web: cuando el repo cambia (nuevo sw.js), el SW nuevo
+  // toma el control y la app se recarga SOLA una vez. Así cada cambio del repo se aplica
+  // sin que Daniel reinstale ni toque nada. (En el APK, el OTA de actualizador.js hace lo suyo.)
+  const _habiaControl = !!navigator.serviceWorker.controller;
+  let _recargando = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (_recargando || !_habiaControl) return;   // salta la primera instalación (sin control previo)
+    _recargando = true;
+    try { location.reload(); } catch (e) {}
+  });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
+    navigator.serviceWorker.register('./sw.js').then((reg) => {
+      if (!reg) return;
+      try { reg.update(); } catch (e) {}
+      // revisa si hay versión nueva cada 30 min mientras la app está abierta
+      setInterval(() => { try { reg.update(); } catch (e) {} }, 30 * 60 * 1000);
+    }).catch(() => {
       // El registro falla silenciosamente si el entorno no lo permite.
     });
   });

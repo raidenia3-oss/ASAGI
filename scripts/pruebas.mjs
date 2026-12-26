@@ -628,6 +628,11 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(K.reclamarDiaria(d1.estado, 1700000000000).ya === true, 'kodama: no se reclama dos veces el mismo día');
   ok(K.reclamarDiaria(d1.estado, 1700000000000 + 86400000).racha === 2, 'kodama: la racha sube al día siguiente');
   ok(K.reclamarDiaria(d1.estado, 1700000000000 + 3 * 86400000).racha === 1, 'kodama: la racha se reinicia tras un hueco');
+  // Carta diaria (ritual de regreso tipo NariYume/Rin), determinista por día+racha
+  ok(typeof d1.carta === 'string' && d1.carta.length > 0, 'kodama: la diaria trae carta de ARIA');
+  ok(K.cartaDiaria(3, 1700000000000) === K.cartaDiaria(3, 1700000000000), 'kodama: carta determinista por día');
+  ok(/7|semana/.test(K.cartaDiaria(7, 1700000000000)), 'kodama: carta de 7 días es especial');
+  ok(K.cartaDiaria(14, 1700000000000).length > 0 && K.cartaDiaria(1, 1700000000000).length > 0, 'kodama: carta en todos los hitos');
   // Jefe semanal por región (más duro, uno por semana)
   const reg0 = K.regionActual(K.nuevoEstado(), MM);
   ok(K.jefeDisponible(K.nuevoEstado(), reg0, 1700000000000), 'kodama: jefe semanal disponible al inicio');

@@ -454,6 +454,10 @@
    "previos": [],
    "sha256": "370ca83365b10cd45769492efb65954afac51bd90b35ee8f22ff5f2c6388b0a1"
   },
+  "vinculo.py": {
+   "previos": [],
+   "sha256": "7ebe7f6c6b457b9df85bdb745bf78f98773f911c2e75f9d44416dc084e66bdc5"
+  },
   "vista_previa_aria.py": {
    "previos": [],
    "sha256": "163490d909bc39439f9a291b38dd33476fbbecd1bbc88faccf1edc5a5a6f3505"
@@ -462,17 +466,20 @@
    "previos": [
     "376f693efb9d581ac02050ad42e707486dce9b680966b6366ff917391e1e2ff4",
     "31fc2012cb3ab44ac42df94acced78d34b2998e019f7efa52603280638997258",
-    "89f6233dc6dd1d1f90198df78325b6b028e15afe1668953047f613977cd52aba"
+    "89f6233dc6dd1d1f90198df78325b6b028e15afe1668953047f613977cd52aba",
+    "5735f267b441018824a6a365755ce56ca59de5cc62bcec57bbab051834caf168"
    ],
-   "sha256": "5735f267b441018824a6a365755ce56ca59de5cc62bcec57bbab051834caf168"
+   "sha256": "ae284bd4f470e1fb86bea1cc72724cea23160b2c6b30273eaa7b56d04af2e10c"
   },
   "voz_natural.py": {
    "previos": [],
    "sha256": "36bf7ba37fb90134480e7240f3465429069b06eeeb4e8579cdd2187258e94fbe"
   },
   "voz_nube.py": {
-   "previos": [],
-   "sha256": "69c8aa6396169cdb1fbca2a73216d5c32e692756047f301447c1a255818a115b"
+   "previos": [
+    "69c8aa6396169cdb1fbca2a73216d5c32e692756047f301447c1a255818a115b"
+   ],
+   "sha256": "4954bb9b7d86e5778f8bd2caafc2095398e752dec88cbf7a3b3e0827930fd288"
   },
   "wiki_pc.py": {
    "previos": [

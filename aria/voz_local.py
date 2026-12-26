@@ -196,7 +196,8 @@ def hablar(texto, personaje="aria", rol="default"):
                     for f in frases(texto):
                         if mi != _gen:
                             break
-                        if voz_nube.decir_frase(f, sigue=lambda: mi == _gen, velocidad=vel):
+                        if voz_nube.decir_frase(f, sigue=lambda: mi == _gen, velocidad=vel,
+                                                personaje=personaje, rol=rol):
                             sono = True
                         else:
                             sono = False

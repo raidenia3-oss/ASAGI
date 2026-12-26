@@ -373,6 +373,7 @@ function _subirVinculo() {
     var e = {}; try { e = JSON.parse(localStorage.getItem('asagi-vinculo') || '{}'); } catch (x) {}
     var r = V.sumar(e, Date.now(), 1);
     localStorage.setItem('asagi-vinculo', JSON.stringify(r.estado));
+    try { if (typeof window !== 'undefined' && window._asagiVinculoRefrescar) window._asagiVinculoRefrescar(); } catch (x) {}
     return r.subioNivel ? ('\n🔗 Vínculo: ' + r.nivel.nombre + '.') : '';
   } catch (x) { return ''; }
 }

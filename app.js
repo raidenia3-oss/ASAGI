@@ -1320,6 +1320,8 @@ chatForm.addEventListener('submit', async (event) => {
   input.value = '';
   showReplyStatus('generando…');
   if (window.AsagiNiveles) window.AsagiNiveles.registrar('charla');
+  // Mis series y anime: en qué capítulo voy (local, sin internet ni cerebro)
+  { const SE = window.AsagiSeries, c = !reesc && SE && SE.parsear(text); if (c) { appendMessage('bot', SE.ejecutar(c)); return; } }
   // Modo autónomo: «hazlo tú: …», «objetivo: …», «detén el modo autónomo», «activa/apaga el vigilante».
   {
     const AG = window.AsagiAgente, c = !reesc && AG && AG.parsear(text);

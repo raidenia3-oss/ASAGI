@@ -17,7 +17,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARIA = os.path.join(RAIZ, "aria")
 
 # Módulos puros con self-test (orden estable).
-MODULOS = ["kodama.py", "kilo_pc.py", "clave_ia.py"]
+MODULOS = ["kodama.py", "kilo_pc.py", "clave_ia.py", "nube_gateway.py", "voz_nube.py"]
 
 
 def main():

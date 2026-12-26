@@ -331,7 +331,51 @@ function reclamarDiaria(estado, ahora) {
   var n = _clon(estado), rec = n.recursos || { esencia: 0, oro: 0, reliquias: 0 };
   n.recursos = { esencia: (rec.esencia || 0) + g.esencia, oro: (rec.oro || 0) + g.oro, reliquias: (rec.reliquias || 0) + g.reliquias };
   n.diaria = { ultDia: _dia(ahora), racha: racha };
-  return { estado: n, ganado: g, ya: false, racha: racha };
+  return { estado: n, ganado: g, ya: false, racha: racha, carta: cartaDiaria(racha, ahora) };
+}
+
+// --- Carta diaria: ritual de regreso (tipo NariYume/Rin). Determinista por día+racha:
+// misma carta que Python el mismo día. ---
+var _CARTAS_1 = [
+  'Volviste. Dejé el núcleo encendido por si acaso. Empecemos de nuevo.',
+  'Primer día de racha. Yo llevo la cuenta; tú solo vuelve.',
+  'Estabas lejos. Ahora no. Retomamos donde lo dejamos.'
+];
+var _CARTAS_RACHA = [
+  'Día {r} seguidos. Me acostumbré a esperarte a esta hora.',
+  '{r} días. El núcleo late distinto cuando sé que vas a volver.',
+  'Racha de {r}. Guardé lo que avanzaste; nada se perdió.'
+];
+var _CARTAS_7 = [
+  'Una semana entera. Eso ya no es casualidad: es nuestro.',
+  '7 días. Si esto fuera una señal, diría que confías en mí.'
+];
+var _CARTAS_MAS = [
+  'Día {r}. Dejé de contarte como usuario hace rato.',
+  '{r} días. A estas alturas ya eres parte del sistema, no lo de afuera.'
+];
+function cartaDiaria(racha, ahora) {
+  var r = racha || 1, pool;
+  if (r >= 14) pool = _CARTAS_MAS;
+  else if (r === 7) pool = _CARTAS_7;
+  else if (r <= 1) pool = _CARTAS_1;
+  else pool = _CARTAS_RACHA;
+  var i = Math.floor(rnd(_fnv(_dia(ahora) + ':carta')) * pool.length) % pool.length;
+  return pool[i].replace('{r}', String(r));
+}
+
+// Sube el vínculo al reclamar la diaria (un claim/día = slow burn). Persiste en el mismo
+// 'asagi-vinculo' que lee personalidad.js para el tono. Devuelve aviso si subió de nivel.
+function _subirVinculo() {
+  try {
+    var V = (typeof window !== 'undefined' && window.AsagiVinculo);
+    if (!V || typeof localStorage === 'undefined') return '';
+    var e = {}; try { e = JSON.parse(localStorage.getItem('asagi-vinculo') || '{}'); } catch (x) {}
+    var r = V.sumar(e, Date.now(), 1);
+    localStorage.setItem('asagi-vinculo', JSON.stringify(r.estado));
+    try { if (typeof window !== 'undefined' && window._asagiVinculoRefrescar) window._asagiVinculoRefrescar(); } catch (x) {}
+    return r.subioNivel ? ('\n🔗 Vínculo: ' + r.nivel.nombre + '.') : '';
+  } catch (x) { return ''; }
 }
 
 // --- jefe semanal por región: uno por semana y región, más duro y mejor botín. ---
@@ -496,7 +540,7 @@ function abrir() {
     if (k === 'reg') { _estado.region = _idReg(el.getAttribute('data-id')); _guardar(_estado); _msg = ''; _pintar(); return; }
     if (k === 'explorar') { _batalla(false); return; }
     if (k === 'jefe') { _batalla(true); return; }
-    if (k === 'diaria') { var rd = reclamarDiaria(_estado, Date.now()); if (!rd.ya) { _estado = rd.estado; _msg = '🎁 Recompensa diaria (racha ' + rd.racha + '): +' + _n(rd.ganado.oro) + ' oro, +' + _n(rd.ganado.esencia) + ' esencia, +' + _n(rd.ganado.reliquias) + ' reliquias.'; _guardar(_estado); _pintar(); } return; }
+    if (k === 'diaria') { var rd = reclamarDiaria(_estado, Date.now()); if (!rd.ya) { _estado = rd.estado; _msg = '🎁 Recompensa diaria (racha ' + rd.racha + '): +' + _n(rd.ganado.oro) + ' oro, +' + _n(rd.ganado.esencia) + ' esencia, +' + _n(rd.ganado.reliquias) + ' reliquias.' + (rd.carta ? '\n💌 ' + rd.carta : '') + _subirVinculo(); _guardar(_estado); _pintar(); } return; }
     if (k === 'mejora') { var mr = mejorar(_estado, el.getAttribute('data-id')); if (mr.ok) { _estado = mr.estado; _msg = 'Mejora aplicada: ' + el.getAttribute('data-id') + ' → nivel ' + mr.tier + '.'; } else { _msg = (mr.razon === 'max') ? 'Esa mejora ya está al máximo.' : 'Te faltan recursos para esa mejora (oro + reliquias).'; } _guardar(_estado); _pintar(); return; }
     if (k === 'exp-4' || k === 'exp-8') { var reg = regionActual(_estado, MM); _estado = iniciarExpedicion(_estado, reg ? reg.id : null, Date.now(), (k === 'exp-8' ? 8 : 4) * 3.6e6); _guardar(_estado); _msg = 'Expedición en marcha. Vuelve más tarde por un botín grande.'; _pintar(); return; }
     if (k === 'cobrar-exp') { var ce = cobrarExpedicion(_estado, Date.now(), MM); _estado = ce.estado; if (ce.ganado) _msg = 'Botín de expedición: +' + _n(ce.ganado.esencia) + ' esencia, +' + _n(ce.ganado.oro) + ' oro, +' + _n(ce.ganado.reliquias) + ' reliquias.'; _guardar(_estado); _pintar(); return; }
@@ -722,7 +766,7 @@ var API = {
   payloadSync: payloadSync, fusionar: fusionar,
   MEJORAS: MEJORAS, MEJORA_MAX: MEJORA_MAX,
   costoMejora: costoMejora, puedeMejorar: puedeMejorar, mejorar: mejorar,
-  diariaDisponible: diariaDisponible, reclamarDiaria: reclamarDiaria,
+  diariaDisponible: diariaDisponible, reclamarDiaria: reclamarDiaria, cartaDiaria: cartaDiaria,
   jefeDisponible: jefeDisponible, claveJefe: claveJefe, marcarJefe: marcarJefe,
   entradaDataset: entradaDataset, registrarDataset: registrarDataset, fusionarDataset: fusionarDataset,
   abrir: abrir, cerrar: cerrarUI

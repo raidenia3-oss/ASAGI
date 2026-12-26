@@ -6,8 +6,6 @@ fecha: 2026-12-25
 slug: bienvenida
 ---
 
-# Bienvenido a AnimeVerse
-
 AnimeVerse es tu punto de encuentro con el anime: **noticias frescas**, **rankings de cada temporada** y un juego RPG idle de mundo abierto, **KODAMA**, que puedes jugar gratis en el navegador.
 
 ## ¿Qué encontrarás aquí?

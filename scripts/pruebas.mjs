@@ -714,5 +714,17 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const nube = BR.armarNube({ clavesExtra: 'vercel: vck_abc123' }, {});
   ok(nube && typeof nube.remotoFn === 'function' && nube.hay >= 2, 'cerebro: Nemotron entra con la key de Vercel (sin key nueva)'); }
 
+// Listas para llevar (maleta.js)
+{ const MA = R('maleta.js'); let e = { listas: {}, ult: '' }; const run = (f) => { const c = MA.parsear(f); if (!c) return null; const r = MA.aplicar(e, c); e = r.estado; return r.texto; };
+  ok(/Guardada/.test(run('Lista para la playa: toalla, bloqueador y lentes') || '') && e.listas.playa.length === 3, 'maleta: crea lista playa');
+  ok(/Añadido/.test(run('agrega cargador a la lista de playa') || '') && e.listas.playa.length === 4, 'maleta: agrega');
+  ok(/3 por empacar|4 por empacar/.test(run('qué llevo a la playa') || ''), 'maleta: ver');
+  ok(/Falta/.test(run('ya empaqué la toalla y los lentes') || '') && e.listas.playa.filter((x) => x.hecho).length === 2, 'maleta: marcar');
+  run('reinicia la lista de playa'); ok(e.listas.playa.every((x) => !x.hecho), 'maleta: reiniciar');
+  ok(MA.parsear('mi lista de compras') === null && MA.parsear('agrega pan a la lista de compras') === null, 'maleta: no toca compras');
+  ok(MA.parsear('lista de deseos') === null && MA.parsear('hola') === null, 'maleta: no toca deseos ni saludos');
+  ok(/Tus listas/.test(run('mis listas para llevar') || ''), 'maleta: mis listas');
+  ok(/Borré/.test(run('borra la lista de playa') || '') && !e.listas.playa, 'maleta: borrar'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

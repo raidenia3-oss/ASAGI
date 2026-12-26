@@ -9,7 +9,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 5985 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 6009 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `aria-cerebro.js` | 74 | AsagiAriaCerebro — cerebro de respaldo: si ASAGI se queda sin nube, le pregunta a ARIA |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
@@ -17,7 +17,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `avatar.js` | 289 | ASAGI - Avatar fusionado de 3 personajes: |
 | `bandeja.js` | 138 | ASAGI - Bandeja: segundo cerebro local (idea vista: INGEST + "no encaja" + ATENCION). |
 | `bots.js` | 281 | ASAGI - Grok bots: despliega varios bots especializados para ayudarte en cualquier |
-| `brain-router.js` | 208 | Clasifica la dificultad del prompt para elegir backend. |
+| `brain-router.js` | 212 | Clasifica la dificultad del prompt para elegir backend. |
 | `buscar-mis-cosas.js` | 75 | «Busca en mis cosas» (idea de Khoj: un asistente que busca en TUS datos, no en internet). |
 | `calculos.js` | 115 | Cálculos de todos los días, sin internet ni cerebro (ideas de Dicio y Leon, asistentes libres): |
 | `celular.js` | 132 | ASAGI - Acceso a TODO el celular vía Termux:API (sin dependencias nuevas). Lee/actúa sobre el |
@@ -75,7 +75,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `interprete.js` | 66 | ASAGI - Intérprete (idea del video de Deep Agents/LangChain): un mini entorno donde se ejecuta |
 | `juegos.js` | 100 | AsagiJuegos — juegos de conversación (idea robada de NariYume: Two Truths & a Lie, |
 | `kilo-celular.js` | 56 | AsagiKilo — comando «kilo: …» desde el celular. Daniel le deja una tarea a Kilo (su |
-| `kodama.js` | 763 | KODAMA — idle-RPG de mundo abierto COMPARTIDO entre ARIA y ASAGI. |
+| `kodama.js` | 777 | KODAMA — idle-RPG de mundo abierto COMPARTIDO entre ARIA y ASAGI. |
 | `launcher.js` | 116 | ASAGI - Launcher (lanzadera): reloj + rejilla de apps buscable. La lista de apps y |
 | `lottie-anim.js` | 59 | AsagiLottie — reproductor de animaciones Lottie (After Effects) en ASAGI. |
 | `manos.js` | 238 | ASAGI - Modo manos: ASAGI usa las otras apps del celular por ti (Accesibilidad). |
@@ -104,7 +104,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `pendientes.js` | 269 | ASAGI - Pendientes: recordatorios/tareas locales (idea del artifact: OpenProject/ |
 | `persona.js` | 73 | AsagiPersona — la "persona viva" de ASAGI. Idea robada de NariYume (compañera con |
 | `personajes.js` | 155 | ASAGI - Aprender de personajes (carpeta personajes/): cómo piensan, sus tácticas y cómo trabajan. |
-| `personalidad.js` | 59 | ASAGI - Personalidad (quien es Asagi). ORIGINAL e inspirada en rasgos, no copia de |
+| `personalidad.js` | 67 | ASAGI - Personalidad (quien es Asagi). ORIGINAL e inspirada en rasgos, no copia de |
 | `piensa.js` | 175 | ASAGI - Razonamiento mejorado. Antes de que cualquier cerebro (Gemini, Atria, Mistral, |
 | `piloto.js` | 88 | ASAGI - Piloto automático (idea del reel "Override Autopilot", pero local y tuyo). |
 | `precios.js` | 79 | Comparar precios en tiendas del Perú (idea de los navegadores con IA que comparan productos entre pestañas): |
@@ -126,7 +126,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `sin-cerebro.js` | 304 | ASAGI sin cerebro: lo que resuelve SOLA, sin modelo, sin key y sin ARIA. |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
-| `sw.js` | 183 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `sw.js` | 184 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 | `sync-memoria.js` | 143 | ASAGI - Sync de memoria selectiva (lado Asagi). Espejo JS de sync_memoria.py de ARIA. |
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `test_mundo.js` | 36 | Pruebas del espejo Mundo de ASAGI (mundo.js): helpers PUROS, sin Android ni DOM. |
@@ -139,9 +139,10 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `utiles.js` | 232 | Lo cotidiano que una persona le pide a su asistente y que NO necesita cerebro (antes caía en |
 | `video-memoria.js` | 73 | Memoria de videos: guarda el contenido (transcripción, título, URL) de videos que ARIA vio en la PC. |
 | `vigia-web.js` | 136 | Vigía de páginas (como Visualping/Distill, pero dentro de ASAGI y sin servidores): |
+| `vinculo.js` | 67 | ASAGI/ARIA - Vínculo: confianza que crece con el tiempo de uso (el "slow burn" |
 | `vista-previa.js` | 70 | ASAGI - Vista previa de acciones (idea del JARVIS del video: antes de dar algo por hecho, |
 | `vistas.js` | 119 | ASAGI - Vistas: buscar en tu bandeja y tu memoria con filtros, y guardar esas búsquedas. |
-| `voz.js` | 160 | ASAGI - Voz + Sigilo. Asagi habla por TTS, pero con DISCRECION: |
+| `voz.js` | 221 | ASAGI - Voz + Sigilo. Asagi habla por TTS, pero con DISCRECION: |
 | `wallpaper.js` | 786 | ASAGI - Wallpaper animado (v3): PERSONALIZABLE. |
 | `wiki.js` | 71 | Wikipedia en español SIN internet, guardada en la tarjeta SD (la arma ARIA en la PC y ASAGI se la trae por WiFi). |
 | `workmanager.js` | 49 | WorkManager nativo (Java plugin) para ASAGI: vigía/YouTube/Musa en background |
@@ -225,10 +226,11 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/unificador.py` | 87 | ARIA - Unificador: deja UNA sola ARIA y archiva (no borra) las versiones viejas. |
 | `aria/uso_aria.py` | 133 | ARIA - Panel de uso (equivalente al de ASAGI; idea del dashboard del JARVIS del video): |
 | `aria/video_explicativo.py` | 171 | ARIA - Video explicativo (idea de beatreel): de un guion de texto arma un video con rótulos |
+| `aria/vinculo.py` | 96 | ARIA/ASAGI - Vinculo: confianza que crece con el uso (el "slow burn" de NariYume/Rin), |
 | `aria/vista_previa_aria.py` | 45 | ARIA - Vista previa de acciones (idea del JARVIS del video: antes de dar algo por hecho, te |
-| `aria/voz_local.py` | 286 | ARIA - Voz local con pyttsx3 (SAPI de Windows, offline, sin deps nuevas). |
+| `aria/voz_local.py` | 287 | ARIA - Voz local con pyttsx3 (SAPI de Windows, offline, sin deps nuevas). |
 | `aria/voz_natural.py` | 73 | ARIA - Voz natural con Piper (sin internet, corre en el procesador, sin tarjeta gráfica). |
-| `aria/voz_nube.py` | 189 | ARIA - Voz premium por la nube (Vercel AI Gateway), calidad tipo Rin/NariYume. |
+| `aria/voz_nube.py` | 230 | ARIA - Voz premium por la nube (Vercel AI Gateway), calidad tipo Rin/NariYume. |
 | `aria/wiki_pc.py` | 313 | ARIA - Wikipedia en español SIN internet, en la tarjeta SD del celular. |
 
 **Nativo (`capacitor-asagi-brain/.../brain/`)**

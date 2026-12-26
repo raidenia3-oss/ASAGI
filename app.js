@@ -193,8 +193,9 @@ function pintarConFrases(el, texto) {
   while ((m = re.exec(t))) {
     if (m.index > i) el.appendChild(document.createTextNode(t.slice(i, m.index)));
     if (m[1]) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'frase-tap'; b.dataset.f = m[1]; b.textContent = '«' + m[1] + '»';
+      // span (no <button>): así una frase larga se parte como texto normal y la viñeta «•» o el punto no quedan solos en otra línea
+      const b = document.createElement('span');
+      b.setAttribute('role', 'button'); b.tabIndex = 0; b.className = 'frase-tap'; b.dataset.f = m[1]; b.textContent = '«' + m[1] + '»';
       b.setAttribute('aria-label', 'Usar: ' + m[1]);
       // el punto o la coma de después van dentro del botón: antes, si el botón llenaba la línea, quedaba un «.» suelto abajo
       const pt = /^[.,;:!?)]+/.exec(t.slice(re.lastIndex));
@@ -221,6 +222,9 @@ chat.addEventListener('click', (e) => {
     inp.value = f.replace(/\s*(?:…|\.\.\.|<[^>]*>)\s*/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
     inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (x) {}
   } else { inp.value = f; chatForm.requestSubmit(); }
+});
+chat.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('frase-tap')) { e.preventDefault(); e.target.click(); }
 });
 
 function renderMessages() {
@@ -2203,6 +2207,12 @@ chatForm.addEventListener('submit', async (event) => {
       U.ejecutar(c, decir).catch(() => decir(c.accion === 'volumen' ? 'No pude cambiar el volumen.' : 'No pude consultarlo (¿sin internet?).'));
       return;
     }
+  }
+
+  // Garantías (idea de Warracker): «la licuadora tiene 1 año de garantía», «mis garantías», «borra la garantía de la tele».
+  {
+    const GA = window.AsagiGarantias, c = !reesc && GA && GA.parsear(text);
+    if (c) { appendMessage('bot', GA.hacer(c)); return; }
   }
 
   // Lista de compras (sin internet): «agrega pan y leche a la lista», «mi lista de compras», «ya compré pan».

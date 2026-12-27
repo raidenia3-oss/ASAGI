@@ -6,7 +6,19 @@ import json
 import urllib.request
 
 URL = "https://ai-gateway.vercel.sh/v1/chat/completions"
-MODELO = "google/gemini-2.5-flash-lite"   # barato, rápido, 1M de contexto
+MODELO = "google/gemini-2.5-flash-lite"   # barato, rápido (tareas fáciles)
+NEMOTRON = "nvidia/nemotron-3.5-lightning-free"   # gratis, 1M contexto, razonamiento (tareas duras)
+_DURO = ("analiza", "codigo", "código", "code", "depura", "debug", "refactor",
+         "plan ", "razona", "paso a paso", "resume este", "resume esto", "traduce todo", "explica por qué")
+
+
+def modelo_para(prompt):
+    """Elige el modelo por dificultad: Nemotron (gratis, 1M contexto) para prompts largos o
+    de razonamiento; el rápido para lo cotidiano. Función pura, fácil de probar."""
+    p = str(prompt or "")
+    if len(p) > 800 or any(k in p.lower() for k in _DURO):
+        return NEMOTRON
+    return MODELO
 
 
 def _cuerpo(prompt, modelo):
@@ -38,4 +50,8 @@ if __name__ == "__main__":
     assert b["messages"][0]["role"] == "user", "rol user"
     assert json.loads(_cuerpo("x", "google/gemini-3-flash"))["model"] == "google/gemini-3-flash", "respeta modelo"
     assert responder("hola", "") == "" and responder("", "k") == "", "sin clave o prompt -> vacío"
-    print("nube_gateway.py OK — cliente AI Gateway (puro)")
+    # Selección por dificultad: Nemotron para lo duro/largo, rápido para lo corto.
+    assert modelo_para("hola, ¿qué hora es?") == MODELO, "prompt corto -> modelo rápido"
+    assert modelo_para("analiza este error y depura el codigo") == NEMOTRON, "palabra dura -> Nemotron"
+    assert modelo_para("x" * 900) == NEMOTRON, "prompt largo -> Nemotron"
+    print("nube_gateway.py OK — cliente AI Gateway (puro), selección por dificultad")

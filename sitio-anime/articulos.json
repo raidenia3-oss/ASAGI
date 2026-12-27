@@ -1,6 +1,13 @@
 {
   "articulos": [
     {
+      "titulo": "Cómo elegir qué anime ver esta temporada sin perder horas",
+      "resumen": "Una guía práctica para decidir rápido qué anime empezar cada temporada, con criterios simples y sin spoilers.",
+      "tag": "Guía",
+      "fecha": "2026-12-26",
+      "url": "articulo/elegir-anime-temporada.html"
+    },
+    {
       "titulo": "Bienvenido a AnimeVerse",
       "resumen": "Noticias de anime, rankings de temporada y un RPG idle — todo curado por AURA.",
       "tag": "AnimeVerse",

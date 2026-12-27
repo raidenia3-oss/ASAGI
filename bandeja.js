@@ -62,6 +62,24 @@ function resolver(estado, id, cubo) {
   return false;
 }
 
+// Borra una entrada (lo que ASAGI "sabe"): privacidad/control. Devuelve true si la quitó.
+function quitar(estado, id) {
+  var n = estado.items.length;
+  estado.items = estado.items.filter(function (it) { return it.id !== id; });
+  return estado.items.length < n;
+}
+
+// Edita el texto de una entrada. Devuelve true si la encontró.
+function editar(estado, id, texto) {
+  for (var i = 0; i < estado.items.length; i++) {
+    if (estado.items[i].id === id) { estado.items[i].texto = String(texto || '').slice(0, 600); return true; }
+  }
+  return false;
+}
+
+// Borra TODO lo que ASAGI sabe (reset del segundo cerebro).
+function borrarTodo() { return vacio(); }
+
 function porCubo(estado) {
   var r = { urgente: [], proyectos: [], gente: [], lectura: [], 'no-encaja': [], sospechoso: [] };
   estado.items.forEach(function (it) { if (!it.hecho && r[it.cubo]) r[it.cubo].push(it); });
@@ -131,7 +149,8 @@ function deserializar(s) {
 var API = {
   CUBOS: CUBOS, clasificar: clasificar, vacio: vacio, ingestar: ingestar, resolver: resolver,
   porCubo: porCubo, atencion: atencion, parsear: parsear, formato: formato,
-  serializar: serializar, deserializar: deserializar
+  serializar: serializar, deserializar: deserializar,
+  quitar: quitar, editar: editar, borrarTodo: borrarTodo
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.AsagiBandeja = API;

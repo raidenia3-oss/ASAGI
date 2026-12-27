@@ -967,7 +967,7 @@ class LocalAIBrain:
             if _GATEWAY_OK and _clave_ia is not None and _nube_gateway is not None:
                 _key = _clave_ia.clave_extra("vercel")
                 if _key:
-                    a = _nube_gateway.responder(str(prompt), _key)
+                    a = _nube_gateway.responder(str(prompt), _key, modelo=_nube_gateway.modelo_para(prompt))
                     if a:
                         return a
         except Exception:

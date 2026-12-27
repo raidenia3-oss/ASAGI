@@ -660,6 +660,9 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(typeof d1.carta === 'string' && d1.carta.length > 0, 'kodama: la diaria trae carta de ARIA');
   ok(K.cartaDiaria(3, 1700000000000) === K.cartaDiaria(3, 1700000000000), 'kodama: carta determinista por día');
   ok(/7|semana/.test(K.cartaDiaria(7, 1700000000000)), 'kodama: carta de 7 días es especial');
+  ok(d1.sello && d1.sello.nombre, 'kodama: la diaria trae sello');
+  ok(K.sello(7, 1700000000000).nombre === 'En racha' && K.sello(30, 1700000000000).nombre === 'Leyenda', 'kodama: sello por hito');
+  ok(K.sello(3, 1700000000000).icono === K.sello(3, 1700000000000).icono, 'kodama: sello determinista por día');
   ok(K.cartaDiaria(14, 1700000000000).length > 0 && K.cartaDiaria(1, 1700000000000).length > 0, 'kodama: carta en todos los hitos');
   // Jefe semanal por región (más duro, uno por semana)
   const reg0 = K.regionActual(K.nuevoEstado(), MM);
@@ -677,6 +680,17 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(K.payloadSync(mr.estado, 'asagi').mejoras.atk === 1, 'kodama sync: el payload lleva las mejoras');
   const fud = K.fusionar(K.nuevoEstado(), { t: 'kodama', de: 'asagi', mejoras: { atk: 3, hp: 0, spd: 0 }, dataset: [{ t: 9, quien: 'daniel', enemigo: 'Z' }] });
   ok(fud.mejoras.atk === 3 && fud.dataset.length === 1, 'kodama sync: fusiona mejoras (máximo) y dataset'); }
+
+// Memoria editable: ver/editar/borrar lo que ASAGI sabe (privacidad/control)
+{ const B = R('bandeja.js'); const e = B.vacio();
+  B.ingestar(e, 'comprar pan', 'yo', 1700000000000);
+  B.ingestar(e, 'llamar a mamá', 'yo', 1700000000001);
+  const id0 = e.items[0].id;
+  ok(e.items.length === 2, 'memoria: dos entradas ingeridas');
+  ok(B.editar(e, id0, 'comprar pan integral') && e.items[0].texto === 'comprar pan integral', 'memoria: editar una entrada');
+  ok(B.quitar(e, id0) && e.items.length === 1, 'memoria: borrar una entrada');
+  ok(B.quitar(e, 'noexiste') === false, 'memoria: borrar id inexistente no rompe');
+  ok(B.borrarTodo().items.length === 0, 'memoria: borrar todo deja vacío'); }
 
 // Dinero — detección y análisis de apps de dinero (honesto)
 { const D = R('dinero.js');

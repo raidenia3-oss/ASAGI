@@ -665,6 +665,17 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const fud = K.fusionar(K.nuevoEstado(), { t: 'kodama', de: 'asagi', mejoras: { atk: 3, hp: 0, spd: 0 }, dataset: [{ t: 9, quien: 'daniel', enemigo: 'Z' }] });
   ok(fud.mejoras.atk === 3 && fud.dataset.length === 1, 'kodama sync: fusiona mejoras (máximo) y dataset'); }
 
+// Memoria editable: ver/editar/borrar lo que ASAGI sabe (privacidad/control)
+{ const B = R('bandeja.js'); const e = B.vacio();
+  B.ingestar(e, 'comprar pan', 'yo', 1700000000000);
+  B.ingestar(e, 'llamar a mamá', 'yo', 1700000000001);
+  const id0 = e.items[0].id;
+  ok(e.items.length === 2, 'memoria: dos entradas ingeridas');
+  ok(B.editar(e, id0, 'comprar pan integral') && e.items[0].texto === 'comprar pan integral', 'memoria: editar una entrada');
+  ok(B.quitar(e, id0) && e.items.length === 1, 'memoria: borrar una entrada');
+  ok(B.quitar(e, 'noexiste') === false, 'memoria: borrar id inexistente no rompe');
+  ok(B.borrarTodo().items.length === 0, 'memoria: borrar todo deja vacío'); }
+
 // Dinero — detección y análisis de apps de dinero (honesto)
 { const D = R('dinero.js');
   const apps = [{ label: 'Yape', package: 'com.bcp.innovacxion.yapeapp' }, { label: 'PayPal', package: 'com.paypal.android.p2pmobile' }, { label: 'Binance', package: 'com.binance.dev' }, { label: 'Upwork', package: 'com.upwork.android' }, { label: 'RollerCoin', package: 'com.rollercoin.app' }, { label: 'WhatsApp', package: 'com.whatsapp' }];

@@ -710,6 +710,20 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(r3.nuevos.length === 0 && r3.estado.posts.length === 3, 'feed: no duplica posts del mismo día');
   ok(F.postDe('saludo', '2026-06-15') === F.postDe('saludo', '2026-06-15'), 'feed: post determinista por día'); }
 
+// Memoria compartida AURA (ASAGI<->ARIA): fusión por última escritura, tumbas y olvido
+{ const MS = R('memoria-sync.js'); const DIA = 86400000;
+  const a = [{ id: '1', texto: 'hola', ts: 100, borrado: false }];
+  const b = [{ id: '1', texto: 'hola v2', ts: 200, borrado: false }, { id: '2', texto: 'otra', ts: 150, borrado: false }];
+  const f = MS.fusionar(a, b);
+  ok(f.length === 2 && f.find(x => x.id === '1').texto === 'hola v2', 'memoria-sync: gana la de mayor ts');
+  const conTumba = MS.borrar(a, '1', 300);
+  const f2 = MS.fusionar(b, conTumba);
+  ok(f2.find(x => x.id === '1').borrado === true, 'memoria-sync: el borrado (tumba) se propaga');
+  ok(MS.vivas(f2).length === 1 && MS.vivas(f2)[0].id === '2', 'memoria-sync: vivas excluye la tumba');
+  ok(MS.olvidar([{ id: 'x', texto: 'z', ts: 0, borrado: false }], 200 * DIA, 180, 30).length === 0, 'memoria-sync: olvida lo viejo');
+  ok(MS.olvidar(conTumba, 300 + 10 * DIA, 180, 30).length === 1, 'memoria-sync: conserva la tumba reciente');
+  ok(MS.upsert(a, { id: '1', texto: 'nuevo' }, 400)[0].texto === 'nuevo', 'memoria-sync: upsert reemplaza por id'); }
+
 // Dinero — detección y análisis de apps de dinero (honesto)
 { const D = R('dinero.js');
   const apps = [{ label: 'Yape', package: 'com.bcp.innovacxion.yapeapp' }, { label: 'PayPal', package: 'com.paypal.android.p2pmobile' }, { label: 'Binance', package: 'com.binance.dev' }, { label: 'Upwork', package: 'com.upwork.android' }, { label: 'RollerCoin', package: 'com.rollercoin.app' }, { label: 'WhatsApp', package: 'com.whatsapp' }];

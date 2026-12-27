@@ -9,7 +9,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 6011 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 6044 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `aria-cerebro.js` | 74 | AsagiAriaCerebro — cerebro de respaldo: si ASAGI se queda sin nube, le pregunta a ARIA |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
@@ -83,6 +83,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `mapa_mundo.js` | 355 | ASAGI - Mapa mundo procedimental. Espejo JS de mapa_mundo.py de ARIA. |
 | `memoria-ia.js` | 71 | Memoria inteligente (idea de Mem0, "Building Production-Ready AI Agents with Scalable Long-Term Memory"): |
 | `memoria-panel.js` | 99 | ASAGI - "Lo que ASAGI sabe de ti": ver, editar y borrar la memoria. Control total y nada |
+| `memoria-sync.js` | 66 | AURA - Memoria compartida ASAGI<->ARIA (Capa 2). Núcleo de sincronización: cada lado tiene |
 | `memoria.js` | 176 | ASAGI - Memoria local (grafo de conocimiento ligero). Port de conocimiento.py de ARIA. |
 | `menu.js` | 109 | Menú de la semana sin internet ni cerebro (idea del planificador de comidas de Yuvomi, github.com/ulsklyc/yuvomi): |
 | `modelo-grande.js` | 68 | ASAGI - Modelo grande opcional (1.5B): mejor cerebro offline cuando hay espacio. Lo baja por |
@@ -120,6 +121,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `recuerdo.js` | 62 | AsagiRecuerdo — "traer de vuelta" charlas viejas (idea robada de NariYume: la memoria |
 | `redes.js` | 100 | Redes sociales en ASAGI (Instagram, TikTok, Facebook, X, WhatsApp, Reddit), SOLO LECTURA y sin contraseñas: |
 | `reintento.js` | 79 | ASAGI - Reintento inteligente (idea del JARVIS del video: si un paso falla, ve el MOTIVO |
+| `repartidor.js` | 57 | AURA - Repartidor de tareas (Capa 1: coordinación de agentes). Dado un objetivo en palabras, |
 | `respaldo.js` | 78 | ASAGI - Respaldo: junta TODO lo que ASAGI guarda en este celular (memoria, pendientes, notas, |
 | `resumen-dia.js` | 106 | «Resumen del día» sin internet ni cerebro: lo que importa hoy en un solo mensaje. |
 | `retro.js` | 99 | ASAGI - taller retro (ideas de ascii-magic.com). Motor PURO y testeable. |
@@ -128,7 +130,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `sin-cerebro.js` | 304 | ASAGI sin cerebro: lo que resuelve SOLA, sin modelo, sin key y sin ARIA. |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
-| `sw.js` | 186 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `sw.js` | 188 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 | `sync-memoria.js` | 143 | ASAGI - Sync de memoria selectiva (lado Asagi). Espejo JS de sync_memoria.py de ARIA. |
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `test_mundo.js` | 36 | Pruebas del espejo Mundo de ASAGI (mundo.js): helpers PUROS, sin Android ni DOM. |
@@ -160,8 +162,9 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/aria_browser.py` | 144 | ARIA - Navegador propio (perfil dedicado de Chromium). |
 | `aria/aria_main.py` | 98 | ARIA — punto de entrada único (una sola app). |
 | `aria/aria_mcp.py` | 147 | ARIA como servidor MCP por stdio (para Kilo, Claude Desktop o cualquier agente con MCP). |
-| `aria/aria_va_core.py` | 3742 | ARIA Virtual Assistant — Núcleo 100% local, un solo proceso. |
+| `aria/aria_va_core.py` | 3779 | ARIA Virtual Assistant — Núcleo 100% local, un solo proceso. |
 | `aria/arranque_pc.py` | 174 | ARIA - Que al prender la PC (y al buscar «ARIA» en Inicio) se abra la ARIA de verdad. |
+| `aria/aura_mem.py` | 87 | ARIA - Memoria compartida AURA en la PC: guarda el almacén común (data/aura_mem.json) y lo |
 | `aria/bitacora.py` | 116 | Bitacora de ARIA: lo que aprendio/hizo cada dia, para que ASAGI lo lea en la manana. |
 | `aria/bots_agenda.py` | 514 | ARIA - Bots que HACEN cosas (agenda + equipo). Convive con bot_factory.py (bots-proceso de Kilo). |
 | `aria/brain_engine.py` | 112 | ARIA brain engine: LLM local dentro del proceso (llama.cpp). |
@@ -198,6 +201,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/limpieza_pc.py` | 84 | ARIA - Limpieza de lo viejo (Daniel, 17-nov-2026: «revisa las cosas viejas y bórralas para que no estorben»). |
 | `aria/manos_pc.py` | 491 | ARIA - Manos en la PC: usa las apps de Windows leyendo su ÁRBOL DE ACCESIBILIDAD |
 | `aria/mapa.py` | 140 | ARIA - Mapa de un tema: línea de tiempo + red de relaciones, en una página que se abre sola. |
+| `aria/memoria_sync.py` | 90 | AURA - Memoria compartida ASAGI<->ARIA (Capa 2). Núcleo de sincronización SIN servidor: |
 | `aria/mundo_aria.py` | 141 | ARIA - El Mundo: mapa-juego de ARIA (equivalente al de ASAGI) en PyQt NATIVO. |
 | `aria/musa.py` | 593 | ARIA - Musa: aprende de las redes (con TU sesión de Google) y llena un cuaderno de ideas. |
 | `aria/navegador_aria.py` | 427 | ARIA - Su propio navegador (solo para ella). Chromium vía Playwright con un perfil propio |

@@ -49,7 +49,7 @@ _VOCES = {
         ("aria", "default"): "21m00Tcm4TlvDq8ikWAM",     # Rachel
         ("asagi", "lieselotte"): "AZnzlk1XvdvUeBnXmlld", # Domi - seria
         ("asagi", "asagi_aiba"): "EXAVITQu4vr4xnSDxMaL", # Bella - cercana
-        ("asagi", "levi_kazama"): "TxGEqnHWrfWFTfGW9XjX",# Josh - masculina, alegre
+        ("asagi", "levi_kazama"): "MF3mGyEYCl7XYWbV9V6O",# Elli - femenina, joven y alegre (ASAGI es ella)
         ("asagi", "default"): "21m00Tcm4TlvDq8ikWAM",    # Rachel
     },
     "google/gemini-3.8-flash-tts": {
@@ -57,7 +57,7 @@ _VOCES = {
         ("aria", "raphael"): "Charon", ("aria", "echidna"): "Aoede",
         ("aria", "iroha"): "Leda", ("aria", "default"): "Kore",
         ("asagi", "lieselotte"): "Kore", ("asagi", "asagi_aiba"): "Aoede",
-        ("asagi", "levi_kazama"): "Puck", ("asagi", "default"): "Kore",
+        ("asagi", "levi_kazama"): "Leda", ("asagi", "default"): "Kore",
     },
 }
 

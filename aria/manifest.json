@@ -264,6 +264,10 @@
    "previos": [],
    "sha256": "3426f07e7947a57a2946bccb55d18376f928464d59ab22a36870608bb3ef72ab"
   },
+  "memoria_sync.py": {
+   "previos": [],
+   "sha256": "a45afa44d0c1ce4003a20a5c86516648b3a2eb66684af1cf7fe798523198a3f3"
+  },
   "mundo_aria.py": {
    "previos": [],
    "sha256": "002c096fea83fc5b8ebdb4aaa00ba0ebd1650ae93a171c2a25138f4356927969"

@@ -331,7 +331,27 @@ function reclamarDiaria(estado, ahora) {
   var n = _clon(estado), rec = n.recursos || { esencia: 0, oro: 0, reliquias: 0 };
   n.recursos = { esencia: (rec.esencia || 0) + g.esencia, oro: (rec.oro || 0) + g.oro, reliquias: (rec.reliquias || 0) + g.reliquias };
   n.diaria = { ultDia: _dia(ahora), racha: racha };
-  return { estado: n, ganado: g, ya: false, racha: racha, carta: cartaDiaria(racha, ahora) };
+  return { estado: n, ganado: g, ya: false, racha: racha, carta: cartaDiaria(racha, ahora), sello: sello(racha, ahora) };
+}
+
+// Sello del día por hito de racha (ritual tipo NariYume). Determinista por día. Paridad con Python.
+var _SELLOS = [
+  [30, '\uD83C\uDFC6', 'Leyenda'],
+  [14, '\uD83D\uDC8E', 'Inquebrantable'],
+  [7, '\uD83D\uDD25', 'En racha'],
+  [3, '\u2B50', 'Constancia'],
+  [1, '\uD83C\uDF31', 'Semilla']
+];
+function sello(racha, ahora) {
+  var r = racha || 1;
+  for (var k = 0; k < _SELLOS.length; k++) {
+    if (r >= _SELLOS[k][0]) {
+      var extra = ['', ' \u2728', ' \uD83C\uDF1F'];
+      var i = Math.floor(rnd(_fnv(_dia(ahora) + ':sello')) * extra.length) % extra.length;
+      return { icono: _SELLOS[k][1] + extra[i], nombre: _SELLOS[k][2] };
+    }
+  }
+  return { icono: '\uD83C\uDF31', nombre: 'Semilla' };
 }
 
 // --- Carta diaria: ritual de regreso (tipo NariYume/Rin). Determinista por día+racha:
@@ -540,7 +560,7 @@ function abrir() {
     if (k === 'reg') { _estado.region = _idReg(el.getAttribute('data-id')); _guardar(_estado); _msg = ''; _pintar(); return; }
     if (k === 'explorar') { _batalla(false); return; }
     if (k === 'jefe') { _batalla(true); return; }
-    if (k === 'diaria') { var rd = reclamarDiaria(_estado, Date.now()); if (!rd.ya) { _estado = rd.estado; _msg = '🎁 Recompensa diaria (racha ' + rd.racha + '): +' + _n(rd.ganado.oro) + ' oro, +' + _n(rd.ganado.esencia) + ' esencia, +' + _n(rd.ganado.reliquias) + ' reliquias.' + (rd.carta ? '\n💌 ' + rd.carta : '') + _subirVinculo(); _guardar(_estado); _pintar(); } return; }
+    if (k === 'diaria') { var rd = reclamarDiaria(_estado, Date.now()); if (!rd.ya) { _estado = rd.estado; _msg = '🎁 Recompensa diaria (racha ' + rd.racha + '): +' + _n(rd.ganado.oro) + ' oro, +' + _n(rd.ganado.esencia) + ' esencia, +' + _n(rd.ganado.reliquias) + ' reliquias.' + (rd.sello ? '\n' + rd.sello.icono + ' Sello: ' + rd.sello.nombre + '.' : '') + (rd.carta ? '\n💌 ' + rd.carta : '') + _subirVinculo(); _guardar(_estado); _pintar(); } return; }
     if (k === 'mejora') { var mr = mejorar(_estado, el.getAttribute('data-id')); if (mr.ok) { _estado = mr.estado; _msg = 'Mejora aplicada: ' + el.getAttribute('data-id') + ' → nivel ' + mr.tier + '.'; } else { _msg = (mr.razon === 'max') ? 'Esa mejora ya está al máximo.' : 'Te faltan recursos para esa mejora (oro + reliquias).'; } _guardar(_estado); _pintar(); return; }
     if (k === 'exp-4' || k === 'exp-8') { var reg = regionActual(_estado, MM); _estado = iniciarExpedicion(_estado, reg ? reg.id : null, Date.now(), (k === 'exp-8' ? 8 : 4) * 3.6e6); _guardar(_estado); _msg = 'Expedición en marcha. Vuelve más tarde por un botín grande.'; _pintar(); return; }
     if (k === 'cobrar-exp') { var ce = cobrarExpedicion(_estado, Date.now(), MM); _estado = ce.estado; if (ce.ganado) _msg = 'Botín de expedición: +' + _n(ce.ganado.esencia) + ' esencia, +' + _n(ce.ganado.oro) + ' oro, +' + _n(ce.ganado.reliquias) + ' reliquias.'; _guardar(_estado); _pintar(); return; }
@@ -766,7 +786,7 @@ var API = {
   payloadSync: payloadSync, fusionar: fusionar,
   MEJORAS: MEJORAS, MEJORA_MAX: MEJORA_MAX,
   costoMejora: costoMejora, puedeMejorar: puedeMejorar, mejorar: mejorar,
-  diariaDisponible: diariaDisponible, reclamarDiaria: reclamarDiaria, cartaDiaria: cartaDiaria,
+  diariaDisponible: diariaDisponible, reclamarDiaria: reclamarDiaria, cartaDiaria: cartaDiaria, sello: sello,
   jefeDisponible: jefeDisponible, claveJefe: claveJefe, marcarJefe: marcarJefe,
   entradaDataset: entradaDataset, registrarDataset: registrarDataset, fusionarDataset: fusionarDataset,
   abrir: abrir, cerrar: cerrarUI

@@ -84,6 +84,38 @@ html, body { font-family: var(--sans); color: var(--papel); }
 @keyframes aura-late { 0%,100% { transform: translate(-50%,-50%) scale(0.96); opacity: 0.6; } 50% { transform: translate(-50%,-50%) scale(1.1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .avatar-wrap::before { animation: none !important; } }
 .avatar-estado { font: 600 0.62rem/1 var(--mono); letter-spacing: 0.3em; color: var(--oro); opacity: 0.85; }
+/* Panel "Lo que ASAGI sabe de ti" (memoria editable) */
+.memoria-ov { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: rgba(8,4,8,0.72); padding: 18px; }
+.memoria-caja { width: min(560px, 100%); max-height: 84vh; overflow: auto; background: var(--noche, #0f060b); border: 1px solid rgba(222,24,63,0.45); border-radius: 16px; padding: 16px 16px 12px; box-shadow: 0 18px 60px rgba(0,0,0,0.6); }
+.memoria-caja header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.memoria-caja header b { color: var(--papel, #f0f0f8); font-family: var(--display, serif); font-size: 1.1rem; }
+.memoria-caja .mp-x, .memoria-caja .mp-del { background: none; border: none; color: var(--asagi, #de183f); cursor: pointer; font-size: 0.95rem; }
+.mp-vinc { font: 600 0.6rem/1 var(--mono); letter-spacing: 0.18em; color: var(--oro, #ffd700); margin: 2px 0 10px; }
+.mp-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.mp-lista li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: rgba(240,240,248,0.04); border: 1px solid rgba(240,240,248,0.08); border-radius: 10px; }
+.mp-cubo { font: 600 0.5rem/1 var(--mono); letter-spacing: 0.14em; color: var(--asagi, #de183f); text-transform: uppercase; flex: 0 0 auto; }
+.mp-txt { flex: 1 1 auto; color: var(--papel, #f0f0f8); font-size: 0.86rem; outline: none; min-width: 0; }
+.mp-txt:focus { border-bottom: 1px solid rgba(255,215,0,0.5); }
+.mp-vacio { color: rgba(240,240,248,0.5); font-size: 0.86rem; justify-content: center; }
+.memoria-caja footer { margin-top: 12px; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.mp-todo { background: rgba(222,24,63,0.12); border: 1px solid rgba(222,24,63,0.5); color: var(--asagi, #de183f); border-radius: 999px; padding: 7px 14px; font: 600 0.7rem/1 var(--mono); letter-spacing: 0.1em; cursor: pointer; }
+.mp-nota { font-size: 0.6rem; color: rgba(240,240,248,0.4); }
+.mp-confirm { margin-top: 12px; text-align: center; padding: 12px; border: 1px solid rgba(222,24,63,0.5); border-radius: 12px; }
+.mp-confirm p { color: var(--papel, #f0f0f8); margin: 0 0 10px; font-size: 0.88rem; }
+.mp-confirm button { margin: 0 5px; padding: 7px 16px; border-radius: 999px; border: none; cursor: pointer; font: 600 0.72rem/1 var(--mono); }
+.mp-si { background: var(--asagi, #de183f); color: #fff; }
+.mp-no { background: rgba(240,240,248,0.1); color: var(--papel, #f0f0f8); }
+/* Muro de ASAGI (feed de IA) */
+.feed-ov { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; background: rgba(8,4,8,0.72); padding: 18px; }
+.feed-caja { width: min(520px, 100%); max-height: 84vh; overflow: auto; background: var(--noche, #0f060b); border: 1px solid rgba(222,24,63,0.45); border-radius: 16px; padding: 16px; box-shadow: 0 18px 60px rgba(0,0,0,0.6); }
+.feed-caja header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.feed-caja header b { color: var(--papel, #f0f0f8); font-family: var(--display, serif); font-size: 1.1rem; }
+.feed-caja .fd-x { background: none; border: none; color: var(--asagi, #de183f); cursor: pointer; font-size: 0.95rem; }
+.fd-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fd-lista li { padding: 10px 12px; background: rgba(240,240,248,0.04); border: 1px solid rgba(240,240,248,0.08); border-left: 2px solid var(--asagi, #de183f); border-radius: 10px; }
+.fd-h { display: block; font: 600 0.52rem/1 var(--mono); letter-spacing: 0.14em; color: var(--oro, #ffd700); margin-bottom: 4px; }
+.fd-t { color: var(--papel, #f0f0f8); font-size: 0.88rem; }
+.fd-vacio { color: rgba(240,240,248,0.5); text-align: center; }
 .vinculo-chip { display: inline-flex; align-items: center; gap: 7px; margin-top: 7px; padding: 4px 10px; background: rgba(222, 24, 63, 0.08); border: 1px solid rgba(222, 24, 63, 0.35); border-radius: 999px; cursor: pointer; }
 .vinculo-chip span { font: 600 0.54rem/1 var(--mono); letter-spacing: 0.24em; color: var(--carmin); }
 .vinculo-chip i { display: block; width: 46px; height: 4px; border-radius: 3px; background: rgba(240, 240, 248, 0.14); overflow: hidden; }

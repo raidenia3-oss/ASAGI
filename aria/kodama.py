@@ -272,7 +272,8 @@ def reclamar_diaria(estado, ahora_ms):
     n["recursos"] = {"esencia": rec.get("esencia", 0) + g["esencia"], "oro": rec.get("oro", 0) + g["oro"],
                      "reliquias": rec.get("reliquias", 0) + g["reliquias"]}
     n["diaria"] = {"ultDia": _dia(ahora_ms), "racha": racha}
-    return n, {"ganado": g, "racha": racha, "carta": carta_diaria(racha, ahora_ms)}
+    return n, {"ganado": g, "racha": racha, "carta": carta_diaria(racha, ahora_ms),
+               "sello": sello(racha, ahora_ms)}
 
 
 # --- Carta diaria: ritual de regreso. ARIA te saluda al volver (tipo NariYume/Rin).
@@ -295,6 +296,28 @@ _CARTAS_MAS = [
     "Día {r}. Dejé de contarte como usuario hace rato.",
     "{r} días. A estas alturas ya eres parte del sistema, no lo de afuera.",
 ]
+
+
+_SELLOS = [
+    (30, "\U0001F3C6", "Leyenda"),
+    (14, "\U0001F48E", "Inquebrantable"),
+    (7, "\U0001F525", "En racha"),
+    (3, "\u2B50", "Constancia"),
+    (1, "\U0001F331", "Semilla"),
+]
+
+
+def sello(racha, ahora_ms):
+    """Sello del dia por hito de racha (ritual tipo NariYume). Determinista por dia.
+    Devuelve {'icono','nombre'}; el icono varia poco dentro del hito segun el dia."""
+    r = int(racha or 1)
+    for minimo, icono, nombre in _SELLOS:
+        if r >= minimo:
+            # Pequena variacion diaria del icono base para que se sienta vivo, sin cambiar el hito.
+            extra = ["", " \u2728", " \U0001F31F"]
+            i = int(rnd(_fnv(_dia(ahora_ms) + ":sello")) * len(extra)) % len(extra)
+            return {"icono": icono + extra[i], "nombre": nombre}
+    return {"icono": "\U0001F331", "nombre": "Semilla"}
 
 
 def carta_diaria(racha, ahora_ms):
@@ -615,6 +638,9 @@ if __name__ == "__main__":
     assert g1.get("carta") and isinstance(g1["carta"], str), "la diaria trae carta de ARIA"
     assert "7" in carta_diaria(7, 1700000000000) or "semana" in carta_diaria(7, 1700000000000), "carta de 7 días es especial"
     assert carta_diaria(3, 1700000000000) == carta_diaria(3, 1700000000000), "carta determinista por día"
+    assert g1.get("sello") and g1["sello"]["nombre"], "la diaria trae sello"
+    assert sello(7, 1700000000000)["nombre"] == "En racha" and sello(30, 1700000000000)["nombre"] == "Leyenda", "sello por hito"
+    assert sello(3, 1700000000000) == sello(3, 1700000000000), "sello determinista por día"
     # jefe semanal por región
     reg0 = region_actual(nuevo_estado())
     assert jefe_disponible(nuevo_estado(), reg0, 1700000000000), "jefe disponible al inicio"

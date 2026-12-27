@@ -1,4 +1,4 @@
-# Mapa del proyecto (generado el 2026-12-26)
+# Mapa del proyecto (generado el 2026-12-27)
 
 Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scripts/mapa-proyecto.mjs`.
 
@@ -9,13 +9,13 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 6025 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 6027 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `aria-cerebro.js` | 74 | AsagiAriaCerebro — cerebro de respaldo: si ASAGI se queda sin nube, le pregunta a ARIA |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
 | `asagi-browser.js` | 190 | ASAGI - Navegador propio del asistente (version "BrowOS" para Asagi). |
 | `avatar.js` | 289 | ASAGI - Avatar fusionado de 3 personajes: |
-| `bandeja.js` | 138 | ASAGI - Bandeja: segundo cerebro local (idea vista: INGEST + "no encaja" + ATENCION). |
+| `bandeja.js` | 157 | ASAGI - Bandeja: segundo cerebro local (idea vista: INGEST + "no encaja" + ATENCION). |
 | `bots.js` | 281 | ASAGI - Grok bots: despliega varios bots especializados para ayudarte en cualquier |
 | `brain-router.js` | 212 | Clasifica la dificultad del prompt para elegir backend. |
 | `buscar-mis-cosas.js` | 75 | «Busca en mis cosas» (idea de Khoj: un asistente que busca en TUS datos, no en internet). |
@@ -58,6 +58,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `escudo.js` | 157 | Escudo de navegación de ASAGI: revisa un enlace ANTES de abrirlo y limpia lo que una página intenta ordenarle. |
 | `estudia.js` | 88 | ASAGI - Aprender sobre cualquier tema, desde el celular (sin la PC): |
 | `explorar.js` | 94 | Modo explorador: «explora agujeros negros» · «todo sobre la selección peruana» · «explórame inteligencia artificial» |
+| `feed.js` | 103 | ASAGI - Feed de IA: un muro vivo donde ASAGI "publica" sola a lo largo del día (saludo, |
 | `flujos.js` | 146 | ASAGI - Constructor de flujos (idea del JARVIS del video: encadenar pasos en un flujo, |
 | `formulario.js` | 70 | ASAGI - Salida estructurada ("Forms", idea de Mirage del video de visión, pero sobre texto). |
 | `foto-ia.js` | 110 | ASAGI - Criterio de foto: la "conciencia" de ASAGI sobre cómo se ve una buena foto. |
@@ -75,12 +76,13 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `interprete.js` | 66 | ASAGI - Intérprete (idea del video de Deep Agents/LangChain): un mini entorno donde se ejecuta |
 | `juegos.js` | 100 | AsagiJuegos — juegos de conversación (idea robada de NariYume: Two Truths & a Lie, |
 | `kilo-celular.js` | 56 | AsagiKilo — comando «kilo: …» desde el celular. Daniel le deja una tarea a Kilo (su |
-| `kodama.js` | 777 | KODAMA — idle-RPG de mundo abierto COMPARTIDO entre ARIA y ASAGI. |
+| `kodama.js` | 797 | KODAMA — idle-RPG de mundo abierto COMPARTIDO entre ARIA y ASAGI. |
 | `launcher.js` | 116 | ASAGI - Launcher (lanzadera): reloj + rejilla de apps buscable. La lista de apps y |
 | `lottie-anim.js` | 59 | AsagiLottie — reproductor de animaciones Lottie (After Effects) en ASAGI. |
 | `manos.js` | 238 | ASAGI - Modo manos: ASAGI usa las otras apps del celular por ti (Accesibilidad). |
 | `mapa_mundo.js` | 355 | ASAGI - Mapa mundo procedimental. Espejo JS de mapa_mundo.py de ARIA. |
 | `memoria-ia.js` | 71 | Memoria inteligente (idea de Mem0, "Building Production-Ready AI Agents with Scalable Long-Term Memory"): |
+| `memoria-panel.js` | 99 | ASAGI - "Lo que ASAGI sabe de ti": ver, editar y borrar la memoria. Control total y nada |
 | `memoria.js` | 176 | ASAGI - Memoria local (grafo de conocimiento ligero). Port de conocimiento.py de ARIA. |
 | `menu.js` | 109 | Menú de la semana sin internet ni cerebro (idea del planificador de comidas de Yuvomi, github.com/ulsklyc/yuvomi): |
 | `modelo-grande.js` | 68 | ASAGI - Modelo grande opcional (1.5B): mejor cerebro offline cuando hay espacio. Lo baja por |
@@ -126,7 +128,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `sin-cerebro.js` | 304 | ASAGI sin cerebro: lo que resuelve SOLA, sin modelo, sin key y sin ARIA. |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
-| `sw.js` | 184 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `sw.js` | 186 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 | `sync-memoria.js` | 143 | ASAGI - Sync de memoria selectiva (lado Asagi). Espejo JS de sync_memoria.py de ARIA. |
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `test_mundo.js` | 36 | Pruebas del espejo Mundo de ASAGI (mundo.js): helpers PUROS, sin Android ni DOM. |
@@ -191,7 +193,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/kaggle_gpu.py` | 160 | ARIA - GPU gratis de Kaggle (2x T4, ~30 h/semana). NO es un cerebro 24/7: es un OBRERO para |
 | `aria/kaggle_trabajos.py` | 182 | ARIA - Trabajos listos para la GPU gratis de Kaggle (usa kaggle_gpu.py para lanzarlos). |
 | `aria/kilo_pc.py` | 237 | ARIA -> Kilo: le deja a Kilo Code (dentro de VS Code) un prompt con lo que debe hacer. |
-| `aria/kodama.py` | 639 | KODAMA — motor del idle-RPG de mundo abierto, lado ARIA (PC). |
+| `aria/kodama.py` | 665 | KODAMA — motor del idle-RPG de mundo abierto, lado ARIA (PC). |
 | `aria/lan.py` | 474 | ARIA <-> ASAGI por WiFi (LAN) y Bluetooth, sin internet ni tokens. |
 | `aria/limpieza_pc.py` | 84 | ARIA - Limpieza de lo viejo (Daniel, 17-nov-2026: «revisa las cosas viejas y bórralas para que no estorben»). |
 | `aria/manos_pc.py` | 491 | ARIA - Manos en la PC: usa las apps de Windows leyendo su ÁRBOL DE ACCESIBILIDAD |
@@ -200,7 +202,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/musa.py` | 593 | ARIA - Musa: aprende de las redes (con TU sesión de Google) y llena un cuaderno de ideas. |
 | `aria/navegador_aria.py` | 427 | ARIA - Su propio navegador (solo para ella). Chromium vía Playwright con un perfil propio |
 | `aria/notas_rag.py` | 123 | ARIA - «Pregúntale a mis notas» (RAG local): busca en lo que ARIA sabe/estudió (musa, bitácora, |
-| `aria/nube_gateway.py` | 41 | ARIA — cliente del Vercel AI Gateway (OpenAI-compatible). UNA clave → Gemini Flash y más. |
+| `aria/nube_gateway.py` | 57 | ARIA — cliente del Vercel AI Gateway (OpenAI-compatible). UNA clave → Gemini Flash y más. |
 | `aria/openverse_pc.py` | 90 | ARIA - Openverse (api.openverse.org): imágenes y sonidos de uso libre, sin key. |
 | `aria/ordenar_pc.py` | 173 | ARIA - Ordenar la carpeta AURA (Daniel, 18-nov-2026: «unificar todo en uno solo, que no esté desordenado»). |
 | `aria/orquestador.py` | 116 | Orquestador de ARIA (parte BENIGNA de la idea de REA): un agente que coordina las herramientas |

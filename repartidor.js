@@ -6,9 +6,9 @@
 
   // Reglas en orden de prioridad (la primera que coincide manda). Cada una: patrón -> ejecutor+motivo.
   var REGLAS = [
+    { re: /(login|inicia sesi[oó]n|contrase[nñ]a|token|pagar|comprar|publicar|subir a la tienda|cuenta de)/i, ej: 'daniel', motivo: 'necesita una cuenta o un paso de Daniel' },
     { re: /(android studio|launcher|wallpaper|fondo de pantalla|\bapk\b|airis)/i, ej: 'kilo', motivo: 'necesita Android Studio en la PC' },
     { re: /(gpu|kaggle|entrenar|fine-?tune|render de video|video pesado|wangp|difusi[oó]n)/i, ej: 'kilo', motivo: 'necesita GPU' },
-    { re: /(login|inicia sesi[oó]n|contrase[nñ]a|token|pagar|comprar|publicar|subir a la tienda|cuenta de)/i, ej: 'daniel', motivo: 'necesita una cuenta o un paso de Daniel' },
     { re: /(ver la pantalla|mira la pantalla|toca(r)? la app|abrir? la app|notificaci[oó]n|whatsapp|llamada|c[aá]mara|en el celular|del celular)/i, ej: 'asagi', motivo: 'es en el celular' },
     { re: /(escritorio|ventana|archivo de la pc|en la pc|controla(r)? la pc|abrir? un programa|carpeta|excel|word|navegador de escritorio)/i, ej: 'aria', motivo: 'es en la PC' },
     { re: /(analiza|investiga|resume|razona|explica|escribe (un|una|el|la)|redacta|c[oó]digo|planifica|traduce)/i, ej: 'nube', motivo: 'es razonamiento o texto largo' },

@@ -644,6 +644,9 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(typeof d1.carta === 'string' && d1.carta.length > 0, 'kodama: la diaria trae carta de ARIA');
   ok(K.cartaDiaria(3, 1700000000000) === K.cartaDiaria(3, 1700000000000), 'kodama: carta determinista por día');
   ok(/7|semana/.test(K.cartaDiaria(7, 1700000000000)), 'kodama: carta de 7 días es especial');
+  ok(d1.sello && d1.sello.nombre, 'kodama: la diaria trae sello');
+  ok(K.sello(7, 1700000000000).nombre === 'En racha' && K.sello(30, 1700000000000).nombre === 'Leyenda', 'kodama: sello por hito');
+  ok(K.sello(3, 1700000000000).icono === K.sello(3, 1700000000000).icono, 'kodama: sello determinista por día');
   ok(K.cartaDiaria(14, 1700000000000).length > 0 && K.cartaDiaria(1, 1700000000000).length > 0, 'kodama: carta en todos los hitos');
   // Jefe semanal por región (más duro, uno por semana)
   const reg0 = K.regionActual(K.nuevoEstado(), MM);

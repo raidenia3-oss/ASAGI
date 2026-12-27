@@ -67,8 +67,10 @@
    "sha256": "2fd4f4ba0ab00be8567837dd9b5a54365017a4dea32c0f1b548b69e910a2e489"
   },
   "aura_mem.py": {
-   "previos": [],
-   "sha256": "7a0b7bd8b65ae249321f143d58d8f7260de91347d3bc2f371e3ced23144d972d"
+   "previos": [
+    "7a0b7bd8b65ae249321f143d58d8f7260de91347d3bc2f371e3ced23144d972d"
+   ],
+   "sha256": "9419aa0c5fb522b26469669885ef2bb0c00c277fa799256ac1ea80a22e921201"
   },
   "bitacora.py": {
    "previos": [

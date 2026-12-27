@@ -4,8 +4,10 @@ fusiona con lo que llega de ASAGI por el enlace, usando memoria_sync (misma fusi
 Sin servidor, sin deps nuevas. La lógica de fusión/tumbas/olvido está probada en memoria_sync.py."""
 import json
 import os
+import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # para -I (runner aislado)
 try:
     import memoria_sync as _ms
 except Exception:

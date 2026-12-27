@@ -655,6 +655,9 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(typeof d1.carta === 'string' && d1.carta.length > 0, 'kodama: la diaria trae carta de ARIA');
   ok(K.cartaDiaria(3, 1700000000000) === K.cartaDiaria(3, 1700000000000), 'kodama: carta determinista por día');
   ok(/7|semana/.test(K.cartaDiaria(7, 1700000000000)), 'kodama: carta de 7 días es especial');
+  ok(d1.sello && d1.sello.nombre, 'kodama: la diaria trae sello');
+  ok(K.sello(7, 1700000000000).nombre === 'En racha' && K.sello(30, 1700000000000).nombre === 'Leyenda', 'kodama: sello por hito');
+  ok(K.sello(3, 1700000000000).icono === K.sello(3, 1700000000000).icono, 'kodama: sello determinista por día');
   ok(K.cartaDiaria(14, 1700000000000).length > 0 && K.cartaDiaria(1, 1700000000000).length > 0, 'kodama: carta en todos los hitos');
   // Jefe semanal por región (más duro, uno por semana)
   const reg0 = K.regionActual(K.nuevoEstado(), MM);
@@ -672,6 +675,30 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(K.payloadSync(mr.estado, 'asagi').mejoras.atk === 1, 'kodama sync: el payload lleva las mejoras');
   const fud = K.fusionar(K.nuevoEstado(), { t: 'kodama', de: 'asagi', mejoras: { atk: 3, hp: 0, spd: 0 }, dataset: [{ t: 9, quien: 'daniel', enemigo: 'Z' }] });
   ok(fud.mejoras.atk === 3 && fud.dataset.length === 1, 'kodama sync: fusiona mejoras (máximo) y dataset'); }
+
+// Memoria editable: ver/editar/borrar lo que ASAGI sabe (privacidad/control)
+{ const B = R('bandeja.js'); const e = B.vacio();
+  B.ingestar(e, 'comprar pan', 'yo', 1700000000000);
+  B.ingestar(e, 'llamar a mamá', 'yo', 1700000000001);
+  const id0 = e.items[0].id;
+  ok(e.items.length === 2, 'memoria: dos entradas ingeridas');
+  ok(B.editar(e, id0, 'comprar pan integral') && e.items[0].texto === 'comprar pan integral', 'memoria: editar una entrada');
+  ok(B.quitar(e, id0) && e.items.length === 1, 'memoria: borrar una entrada');
+  ok(B.quitar(e, 'noexiste') === false, 'memoria: borrar id inexistente no rompe');
+  ok(B.borrarTodo().items.length === 0, 'memoria: borrar todo deja vacío'); }
+
+// Feed de IA (muro vivo estilo Sparky/NariYume): posts deterministas por día, sin red
+{ const F = R('feed.js');
+  const manana = new Date('2026-06-15T09:00:00').getTime();
+  const noche = new Date('2026-06-15T22:00:00').getTime();
+  const r1 = F.construir(F.vacio(), manana, {});
+  ok(r1.nuevos.length === 1 && r1.nuevos[0].cat === 'saludo', 'feed: a las 9am hay solo el saludo');
+  const r2 = F.construir(r1.estado, noche, { racha: 5 });
+  ok(r2.estado.posts.length === 3, 'feed: a la noche ya están las 3 franjas del día');
+  ok(/5 días/.test(r2.estado.posts[2].texto), 'feed: el post de noche usa la racha');
+  const r3 = F.construir(r2.estado, noche, { racha: 5 });
+  ok(r3.nuevos.length === 0 && r3.estado.posts.length === 3, 'feed: no duplica posts del mismo día');
+  ok(F.postDe('saludo', '2026-06-15') === F.postDe('saludo', '2026-06-15'), 'feed: post determinista por día'); }
 
 // Dinero — detección y análisis de apps de dinero (honesto)
 { const D = R('dinero.js');

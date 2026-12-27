@@ -5263,6 +5263,8 @@ if ('serviceWorker' in navigator) {
         } catch (e) {}
       } else if (n.tipo === 'kodama') {
         try { window._asagiKodamaRecibir(n.cuerpo); } catch (e) {}
+      } else if (n.tipo === 'aura-mem') {
+        try { window._auraMemFusionar && window._auraMemFusionar(n.cuerpo); } catch (e) {}
       } else {
         if (window._asagiAviso) window._asagiAviso('ARIA: ' + n.cuerpo, false, '📡');
         try { if (window.asagiSpeakPrivado) window.asagiSpeakPrivado('ARIA dice: ' + n.cuerpo); } catch (e) {}
@@ -5270,6 +5272,27 @@ if ('serviceWorker' in navigator) {
     }
   }
   let _ultKodamaEnv = 0;   // throttle del envío de KODAMA a ARIA (15 min)
+  let _ultAuraMemEnv = 0;  // throttle del envío de memoria compartida AURA (15 min)
+  const _auraMemLeer = () => { try { return JSON.parse(localStorage.getItem('aura-mem') || '[]'); } catch (e) { return []; } };
+  const _auraMemGuardar = (items) => { try { localStorage.setItem('aura-mem', JSON.stringify(items)); } catch (e) {} };
+  // Siembra en la memoria compartida lo que ASAGI quiere que ARIA sepa (hoy: el nivel de vínculo).
+  const _auraMemSembrar = () => {
+    try {
+      const MS = window.AuraMemoriaSync; if (!MS) return;
+      let niv = '';
+      try { const V = window.AsagiVinculo, vp = JSON.parse(localStorage.getItem('asagi-vinculo') || '{}'); if (V) niv = V.nivel(vp.puntos || 0).nombre; } catch (e) {}
+      if (niv) _auraMemGuardar(MS.upsert(_auraMemLeer(), { id: 'vinculo', texto: niv }, Date.now()));
+    } catch (e) {}
+  };
+  // Fusiona lo que llega de ARIA con lo local (última escritura gana; borrados se propagan; olvido).
+  window._auraMemFusionar = (bundle) => {
+    try {
+      const MS = window.AuraMemoriaSync; if (!MS) return;
+      let entr = []; try { entr = JSON.parse(bundle); } catch (e) {}
+      if (!Array.isArray(entr)) entr = (entr && entr.items) || [];
+      _auraMemGuardar(MS.olvidar(MS.fusionar(_auraMemLeer(), entr), Date.now()));
+    } catch (e) {}
+  };
 
   let _enlFallos = 0, _enlProxima = 0;   // backoff: si no hay conexión, no machaco cada 45s
   async function sincronizar() {
@@ -5300,6 +5323,16 @@ if ('serviceWorker' in navigator) {
       if (ahoraK - _ultKodamaEnv > 15 * 60000) {
         const pk = window._asagiKodamaPayload && window._asagiKodamaPayload();
         if (pk) { _ultKodamaEnv = ahoraK; await cli.enviar('kodama', JSON.stringify(pk)); }
+      }
+    } catch (e) {}
+
+    // Memoria compartida AURA: siembro el vínculo y le mando mi almacén a ARIA (throttle 15 min).
+    try {
+      const ahoraM = Date.now();
+      if (window.AuraMemoriaSync && ahoraM - _ultAuraMemEnv > 15 * 60000) {
+        _ultAuraMemEnv = ahoraM;
+        _auraMemSembrar();
+        await cli.enviar('aura-mem', JSON.stringify(_auraMemLeer()));
       }
     } catch (e) {}
 

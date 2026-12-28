@@ -46,12 +46,20 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 <!-- BITACORA (lo nuevo va arriba; el runner inserta aquí) -->
 
+### 2026-12-28 06:51 UTC (2026-12-28 01:51 Lima) · ✅ sano · cdb7b84
+- Pruebas: OK — ✓ 329/329 pruebas
+- Web: Archivos: 148
+- Manifest ARIA: OK
+- Cola → nube: 1 · para Kilo (pc/android/gpu): 4
+  - Para el piloto: senal-utilidad.md
+
 ### 2026-12-27 22:25 UTC (2026-12-27 17:25 Lima) · ✅ sano · 22aa116
 - Pruebas: OK — ✓ 329/329 pruebas
 - Web: Archivos: 148
 - Manifest ARIA: OK
 - Cola → nube: 1 · para Kilo (pc/android/gpu): 4
   - Para el piloto: senal-utilidad.md
+
 
 ### 2026-12-27 13:30 UTC (2026-12-27 08:30 Lima) · ✅ sano · f6a9939
 - Pruebas: OK — ✓ 329/329 pruebas
@@ -61,12 +69,14 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
   - Para el piloto: senal-utilidad.md
 
 
+
 ### 2026-12-27 05:56 UTC (2026-12-27 00:56 Lima) · ✅ sano · 20a896e
 - Pruebas: OK — ✓ 329/329 pruebas
 - Web: Archivos: 148
 - Manifest ARIA: OK
 - Cola → nube: 1 · para Kilo (pc/android/gpu): 4
   - Para el piloto: senal-utilidad.md
+
 
 
 
@@ -80,12 +90,14 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
 ### 2026-12-27 02:19 UTC (2026-12-26 21:19 Lima) · ✅ sano · 1b39b3a
 - Pruebas: OK — ✓ 321/321 pruebas
 - Web: Archivos: 147
 - Manifest ARIA: OK
 - Cola → nube: 2 · para Kilo (pc/android/gpu): 4
   - Para el piloto: coordinacion-agentes.md, senal-utilidad.md
+
 
 
 
@@ -103,12 +115,14 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
 ### 2026-12-27 01:49 UTC (2026-12-26 20:49 Lima) · ✅ sano · 1fcaf23
 - Pruebas: OK — ✓ 315/315 pruebas
 - Web: Archivos: 146
 - Manifest ARIA: OK
 - Cola → nube: 1 · para Kilo (pc/android/gpu): 4
   - Para el piloto: animeverse-articulo-seo.md
+
 
 
 
@@ -130,12 +144,14 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
 ### 2026-12-27 01:41 UTC (2026-12-26 20:41 Lima) · ✅ sano · 51c1fd6
 - Pruebas: OK — ✓ 302/302 pruebas
 - Web: Archivos: 144
 - Manifest ARIA: OK
 - Cola → nube: 5 · para Kilo (pc/android/gpu): 4
   - Para el piloto: animeverse-articulo-seo.md, aria-nemotron-cerebro.md, feed-ia-asagi.md, memoria-editable.md, rituales-kodama-plus.md
+
 
 
 
@@ -161,12 +177,14 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
 ### 2026-12-26 19:01 UTC (2026-12-26 14:01 Lima) · ✅ sano · be40fb4
 - Pruebas: OK — ✓ 302/302 pruebas
 - Web: Archivos: 144
 - Manifest ARIA: OK
 - Cola → nube: 0 · para Kilo (pc/android/gpu): 4
   - Para el piloto: (ninguna)
+
 
 
 

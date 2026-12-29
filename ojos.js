@@ -235,7 +235,7 @@ async function ejecutar(c, decir) {
     } else if (c.accion === 'boleta') {
       var bo = leerBoleta(await ver(f.url, 'Esto es una boleta, factura o recibo (probablemente de Perú). Responde SOLO este JSON: {"comercio":"…","total":número,"moneda":"S/ o US$","fecha":"dd/mm/aaaa o vacío","items":[{"nombre":"…","precio":número}]}. «total» es el monto final pagado. No inventes: si un dato no se lee, déjalo vacío.'));
       if (!bo) { decir('🧾 No pude leer el total. Tómala de frente, completa y con luz.'); return; }
-      bo.ts = Date.now(); bo.categoria = categoria(bo.comercio, bo.items); var lb = leer(); lb.push(bo); guardar(lb);
+      bo.ts = Date.now(); bo.categoria = categoria(bo.comercio, bo.items); var lb = leer(); lb.push(bo); if (!guardar(lb)) { decir('🧾 Leí la boleta (' + bo.comercio + ', ' + bo.moneda + ' ' + bo.total.toFixed(2) + ') pero no pude guardarla: la memoria del celular está llena.'); return; }
       var rm = resumenMes(lb);
       decir('🧾 Registrada: ' + bo.comercio + ' [' + bo.categoria + '] — ' + bo.moneda + ' ' + bo.total.toFixed(2) + (bo.fecha ? ' (' + bo.fecha + ')' : '') + (bo.items.length ? '\n' + bo.items.slice(0, 6).map(function (i) { return '• ' + i; }).join('\n') : '') + '\nEste mes llevas S/ ' + rm.total.toFixed(2) + ' en ' + rm.n + ' boleta(s). Revisa que el total sea correcto.');
     } else {

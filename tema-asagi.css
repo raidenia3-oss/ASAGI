@@ -426,7 +426,7 @@ html, body { font-family: var(--sans); color: var(--papel); }
 .co-add { border-radius: 12px; border: none; background: var(--cyan) !important; color: #15070d !important; font-weight: 700; }
 /* frases tocables dentro de los mensajes de ASAGI */
 .frase-tap { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; position: relative; padding: 3px 4px; margin: 0 1px; border: 0; border-radius: 6px; background: rgba(255, 215, 0, 0.06); color: #FFD700; font: inherit; line-height: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(255, 215, 0, 0.35); text-underline-offset: 3px; box-shadow: none; vertical-align: baseline; }
-.frase-tap::before { content: none; }   /* ya no hace falta el área extra: la frase entera (todas sus líneas) se toca */
+.frase-tap::before { content: ''; position: absolute; left: -2px; right: -2px; top: -12px; bottom: -12px; pointer-events: auto; }   /* área de toque más alta (~44px) sin romper el renglón */
 .frase-tap:active { background: rgba(255, 215, 0, 0.14); border-radius: 6px; }
 .frase-tap:focus-visible { outline: 2px solid #FFD700; outline-offset: 1px; }
 

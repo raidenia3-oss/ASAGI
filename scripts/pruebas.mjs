@@ -13,11 +13,11 @@ const P = R('piensa.js'), AG = R('agente.js'), U = R('utiles.js'), C = R('calcul
   const PR = R('prestamos.js');
   const a = PR.parsear('le presté 50 soles a Juan');
   ok(a && a.tipo === 'anotar' && a.dir === 'me' && a.persona === 'Juan' && a.monto === 50 && a.moneda === 'S/', 'préstamo: le presté 50 soles a Juan');
-  ok(PR.parsear('le presté 100 dólares a la tía Rosa').moneda === 'US$' && PR.parsear('le presté 100 dólares a la tía Rosa').persona === 'la tía Rosa', 'préstamo: dólares y nombre con tilde');
-  ok(PR.parsear('le presté mi taladro a Pedro').cosa === 'taladro', 'préstamo: una cosa');
-  ok(PR.parsear('le debo 30 soles a Ana').dir === 'yo' && PR.parsear('Ana me prestó 30 soles').dir === 'yo', 'préstamo: yo debo');
-  ok(PR.parsear('Juan me pagó').tipo === 'saldar' && PR.parsear('le pagué a Ana').dir === 'yo', 'préstamo: saldar');
-  ok(PR.parsear('quién me debe').tipo === 'ver' && PR.parsear('cuánto me debe Juan').tipo === 'uno', 'préstamo: consultar');
+  ok(PR.parsear('le presté 100 dólares a la tía Rosa')?.moneda === 'US$' && PR.parsear('le presté 100 dólares a la tía Rosa')?.persona === 'la tía Rosa', 'préstamo: dólares y nombre con tilde');
+  ok(PR.parsear('le presté mi taladro a Pedro')?.cosa === 'taladro', 'préstamo: una cosa');
+  ok(PR.parsear('le debo 30 soles a Ana')?.dir === 'yo' && PR.parsear('Ana me prestó 30 soles')?.dir === 'yo', 'préstamo: yo debo');
+  ok(PR.parsear('Juan me pagó')?.tipo === 'saldar' && PR.parsear('le pagué a Ana')?.dir === 'yo', 'préstamo: saldar');
+  ok(PR.parsear('quién me debe')?.tipo === 'ver' && PR.parsear('cuánto me debe Juan')?.tipo === 'uno', 'préstamo: consultar');
   ok(PR.parsear('ya pagué internet') === null && PR.parsear('le pagué la luz') === null && PR.parsear('cuánto gasté esta semana') === null && PR.parsear('quien me pago') === null, 'préstamo: no se mete');
   let r = PR.aplicar([], a, 1);
   r = PR.aplicar(r.lista, PR.parsear('le presté mi taladro a Juan'), 1);
@@ -27,6 +27,12 @@ const P = R('piensa.js'), AG = R('agente.js'), U = R('utiles.js'), C = R('calcul
   r = PR.aplicar(r.lista, PR.parsear('juan me pagó'), 1);
   ok(r.lista.length === 0 && /a mano/.test(r.texto), 'préstamo: quedan a mano');
   ok(/No tenía anotado/.test(PR.aplicar([], PR.parsear('Juan me pagó')).texto), 'préstamo: saldar sin nada anotado');
+  r = PR.aplicar([], PR.parsear('le presté 20 soles a Juan'), 1);
+  r = PR.aplicar(r.lista, PR.parsear('Juan me pagó 50'), 1);
+  ok(r.lista.length === 0 && /S\/ 20/.test(r.texto) && /S\/ 30/.test(r.texto) && !/te pagó S\/ 50/.test(r.texto), 'préstamo: pagar de más avisa lo que sobra');
+  let rc = PR.aplicar([], { tipo: 'anotar', dir: 'me', persona: 'constructor', monto: 5, moneda: 'S/' }, 1);
+  let vc = null; try { vc = PR.aplicar(rc.lista, { tipo: 'ver' }, 1).texto; } catch (e) {}
+  ok(vc && /constructor: S\/ 5/i.test(vc), 'préstamo: nombres raros (constructor) no rompen la lista');
 }
 
 // memoria de la charla

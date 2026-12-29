@@ -102,13 +102,13 @@ function hace(f, ahora) {
 function dePersona(lista, dir, per) { var k = claveP(per); return lista.filter(function (o) { return o.dir === dir && claveP(o.persona) === k; }); }
 // «Juan: S/ 50 y taladro (hace 3 días)»
 function resumenDe(items, ahora) {
-  var tot = {}, cosas = [], f = Infinity;
+  var tot = Object.create(null), cosas = [], f = Infinity;
   items.forEach(function (o) { if (o.monto) tot[o.moneda] = (tot[o.moneda] || 0) + o.monto; if (o.cosa) cosas.push(o.cosa); f = Math.min(f, o.fecha || 0); });
   var partes = Object.keys(tot).map(function (mo) { return plata(tot[mo], mo); }).concat(cosas);
   return partes.join(' + ') + ' (' + hace(f, ahora) + ')';
 }
 function grupos(lista, dir) {
-  var g = {}, orden = [];
+  var g = Object.create(null), orden = [];  // sin prototipo: un nombre como «constructor» no choca
   lista.filter(function (o) { return o.dir === dir; }).forEach(function (o) { var k = claveP(o.persona); if (!g[k]) { g[k] = []; orden.push(k); } g[k].push(o); });
   return orden.map(function (k) { return g[k]; });
 }
@@ -147,7 +147,7 @@ function aplicar(lista, c, ahora) {
   }
   // saldar
   if (!suyos.length) return { lista: lista, texto: c.dir === 'me' ? 'No tenía anotado que ' + quien + ' te debiera algo.' : 'No tenía anotado que le debieras algo a ' + quien + '.' };
-  var k = claveP(c.persona), es = function (o) { return o.dir === c.dir && claveP(o.persona) === k; }, quitado = '';
+  var k = claveP(c.persona), es = function (o) { return o.dir === c.dir && claveP(o.persona) === k; }, quitado = '', extra = '';
   if (c.cosa) {
     var kc = norm(c.cosa), i = lista.findIndex(function (o) { return es(o) && o.cosa && (norm(o.cosa) === kc || norm(o.cosa).indexOf(kc) >= 0 || kc.indexOf(norm(o.cosa)) >= 0); });
     if (i < 0) return { lista: lista, texto: 'No tenía anotado «' + c.cosa + '» con ' + quien + '. Lo que hay: ' + resumenDe(suyos, ahora) + '.' };
@@ -156,7 +156,9 @@ function aplicar(lista, c, ahora) {
     var resto = c.monto, mon = c.moneda || 'S/';
     lista.forEach(function (o) { if (resto > 0 && es(o) && o.monto && o.moneda === mon) { var d = Math.min(resto, o.monto); o.monto = Math.round((o.monto - d) * 100) / 100; resto = Math.round((resto - d) * 100) / 100; } });
     lista = lista.filter(function (o) { return !(es(o) && o.cosa == null && !o.monto); });
-    quitado = plata(c.monto, mon);
+    var aplicado = Math.round((c.monto - resto) * 100) / 100;
+    quitado = plata(aplicado, mon);
+    if (resto > 0) extra = c.dir === 'me' ? ' Te pagó ' + plata(resto, mon) + ' de más (no lo anoté).' : ' Le pagaste ' + plata(resto, mon) + ' de más (no lo anoté).';
   } else {
     // «Juan me pagó» sin monto: salda la plata; si solo había cosas, las devuelve todas.
     var hayPlata = suyos.some(function (o) { return o.monto; });
@@ -167,7 +169,7 @@ function aplicar(lista, c, ahora) {
   var fin = queda.length ? ' Aún queda: ' + resumenDe(queda, ahora).replace(/ \([^)]*\)$/, '') + '.' : ' Quedan a mano. ✅';
   var verbo = c.cosa || quitado === 'todo' ? (c.dir === 'me' ? ' te devolvió ' : 'Le devolviste ') : (c.dir === 'me' ? ' te pagó ' : 'Le pagaste ');
   if (quitado === 'la plata') quitado = c.dir === 'me' ? 'lo que te debía' : 'lo que le debías';
-  return { lista: lista, texto: '✅ ' + (c.dir === 'me' ? Quien + verbo : verbo) + quitado + (c.dir === 'yo' ? ' a ' + quien : '') + '.' + fin };
+  return { lista: lista, texto: '✅ ' + (c.dir === 'me' ? Quien + verbo : verbo) + quitado + (c.dir === 'yo' ? ' a ' + quien : '') + '.' + extra + fin };
 }
 
 function leer() { try { var l = JSON.parse(localStorage.getItem(CLAVE) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }

@@ -1821,7 +1821,8 @@ chatForm.addEventListener('submit', async (event) => {
     return;
   }
   // Acceso a todo el celular (Termux:API): batería, ubicación, contactos, mensajes, cámara, linterna…
-  if (window.AsagiCelular && window.AsagiCelular.puede(text)) {
+  // («marca agua» contiene «marca a» de llamar: si es un hábito tuyo, lo atiende Hábitos más abajo)
+  if (window.AsagiCelular && window.AsagiCelular.puede(text) && !(window.AsagiHabitos && window.AsagiHabitos.entender(text))) {
     let _celDi = null; const diCel = (m) => { if (!_celDi) _celDi = tareaDecir(); _celDi(m); };
     Promise.resolve(window.AsagiCelular.confirmar(text, diCel)).then((h) => { if (!h) window.AsagiCelular.intentar(text, diCel); });
     return;

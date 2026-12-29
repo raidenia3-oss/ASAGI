@@ -290,6 +290,17 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   r = HA.aplicar(r.lista, r.papelera, { tipo: 'borrar', nombre: 'tomar agua' }, d('2026-11-12'));
   r = HA.aplicar(r.lista, r.papelera, { tipo: 'recuperar', nombre: 'tomar agua' }, d('2026-11-12'));
   ok(r.lista.length === 1 && r.lista[0].dias.length === 3, 'hábitos: borrar y recuperar');
+  { // revisión del PR: borrar/crear no tocan un hábito parecido; recuperar respeta el tope de 20
+    let q = HA.aplicar([], [], { tipo: 'crear', nombre: 'leer' }, d('2026-11-12'));
+    q = HA.aplicar(q.lista, q.papelera, { tipo: 'borrar', nombre: 'leer libros' }, d('2026-11-12'));
+    ok(q.lista.length === 1 && q.lista[0].nombre === 'Leer', 'hábitos: borrar «leer libros» no borra «Leer»');
+    q = HA.aplicar(q.lista, q.papelera, { tipo: 'crear', nombre: 'leer libros' }, d('2026-11-12'));
+    ok(q.lista.length === 2, 'hábitos: «leer libros» se crea aunque exista «Leer»');
+    let llenos = []; for (let x = 0; x < 20; x++) llenos.push({ nombre: 'H' + x, creado: '2026-11-01', dias: [] });
+    q = HA.aplicar(llenos, [{ nombre: 'Correr', creado: '2026-11-01', dias: [] }], { tipo: 'recuperar', nombre: 'correr' }, d('2026-11-12'));
+    ok(q.lista.length === 20 && q.papelera.length === 1, 'hábitos: recuperar no pasa de 20');
+    ok(HA.parsear('marca el hábito leer', []).tipo === 'marcar', 'hábitos: el ejemplo de la ayuda siempre va a hábitos');
+  }
 }
 { const TS = require('../termux-saber.js');
   ok(TS.todas().length >= 20 && TS.ayuda().includes('Termux'), 'termux-saber: catálogo y ayuda');

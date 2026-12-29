@@ -19,11 +19,14 @@ function orig(t, parteNorm) {
   var o = String(t || '').replace(/[¿?¡!.,;:]+/g, '').replace(/\s+/g, ' ').trim(), n = norm(o), i = n.indexOf(parteNorm);
   return i >= 0 && n.length === o.length ? o.substr(i, parteNorm.length) : parteNorm;
 }
-function busca(lista, nombre) {
+function busca(lista, nombre, exacto) {
   var k = norm(limpio(nombre)); if (!k) return -1;
   var i = lista.findIndex(function (h) { return norm(h.nombre) === k; });
-  if (i >= 0) return i;
-  return lista.findIndex(function (h) { var j = norm(h.nombre); return k.length >= 3 && j.length >= 3 && (j.indexOf(k) >= 0 || k.indexOf(j) >= 0); });
+  if (i >= 0 || exacto) return i;
+  // Parecido solo si el hábito guardado CONTIENE lo pedido («agua» -> «Tomar agua») y es el único que encaja.
+  // Al revés no: «borra el hábito leer libros» no debe tocar «Leer».
+  var c = []; lista.forEach(function (h, x) { var j = norm(h.nombre); if (k.length >= 3 && j.indexOf(k) >= 0) c.push(x); });
+  return c.length === 1 ? c[0] : -1;
 }
 
 // PURO: entiende la frase o devuelve null. `nombres` = hábitos que ya existen (para «ya hice …» sin decir «hábito»).
@@ -77,7 +80,7 @@ function aplicar(lista, papelera, c, ahora) {
   var hoy = dia(ahora), corte = dia(sumar(ahora, -DIAS_GUARDA));
   var r = function (texto) { return { lista: lista, papelera: papelera, texto: texto }; };
   if (c.tipo === 'ver') return r(verTexto(lista, ahora));
-  var nombre = mayus(c.nombre || ''), i = busca(lista, nombre);
+  var nombre = mayus(c.nombre || ''), i = busca(lista, nombre, c.tipo === 'crear');
   if (c.tipo === 'crear') {
     if (!nombre || nombre.length > 40) return r('Dime el hábito en pocas palabras: «nuevo hábito leer 10 minutos».');
     if (i >= 0) return r('📈 Ya tienes el hábito «' + lista[i].nombre + '». Di «marca ' + lista[i].nombre.toLowerCase() + '» cuando lo cumplas.');
@@ -89,6 +92,7 @@ function aplicar(lista, papelera, c, ahora) {
     var j = busca(papelera, nombre);
     if (j < 0) return r('No encuentro «' + nombre + '» entre los hábitos borrados.');
     if (i >= 0) return r('«' + lista[i].nombre + '» ya está en tus hábitos.');
+    if (lista.length >= MAX) return r('Ya tienes ' + MAX + ' hábitos: borra uno antes de recuperar «' + papelera[j].nombre + '».');
     lista.push(papelera.splice(j, 1)[0]);
     return r('♻ Recuperé «' + lista[lista.length - 1].nombre + '» con su racha.');
   }

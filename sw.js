@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asagi-pwa-v285';
+const CACHE_NAME = 'asagi-pwa-v286';
 const APP_SHELL = [
   './',
   './index.html',

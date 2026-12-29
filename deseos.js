@@ -59,13 +59,17 @@ function total(l) { var s = 0, con = 0; l.forEach(function (it) { if (it.precio 
 function aplicar(lista, c, ahora) {
   lista = (Array.isArray(lista) ? lista : []).slice();
   var faltan = function () { return lista.filter(function (it) { return !it.hecho; }); };
-  var busca = function (x, para) {
+  // Busca un deseo pendiente: primero igual; si no, por palabras enteras («funda» → «funda de celular», pero «pan» no → «pantalla»).
+  // soloMios: «ya me compré …» solo mira lo tuyo, nunca un regalo para otra persona.
+  var palabras = function (t) { return ' ' + norm(t).replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '; };
+  var busca = function (x, para, soloMios) {
     var k = norm(x), kp = norm(para);
-    return lista.findIndex(function (it) {
-      if (it.hecho) return false;
-      if (kp && !x) return norm(it.para) === kp;
-      var j = norm(it.texto); return j === k || (k.length >= 3 && (j.indexOf(k) >= 0 || k.indexOf(j) >= 0));
-    });
+    var vale = function (it) { return !it.hecho && !(soloMios && it.para); };
+    if (kp && !x) return lista.findIndex(function (it) { return vale(it) && norm(it.para) === kp; });
+    var i = lista.findIndex(function (it) { return vale(it) && norm(it.texto) === k; });
+    if (i >= 0 || k.length < 3) return i;
+    var pk = palabras(x);
+    return lista.findIndex(function (it) { var pj = palabras(it.texto); return vale(it) && (pj.indexOf(pk) >= 0 || pk.indexOf(pj) >= 0); });
   };
   if (c.tipo === 'agregar') {
     var i = lista.findIndex(function (it) { return !it.hecho && norm(it.texto) === norm(c.texto) && norm(it.para) === norm(c.para); });
@@ -73,14 +77,19 @@ function aplicar(lista, c, ahora) {
       if (c.precio != null) lista[i] = Object.assign({}, lista[i], { precio: c.precio });
       return { lista: lista, texto: '🎁 «' + lista[i].texto + '» ya estaba en tus deseos' + (c.precio != null ? '; le puse ' + soles(c.precio) + '.' : '.') };
     }
+    // Tope de 100: se van primero los ya cumplidos; si todos están pendientes, no se bota nada y se avisa.
+    while (lista.length >= 100) {
+      var h = lista.findIndex(function (it) { return it.hecho; });
+      if (h < 0) return { lista: lista, texto: '✨ Tu lista de deseos está llena (100). Quita alguno con «quita … de mis deseos» y vuelve a anotarlo.' };
+      lista.splice(h, 1);
+    }
     lista.push({ texto: c.texto, precio: c.precio, para: c.para || null, ts: ahora || Date.now(), hecho: false });
-    if (lista.length > 100) lista = lista.slice(-100);
     var f = faltan();
     return { lista: lista, texto: (c.para ? '🎁 Anotado regalo para ' + c.para + ': ' : '✨ Anotado en tus deseos: ') + c.texto + (c.precio != null ? ' (' + soles(c.precio) + ')' : '') + '.' +
       ' Llevas ' + f.length + (f.length === 1 ? ' deseo.' : ' deseos.') + (c.precio == null ? ' Si sabes el precio, dime «' + (c.para ? 'regalo para ' + c.para + ': ' : 'quiero comprar ') + c.texto + ' de 50 soles».' : '') };
   }
   if (c.tipo === 'cumplido' || c.tipo === 'quitar') {
-    var j = busca(c.texto || '', c.para || '');
+    var j = busca(c.texto || '', c.para || '', c.tipo === 'cumplido' && !c.para);
     if (j < 0) return { lista: lista, texto: 'No encontré «' + (c.texto || 'el regalo de ' + c.para) + '» en tus deseos. Di «mis deseos» para verlos.' };
     var it = lista[j];
     if (c.tipo === 'quitar') lista.splice(j, 1); else lista[j] = Object.assign({}, it, { hecho: true });
@@ -101,8 +110,14 @@ function aplicar(lista, c, ahora) {
 }
 
 function leer() { try { var l = JSON.parse(localStorage.getItem(CLAVE) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
-function guardar(l) { try { localStorage.setItem(CLAVE, JSON.stringify(l)); } catch (e) {} }
-function hacer(c) { var r = aplicar(leer(), c, Date.now()); if (c.tipo !== 'ver') guardar(r.lista); return r.texto; }
+function guardar(l) { try { localStorage.setItem(CLAVE, JSON.stringify(l)); return true; } catch (e) { return false; } }
+// almacen opcional { leer, guardar } solo para pruebas.
+function hacer(c, almacen) {
+  var A = almacen || { leer: leer, guardar: guardar };
+  var r = aplicar(A.leer(), c, Date.now());
+  if (c.tipo !== 'ver' && !A.guardar(r.lista)) return '⚠ No pude guardar el cambio en el celular (memoria llena o bloqueada). Inténtalo de nuevo.';
+  return r.texto;
+}
 
 var API = { parsear: parsear, precioDe: precioDe, aplicar: aplicar, hacer: hacer };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

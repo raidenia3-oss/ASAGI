@@ -547,7 +547,16 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   run('quiero comprar audífonos de 150 soles'); run('regalo para mamá: perfume 80 soles'); run('quiero comprar una mochila');
   const v = run('mis deseos'); ok(/\(3\)/.test(v) && /Total: S\/ 230 \(1 sin precio\)/.test(v) && /Audífonos — S\/ 150/.test(v), 'deseos: lista con total');
   ok(/¡Deseo cumplido: perfume para mamá!/.test(run('ya compré el regalo de mamá')), 'deseos: regalo cumplido');
-  ok(/Quité «mochila»/.test(run('quita mochila de mis deseos')) && /\(1\)/.test(run('mis deseos')), 'deseos: quitar'); }
+  ok(/Quité «mochila»/.test(run('quita mochila de mis deseos')) && /\(1\)/.test(run('mis deseos')), 'deseos: quitar');
+  // revisión del PR: palabra corta no borra otra que solo la contiene; lo propio no cumple un regalo ajeno; el tope no bota deseos pendientes
+  { const x = DE.aplicar([{ texto: 'pantalla', hecho: false }], DE.parsear('quita pan de mis deseos'), 1); ok(x.lista.length === 1 && /No encontré/.test(x.texto), 'deseos: «pan» no borra «pantalla»'); }
+  { const x = DE.aplicar([{ texto: 'funda de celular', hecho: false }], DE.parsear('quita funda de mis deseos'), 1); ok(x.lista.length === 0, 'deseos: palabra entera sí coincide'); }
+  { const x = DE.aplicar([{ texto: 'perfume', para: 'mamá', hecho: false }], DE.parsear('ya me compré perfume'), 1); ok(!x.lista[0].hecho && /No encontré/.test(x.texto), 'deseos: lo mío no cumple el regalo de mamá'); }
+  { const muchos = Array.from({ length: 100 }, (_, i) => ({ texto: 'cosa ' + i, hecho: i < 5 }));
+    const x = DE.aplicar(muchos, DE.parsear('quiero comprar un libro'), 1); ok(x.lista.length === 100 && x.lista.filter((it) => !it.hecho).length === 96 && x.lista.some((it) => it.texto === 'cosa 5'), 'deseos: el tope borra primero lo ya cumplido');
+    const llenos = Array.from({ length: 100 }, (_, i) => ({ texto: 'cosa ' + i, hecho: false }));
+    const y = DE.aplicar(llenos, DE.parsear('quiero comprar un libro'), 1); ok(y.lista.length === 100 && y.lista[0].texto === 'cosa 0' && /llena/.test(y.texto), 'deseos: lista llena avisa y no bota nada'); }
+  ok(/No pude guardar/.test(DE.hacer(DE.parsear('quiero comprar un libro'), { leer: () => [], guardar: () => false })), 'deseos: avisa si no se pudo guardar'); }
 
 // Traer de vuelta un recuerdo
 { const RC = R('recuerdo.js'); const now = Date.now(), S = now / 1000;

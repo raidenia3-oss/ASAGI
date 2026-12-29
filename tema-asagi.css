@@ -116,6 +116,9 @@ html, body { font-family: var(--sans); color: var(--papel); }
 .fd-h { display: block; font: 600 0.52rem/1 var(--mono); letter-spacing: 0.14em; color: var(--oro, #ffd700); margin-bottom: 4px; }
 .fd-t { color: var(--papel, #f0f0f8); font-size: 0.88rem; }
 .fd-vacio { color: rgba(240,240,248,0.5); text-align: center; }
+.fd-votar { display: block; margin-top: 6px; font-size: 0.72rem; color: rgba(240,240,248,0.55); }
+.fd-votar button { background: none; border: none; cursor: pointer; font-size: 0.9rem; opacity: 0.7; padding: 0 4px; }
+.fd-votar button:hover { opacity: 1; }
 .vinculo-chip { display: inline-flex; align-items: center; gap: 7px; margin-top: 7px; padding: 4px 10px; background: rgba(222, 24, 63, 0.08); border: 1px solid rgba(222, 24, 63, 0.35); border-radius: 999px; cursor: pointer; }
 .vinculo-chip span { font: 600 0.54rem/1 var(--mono); letter-spacing: 0.24em; color: var(--carmin); }
 .vinculo-chip i { display: block; width: 46px; height: 4px; border-radius: 3px; background: rgba(240, 240, 248, 0.14); overflow: hidden; }

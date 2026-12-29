@@ -6,7 +6,16 @@
 'use strict';
 var K = 'asagi-para-leer', MAX = 100;
 function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[¿?¡!.]+/g, ' ').replace(/\s+/g, ' ').trim(); }
-function urlDe(t) { var m = String(t || '').match(/https?:\/\/[^\s<>"'«»]+/); return m ? m[0].replace(/[).,;:]+$/, '') : ''; }
+// La puntuación final se quita, pero un «)» se queda si cierra un «(» del enlace (Wikipedia: …/Python_(lenguaje)).
+function urlDe(t) {
+  var m = String(t || '').match(/https?:\/\/[^\s<>"'«»]+/); if (!m) return '';
+  var u = m[0], c;
+  while ((c = u.slice(-1)) && /[).,;:]/.test(c)) {
+    if (c === ')' && (u.split('(').length - 1) >= (u.split(')').length - 1)) break;
+    u = u.slice(0, -1);
+  }
+  return u;
+}
 function esYouTube(u) { return /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/|youtu\.be\/)/i.test(u); }
 
 // PURO: título legible a partir del enlace (no se descarga la página): «elcomercio.pe · como ahorrar en 2026»
@@ -60,14 +69,15 @@ function aplicar(lista, c, ahora, analizar) {
   }
   var it = pend[c.n - 1];
   if (!it) return { lista: lista, texto: pend.length ? '📚 No tengo el ' + c.n + ': tu lista va del 1 al ' + pend.length + '. Di «mi lista de lectura».' : '📚 Tu lista de lectura está vacía.' };
+  // «lee el N» no la saca de la lista: si la página no carga, el enlace no se pierde. Se quita con «ya leí el N».
+  if (c.accion === 'leer') return { lista: lista, texto: '📖 Abro “' + it.titulo + '” y te la resumo. Cuando la termines, di «ya leí el ' + c.n + '».', url: it.url };
   lista = lista.map(function (x) { return x === it ? Object.assign({}, x, { leido: ahora }) : x; }).filter(function (x) { return !x.leido || ahora - x.leido < 30 * 864e5; });
-  if (c.accion === 'leer') return { lista: lista, texto: '📖 Abro “' + it.titulo + '” y te la resumo (la quito de tu lista).', url: it.url };
   var quedan = pend.length - 1;
   return { lista: lista, texto: '✅ Listo, “' + it.titulo + '” fuera de tu lista.' + (quedan ? ' Te ' + (quedan === 1 ? 'queda 1.' : 'quedan ' + quedan + '.') : ' ¡Ya no te queda nada por leer!') };
 }
 
 function cargar() { try { return JSON.parse(localStorage.getItem(K) || '[]') || []; } catch (e) { return []; } }
-function guardar(l) { try { localStorage.setItem(K, JSON.stringify(l)); } catch (e) {} }
+function guardar(l) { try { localStorage.setItem(K, JSON.stringify(l)); return true; } catch (e) { return false; } }
 var vista = 0;
 function recien() { return Date.now() - vista < 10 * 60000; }
 function analizar(u) {
@@ -78,8 +88,10 @@ function analizar(u) {
 }
 // Ejecuta en la app: devuelve { texto, url? }; si trae url, app.js pide «resume este enlace …».
 function ejecutar(c) {
-  var r = aplicar(cargar(), c, Date.now(), analizar);
-  guardar(r.lista);
+  var antes = cargar(), r = aplicar(antes, c, Date.now(), analizar);
+  // si el celular no deja guardar (memoria llena, modo privado), no decir «guardado»
+  if (r.lista !== antes && JSON.stringify(r.lista) !== JSON.stringify(antes) && !guardar(r.lista))
+    return { lista: antes, texto: '⚠ No pude guardar tu lista de lectura (el almacenamiento del celular no lo permitió). Libera espacio y vuelve a intentarlo.' };
   if (c.accion === 'lista') vista = Date.now();
   return r;
 }

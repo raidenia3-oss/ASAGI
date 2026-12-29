@@ -432,8 +432,20 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const ls = LE.aplicar(r.lista, { accion: 'lista' }, t0 + 2 * 864e5).texto;
   ok(/Para leer \(2\)/.test(ls) && /1\. a\.com · uno dos \(hace 2 días\)/.test(ls) && /2\. b\.com · tres \(ayer\)/.test(ls), 'lectura: lista numerada');
   const lr = LE.aplicar(r.lista, { accion: 'leer', n: 2 }, t0 + 3 * 864e5);
-  ok(lr.url === 'https://b.com/tres' && /Para leer \(1\)/.test(LE.aplicar(lr.lista, { accion: 'lista' }, t0).texto), 'lectura: leer la saca');
-  ok(/Te queda 1\.|ya no te queda/i.test(LE.aplicar(r.lista, { accion: 'leido', n: 1 }, t0).texto) && /va del 1 al 2/.test(LE.aplicar(r.lista, { accion: 'leer', n: 9 }, t0).texto), 'lectura: leído y fuera de rango'); }
+  // leer NO la saca: si la página no carga, el enlace sigue en la lista (antes se perdía 30 días)
+  ok(lr.url === 'https://b.com/tres' && /Para leer \(2\)/.test(LE.aplicar(lr.lista, { accion: 'lista' }, t0).texto) && /ya leí el 2/.test(lr.texto), 'lectura: leer no la saca');
+  ok(/Te queda 1\./.test(LE.aplicar(r.lista, { accion: 'leido', n: 1 }, t0).texto) &&
+     /ya no te queda/i.test(LE.aplicar(LE.aplicar(r.lista, { accion: 'leido', n: 1 }, t0).lista, { accion: 'leido', n: 1 }, t0).texto) && /va del 1 al 2/.test(LE.aplicar(r.lista, { accion: 'leer', n: 9 }, t0).texto), 'lectura: leído y fuera de rango'); }
+// enlaces con paréntesis (Wikipedia) y almacenamiento que falla
+{ const LE = R('lectura.js');
+  ok(LE.parsear('para leer después https://es.wikipedia.org/wiki/Python_(lenguaje)').url === 'https://es.wikipedia.org/wiki/Python_(lenguaje)' &&
+     LE.parsear('(para leer después https://x.org/a).').url === 'https://x.org/a' &&
+     LE.parsear('para leer después https://x.org/b, porfa').url === 'https://x.org/b', 'lectura: paréntesis del enlace');
+  const prev = globalThis.localStorage;
+  globalThis.localStorage = { getItem: () => '[]', setItem: () => { throw new Error('QuotaExceeded'); } };
+  const r = LE.ejecutar(LE.parsear('para leer después https://x.org/c'));
+  globalThis.localStorage = prev;
+  ok(/No pude guardar/.test(r.texto) && !/Guardado/.test(r.texto), 'lectura: si no se puede guardar, no dice «guardado»'); }
 // «hola» ya no se lo traga el sistema de intenciones (antes quedaba sin respuesta)
 { const src = require('fs').readFileSync(new URL('../intenciones-registro.js', import.meta.url), 'utf8');
   ok(!/reg\('SinCerebro'/.test(src), 'intenciones: SinCerebro no se registra (se tragaba la charla)'); }

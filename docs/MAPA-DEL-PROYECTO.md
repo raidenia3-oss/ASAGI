@@ -77,7 +77,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `kilo-celular.js` | 56 | AsagiKilo — comando «kilo: …» desde el celular. Daniel le deja una tarea a Kilo (su |
 | `kodama.js` | 797 | KODAMA — idle-RPG de mundo abierto COMPARTIDO entre ARIA y ASAGI. |
 | `launcher.js` | 116 | ASAGI - Launcher (lanzadera): reloj + rejilla de apps buscable. La lista de apps y |
-| `lectura.js` | 91 | Para leer después (idea de Readeck / ReadeckApp, «read it later» para Android): guardas un enlace sin leerlo ahora |
+| `lectura.js` | 103 | Para leer después (idea de Readeck / ReadeckApp, «read it later» para Android): guardas un enlace sin leerlo ahora |
 | `lottie-anim.js` | 59 | AsagiLottie — reproductor de animaciones Lottie (After Effects) en ASAGI. |
 | `manos.js` | 238 | ASAGI - Modo manos: ASAGI usa las otras apps del celular por ti (Accesibilidad). |
 | `mapa_mundo.js` | 355 | ASAGI - Mapa mundo procedimental. Espejo JS de mapa_mundo.py de ARIA. |

@@ -47,12 +47,13 @@
   function vacio() { return { posts: [] }; }
 
   // Agrega los posts de las franjas YA cumplidas hoy que aún no estén. Determinista e idempotente.
-  function construir(estado, ahora, ctx) {
+  function construir(estado, ahora, ctx, permite) {
     var e = estado && estado.posts ? estado : vacio();
     var dia = _dia(ahora), hora = new Date(ahora).getHours();
     var nuevos = [];
     SLOTS.forEach(function (s) {
       if (hora < s.h) return;
+      if (permite && !permite(s.cat)) return;   // señal de utilidad: no publicar lo que no sirve
       var id = dia + ':' + s.cat;
       if (e.posts.some(function (p) { return p.id === id; })) return;
       var post = { id: id, ts: ahora, cat: s.cat, texto: postDe(s.cat, dia, ctx) };
@@ -72,7 +73,15 @@
   }
 
   function refrescar(ahora) {
-    var r = construir(_leer(), ahora || Date.now(), _ctx());
+    var permite = null;
+    try {
+      var U = window.AsagiUtilidad;
+      if (U) {
+        var est = JSON.parse(localStorage.getItem('asagi-utilidad') || 'null') || U.vacio();
+        permite = function (cat) { return U.deberiaMostrar(est, cat); };
+      }
+    } catch (x) {}
+    var r = construir(_leer(), ahora || Date.now(), _ctx(), permite);
     _guardar(r.estado);
     return r;
   }
@@ -84,7 +93,8 @@
     var posts = _leer().posts.slice().reverse();
     var filas = posts.length ? posts.map(function (p) {
       var hora = new Date(p.ts).toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit', hour12: true });
-      return '<li><span class="fd-h">' + hora + '</span><span class="fd-t">' + _esc(p.texto) + '</span></li>';
+      return '<li data-cat="' + (p.cat || '') + '"><span class="fd-h">' + hora + '</span><span class="fd-t">' + _esc(p.texto) + '</span>' +
+        '<span class="fd-votar"><button class="fd-up" aria-label="Útil">👍</button><button class="fd-down" aria-label="No sirve">👎</button></span></li>';
     }).join('') : '<li class="fd-vacio">Aún no hay publicaciones de hoy.</li>';
     var ov = document.createElement('div');
     ov.id = 'feed-panel'; ov.className = 'feed-ov';
@@ -92,7 +102,21 @@
       '<header><b>Muro de ASAGI</b><button class="fd-x" aria-label="Cerrar">✕</button></header>' +
       '<ul class="fd-lista">' + filas + '</ul></div>';
     document.body.appendChild(ov);
-    ov.addEventListener('click', function (e) { if (e.target === ov || e.target.classList.contains('fd-x')) ov.remove(); });
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov || e.target.classList.contains('fd-x')) { ov.remove(); return; }
+      var up = e.target.classList.contains('fd-up'), down = e.target.classList.contains('fd-down');
+      if (up || down) {
+        var li = e.target.closest('li'); var cat = li && li.getAttribute('data-cat');
+        try {
+          var U = window.AsagiUtilidad;
+          if (U && cat) {
+            var est = JSON.parse(localStorage.getItem('asagi-utilidad') || 'null') || U.vacio();
+            localStorage.setItem('asagi-utilidad', JSON.stringify(U.registrar(est, cat, up)));
+          }
+        } catch (x) {}
+        if (li) { li.querySelector('.fd-votar').textContent = up ? '¡gracias!' : 'ok, menos de esto'; }
+      }
+    });
   }
 
   function _esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }

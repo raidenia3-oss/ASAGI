@@ -717,6 +717,17 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const fin = RE.terminar(a2.estado, 'nube');
   ok(fin.siguiente && fin.siguiente.objetivo === 'analiza B' && fin.estado.cola.length === 0, 'repartidor: al terminar arranca la siguiente de la cola'); }
 
+// Señal de utilidad de la proactividad (Capa 5): aprende a mostrar menos lo que no sirve
+{ const U = R('utilidad.js'); let e = U.vacio();
+  e = U.registrar(e, 'idea', true); e = U.registrar(e, 'idea', true);
+  ok(U.stats(e, 'idea').up === 2, 'utilidad: registra 👍');
+  ok(U.peso(e, 'idea') === 1, 'utilidad: con pocos datos no castiga');
+  let m = U.vacio();
+  for (let i = 0; i < 5; i++) m = U.registrar(m, 'noche', false);
+  ok(U.peso(m, 'noche') <= 0.3, 'utilidad: categoría con muchos 👎 baja su peso');
+  ok(U.deberiaMostrar(m, 'noche', 0.9) === false, 'utilidad: con mala señal se muestra menos');
+  ok(U.deberiaMostrar(U.vacio(), 'saludo', 0.5) === true, 'utilidad: sin datos sí se muestra'); }
+
 // Dinero — detección y análisis de apps de dinero (honesto)
 { const D = R('dinero.js');
   const apps = [{ label: 'Yape', package: 'com.bcp.innovacxion.yapeapp' }, { label: 'PayPal', package: 'com.paypal.android.p2pmobile' }, { label: 'Binance', package: 'com.binance.dev' }, { label: 'Upwork', package: 'com.upwork.android' }, { label: 'RollerCoin', package: 'com.rollercoin.app' }, { label: 'WhatsApp', package: 'com.whatsapp' }];

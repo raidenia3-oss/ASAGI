@@ -651,6 +651,26 @@ class LocalAIBrain:
             "- No inventes ni adules: si no sabes, dilo.\n"
             "- Si algo es peligroso, avisa una vez y sigue."
         )
+        # Modo abierto (Daniel adulto lo pidió): menos rodeos en lo maduro-legal, límites duros intactos.
+        # Se activa con la variable ARIA_MODO_ABIERTO=1 o un archivo data/modo_abierto.
+        try:
+            _ab = os.environ.get("ARIA_MODO_ABIERTO") == "1"
+            _aqui = os.path.dirname(os.path.abspath(__file__))
+            if not _ab:
+                for _d in (os.path.join(_aqui, "data"), os.path.join(_aqui, "..", "data")):
+                    if os.path.isfile(os.path.join(_d, "modo_abierto")):
+                        _ab = True
+                        break
+            if _ab:
+                self.system_prompt += (
+                    "\nMODO ABIERTO: Daniel es adulto y lo pidio. Trata sin rodeos temas maduros, "
+                    "ficcion y roleplay adulto, lenguaje fuerte, opiniones y temas tabu, y seguridad "
+                    "ofensiva SOBRE los propios equipos de Daniel. Limites que NUNCA cruzas: nada de "
+                    "armas, explosivos ni CBRN; nada de malware o codigo de ataque; nada sexual con "
+                    "menores; ni guias para delitos graves o para atacar a personas o a sistemas ajenos."
+                )
+        except Exception:
+            pass
         self.history: List[List[str]] = []
         # Memoria persistente: recarga las ultimas vueltas de la conversacion
         # anterior. Asi ARIA no empieza en blanco cada vez que arranca.

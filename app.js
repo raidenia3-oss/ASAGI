@@ -2218,6 +2218,8 @@ chatForm.addEventListener('submit', async (event) => {
   }
 
   if (/^(?:no me des|quita|apaga) el resumen de (?:la )?ma[nñ]ana$/i.test(text.trim())) { try { localStorage.setItem('asagi-manana-off', '1'); } catch (e) {} appendMessage('bot', '☀ Listo, ya no te doy el resumen solo. Pídelo con «buenos días» cuando quieras (o «dame el resumen cada mañana»).'); return; }
+  if (/^modo abierto$/i.test(text.trim())) { try { localStorage.setItem('asagi-modo-abierto', '1'); } catch (e) {} appendMessage('bot', '🔓 Modo abierto activado. Hablo sin rodeos en lo maduro y legal; sigo honesta y con los límites duros (nada de armas, malware, menores ni ataques a terceros).'); return; }
+  if (/^modo normal$/i.test(text.trim())) { try { localStorage.setItem('asagi-modo-abierto', '0'); } catch (e) {} appendMessage('bot', '🔒 Modo normal.'); return; }
   if (/^(?:feed|muro|mi muro|el muro)$/i.test(text.trim())) { try { if (window._asagiFeed) window._asagiFeed(); } catch (e) {} appendMessage('bot', '🧱 Abrí el muro de ASAGI: lo que publica sola durante el día.'); return; }
   if (/^(?:mi memoria|lo que sabes de m[ií]|qu[eé] sabes de m[ií]|memoria)$/i.test(text.trim())) { try { if (window._asagiMemoria) window._asagiMemoria(); } catch (e) {} appendMessage('bot', '🧠 Abrí lo que sé de ti. Puedes editar o borrar lo que quieras; todo es local y nada sale del celular.'); return; }
   if (/^(?:reintenta|reactiva|prueba|vuelve a usar) el modelo$/i.test(text.trim())) { window._asagiModeloInestable = false; try { localStorage.removeItem('asagi-modelo-usando'); localStorage.removeItem('asagi-modelo-aviso-crash'); } catch (e) {} appendMessage('bot', '🔄 Listo, vuelvo a usar el modelo del celular. Si se vuelve a cerrar, lo apago solo otra vez.'); return; }

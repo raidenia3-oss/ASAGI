@@ -25,6 +25,11 @@ MODELOS = {
         "url": "https://huggingface.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF/resolve/main/microsoft_Phi-4-mini-instruct-Q4_K_M.gguf",
         "aprox": "~2.5 GB",
     },
+    "abierto": {  # modo abierto: Qwen2.5-3B "abliterated" (menos rechazos), para uso adulto legal de Daniel
+        "archivo": "qwen2.5-3b-instruct-abliterated.Q4_K_M.gguf",
+        "url": "https://huggingface.co/mradermacher/Qwen2.5-3B-Instruct-abliterated-GGUF/resolve/main/Qwen2.5-3B-Instruct-abliterated.Q4_K_M.gguf",
+        "aprox": "~2.0 GB",
+    },
     "qwen7b": {  # si la PC aguanta: notablemente más capaz (más lento en CPU)
         "archivo": "qwen2.5-7b-instruct-q4_k_m.gguf",
         "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/main/qwen2.5-7b-instruct-q4_k_m.gguf",

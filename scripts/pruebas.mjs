@@ -510,6 +510,13 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(PE.racha(manana.getTime() - DIA, manana, 6).hito === true && /semana/.test(PE.carta(7)), 'persona: hito 7 da carta');
   ok(PE.animo(noche, 0) === 'nocturna' && PE.animo(noche, noche.getTime() - 3 * DIA) === 'reencuentro', 'persona: ánimo'); }
 
+// Modo abierto (sin censura, acotado): destraba lo maduro-legal pero mantiene los límites duros
+{ const P = R('personalidad.js');
+  const abierto = P.tono({ modoAbierto: true });
+  ok(/modo abierto/i.test(abierto), 'modo abierto: activa la línea');
+  ok(/menores/.test(abierto) && /malware/.test(abierto) && /armas|CBRN/.test(abierto), 'modo abierto: conserva los límites duros');
+  ok(!/modo abierto/i.test(P.tono({ modoAbierto: false })), 'modo abierto: apagado no añade la línea'); }
+
 // Vínculo: confianza que crece lento (slow burn), tono de equipo, paridad con Python
 { const V = R('vinculo.js'); const T0 = 1700000000000;
   ok(V.nivel(0).id === 'nueva' && V.nivel(20).id === 'enlace' && V.nivel(300).id === 'nucleo', 'vínculo: niveles por puntos');
@@ -731,6 +738,17 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(a2.encolada && a2.estado.cola.length === 1, 'repartidor: segunda tarea del mismo ejecutor se encola (no pisa)');
   const fin = RE.terminar(a2.estado, 'nube');
   ok(fin.siguiente && fin.siguiente.objetivo === 'analiza B' && fin.estado.cola.length === 0, 'repartidor: al terminar arranca la siguiente de la cola'); }
+
+// Señal de utilidad de la proactividad (Capa 5): aprende a mostrar menos lo que no sirve
+{ const U = R('utilidad.js'); let e = U.vacio();
+  e = U.registrar(e, 'idea', true); e = U.registrar(e, 'idea', true);
+  ok(U.stats(e, 'idea').up === 2, 'utilidad: registra 👍');
+  ok(U.peso(e, 'idea') === 1, 'utilidad: con pocos datos no castiga');
+  let m = U.vacio();
+  for (let i = 0; i < 5; i++) m = U.registrar(m, 'noche', false);
+  ok(U.peso(m, 'noche') <= 0.3, 'utilidad: categoría con muchos 👎 baja su peso');
+  ok(U.deberiaMostrar(m, 'noche', 0.9) === false, 'utilidad: con mala señal se muestra menos');
+  ok(U.deberiaMostrar(U.vacio(), 'saludo', 0.5) === true, 'utilidad: sin datos sí se muestra'); }
 
 // Dinero — detección y análisis de apps de dinero (honesto)
 { const D = R('dinero.js');

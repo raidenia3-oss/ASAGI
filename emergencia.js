@@ -37,12 +37,17 @@ var FICHAS = {
     'Afloja la ropa apretada y dale aire.',
     'Si no despierta en 1 minuto o no respira normal: llama al 106.',
     'Si no respira: empieza RCP (di «primeros auxilios rcp»).']],
-  rcp: ['❤ RCP (no respira)', /\brcp\b|reanim|no respira|paro cardi|infarto|masaje cardi/, [
-    'Llama al 106 (o pide a alguien que llame) y pon el altavoz.',
+  rcp: ['❤ RCP (no respira)', /\brcp\b|reanim|no respira|paro cardi|masaje cardi/, [
+    'Solo si NO responde y NO respira normal. Llama al 106 (o pide a alguien que llame) y pon el altavoz.',
     'Boca arriba en el suelo. Talón de la mano en el centro del pecho, la otra encima.',
     'Brazos rectos: hunde unos 5 cm, 100 a 120 veces por minuto (ritmo de «Stayin\' Alive»).',
     'No pares hasta que llegue ayuda o la persona respire. Si hay un desfibrilador (DEA), úsalo.',
     'Bebé menor de 1 año: con 2 dedos en el centro del pecho, unos 4 cm.']],
+  infarto: ['💔 Posible infarto (dolor de pecho)', /infart|ataque al corazon|dolor (?:fuerte )?(?:en el|de|del) pecho|duele (?:mucho )?el pecho/, [
+    'Llama al 106 ya y di «posible infarto».',
+    'Que se siente o recueste como esté más cómodo, sin hacer esfuerzo; afloja la ropa.',
+    'No le des comida ni bebida. Pregunta al 106 si puede masticar una aspirina.',
+    'Si deja de responder y no respira normal: empieza RCP (di «primeros auxilios rcp»).']],
   convulsion: ['⚡ Convulsión', /convuls|epileps|ataque epilep/, [
     'Aparta lo que pueda golpearla y protege su cabeza con algo blando.',
     'NO la sujetes ni le metas nada en la boca.',
@@ -71,11 +76,11 @@ function parsear(texto) {
   var pa = n.match(/^(?:primeros auxilios|auxilios)(?:\s+(?:(?:de|para|en|por)\s+)?(?:una?\s+)?(.+))?$/);
   if (pa) { var f = pa[1] ? ficha(pa[1]) : null; return f ? { tipo: 'ficha', clave: f } : { tipo: 'indice' }; }
   // «qué hago si…», «me quemé», «alguien se atraganta», «se desmayó mi papá»
-  if (/^(?:que (?:hago|hacer)|como (?:ayudo|actuar|actuo)|ayuda|auxilio|socorro|me|se|alguien|mi |esta|hay)\b/.test(n) && !COSAS.test(n)) { var k = ficha(n); if (k) return { tipo: 'ficha', clave: k }; }
+  if (/^(?:que (?:hago|hacer)|como (?:ayudo|actuar|actuo)|ayuda|auxilio|socorro|me|se|le|tengo|tiene|alguien|mi |a mi|esta|hay)\b/.test(n) && !COSAS.test(n)) { var k = ficha(n); if (k) return { tipo: 'ficha', clave: k }; }
   return null;
 }
 // lo más grave primero: «se desmayó y no respira» es RCP, no desmayo
-var ORDEN = ['rcp', 'atragantamiento', 'convulsion', 'intoxicacion', 'desmayo', 'golpe', 'sangrado', 'quemadura'];
+var ORDEN = ['rcp', 'atragantamiento', 'infarto', 'convulsion', 'intoxicacion', 'desmayo', 'golpe', 'sangrado', 'quemadura'];
 function ficha(t) { var n = norm(t); for (var i = 0; i < ORDEN.length; i++) if (FICHAS[ORDEN[i]][1].test(n)) return ORDEN[i]; return null; }
 
 function texto(c) {

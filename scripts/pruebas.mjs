@@ -313,7 +313,8 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
 { const EMm = require('../emergencia.js'), k = (f) => { const r = EMm.parsear(f); return r && r.clave; };
   ok(k('se desmayó y no respira') === 'rcp' && k('me quemé con la olla') === 'quemadura' && k('me corté con el pan') === 'sangrado' &&
      k('me cortó el dedo') === 'sangrado' && k('me golpeó la cabeza') === 'golpe' && !k('me corté el pelo') && !k('ya se quemó el arroz') &&
-     /Bebé menor de 1 año: NADA en la barriga/.test(EMm.texto({ tipo: 'ficha', clave: 'atragantamiento' })), 'emergencia: lo grave primero, accidentes de cocina, tildes y bebés (revisión Graphify)'); }
+     /Bebé menor de 1 año: NADA en la barriga/.test(EMm.texto({ tipo: 'ficha', clave: 'atragantamiento' })) &&
+     k('mi papá tiene un infarto') === 'infarto' && k('le duele el pecho') !== 'rcp' && k('mi papá tiene un infarto y no respira') === 'rcp' && !/compresiones|hunde/.test(EMm.texto({ tipo: 'ficha', clave: 'infarto' })), 'emergencia: lo grave primero, accidentes de cocina, tildes y bebés (revisión Graphify)'); }
 
 { const RT = require('../reintento.js');
   ok(RT.diagnostico('Request timeout').estrategia === 'esperar' && RT.diagnostico('permission denied').estrategia === 'permiso' &&

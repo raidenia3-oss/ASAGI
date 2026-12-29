@@ -12,18 +12,27 @@ function limpio(t) { return String(t || '').replace(/[¿?¡!.,«»"]+/g, ' ').re
 function mem() { var m = {}; return { getItem: function (k) { return k in m ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); } }; }
 function almacen(s) { if (s) return s; try { if (typeof localStorage !== 'undefined') return localStorage; } catch (e) {} return mem(); }
 function cargar(s) { try { var l = JSON.parse(almacen(s).getItem(CLAVE) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
-function guardar(l, s) { try { almacen(s).setItem(CLAVE, JSON.stringify(l.slice(0, 80))); } catch (e) {} }
+// devuelve false si el celular no dejó guardar (memoria llena, modo privado…): así no decimos «anotada» en falso
+function guardar(l, s) { try { almacen(s).setItem(CLAVE, JSON.stringify(l.slice(0, 80))); return true; } catch (e) { return false; } }
+var NO_GUARDO = '⚠ No pude guardarlo en el celular (¿memoria llena?). Inténtalo otra vez.';
 function buscar(l, nombre) {
   var n = norm(nombre); if (!n) return null;
-  return l.find(function (x) { return norm(x.nombre) === n; }) || l.find(function (x) { var k = norm(x.nombre); return k.indexOf(n) === 0 || n.indexOf(k) === 0; }) || null;
+  var exacta = l.find(function (x) { return norm(x.nombre) === n; });
+  if (exacta) return exacta;
+  // abreviado («Shingeki» → «Shingeki no Kyojin») solo si hay UNA sola que empiece así; nunca al revés
+  // (antes «Naruto Shippuden» caía en «Naruto»)
+  var pref = l.filter(function (x) { return norm(x.nombre).indexOf(n + ' ') === 0; });
+  return pref.length === 1 ? pref[0] : null;
 }
 
 // Frase → orden. Devuelve null si no es de series (para no robarle frases a otros módulos).
 var CAP = '(?:cap(?:itulo)?s?|episodio|ep)';
 // el nombre sale del texto original (con mayúsculas y tildes): son las últimas N palabras
 function original(texto, n) { var w = limpio(texto).split(' '), k = String(n).split(' ').length; return w.slice(Math.max(0, w.length - k)).join(' '); }
-function parsear(texto) {
+function parsear(texto, s) {
   var c = parsear0(texto);
+  // «terminé Frieren» (sin «la serie»): solo si Frieren está anotada, para no robarle «terminé la tarea» a otros
+  if (c && c.soloSiExiste) { if (!buscar(cargar(s), c.nombre)) return null; delete c.soloSiExiste; }
   if (c && c.nombre) c.nombre = original(texto, c.nombre) || c.nombre;
   return c;
 }
@@ -37,6 +46,7 @@ function parsear0(texto) {
   if ((m = new RegExp('^(?:en )?que ' + CAP + ' voy (?:de|en|con) (.+)$').exec(t))) return { accion: 'ver', nombre: m[1] };
   if ((m = /^(?:termine|acabe) (?:la serie |el anime |de ver la serie |de ver el anime )(.+)$/.exec(t))) return { accion: 'fin', nombre: m[1] };
   if ((m = /^(?:borra|quita|elimina) (?:la serie|el anime) (.+)$/.exec(t))) return { accion: 'borrar', nombre: m[1] };
+  if ((m = /^(?:termine|acabe) (?:de ver )?(.+)$/.exec(t))) return { accion: 'fin', nombre: m[1], soloSiExiste: true };
   return null;
 }
 
@@ -55,20 +65,20 @@ function ejecutar(c, s, ahora) {
   if (c.accion === 'nueva') {
     if (x) return '📺 Ya tenía ' + x.nombre + ' (' + (x.fin ? 'terminada' : x.cap ? 'cap. ' + x.cap : 'sin empezar') + ').';
     x = { nombre: limpio(c.nombre).slice(0, 60), cap: 0, fin: false, t: t };
-    l.unshift(x); guardar(l, s);
+    l.unshift(x); if (!guardar(l, s)) return NO_GUARDO;
     return '📺 Anotada: ' + x.nombre + '. Cuando veas uno, di «vi otro capítulo de ' + x.nombre + '».';
   }
   if (c.accion === 'poner' || c.accion === 'sumar') {
     if (!x) { x = { nombre: limpio(c.nombre).slice(0, 60), cap: 0, fin: false, t: t }; l.unshift(x); }
     x.cap = c.accion === 'poner' ? Math.max(0, c.cap) : (x.cap || 0) + 1;
     x.fin = false; x.t = t;
-    l = [x].concat(l.filter(function (y) { return y !== x; })); guardar(l, s);
+    l = [x].concat(l.filter(function (y) { return y !== x; })); if (!guardar(l, s)) return NO_GUARDO;
     return '📺 ' + x.nombre + ': vas en el capítulo ' + x.cap + '. Te toca el ' + (x.cap + 1) + '.';
   }
   if (!x) return '📺 No tengo ' + limpio(c.nombre) + ' anotada. Di «mis series» para ver cuáles tengo.';
   if (c.accion === 'ver') return '📺 ' + x.nombre + (x.fin ? ': ya la terminaste.' : x.cap ? ': vas en el capítulo ' + x.cap + '. Te toca el ' + (x.cap + 1) + '.' : ': aún no empiezas, te toca el 1.');
-  if (c.accion === 'fin') { x.fin = true; x.t = t; guardar(l, s); return '🎉 ' + x.nombre + ' terminada' + (x.cap ? ' (' + x.cap + ' capítulos)' : '') + '.'; }
-  if (c.accion === 'borrar') { guardar(l.filter(function (y) { return y !== x; }), s); return '🗑 Quité ' + x.nombre + ' de tus series.'; }
+  if (c.accion === 'fin') { x.fin = true; x.t = t; if (!guardar(l, s)) return NO_GUARDO; return '🎉 ' + x.nombre + ' terminada' + (x.cap ? ' (' + x.cap + (x.cap === 1 ? ' capítulo)' : ' capítulos)') : '') + '.'; }
+  if (c.accion === 'borrar') { if (!guardar(l.filter(function (y) { return y !== x; }), s)) return NO_GUARDO; return '🗑 Quité ' + x.nombre + ' de tus series.'; }
   return null;
 }
 

@@ -312,6 +312,14 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const r = SEm.ejecutar(P('vi otro capítulo de Frieren'), st);
   ok(/capítulo 13/.test(r) && SEm.cargar(st).length === 1 && /cap\. 13/.test(SEm.ejecutar(P('mis series'), st)) &&
      /terminada/.test(SEm.ejecutar(P('terminé la serie frieren'), st)) && /No tengo/.test(SEm.ejecutar(P('en qué capítulo voy de Naruto'), st)), 'series: anota, suma y termina'); }
+{ const SEm = require('../series.js'), st = SEm._mem(), roto = { getItem: () => null, setItem: () => { throw new Error('QuotaExceeded'); } };
+  ok(/No pude guardarlo/.test(SEm.ejecutar(SEm.parsear('anota la serie Frieren'), roto)), 'series: si no se pudo guardar, no dice «anotada»');
+  SEm.ejecutar(SEm.parsear('anota la serie Naruto'), st); SEm.ejecutar(SEm.parsear('voy en el capítulo 5 de Naruto Shippuden'), st);
+  const l = SEm.cargar(st), nar = l.find((x) => x.nombre === 'Naruto');
+  ok(l.length === 2 && nar.cap === 0 && l.find((x) => x.nombre === 'Naruto Shippuden').cap === 5, 'series: «Naruto Shippuden» no pisa a «Naruto»');
+  ok(SEm.parsear('terminé Naruto', st) && SEm.parsear('terminé Naruto', st).accion === 'fin' && !SEm.parsear('terminé la tarea de física', st) && !SEm.parsear('terminé', st), 'series: «terminé X» solo si X está anotada'); }
+{ const SC2 = require('../sin-cerebro.js'), AY = (t) => { const r = SC2.entender(t); return r && r.tipo === 'ayuda' ? r.tema : null; };
+  ok(AY('ayuda de series') === 'redes' && AY('ayuda de anime') === 'redes' && AY('ayuda de estudio') === 'estudio' && AY('ayuda para aprender con series') !== 'redes', 'ayuda: «series/anime» no le gana a estudio'); }
 
 { const RT = require('../reintento.js');
   ok(RT.diagnostico('Request timeout').estrategia === 'esperar' && RT.diagnostico('permission denied').estrategia === 'permiso' &&

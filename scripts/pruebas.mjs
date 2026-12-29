@@ -300,6 +300,13 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
     q = HA.aplicar(llenos, [{ nombre: 'Correr', creado: '2026-11-01', dias: [] }], { tipo: 'recuperar', nombre: 'correr' }, d('2026-11-12'));
     ok(q.lista.length === 20 && q.papelera.length === 1, 'hábitos: recuperar no pasa de 20');
     ok(HA.parsear('marca el hábito leer', []).tipo === 'marcar', 'hábitos: el ejemplo de la ayuda siempre va a hábitos');
+    // si falla guardar la papelera al borrar, el hábito no se pierde
+    const mem = { 'asagi-habitos': JSON.stringify([{ nombre: 'Leer', creado: '2026-11-01', dias: ['2026-11-10'] }]) };
+    const antes = globalThis.localStorage;
+    globalThis.localStorage = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { if (k === 'asagi-habitos-borrados') throw new Error('lleno'); mem[k] = v; } };
+    const txt = HA.hacer({ tipo: 'borrar', nombre: 'leer' }, d('2026-11-12'));
+    ok(/No pude/.test(txt) && JSON.parse(mem['asagi-habitos']).length === 1, 'hábitos: papelera llena no pierde el hábito');
+    globalThis.localStorage = antes;
   }
 }
 { const TS = require('../termux-saber.js');

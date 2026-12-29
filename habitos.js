@@ -120,12 +120,17 @@ function aplicar(lista, papelera, c, ahora) {
 }
 
 function leerDe(k) { try { var l = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
-function guardarEn(k, l) { try { localStorage.setItem(k, JSON.stringify(l)); } catch (e) {} }
+function guardarEn(k, l) { try { localStorage.setItem(k, JSON.stringify(l)); return true; } catch (e) { return false; } }
 function nombres() { return leerDe(CLAVE).map(function (h) { return h.nombre; }); }
 function entender(t) { return parsear(t, nombres()); }
 function hacer(c, ahora) {
   var res = aplicar(leerDe(CLAVE), leerDe(PAPELERA), c, ahora);
-  if (c.tipo !== 'ver') { guardarEn(CLAVE, res.lista); guardarEn(PAPELERA, res.papelera); }
+  if (c.tipo === 'ver') return res.texto;
+  // Primero se guarda donde el hábito LLEGA y luego de donde sale: si algo falla, nunca se pierde.
+  var orden = c.tipo === 'borrar' ? [[PAPELERA, res.papelera], [CLAVE, res.lista]] : [[CLAVE, res.lista], [PAPELERA, res.papelera]];
+  for (var x = 0; x < orden.length; x++) {
+    if (!guardarEn(orden[x][0], orden[x][1])) return x === 0 ? '⚠ No pude guardar en el celular (¿sin espacio?). No cambié nada.' : '⚠ No pude terminar de guardar en el celular (¿sin espacio?). Revisa «mis hábitos».';
+  }
   return res.texto;
 }
 // Para el resumen del día y el cerebro: hábitos que faltan hoy.

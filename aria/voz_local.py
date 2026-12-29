@@ -30,7 +30,7 @@ _VOZ_POR_PERSONAJE = {
     ("aria", "default"): {"keywords": ["ES", "SPANISH"], "genero": None},
     ("asagi", "lieselotte"): {"keywords": ["ES", "SPANISH"], "genero": "femenino"},
     ("asagi", "asagi_aiba"): {"keywords": ["ES", "SPANISH"], "genero": "femenino"},
-    ("asagi", "levi_kazama"): {"keywords": ["ES", "SPANISH"], "genero": "masculino"},
+    ("asagi", "levi_kazama"): {"keywords": ["ES", "SPANISH"], "genero": "femenino"},
     ("asagi", "default"): {"keywords": ["ES", "SPANISH"], "genero": None},
 }
 

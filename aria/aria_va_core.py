@@ -56,6 +56,13 @@ except Exception:  # noqa: BLE001
     _KILO_OK = False
 
 try:
+    import aura_mem as _aura_mem   # memoria compartida AURA (ASAGI<->ARIA) por el enlace
+    _AURAMEM_OK = True
+except Exception:  # noqa: BLE001
+    _aura_mem = None
+    _AURAMEM_OK = False
+
+try:
     import nube_gateway as _nube_gateway   # cerebro nube unificado (Vercel AI Gateway)
     import clave_ia as _clave_ia
     _GATEWAY_OK = True
@@ -908,6 +915,12 @@ class LocalAIBrain:
                                         _kilo.despachar(str(n.get("cuerpo") or "") or None)
                                     except Exception:
                                         pass
+                                elif str(n.get("tipo")) == "aura-mem" and _AURAMEM_OK:
+                                    # ASAGI mandó su memoria compartida: ARIA la fusiona con la suya.
+                                    try:
+                                        _aura_mem.fusionar_entrante(str(n.get("cuerpo") or "[]"))
+                                    except Exception:
+                                        pass
                             except Exception:
                                 pass
                         if len(self._enlace_nuevos) > 50:
@@ -920,6 +933,8 @@ class LocalAIBrain:
                                 pass
                     # KODAMA: ARIA sube su héroe por el tiempo encendida y se lo manda a ASAGI solo (throttle ~30 min).
                     self._kodama_tick()
+                    # Memoria compartida AURA: ARIA le manda su almacén a ASAGI (throttle ~30 min).
+                    self._aura_mem_tick()
                     # Claves de IA compartidas: reintenta mandarlas a ASAGI hasta que lleguen (auto-sanador).
                     self._mant_cnt = getattr(self, "_mant_cnt", 0) + 1
                     if self._mant_cnt % 6 == 1:   # ~cada 30 min
@@ -1022,6 +1037,22 @@ class LocalAIBrain:
         except Exception:
             pass
 
+    def _aura_mem_tick(self):
+        """Memoria compartida AURA: ARIA manda su almacén a ASAGI por el enlace (throttle ~30 min)."""
+        if not _AURAMEM_OK:
+            return
+        try:
+            self._aura_mem_cnt = getattr(self, "_aura_mem_cnt", 0) + 1
+            if self._aura_mem_cnt % 6 != 1:   # ~cada 30 min
+                return
+            cuerpo = _aura_mem.payload()
+            if _ENLACE_ADB_OK and _enlace_adb is not None:
+                _enlace_adb.enviar(cuerpo, tipo="aura-mem")
+            elif _ENLACE_OK and _enlace is not None and _enlace.vinculado():
+                _enlace.enviar(cuerpo, tipo="aura-mem")
+        except Exception:
+            pass
+
     def _lan_iniciar(self):
         """Escucha a ASAGI (solo dispositivos con la clave). Si ARIA piensa rapido, contesta en el acto."""
         if getattr(self, "_lan_srv", None) is not None:
@@ -1039,6 +1070,12 @@ class LocalAIBrain:
                 try:
                     _kodama.recibir(str(ARIA_APP), c)
                     return _kodama.tick_uptime(str(ARIA_APP), 0)
+                except Exception:
+                    return {"ok": True}
+            if c.get("t") == "aura-mem" and _AURAMEM_OK:  # ASAGI manda su memoria; ARIA fusiona y devuelve la suya (sync al instante)
+                try:
+                    _aura_mem.fusionar_entrante(c.get("cuerpo") or c.get("items") or [])
+                    return {"ok": True, "t": "aura-mem", "cuerpo": _aura_mem.payload()}
                 except Exception:
                     return {"ok": True}
             if c.get("t") == "kilo" and _KILO_OK:        # ASAGI/Claude: deja un prompt a Kilo en VS Code

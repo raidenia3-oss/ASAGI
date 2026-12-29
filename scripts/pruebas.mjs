@@ -700,6 +700,45 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(r3.nuevos.length === 0 && r3.estado.posts.length === 3, 'feed: no duplica posts del mismo día');
   ok(F.postDe('saludo', '2026-06-15') === F.postDe('saludo', '2026-06-15'), 'feed: post determinista por día'); }
 
+// Memoria compartida AURA (ASAGI<->ARIA): fusión por última escritura, tumbas y olvido
+{ const MS = R('memoria-sync.js'); const DIA = 86400000;
+  const a = [{ id: '1', texto: 'hola', ts: 100, borrado: false }];
+  const b = [{ id: '1', texto: 'hola v2', ts: 200, borrado: false }, { id: '2', texto: 'otra', ts: 150, borrado: false }];
+  const f = MS.fusionar(a, b);
+  ok(f.length === 2 && f.find(x => x.id === '1').texto === 'hola v2', 'memoria-sync: gana la de mayor ts');
+  const conTumba = MS.borrar(a, '1', 300);
+  const f2 = MS.fusionar(b, conTumba);
+  ok(f2.find(x => x.id === '1').borrado === true, 'memoria-sync: el borrado (tumba) se propaga');
+  ok(MS.vivas(f2).length === 1 && MS.vivas(f2)[0].id === '2', 'memoria-sync: vivas excluye la tumba');
+  ok(MS.olvidar([{ id: 'x', texto: 'z', ts: 0, borrado: false }], 200 * DIA, 180, 30).length === 0, 'memoria-sync: olvida lo viejo');
+  ok(MS.olvidar(conTumba, 300 + 10 * DIA, 180, 30).length === 1, 'memoria-sync: conserva la tumba reciente');
+  ok(MS.upsert(a, { id: '1', texto: 'nuevo' }, 400)[0].texto === 'nuevo', 'memoria-sync: upsert reemplaza por id'); }
+
+// Repartidor de agentes (Capa 1): decide quién hace cada objetivo y no pisa trabajo en curso
+{ const RE = R('repartidor.js');
+  ok(RE.clasificar('ver la pantalla del celular y tocar la app').ejecutor === 'asagi', 'repartidor: pantalla del celular → ASAGI');
+  ok(RE.clasificar('controla la PC y abre un programa en el escritorio').ejecutor === 'aria', 'repartidor: escritorio → ARIA');
+  ok(RE.clasificar('analiza este error y redacta un informe largo').ejecutor === 'nube', 'repartidor: razonamiento → nube');
+  ok(RE.clasificar('compila el APK en Android Studio').ejecutor === 'kilo', 'repartidor: Android Studio → Kilo');
+  ok(RE.clasificar('inicia sesión en mi cuenta de Kaggle').ejecutor === 'daniel', 'repartidor: cuenta/login → Daniel');
+  const a1 = RE.asignar(RE.vacio(), 'analiza A', 1);
+  ok(!a1.encolada && a1.estado.activos.nube, 'repartidor: primera tarea de nube queda activa');
+  const a2 = RE.asignar(a1.estado, 'analiza B', 2);
+  ok(a2.encolada && a2.estado.cola.length === 1, 'repartidor: segunda tarea del mismo ejecutor se encola (no pisa)');
+  const fin = RE.terminar(a2.estado, 'nube');
+  ok(fin.siguiente && fin.siguiente.objetivo === 'analiza B' && fin.estado.cola.length === 0, 'repartidor: al terminar arranca la siguiente de la cola'); }
+
+// Señal de utilidad de la proactividad (Capa 5): aprende a mostrar menos lo que no sirve
+{ const U = R('utilidad.js'); let e = U.vacio();
+  e = U.registrar(e, 'idea', true); e = U.registrar(e, 'idea', true);
+  ok(U.stats(e, 'idea').up === 2, 'utilidad: registra 👍');
+  ok(U.peso(e, 'idea') === 1, 'utilidad: con pocos datos no castiga');
+  let m = U.vacio();
+  for (let i = 0; i < 5; i++) m = U.registrar(m, 'noche', false);
+  ok(U.peso(m, 'noche') <= 0.3, 'utilidad: categoría con muchos 👎 baja su peso');
+  ok(U.deberiaMostrar(m, 'noche', 0.9) === false, 'utilidad: con mala señal se muestra menos');
+  ok(U.deberiaMostrar(U.vacio(), 'saludo', 0.5) === true, 'utilidad: sin datos sí se muestra'); }
+
 // Dinero — detección y análisis de apps de dinero (honesto)
 { const D = R('dinero.js');
   const apps = [{ label: 'Yape', package: 'com.bcp.innovacxion.yapeapp' }, { label: 'PayPal', package: 'com.paypal.android.p2pmobile' }, { label: 'Binance', package: 'com.binance.dev' }, { label: 'Upwork', package: 'com.upwork.android' }, { label: 'RollerCoin', package: 'com.rollercoin.app' }, { label: 'WhatsApp', package: 'com.whatsapp' }];

@@ -160,7 +160,8 @@ function setActiveSection(sectionName, _directo) {
   try { const st = (new Error().stack || '').split('\n').slice(2, 4).map((x) => x.trim().replace(/https?:\/\/[^/]+\//, '').slice(0, 60)).join(' < ');
     (window.__secciones = window.__secciones || []).push(Math.round(performance.now()) + 'ms ' + sectionName + ' ← ' + st); if (window.__secciones.length > 8) window.__secciones.shift(); } catch (e) {}
   // la hoja de fondos (Openverse) es del chat: al cambiar de pantalla se cierra (antes quedaba encima de Ajustes y Pendientes)
-  try { if (state.activeSection !== sectionName && window.AsagiOpenverse) window.AsagiOpenverse.cerrar(); } catch (e) {}
+  // (no depende de state.activeSection: la transición de tinta ya lo cambió antes de llegar aquí)
+  try { if (sectionName !== 'assistant' && window.AsagiOpenverse) window.AsagiOpenverse.cerrar(); } catch (e) {}
   state.activeSection = sectionName;
   const overlays = document.querySelectorAll('.panel.overlay');
   const aCasa = !sectionName || sectionName === 'launcher' || sectionName === 'home';
@@ -672,7 +673,6 @@ function appendMessage(sender, text) {
   if (sender === 'bot' && window._asagiMono > 0) { message.mono = true; window._asagiMono--; }
   if (sender === 'bot' && window._asagiImg) { message.img = window._asagiImg; window._asagiImg = null; }
 
-  if (sender === 'bot') quitarGenerando();
   state.messages.push(message);
   if (sender === 'bot') showReplyStatus(null);   // ya contestó: no dejar «generando…» pegado abajo
   try { if (window.AsagiUso) window.AsagiUso.anota(sender === 'user' ? 'user' : 'bot', !!window._asagiEnVoz); } catch (e) {}

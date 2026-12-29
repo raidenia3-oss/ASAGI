@@ -43,7 +43,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `dispositivos.js` | 109 | ASAGI - Mapa de dispositivos de confianza (nombres de audífonos/altavoces |
 | `editor.js` | 224 | Editor de imágenes propio de ASAGI (sin librerías; todo en el celular, nada se sube): |
 | `efectos.js` | 129 | Efectos «sakuga» (idea de sakuga-vfx: controles que se mueven como anime), hechos a mano y sin librerías: |
-| `emergencia.js` | 86 | Emergencias y primeros auxilios SIN internet ni cerebro (idea de SLM-medical: asistente de primeros auxilios offline-first). |
+| `emergencia.js` | 93 | Emergencias y primeros auxilios SIN internet ni cerebro (idea de SLM-medical: asistente de primeros auxilios offline-first). |
 | `enfoque.js` | 56 | AsagiEnfoque — "Estudia conmigo" / Focus Timer (idea robada de NariYume: Study With Me). |
 | `enjambre.js` | 91 | ASAGI - Enjambre: motor de coreografía de la sala de control. Hace que los bots |
 | `enlace-adb.js` | 190 | ASAGI - Enlace con ARIA por cable USB (adb-carpeta). |

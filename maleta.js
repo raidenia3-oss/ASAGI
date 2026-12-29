@@ -48,8 +48,11 @@ function parsear(t) {
   return null;
 }
 
+function tiene(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+// nombre exacto; si no, una lista cuyo nombre empieza por él («playa» → «playa de arena»)
 function hallar(listas, nm) {
-  if (listas[nm]) return nm;
+  if (!nm) return null;
+  if (tiene(listas, nm)) return nm;
   var ks = Object.keys(listas);
   for (var i = 0; i < ks.length; i++) if (ks[i].indexOf(nm) === 0 || nm.indexOf(ks[i]) === 0) return ks[i];
   return null;
@@ -63,9 +66,11 @@ function mostrar(nm, items) {
 
 // PURO: aplica el comando a { listas, ult } y devuelve { estado, texto }.
 function aplicar(est, c) {
-  var L = {}, ult = est && est.ult || '', ks;
-  Object.keys((est && est.listas) || {}).forEach(function (k) { L[k] = est.listas[k].map(function (x) { return { texto: x.texto, hecho: !!x.hecho }; }); });
-  var nm = c.lista ? (hallar(L, c.lista) || c.lista) : (hallar(L, ult) || '');
+  var L = Object.create(null), ult = est && est.ult || '', ks;   // sin prototipo: «constructor» es un nombre más
+  Object.keys((est && est.listas) || {}).forEach(function (k) { if (Array.isArray(est.listas[k])) L[k] = est.listas[k].map(function (x) { return { texto: x.texto, hecho: !!x.hecho }; }); });
+  // crear y borrar solo con el nombre exacto: nunca pisar ni borrar otra lista que empiece igual
+  var exacto = c.tipo === 'crear' || c.tipo === 'borrar';
+  var nm = c.lista ? (exacto ? c.lista : (hallar(L, c.lista) || c.lista)) : (hallar(L, ult) || '');
   function fin(txt) { return { estado: { listas: L, ult: ult }, texto: txt }; }
   if (c.tipo === 'listas') {
     ks = Object.keys(L);
@@ -79,11 +84,12 @@ function aplicar(est, c) {
   }
   if (c.tipo === 'agregar') {
     if (!L[nm]) L[nm] = [];
-    var nuevas = c.cosas.filter(function (x) { return !L[nm].some(function (o) { return norm(o.texto) === norm(x); }); });
+    var vistos = {}; L[nm].forEach(function (o) { vistos[norm(o.texto)] = 1; });
+    var nuevas = c.cosas.filter(function (x) { var k = norm(x); if (!k || vistos[k]) return false; vistos[k] = 1; return true; });
     nuevas.forEach(function (x) { L[nm].push({ texto: x, hecho: false }); });
     ult = nm; return fin(nuevas.length ? 'Añadido a la lista de ' + nm + ': ' + nuevas.join(', ') + '.\nVerla: «qué llevo a ' + nm + '».' : 'Eso ya estaba en la lista de ' + nm + '.');
   }
-  if (!L[nm]) {
+  if (!tiene(L, nm)) {
     if (c.tipo === 'marcar') return fin('Primero abre una lista, por ejemplo «qué llevo a la playa».');
     return fin('No tengo una lista para ' + (c.lista || 'eso') + '. Créala así: «lista para ' + (c.lista || 'la playa') + ': toalla, bloqueador».');
   }
@@ -93,7 +99,10 @@ function aplicar(est, c) {
   if (c.tipo === 'marcar') {
     var hechas = [], nohay = [];
     c.cosas.forEach(function (x) {
-      var k = norm(x), it = L[nm].find(function (o) { var on = norm(o.texto); return on === k || on.indexOf(k) >= 0 || k.indexOf(on) >= 0; });
+      // primero el nombre exacto; si no, uno que lo contenga como palabra completa («bloqueador» → «bloqueador solar»)
+      var k = norm(x), pal = function (a, b) { return (' ' + a + ' ').indexOf(' ' + b + ' ') >= 0; };
+      var it = k && (L[nm].find(function (o) { return norm(o.texto) === k; }) ||
+        L[nm].find(function (o) { var on = norm(o.texto); return on && !o.hecho && (pal(on, k) || pal(k, on)); }));
       if (it) { it.hecho = true; hechas.push(it.texto); } else nohay.push(x);
     });
     var f = L[nm].filter(function (x) { return !x.hecho; });
@@ -110,9 +119,11 @@ function guardar(e) { try { localStorage.setItem(CLAVE, JSON.stringify(e.listas)
 function hacer(c) { var r = aplicar(leer(), c); guardar(r.estado); return r.texto; }
 
 // ¿hay una lista abierta? (para que «ya tengo …» solo se tome como empacar si de verdad estás armando una maleta)
-function activa() { var e = leer(); return !!(e.ult && e.listas[e.ult]); }
+function activa() { var e = leer(); return !!(e.ult && tiene(e.listas, e.ult)); }
+// La frase que de verdad atiende este módulo (o null): «ya tengo …» solo cuenta con una lista abierta.
+function toma(t) { var c = parsear(t); return c && (c.tipo !== 'marcar' || activa()) ? c : null; }
 
-var API = { parsear: parsear, aplicar: aplicar, hacer: hacer, separar: separar, activa: activa };
+var API = { parsear: parsear, aplicar: aplicar, hacer: hacer, separar: separar, activa: activa, toma: toma };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;
 if (typeof window !== 'undefined') window.AsagiMaleta = API;
 })();

@@ -790,7 +790,17 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(MA.parsear('mi lista de compras') === null && MA.parsear('agrega pan a la lista de compras') === null, 'maleta: no toca compras');
   ok(MA.parsear('lista de deseos') === null && MA.parsear('hola') === null, 'maleta: no toca deseos ni saludos');
   ok(/Tus listas/.test(run('mis listas para llevar') || ''), 'maleta: mis listas');
-  ok(/Borré/.test(run('borra la lista de playa') || '') && !e.listas.playa, 'maleta: borrar'); }
+  ok(/Borré/.test(run('borra la lista de playa') || '') && !e.listas.playa, 'maleta: borrar');
+  // arreglos de la revisión de Graphify
+  e = { listas: {}, ult: '' };
+  run('lista para la playa de arena: sombrilla y toalla'); run('lista para la playa: lentes');
+  ok(e.listas['playa de arena'].length === 2 && e.listas.playa.length === 1, 'maleta: crear «playa» no pisa «playa de arena»');
+  run('borra la lista de playa'); ok(e.listas['playa de arena'] && !e.listas.playa, 'maleta: borrar «playa» no borra «playa de arena»');
+  run('lista para el gimnasio: pan, pantalones y toalla'); run('ya empaqué los pantalones');
+  ok(e.listas.gimnasio.find((x) => x.texto === 'pantalones').hecho && !e.listas.gimnasio.find((x) => x.texto === 'pan').hecho, 'maleta: «pantalones» no marca «pan»');
+  run('agrega agua, agua y gorra a la lista de gimnasio'); ok(e.listas.gimnasio.filter((x) => x.texto === 'agua').length === 1, 'maleta: sin repetidos en un mismo agrega');
+  let r = ''; try { r = run('lista de constructor') || ''; } catch (x) { r = 'ERROR'; } ok(r !== 'ERROR' && /No tengo/.test(r), 'maleta: «constructor» no rompe');
+  ok(MA.toma('ya tengo batería') === null, 'maleta: «ya tengo …» sin lista abierta no se lo come'); }
 
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

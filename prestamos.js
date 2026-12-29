@@ -173,8 +173,12 @@ function aplicar(lista, c, ahora) {
 }
 
 function leer() { try { var l = JSON.parse(localStorage.getItem(CLAVE) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
-function guardar(l) { try { localStorage.setItem(CLAVE, JSON.stringify(l)); } catch (e) {} }
-function hacer(c) { var r = aplicar(leer(), c); if (c.tipo === 'anotar' || c.tipo === 'saldar') guardar(r.lista); return r.texto; }
+function guardar(l) { try { localStorage.setItem(CLAVE, JSON.stringify(l)); return true; } catch (e) { return false; } }
+function hacer(c) {
+  var r = aplicar(leer(), c);
+  if ((c.tipo === 'anotar' || c.tipo === 'saldar') && !guardar(r.lista)) return '⚠ No pude guardar el cambio (¿memoria del celular llena?). No lo anoté; inténtalo de nuevo.';
+  return r.texto;
+}
 // ¿Hay algo anotado con esa persona? (para «Juan me pagó» solo si Juan está; si no, la frase sigue su camino)
 function existe(c) { return !!(c && c.persona && dePersona(leer(), c.dir, c.persona).length); }
 // Para el contexto del cerebro: una línea corta.

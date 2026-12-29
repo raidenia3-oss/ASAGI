@@ -33,6 +33,13 @@ const P = R('piensa.js'), AG = R('agente.js'), U = R('utiles.js'), C = R('calcul
   let rc = PR.aplicar([], { tipo: 'anotar', dir: 'me', persona: 'constructor', monto: 5, moneda: 'S/' }, 1);
   let vc = null; try { vc = PR.aplicar(rc.lista, { tipo: 'ver' }, 1).texto; } catch (e) {}
   ok(vc && /constructor: S\/ 5/i.test(vc), 'préstamo: nombres raros (constructor) no rompen la lista');
+  {
+    const prev = globalThis.localStorage;
+    globalThis.localStorage = { getItem: () => '[]', setItem: () => { throw new Error('lleno'); } };
+    const t = PR.hacer(PR.parsear('le presté 50 soles a Juan'));
+    globalThis.localStorage = prev;
+    ok(!/Anotado/.test(t) && /No pude guardar/.test(t), 'préstamo: si no se puede guardar, no dice «Anotado»');
+  }
 }
 
 // memoria de la charla

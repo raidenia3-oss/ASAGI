@@ -512,6 +512,13 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(PE.racha(manana.getTime() - DIA, manana, 6).hito === true && /semana/.test(PE.carta(7)), 'persona: hito 7 da carta');
   ok(PE.animo(noche, 0) === 'nocturna' && PE.animo(noche, noche.getTime() - 3 * DIA) === 'reencuentro', 'persona: ánimo'); }
 
+// Modo abierto (sin censura, acotado): destraba lo maduro-legal pero mantiene los límites duros
+{ const P = R('personalidad.js');
+  const abierto = P.tono({ modoAbierto: true });
+  ok(/modo abierto/i.test(abierto), 'modo abierto: activa la línea');
+  ok(/menores/.test(abierto) && /malware/.test(abierto) && /armas|CBRN/.test(abierto), 'modo abierto: conserva los límites duros');
+  ok(!/modo abierto/i.test(P.tono({ modoAbierto: false })), 'modo abierto: apagado no añade la línea'); }
+
 // Vínculo: confianza que crece lento (slow burn), tono de equipo, paridad con Python
 { const V = R('vinculo.js'); const T0 = 1700000000000;
   ok(V.nivel(0).id === 'nueva' && V.nivel(20).id === 'enlace' && V.nivel(300).id === 'nucleo', 'vínculo: niveles por puntos');

@@ -307,6 +307,8 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
 { const PW = require('../contrasena.js');
   ok(PW.parsear('genera una contraseña').tipo === 'clave' && PW.parsear('contraseña de 24').largo === 24, 'contraseña: frases');
   ok(PW.parsear('contraseña sin símbolos').simbolos === false && PW.parsear('frase clave').tipo === 'frase' && PW.parsear('pin de 4').largo === 4, 'contraseña: variantes');
+  { const SCp = require('../sin-cerebro.js'); const t = SCp.ayudaTexto(SCp.entender('ayuda con contraseñas').tema);
+    ok(/genera una contraseña/.test(t), 'contraseña: «ayuda con contraseñas» muestra cómo generarla'); }
   ok(!PW.parsear('contraseña') && !PW.parsear('cuál es mi contraseña del wifi') && !PW.parsear('pin'), 'contraseña: no se confunde');
   const g = PW.generar({ tipo: 'clave', largo: 20, simbolos: true });
   ok(g.valor.length === 20 && /[2-9]/.test(g.valor) && /[!#$%&*+\-=?@_]/.test(g.valor) && !/[0O1lI]/.test(g.valor) && g.bits >= 100, 'contraseña: 20, con número y símbolo, sin ambiguos');

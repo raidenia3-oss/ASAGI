@@ -46,6 +46,13 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 <!-- BITACORA (lo nuevo va arriba; el runner inserta aquí) -->
 
+### 2026-12-30 06:43 UTC (2026-12-30 01:43 Lima) · ✅ sano · 8c694a7
+- Pruebas: OK — ✓ 337/337 pruebas
+- Web: Archivos: 149
+- Manifest ARIA: OK
+- Cola → nube: 0 · para Kilo (pc/android/gpu): 4
+  - Para el piloto: (ninguna)
+
 ### 2026-12-29 20:05 UTC (2026-12-29 15:05 Lima) · ✅ sano · 0c77bc9
 - Pruebas: OK — ✓ 337/337 pruebas
 - Web: Archivos: 149
@@ -53,12 +60,14 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 - Cola → nube: 0 · para Kilo (pc/android/gpu): 4
   - Para el piloto: (ninguna)
 
+
 ### 2026-12-29 07:18 UTC (2026-12-29 02:18 Lima) · ✅ sano · da766e9
 - Pruebas: OK — ✓ 337/337 pruebas
 - Web: Archivos: 149
 - Manifest ARIA: OK
 - Cola → nube: 0 · para Kilo (pc/android/gpu): 4
   - Para el piloto: (ninguna)
+
 
 
 ### 2026-12-29 03:56 UTC (2026-12-28 22:56 Lima) · ✅ sano · 8accc7c
@@ -70,12 +79,14 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
 ### 2026-12-28 22:36 UTC (2026-12-28 17:36 Lima) · ✅ sano · cb1da69
 - Pruebas: OK — ✓ 329/329 pruebas
 - Web: Archivos: 148
 - Manifest ARIA: OK
 - Cola → nube: 1 · para Kilo (pc/android/gpu): 4
   - Para el piloto: senal-utilidad.md
+
 
 
 
@@ -91,12 +102,14 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
 ### 2026-12-27 22:25 UTC (2026-12-27 17:25 Lima) · ✅ sano · 22aa116
 - Pruebas: OK — ✓ 329/329 pruebas
 - Web: Archivos: 148
 - Manifest ARIA: OK
 - Cola → nube: 1 · para Kilo (pc/android/gpu): 4
   - Para el piloto: senal-utilidad.md
+
 
 
 
@@ -116,12 +129,14 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
 ### 2026-12-27 05:56 UTC (2026-12-27 00:56 Lima) · ✅ sano · 20a896e
 - Pruebas: OK — ✓ 329/329 pruebas
 - Web: Archivos: 148
 - Manifest ARIA: OK
 - Cola → nube: 1 · para Kilo (pc/android/gpu): 4
   - Para el piloto: senal-utilidad.md
+
 
 
 
@@ -145,12 +160,14 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
 ### 2026-12-27 02:19 UTC (2026-12-26 21:19 Lima) · ✅ sano · 1b39b3a
 - Pruebas: OK — ✓ 321/321 pruebas
 - Web: Archivos: 147
 - Manifest ARIA: OK
 - Cola → nube: 2 · para Kilo (pc/android/gpu): 4
   - Para el piloto: coordinacion-agentes.md, senal-utilidad.md
+
 
 
 
@@ -178,12 +195,14 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
 ### 2026-12-27 01:49 UTC (2026-12-26 20:49 Lima) · ✅ sano · 1fcaf23
 - Pruebas: OK — ✓ 315/315 pruebas
 - Web: Archivos: 146
 - Manifest ARIA: OK
 - Cola → nube: 1 · para Kilo (pc/android/gpu): 4
   - Para el piloto: animeverse-articulo-seo.md
+
 
 
 
@@ -215,12 +234,14 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
 ### 2026-12-27 01:41 UTC (2026-12-26 20:41 Lima) · ✅ sano · 51c1fd6
 - Pruebas: OK — ✓ 302/302 pruebas
 - Web: Archivos: 144
 - Manifest ARIA: OK
 - Cola → nube: 5 · para Kilo (pc/android/gpu): 4
   - Para el piloto: animeverse-articulo-seo.md, aria-nemotron-cerebro.md, feed-ia-asagi.md, memoria-editable.md, rituales-kodama-plus.md
+
 
 
 
@@ -256,12 +277,14 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
 ### 2026-12-26 19:01 UTC (2026-12-26 14:01 Lima) · ✅ sano · be40fb4
 - Pruebas: OK — ✓ 302/302 pruebas
 - Web: Archivos: 144
 - Manifest ARIA: OK
 - Cola → nube: 0 · para Kilo (pc/android/gpu): 4
   - Para el piloto: (ninguna)
+
 
 
 

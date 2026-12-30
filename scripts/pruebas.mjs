@@ -502,6 +502,14 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(/menores/.test(abierto) && /malware/.test(abierto) && /armas|CBRN/.test(abierto), 'modo abierto: conserva los límites duros');
   ok(!/modo abierto/i.test(P.tono({ modoAbierto: false })), 'modo abierto: apagado no añade la línea'); }
 
+// Voice ID: AURA solo obedece comandos de voz que empiecen con la frase de Daniel
+{ const VI = R('voz-id.js');
+  ok(VI.autorizado('aura apaga la música', 'aura') === true, 'voz id: con la frase, obedece');
+  ok(VI.autorizado('apaga la música', 'aura') === false, 'voz id: sin la frase, ignora (filtra otras voces)');
+  ok(VI.autorizado('AURA, ¿qué hora es?', 'aura') === true, 'voz id: ignora mayúsculas/acentos/signos');
+  ok(VI.limpiar('aura apaga la música', 'aura') === 'apaga la música', 'voz id: quita la frase y deja el comando');
+  ok(VI.limpiar('hola', 'aura') === 'hola', 'voz id: sin frase, deja el texto igual'); }
+
 // Vínculo: confianza que crece lento (slow burn), tono de equipo, paridad con Python
 { const V = R('vinculo.js'); const T0 = 1700000000000;
   ok(V.nivel(0).id === 'nueva' && V.nivel(20).id === 'enlace' && V.nivel(300).id === 'nucleo', 'vínculo: niveles por puntos');

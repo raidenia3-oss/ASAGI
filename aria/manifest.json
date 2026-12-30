@@ -477,6 +477,10 @@
    "previos": [],
    "sha256": "163490d909bc39439f9a291b38dd33476fbbecd1bbc88faccf1edc5a5a6f3505"
   },
+  "voz_id.py": {
+   "previos": [],
+   "sha256": "6e13d05783ec691bfa1c7ddba26853484552eb3066275860445356938e7d9829"
+  },
   "voz_local.py": {
    "previos": [
     "376f693efb9d581ac02050ad42e707486dce9b680966b6366ff917391e1e2ff4",

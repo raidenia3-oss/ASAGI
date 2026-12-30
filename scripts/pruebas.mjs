@@ -510,6 +510,15 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(VI.limpiar('aura apaga la música', 'aura') === 'apaga la música', 'voz id: quita la frase y deja el comando');
   ok(VI.limpiar('hola', 'aura') === 'hola', 'voz id: sin frase, deja el texto igual'); }
 
+// Fábrica de contenido: plan de reel para AnimeVerse (guion + tomas + voz + CTA)
+{ const RL = R('reel.js');
+  const p = RL.plan('One Piece capítulo nuevo', ['El giro del final', 'La teoría que encaja']);
+  ok(p.escenas.length === 4 && /nadie/.test(p.gancho), 'reel: gancho + escenas (gancho, puntos, CTA)');
+  ok(p.voz.length === p.escenas.length, 'reel: una línea de voz por escena (ElevenLabs)');
+  ok(p.prompts_video.length === p.escenas.length, 'reel: un prompt de video por escena (Runway)');
+  ok(/animeverse/i.test(p.cta) && p.hashtags.indexOf('#anime') >= 0, 'reel: CTA a AnimeVerse + hashtags');
+  ok(RL.deArticulo({ titulo: 'Reseña X', resumen: 'muy buena' }).titulo === 'Reseña X', 'reel: puede partir de un artículo'); }
+
 // Vínculo: confianza que crece lento (slow burn), tono de equipo, paridad con Python
 { const V = R('vinculo.js'); const T0 = 1700000000000;
   ok(V.nivel(0).id === 'nueva' && V.nivel(20).id === 'enlace' && V.nivel(300).id === 'nucleo', 'vínculo: niveles por puntos');

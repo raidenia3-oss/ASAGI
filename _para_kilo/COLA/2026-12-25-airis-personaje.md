@@ -32,3 +32,8 @@ la pantalla de inicio, que reacciona y al que se le habla con un toque**. Eso es
 - Voz premium de nube: `aria/voz_nube.py` (ARIA ya puede hablar con voz ElevenLabs/Gemini por el Gateway).
 
 Al terminar, mueve este archivo a `_para_kilo/hechos/`.
+
+## ACTUALIZACIÓN (28-dic): arte + lógica ya resueltos en la nube
+Claude dejó el prototipo funcional en `airis/wallpaper-prototipo.html` + guía en `airis/README.md`.
+El personaje (dibujo, estados, lectura del estado de AURA, bajo consumo) YA está hecho y probado.
+A Kilo solo le queda el empaque nativo: WallpaperService + portar el Canvas (ver README).

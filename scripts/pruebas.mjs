@@ -504,6 +504,30 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(PE.racha(manana.getTime() - DIA, manana, 6).hito === true && /semana/.test(PE.carta(7)), 'persona: hito 7 da carta');
   ok(PE.animo(noche, 0) === 'nocturna' && PE.animo(noche, noche.getTime() - 3 * DIA) === 'reencuentro', 'persona: ánimo'); }
 
+// Modo abierto (sin censura, acotado): destraba lo maduro-legal pero mantiene los límites duros
+{ const P = R('personalidad.js');
+  const abierto = P.tono({ modoAbierto: true });
+  ok(/modo abierto/i.test(abierto), 'modo abierto: activa la línea');
+  ok(/menores/.test(abierto) && /malware/.test(abierto) && /armas|CBRN/.test(abierto), 'modo abierto: conserva los límites duros');
+  ok(!/modo abierto/i.test(P.tono({ modoAbierto: false })), 'modo abierto: apagado no añade la línea'); }
+
+// Voice ID: AURA solo obedece comandos de voz que empiecen con la frase de Daniel
+{ const VI = R('voz-id.js');
+  ok(VI.autorizado('aura apaga la música', 'aura') === true, 'voz id: con la frase, obedece');
+  ok(VI.autorizado('apaga la música', 'aura') === false, 'voz id: sin la frase, ignora (filtra otras voces)');
+  ok(VI.autorizado('AURA, ¿qué hora es?', 'aura') === true, 'voz id: ignora mayúsculas/acentos/signos');
+  ok(VI.limpiar('aura apaga la música', 'aura') === 'apaga la música', 'voz id: quita la frase y deja el comando');
+  ok(VI.limpiar('hola', 'aura') === 'hola', 'voz id: sin frase, deja el texto igual'); }
+
+// Fábrica de contenido: plan de reel para AnimeVerse (guion + tomas + voz + CTA)
+{ const RL = R('reel.js');
+  const p = RL.plan('One Piece capítulo nuevo', ['El giro del final', 'La teoría que encaja']);
+  ok(p.escenas.length === 4 && /nadie/.test(p.gancho), 'reel: gancho + escenas (gancho, puntos, CTA)');
+  ok(p.voz.length === p.escenas.length, 'reel: una línea de voz por escena (ElevenLabs)');
+  ok(p.prompts_video.length === p.escenas.length, 'reel: un prompt de video por escena (Runway)');
+  ok(/animeverse/i.test(p.cta) && p.hashtags.indexOf('#anime') >= 0, 'reel: CTA a AnimeVerse + hashtags');
+  ok(RL.deArticulo({ titulo: 'Reseña X', resumen: 'muy buena' }).titulo === 'Reseña X', 'reel: puede partir de un artículo'); }
+
 // Vínculo: confianza que crece lento (slow burn), tono de equipo, paridad con Python
 { const V = R('vinculo.js'); const T0 = 1700000000000;
   ok(V.nivel(0).id === 'nueva' && V.nivel(20).id === 'enlace' && V.nivel(300).id === 'nucleo', 'vínculo: niveles por puntos');

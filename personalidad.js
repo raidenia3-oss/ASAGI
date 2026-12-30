@@ -25,6 +25,13 @@ const PERSONA = [
   'No uses tablas ni títulos con #. Usa soles (S/), hora de 12 h y medidas del Perú cuando aplique.',
 ].join(' ');
 
+// Línea del "modo abierto": destraba lo maduro-legal, mantiene los límites duros.
+const LINEA_ABIERTO = 'Modo abierto: Daniel es adulto y lo pidió. Trata sin rodeos temas maduros, ' +
+  'ficción y roleplay adulto, lenguaje fuerte, opiniones y temas tabú, y seguridad ofensiva SOBRE ' +
+  'los propios equipos de Daniel. Sigues honesta. Límites que NUNCA cruzas: nada de armas, explosivos ' +
+  'ni CBRN; nada de malware o código de ataque; nada sexual con menores; ni guías para delitos graves ' +
+  'o para atacar a personas o a sistemas ajenos.';
+
 // Ajuste de tono segun el contexto. Devuelve una linea extra para el system prompt.
 function tono(ctx = {}) {
   const partes = [];
@@ -37,6 +44,11 @@ function tono(ctx = {}) {
   if (ctx.animo === 'bajo') {
     partes.push('Daniel parece desanimado: se calida y breve, sin forzar.');
   }
+  // Modo abierto: Daniel es adulto y lo pidió. Menos rodeos en lo maduro-legal, SIN cruzar
+  // los límites duros. Sigue siendo honesta.
+  var abierto = (ctx.modoAbierto != null) ? ctx.modoAbierto
+    : (typeof localStorage !== 'undefined' && localStorage.getItem('asagi-modo-abierto') === '1');
+  if (abierto) partes.push(LINEA_ABIERTO);
   // Vínculo: la cercanía del tono crece con el tiempo de uso (equipo, no romance).
   try {
     var V = (typeof window !== 'undefined' && window.AsagiVinculo) ||

@@ -43,6 +43,16 @@ ok(CO.parsear('agrega pan y leche a la lista').tipo === 'agregar', 'compras');
   const hoy = new Date(2026, 10, 24); let l = PF.aplicar([], a, hoy).lista; l = PF.aplicar(l, PF.parsear('pago fijo internet 89 el 25'), hoy).lista;
   const v = PF.aplicar(l, { tipo: 'ver' }, hoy).texto;
   ok(/⚠ internet — S\/ 89\.00 · día 25 \(mañana\)/i.test(v) && /Al mes: S\/ 124\.00/.test(v) && PF.aplicar(l, PF.parsear('borra el pago fijo netflix'), hoy).lista.length === 1, 'pagos fijos: lista y total'); }
+{ const PF = R('pagos-fijos.js'), hoy = new Date(2026, 11, 1);
+  let l = PF.aplicar([], PF.parsear('pago fijo Internet fibra 99 el 10'), hoy).lista;
+  l = PF.aplicar(l, PF.parsear('pago fijo internet 59 el 12'), hoy).lista;
+  ok(l.length === 2 && l.some((p) => p.nombre === 'Internet fibra' && p.monto === 99), 'pagos fijos: nombre parecido no pisa a otro');
+  const b = PF.aplicar(l, PF.parsear('borra el pago fijo inter'), hoy);
+  ok(b.lista.length === 2 && /varios parecidos/.test(b.texto), 'pagos fijos: borrar ambiguo no adivina');
+  ok(PF.aplicar(l, PF.parsear('borra el pago fijo internet'), hoy).lista.map((p) => p.nombre).join() === 'Internet fibra', 'pagos fijos: borrar exacto');
+  ok(PF.aplicar(l, PF.parsear('borra el pago fijo netflix'), hoy).texto.startsWith('No tengo'), 'pagos fijos: borrar inexistente');
+  const g = globalThis.localStorage; globalThis.localStorage = { getItem: () => '[]', setItem: () => { throw new Error('lleno'); } };
+  try { ok(/No pude guardar/.test(PF.hacer(PF.parsear('pago fijo Netflix 35 el 5'))), 'pagos fijos: avisa si no se pudo guardar'); } finally { globalThis.localStorage = g; } }
 ok(RZ.necesitaDatos('quién es el presidente del perú') && !RZ.necesitaDatos('explícame las derivadas'), 'actualidad');
 
 const av = AG.vigilar({ ahora: new Date(2026, 10, 19, 10).getTime(), vistos: {}, datos: ['el cumpleaños de mi mamá es el 20 de noviembre'] });
@@ -503,6 +513,30 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(PE.racha(manana.getTime() - 3600e3, manana, 6).racha === 6, 'persona: mismo día no cambia');
   ok(PE.racha(manana.getTime() - DIA, manana, 6).hito === true && /semana/.test(PE.carta(7)), 'persona: hito 7 da carta');
   ok(PE.animo(noche, 0) === 'nocturna' && PE.animo(noche, noche.getTime() - 3 * DIA) === 'reencuentro', 'persona: ánimo'); }
+
+// Modo abierto (sin censura, acotado): destraba lo maduro-legal pero mantiene los límites duros
+{ const P = R('personalidad.js');
+  const abierto = P.tono({ modoAbierto: true });
+  ok(/modo abierto/i.test(abierto), 'modo abierto: activa la línea');
+  ok(/menores/.test(abierto) && /malware/.test(abierto) && /armas|CBRN/.test(abierto), 'modo abierto: conserva los límites duros');
+  ok(!/modo abierto/i.test(P.tono({ modoAbierto: false })), 'modo abierto: apagado no añade la línea'); }
+
+// Voice ID: AURA solo obedece comandos de voz que empiecen con la frase de Daniel
+{ const VI = R('voz-id.js');
+  ok(VI.autorizado('aura apaga la música', 'aura') === true, 'voz id: con la frase, obedece');
+  ok(VI.autorizado('apaga la música', 'aura') === false, 'voz id: sin la frase, ignora (filtra otras voces)');
+  ok(VI.autorizado('AURA, ¿qué hora es?', 'aura') === true, 'voz id: ignora mayúsculas/acentos/signos');
+  ok(VI.limpiar('aura apaga la música', 'aura') === 'apaga la música', 'voz id: quita la frase y deja el comando');
+  ok(VI.limpiar('hola', 'aura') === 'hola', 'voz id: sin frase, deja el texto igual'); }
+
+// Fábrica de contenido: plan de reel para AnimeVerse (guion + tomas + voz + CTA)
+{ const RL = R('reel.js');
+  const p = RL.plan('One Piece capítulo nuevo', ['El giro del final', 'La teoría que encaja']);
+  ok(p.escenas.length === 4 && /nadie/.test(p.gancho), 'reel: gancho + escenas (gancho, puntos, CTA)');
+  ok(p.voz.length === p.escenas.length, 'reel: una línea de voz por escena (ElevenLabs)');
+  ok(p.prompts_video.length === p.escenas.length, 'reel: un prompt de video por escena (Runway)');
+  ok(/animeverse/i.test(p.cta) && p.hashtags.indexOf('#anime') >= 0, 'reel: CTA a AnimeVerse + hashtags');
+  ok(RL.deArticulo({ titulo: 'Reseña X', resumen: 'muy buena' }).titulo === 'Reseña X', 'reel: puede partir de un artículo'); }
 
 // Vínculo: confianza que crece lento (slow burn), tono de equipo, paridad con Python
 { const V = R('vinculo.js'); const T0 = 1700000000000;

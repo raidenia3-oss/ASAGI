@@ -45,16 +45,20 @@ function cuando(d) { return d === 0 ? 'hoy' : d === 1 ? 'mañana' : 'en ' + d + 
 // PURO: aplica la orden a la lista y devuelve { lista, texto }.
 function aplicar(lista, c, hoy) {
   lista = (lista || []).slice(); hoy = hoy || new Date();
-  var busca = function (x) { var k = norm(x); return lista.findIndex(function (p) { var j = norm(p.nombre); return j === k || (k.length >= 3 && (j.indexOf(k) >= 0 || k.indexOf(j) >= 0)); }); };
+  var exacto = function (x) { var k = norm(x); return lista.findIndex(function (p) { return norm(p.nombre) === k; }); };
+  // para borrar: el nombre exacto, o uno solo que se le parezca (si se parecen varios, no adivina)
+  var parecidos = function (x) { var k = norm(x); return lista.map(function (p, i) { var j = norm(p.nombre); return k.length >= 3 && (j.indexOf(k) >= 0 || k.indexOf(j) >= 0) ? i : -1; }).filter(function (i) { return i >= 0; }); };
   if (c.tipo === 'agregar') {
-    var dia = c.dia || hoy.getDate(), i = busca(c.nombre), nuevo = { nombre: c.nombre, monto: c.monto, moneda: c.moneda, dia: dia };
+    var dia = c.dia || hoy.getDate(), i = exacto(c.nombre), nuevo = { nombre: c.nombre, monto: c.monto, moneda: c.moneda, dia: dia };
     if (i >= 0) lista[i] = nuevo; else lista.push(nuevo);
     var p = proxima(dia, hoy);
     return { lista: lista, texto: '💳 ' + (i >= 0 ? 'Actualicé' : 'Anoté') + ' «' + c.nombre + '»: ' + plata(c.monto, c.moneda) + ' cada mes, el día ' + dia +
       (c.dia ? '' : ' (hoy; dime «el 5» si es otro día)') + '. Próximo cobro: ' + cuando(p.dias) + '.\nSolo lo anoto para avisarte; no pago nada.' };
   }
   if (c.tipo === 'borrar') {
-    var j = busca(c.nombre);
+    var j = exacto(c.nombre), pp = j < 0 ? parecidos(c.nombre) : [];
+    if (j < 0 && pp.length > 1) return { lista: lista, texto: 'Tengo varios parecidos a «' + c.nombre + '»: ' + pp.map(function (i) { return lista[i].nombre; }).join(', ') + '. Dime el nombre exacto.' };
+    if (j < 0 && pp.length === 1) j = pp[0];
     if (j < 0) return { lista: lista, texto: 'No tengo «' + c.nombre + '» en tus pagos fijos. Di «mis pagos fijos» para verlos.' };
     var q = lista.splice(j, 1)[0];
     return { lista: lista, texto: '🗑 Quité «' + q.nombre + '» de tus pagos fijos.' };
@@ -74,8 +78,12 @@ function aplicar(lista, c, hoy) {
 }
 
 function leer() { try { var l = JSON.parse(localStorage.getItem(CLAVE) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
-function guardar(l) { try { localStorage.setItem(CLAVE, JSON.stringify(l)); } catch (e) {} }
-function hacer(c) { var r = aplicar(leer(), c, new Date()); if (c.tipo === 'agregar' || c.tipo === 'borrar') guardar(r.lista); return r.texto; }
+function guardar(l) { try { localStorage.setItem(CLAVE, JSON.stringify(l)); return true; } catch (e) { return false; } }
+function hacer(c) {
+  var r = aplicar(leer(), c, new Date());
+  if ((c.tipo === 'agregar' || c.tipo === 'borrar') && !guardar(r.lista)) return '⚠ No pude guardar el cambio en el celular (memoria llena o bloqueada). Inténtalo de nuevo.';
+  return r.texto;
+}
 // Para el resumen del día: lo que se cobra en los próximos «dias» días.
 function pronto(dias, hoy) {
   hoy = hoy || new Date();

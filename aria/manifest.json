@@ -32,7 +32,6 @@
   },
   "aria_va_core.py": {
    "previos": [
-    "d7f02c8d6aa07fb7c6403f4be7734d298382d79cc12cad29649823f39451c206",
     "2bf0ddd730084005bec457087a4f4503e56a7cbeeb9240ff786399e7b5f9c3d9",
     "2b579217de80aa79cc626a0f2d3eafe39ac2a2def0a6568b1c53b5a04ad7356b",
     "4428495ff840a854d8e6d33f13c4a5492363ffad2a773decde463e50eac10887",
@@ -51,9 +50,10 @@
     "f842677c2754ecbe8d1dd09ff8942a24a3dafe8e6dab9c3f99710d3b74d5d2ae",
     "3e4f283497e868aa343cc5d1b6c764f809a0b70046772d42ca8c3a0b92933547",
     "de9f8f423b5cb3765eba3c7c73577e3b742532b2fe26cc16d3816ea6c63789f4",
-    "49002c6aa3e50c5a1c75b07e328c3b0d8ce1d2d16ed3d31615336fe3b4b20bac"
+    "49002c6aa3e50c5a1c75b07e328c3b0d8ce1d2d16ed3d31615336fe3b4b20bac",
+    "350a869aa76780f8aae1da5bbecb269746d967573a7effe0b1baa5cfd5712c41"
    ],
-   "sha256": "350a869aa76780f8aae1da5bbecb269746d967573a7effe0b1baa5cfd5712c41"
+   "sha256": "3b2b7367277b500e965a6ecf3256a438fc3ba0a6e5e931937849e3faccaa5648"
   },
   "arranque_pc.py": {
    "previos": [
@@ -124,6 +124,12 @@
     "9451bd1e2a59345df6d8ed81278be0dc723646f964f7b9686c4e9488cb77555a"
    ],
    "sha256": "010ca4071f610d2202ff65e96869367e8bc00254b71816b5f9c9a84d4c128399"
+  },
+  "descargar_cerebro.py": {
+   "previos": [
+    "83e2d5f19e882c72fdd6909c1be8d2c388500503aa749e539c650f13724b0da1"
+   ],
+   "sha256": "787ab1971f391b3772890a166d7b640d99f5e6f3514ac433bcc35a2a02f63e8c"
   },
   "descargar_modelo.py": {
    "previos": [
@@ -470,6 +476,10 @@
   "vista_previa_aria.py": {
    "previos": [],
    "sha256": "163490d909bc39439f9a291b38dd33476fbbecd1bbc88faccf1edc5a5a6f3505"
+  },
+  "voz_id.py": {
+   "previos": [],
+   "sha256": "6e13d05783ec691bfa1c7ddba26853484552eb3066275860445356938e7d9829"
   },
   "voz_local.py": {
    "previos": [

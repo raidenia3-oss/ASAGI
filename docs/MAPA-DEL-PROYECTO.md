@@ -1,4 +1,4 @@
-# Mapa del proyecto (generado el 2026-12-29)
+# Mapa del proyecto (generado el 2026-12-30)
 
 Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scripts/mapa-proyecto.mjs`.
 
@@ -9,7 +9,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `actualizador.js` | 46 | ASAGI - actualizaciones SIN desinstalar: mira version.json de la release "latest" en GitHub, |
 | `ads.js` | 71 | ASAGI - Bloqueo de anuncios (a nivel de dominio). Motor de lista; la aplicacion |
 | `agente.js` | 238 | Modo autónomo de ASAGI: le das un OBJETIVO y ella sola piensa, usa sus herramientas, mira el |
-| `app.js` | 6042 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
+| `app.js` | 6057 | Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema. |
 | `aprende.js` | 55 | Aprender de mis errores (reflexión, como los agentes que guardan «lecciones» tras fallar): |
 | `aria-cerebro.js` | 74 | AsagiAriaCerebro — cerebro de respaldo: si ASAGI se queda sin nube, le pregunta a ARIA |
 | `asagi-apps.js` | 101 | ASAGI - Control de apps del celular (capa segura). Version "computer use" para Asagi. |
@@ -106,7 +106,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `pendientes.js` | 269 | ASAGI - Pendientes: recordatorios/tareas locales (idea del artifact: OpenProject/ |
 | `persona.js` | 73 | AsagiPersona — la "persona viva" de ASAGI. Idea robada de NariYume (compañera con |
 | `personajes.js` | 155 | ASAGI - Aprender de personajes (carpeta personajes/): cómo piensan, sus tácticas y cómo trabajan. |
-| `personalidad.js` | 67 | ASAGI - Personalidad (quien es Asagi). ORIGINAL e inspirada en rasgos, no copia de |
+| `personalidad.js` | 79 | ASAGI - Personalidad (quien es Asagi). ORIGINAL e inspirada en rasgos, no copia de |
 | `piensa.js` | 175 | ASAGI - Razonamiento mejorado. Antes de que cualquier cerebro (Gemini, Atria, Mistral, |
 | `piloto.js` | 88 | ASAGI - Piloto automático (idea del reel "Override Autopilot", pero local y tuyo). |
 | `precios.js` | 79 | Comparar precios en tiendas del Perú (idea de los navegadores con IA que comparan productos entre pestañas): |
@@ -119,6 +119,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `recon.js` | 57 | ASAGI - Recon pasivo de dominios (idea OSINT, defensivo). Consulta DNS por |
 | `recuerdo.js` | 62 | AsagiRecuerdo — "traer de vuelta" charlas viejas (idea robada de NariYume: la memoria |
 | `redes.js` | 100 | Redes sociales en ASAGI (Instagram, TikTok, Facebook, X, WhatsApp, Reddit), SOLO LECTURA y sin contraseñas: |
+| `reel.js` | 51 | AURA - Fábrica de contenido: convierte un tema en un PLAN de reel (guion + tomas + voz + CTA) |
 | `reintento.js` | 79 | ASAGI - Reintento inteligente (idea del JARVIS del video: si un paso falla, ve el MOTIVO |
 | `repartidor.js` | 57 | AURA - Repartidor de tareas (Capa 1: coordinación de agentes). Dado un objetivo en palabras, |
 | `respaldo.js` | 78 | ASAGI - Respaldo: junta TODO lo que ASAGI guarda en este celular (memoria, pendientes, notas, |
@@ -129,7 +130,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `sin-cerebro.js` | 304 | ASAGI sin cerebro: lo que resuelve SOLA, sin modelo, sin key y sin ARIA. |
 | `skills-carpeta.js` | 55 | ASAGI - Skills desde carpeta (el "second brain" de JARVIS): ASAGI lee archivos de |
 | `sobre-mi.js` | 93 | «Lo que sé de ti»: ASAGI recuerda datos tuyos y los usa (sin internet ni cerebro). |
-| `sw.js` | 189 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
+| `sw.js` | 191 | Solo la propia app (mismo origen) pasa por la cache. Todo lo externo |
 | `sync-memoria.js` | 143 | ASAGI - Sync de memoria selectiva (lado Asagi). Espejo JS de sync_memoria.py de ARIA. |
 | `termux-saber.js` | 111 | ASAGI - "Manual" de Termux + Nix: qué puede hacer ASAGI en el celular y con qué |
 | `test_mundo.js` | 36 | Pruebas del espejo Mundo de ASAGI (mundo.js): helpers PUROS, sin Android ni DOM. |
@@ -147,6 +148,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `vinculo.js` | 67 | ASAGI/ARIA - Vínculo: confianza que crece con el tiempo de uso (el "slow burn" |
 | `vista-previa.js` | 70 | ASAGI - Vista previa de acciones (idea del JARVIS del video: antes de dar algo por hecho, |
 | `vistas.js` | 119 | ASAGI - Vistas: buscar en tu bandeja y tu memoria con filtros, y guardar esas búsquedas. |
+| `voz-id.js` | 46 | AURA - Voice ID: que AURA solo obedezca comandos de voz que empiecen con la frase de Daniel |
 | `voz.js` | 221 | ASAGI - Voz + Sigilo. Asagi habla por TTS, pero con DISCRECION: |
 | `wallpaper.js` | 786 | ASAGI - Wallpaper animado (v3): PERSONALIZABLE. |
 | `wiki.js` | 71 | Wikipedia en español SIN internet, guardada en la tarjeta SD (la arma ARIA en la PC y ASAGI se la trae por WiFi). |
@@ -163,7 +165,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/aria_browser.py` | 144 | ARIA - Navegador propio (perfil dedicado de Chromium). |
 | `aria/aria_main.py` | 98 | ARIA — punto de entrada único (una sola app). |
 | `aria/aria_mcp.py` | 147 | ARIA como servidor MCP por stdio (para Kilo, Claude Desktop o cualquier agente con MCP). |
-| `aria/aria_va_core.py` | 3779 | ARIA Virtual Assistant — Núcleo 100% local, un solo proceso. |
+| `aria/aria_va_core.py` | 3799 | ARIA Virtual Assistant — Núcleo 100% local, un solo proceso. |
 | `aria/arranque_pc.py` | 174 | ARIA - Que al prender la PC (y al buscar «ARIA» en Inicio) se abra la ARIA de verdad. |
 | `aria/aura_mem.py` | 87 | ARIA - Memoria compartida AURA en la PC: guarda el almacén común (data/aura_mem.json) y lo |
 | `aria/bitacora.py` | 116 | Bitacora de ARIA: lo que aprendio/hizo cada dia, para que ASAGI lo lea en la manana. |
@@ -175,6 +177,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/conexiones_aria.py` | 93 | ARIA - Hub de conexiones (equivalente al de ASAGI; idea del dashboard del JARVIS del video): |
 | `aria/cookies_pc.py` | 222 | ARIA - Usar las sesiones de TU Chrome (Daniel, 18-nov-2026): que ARIA entre a las páginas ya conectada, |
 | `aria/correo.py` | 461 | ARIA - Tu Gmail: lo revisa, resume, saca pendientes y aprende (contactos, temas, tu estilo). |
+| `aria/descargar_cerebro.py` | 95 | ARIA - Mejor cerebro local, en UN comando. Descarga un modelo GGUF mejor a la carpeta |
 | `aria/descargar_modelo.py` | 114 | ARIA — descarga automática del modelo local (GGUF) para el cerebro offline. |
 | `aria/desktop_ui.py` | 3687 | ARIA Desktop UI - PyQt5 window with orb visual, chat, and IPC client. |
 | `aria/dictado_pc.py` | 245 | ARIA - Dictado en cualquier programa (idea de OpenWhispr), sin internet. |
@@ -235,6 +238,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `aria/video_explicativo.py` | 171 | ARIA - Video explicativo (idea de beatreel): de un guion de texto arma un video con rótulos |
 | `aria/vinculo.py` | 96 | ARIA/ASAGI - Vinculo: confianza que crece con el uso (el "slow burn" de NariYume/Rin), |
 | `aria/vista_previa_aria.py` | 45 | ARIA - Vista previa de acciones (idea del JARVIS del video: antes de dar algo por hecho, te |
+| `aria/voz_id.py` | 84 | ARIA - Voice ID: ARIA solo obedece comandos de voz que empiecen con la frase de Daniel |
 | `aria/voz_local.py` | 287 | ARIA - Voz local con pyttsx3 (SAPI de Windows, offline, sin deps nuevas). |
 | `aria/voz_natural.py` | 73 | ARIA - Voz natural con Piper (sin internet, corre en el procesador, sin tarjeta gráfica). |
 | `aria/voz_nube.py` | 230 | ARIA - Voz premium por la nube (Vercel AI Gateway), calidad tipo Rin/NariYume. |

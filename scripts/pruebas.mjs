@@ -787,5 +787,29 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const nube = BR.armarNube({ clavesExtra: 'vercel: vck_abc123' }, {});
   ok(nube && typeof nube.remotoFn === 'function' && nube.hay >= 2, 'cerebro: Nemotron entra con la key de Vercel (sin key nueva)'); }
 
+// Horario de silencio (silencio.js, idea de OpenCal)
+{ const SI = R('silencio.js');
+  const h = SI.parsear('no me molestes de 10 pm a 6 am');
+  ok(h && h.accion === 'horario' && h.de === 22 * 60 && h.a === 6 * 60, 'silencio: horario 10 pm a 6 am');
+  const h2 = SI.parsear('horario de silencio de 11 de la noche a 7 de la mañana');
+  ok(h2 && h2.de === 23 * 60 && h2.a === 7 * 60, 'silencio: «de la noche / de la mañana»');
+  ok(SI.parsear('no me molestes de 22:30 a 06:00').de === 22 * 60 + 30, 'silencio: 24 h con minutos');
+  ok(SI.parsear('no me molestes de 10 p. m. a 6 a. m.').de === 22 * 60, 'silencio: «p. m.» con puntos');
+  ok(SI.parsear('silencio por 2 horas').min === 120 && SI.parsear('no me molestes por 30 minutos').min === 30 && SI.parsear('silencio por media hora').min === 30, 'silencio: pausas');
+  ok(SI.parsear('estoy en clase').accion === 'pausa', 'silencio: «estoy en clase»');
+  ok(SI.parsear('quita el silencio').accion === 'quitar' && SI.parsear('mi horario de silencio').accion === 'ver', 'silencio: quitar / ver');
+  ok(SI.parsear('silencio') === null && SI.parsear('qué hora es') === null && SI.parsear('recuérdame pagar la luz mañana') === null, 'silencio: no se mete en otras frases (ni en el «silencio» del volumen)');
+  ok(SI.parsear('no me molestes de 10 pm a 10 pm').accion === 'mal', 'silencio: horas iguales = no entendí');
+  const cfg = { de: 22 * 60, a: 6 * 60, hasta: 0 };
+  ok(SI.enSilencio(cfg, new Date(2026, 0, 1, 23, 0)) && SI.enSilencio(cfg, new Date(2026, 0, 1, 5, 59)) && !SI.enSilencio(cfg, new Date(2026, 0, 1, 6, 0)) && !SI.enSilencio(cfg, new Date(2026, 0, 1, 15, 0)), 'silencio: cruza la medianoche');
+  ok(SI.enSilencio({ de: 13 * 60, a: 15 * 60 }, new Date(2026, 0, 1, 14, 0)) && !SI.enSilencio({ de: 13 * 60, a: 15 * 60 }, new Date(2026, 0, 1, 16, 0)), 'silencio: mismo día');
+  const t0 = new Date(2026, 0, 1, 10, 0), r = SI.aplicar(cfg, { accion: 'pausa', min: 120 }, t0);
+  ok(SI.enSilencio(r.cfg, new Date(2026, 0, 1, 11, 59)) && !SI.enSilencio(r.cfg, new Date(2026, 0, 1, 12, 1)) && /12\sp\.\sm\./.test(r.texto), 'silencio: pausa de 2 h termina sola (hasta las 12 p. m.)');
+  ok(!SI.enSilencio(SI.aplicar(r.cfg, { accion: 'quitar' }, t0).cfg, new Date(2026, 0, 1, 11, 0)), 'silencio: «quita el silencio» corta la pausa');
+  ok(SI.enSilencio(SI.DEF, new Date(2026, 0, 1, 23, 30)) && !SI.enSilencio(SI.DEF, new Date(2026, 0, 1, 8, 0)), 'silencio: por defecto 11 p. m. a 7 a. m. (como antes)');
+  ok(/10\sp\.\sm\. a 6\sa\.\sm\./.test(SI.aplicar({}, h, t0).texto), 'silencio: confirma en 12 h'); }
+// «traduce … al español» (con ñ) lo entiende utiles; antes caía en un enlace con «al español» pegado al texto
+ok(JSON.stringify(U.parsear('traduce good morning al español')) === JSON.stringify({ accion: 'traducir', texto: 'good morning', a: 'es' }), 'traducir: «al español» con ñ');
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

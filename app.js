@@ -628,8 +628,13 @@ setTimeout(() => {
   } catch (e) {}
 }, 5000);
 
+// Horario de silencio elegible por Daniel (silencio.js): «no me molestes de 10 pm a 6 am», «silencio por 2 horas».
+function _enSilencio() {
+  try { if (window.AsagiSilencio) return window.AsagiSilencio.ahoraEnSilencio(); } catch (e) {}
+  const h = new Date().getHours(); return h >= 23 || h < 7;
+}
 function proactivo(texto, icono) {
-  const h = new Date().getHours(), tranquilo = h >= 23 || h < 7;
+  const tranquilo = _enSilencio();
   if (tranquilo) {
     try { const c = JSON.parse(localStorage.getItem('asagi-avisos-cola') || '[]'); c.push({ t: String(texto).slice(0, 600), ts: Date.now() }); localStorage.setItem('asagi-avisos-cola', JSON.stringify(c.slice(-20))); } catch (e) {}
     return;
@@ -641,9 +646,9 @@ function proactivo(texto, icono) {
   if (window._asagiAviso) window._asagiAviso(String(texto).split('\n')[0].replace(/^\S+\s/, '').slice(0, 140), false, icono || '🔔');
 }
 function soltarAvisos() {
-  const h = new Date().getHours(); if (h >= 23 || h < 7) return;
+  if (_enSilencio()) return;
   let c = []; try { c = JSON.parse(localStorage.getItem('asagi-avisos-cola') || '[]'); localStorage.removeItem('asagi-avisos-cola'); } catch (e) {}
-  if (c.length) appendMessage('bot', '🌙 Mientras descansabas (' + c.length + '):\n' + c.map((x) => x.t).join('\n\n'));
+  if (c.length) appendMessage('bot', '🔕 Te guardé esto mientras estabas en silencio (' + c.length + '):\n' + c.map((x) => x.t).join('\n\n'));
   // Aviso único: el modelo local tumbó la app la vez pasada, así que lo apagué por seguridad.
   try {
     if (localStorage.getItem('asagi-modelo-aviso-crash') === '1') {
@@ -847,7 +852,7 @@ async function startBotStreaming(userText) {
       if (res && res.backend === 'prueba' && window.AsagiSinCerebro) {
         try {
           const sc = await window.AsagiSinCerebro.responder(userText, ctxSinCerebro());
-          if (sc && sc.reescribir) { window._asagiReescribir = sc.reescribir; chatForm.requestSubmit(); return; }
+          if (sc && sc.reescribir) { const q = sc.reescribir; setTimeout(() => { window._asagiReescribir = q; chatForm.requestSubmit(); }, 0); return; }   // fuera del submit en curso (si no, el navegador lo ignora y se come tu siguiente mensaje)
           // con key puesta pero la nube no respondió: decirlo claro (no «necesito cerebro», que confunde)
           const caida = !(sc && sc.texto) && nube.hay ? (navigator.onLine === false ? '📡 Estás sin internet, así que mi cerebro en la nube no responde. Lo básico (pendientes, alarmas, cuentas…) sí lo hago.' :
             '⚠ Mi cerebro en la nube no respondió ahora (la clave gratis pudo agotarse por un rato). Reintento sola en unos minutos; si pasa seguido, agrega otra clave en Ajustes › Cerebro.') : '';
@@ -1985,7 +1990,7 @@ chatForm.addEventListener('submit', async (event) => {
     if (o && DIRECTO[o.tipo]) {
       const decir = tareaDecir();
       SC.responder(text, ctxSinCerebro()).then((r) => {
-        if (r && r.reescribir) { window._asagiReescribir = r.reescribir; chatForm.requestSubmit(); return; }
+        if (r && r.reescribir) { const q = r.reescribir; setTimeout(() => { window._asagiReescribir = q; chatForm.requestSubmit(); }, 0); return; }
         if (r && r.texto) decir(r.texto);
         else startBotStreaming(text);
       }).catch((e) => decir('⚠ ' + ((e && e.message) || e)));
@@ -2203,6 +2208,12 @@ chatForm.addEventListener('submit', async (event) => {
       U.ejecutar(c, decir).catch(() => decir(c.accion === 'volumen' ? 'No pude cambiar el volumen.' : 'No pude consultarlo (¿sin internet?).'));
       return;
     }
+  }
+
+  // Horario de silencio (idea de OpenCal): «no me molestes de 10 pm a 6 am», «silencio por 2 horas», «quita el silencio».
+  {
+    const SI = window.AsagiSilencio, c = !reesc && SI && SI.parsear(text);
+    if (c) { appendMessage('bot', SI.hacer(c)); if (c.accion === 'quitar') setTimeout(soltarAvisos, 1500); return; }
   }
 
   // Lista de compras (sin internet): «agrega pan y leche a la lista», «mi lista de compras», «ya compré pan».

@@ -821,3 +821,7 @@ html, body { background: #0f060b !important; }
    manteniendo la estética oscura. No usar gris de baja opacidad para texto informativo. */
 .home-hint { color: rgba(240,240,248,.75) !important; text-shadow: 0 1px 6px #000, 0 0 10px rgba(0,0,0,.75) !important; }
 .launcher-empty { color: rgba(240,240,248,.7) !important; text-shadow: 0 1px 6px #000 !important; }
+
+/* 31-dic: en conversación la cara se achica y el chip de Vínculo no cabe (salía «CULO…IENDONOS» cortado
+   y encima del primer mensaje). Se oculta ahí; se ve completo en la pantalla grande del asistente. */
+#assistant.conversando .vinculo-chip { display: none !important; }

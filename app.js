@@ -2195,6 +2195,12 @@ chatForm.addEventListener('submit', async (event) => {
     if (cq && cq.accion === 'preguntar') { let r = ''; SM.ejecutar(cq, (t) => { r = t; }); if (r && /^🧠/.test(r)) { appendMessage('bot', r); return; } }
   }
 
+  // Propósitos y metas del año (sin internet): «mi propósito es leer 12 libros», «avancé 1 en leer», «mis propósitos».
+  {
+    const PR = window.AsagiPropositos, c = PR && PR.parsear(text);
+    if (c && PR.existe(c)) { appendMessage('bot', PR.hacer(c)); return; }
+  }
+
   // Lo cotidiano sin cerebro: clima, cambio de moneda, cuánto falta para…, volumen.
   {
     const U = window.AsagiUtiles, c = U && U.parsear(text);
@@ -2300,7 +2306,9 @@ chatForm.addEventListener('submit', async (event) => {
             decir('🖼 Fondo puesto: ' + OV.credito(r) + (ok ? '.' : '. Ojo: no hay espacio para guardarlo.')); };
           if (window._asagiImportarFoto) window._asagiImportarFoto(blob);
         });
-      }).catch(() => decir('No pude conectar con Openverse (¿sin internet?).'));
+      }).catch((e) => decir(/ 429$/.test(String(e && e.message))
+        ? 'El buscador de fondos libres está ocupado ahora. Prueba de nuevo en un minuto (o toca ✶ Fondo en el inicio para uno animado).'
+        : 'No pude buscar fondos ahora (¿sin internet?). Mientras, toca ✶ Fondo en el inicio para elegir uno animado.'));
       return;
     }
     if (c && c.accion === 'sonido') {

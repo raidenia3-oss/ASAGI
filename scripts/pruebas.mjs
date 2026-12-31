@@ -804,5 +804,26 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const nube = BR.armarNube({ clavesExtra: 'vercel: vck_abc123' }, {});
   ok(nube && typeof nube.remotoFn === 'function' && nube.hay >= 2, 'cerebro: Nemotron entra con la key de Vercel (sin key nueva)'); }
 
+// propósitos del año (31-dic): metas medibles con avance y ritmo
+{ const PR = R('propositos.js');
+  const fin = new Date(2026, 11, 31), mitad = new Date(2027, 6, 2);
+  ok(PR.parsear('mi propósito es leer 12 libros').tipo === 'nuevo' && PR.parsear('propósito de año nuevo: bajar 5 kilos').tipo === 'nuevo', 'propósitos: anotar');
+  ok(PR.parsear('este año quiero ir a Cusco').texto === 'ir a Cusco', 'propósitos: «este año quiero…» con tildes');
+  ok(PR.parsear('mis propósitos').tipo === 'ver' && PR.parsear('cómo voy con mis metas').tipo === 'ver', 'propósitos: ver');
+  ok(PR.parsear('avancé 2 en leer').suma === 2 && PR.parsear('avancé en leer').suma === 1 && PR.parsear('llevo 4 en leer').valor === 4, 'propósitos: avance');
+  ok(PR.parsear('ya cumplí 30 años') === null && PR.parsear('ya cumplí con la tarea').explicito === false, 'propósitos: no roba «cumplí años» ni pendientes');
+  ok(PR.medir('leer 12 libros').meta === 12 && PR.medir('ahorrar 2000 soles').unidad === 'soles' && PR.medir('comprar una casa').meta === 0 && PR.medir('leer doce libros').meta === 12, 'propósitos: medir');
+  ok(PR.anioPara(fin) === 2027 && PR.anioPara(new Date(2027, 2, 1)) === 2027 && PR.fraccionAnio(2027, fin) === 0, 'propósitos: año que viene');
+  let r = PR.aplicar([], PR.parsear('mi propósito es leer 12 libros'), fin);
+  ok(r.lista.length === 1 && r.lista[0].meta === 12 && r.lista[0].anio === 2027 && /avancé 1 en leer/.test(r.texto), 'propósitos: guarda meta 12');
+  r = PR.aplicar(r.lista, PR.parsear('mi propósito es leer 12 libros'), fin); ok(r.lista.length === 1 && /ya lo tenías/.test(r.texto), 'propósitos: sin duplicar');
+  r = PR.aplicar(r.lista, PR.parsear('este año quiero ir a Cusco'), fin);
+  r = PR.aplicar(r.lista, PR.parsear('avancé 3 en libros'), mitad); ok(r.lista[0].valor === 3 && /Te faltan 9/.test(r.texto), 'propósitos: suma por palabra parecida');
+  r = PR.aplicar(r.lista, { tipo: 'ver' }, mitad); ok(/atrasado/.test(r.texto) && /3\/12 libros/.test(r.texto) && /0 de 2 cumplidos/.test(r.texto), 'propósitos: ritmo atrasado a mitad de año');
+  r = PR.aplicar(r.lista, PR.parsear('llevo 12 en leer'), mitad); ok(r.lista[0].hecho && /cumplido/.test(r.texto), 'propósitos: llegar a la meta lo cumple');
+  r = PR.aplicar(r.lista, PR.parsear('cumplí ir a Cusco'), mitad); ok(r.lista[1].hecho && /todos los de 2027/.test(r.texto), 'propósitos: cumplir sin número');
+  r = PR.aplicar(r.lista, PR.parsear('borra el propósito de cusco'), mitad); ok(r.lista.length === 1, 'propósitos: borrar');
+  ok(/Aún no tienes/.test(PR.aplicar([], { tipo: 'ver' }, fin).texto), 'propósitos: vacío'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

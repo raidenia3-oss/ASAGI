@@ -824,7 +824,11 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(e.listas.gimnasio.find((x) => x.texto === 'pantalones').hecho && !e.listas.gimnasio.find((x) => x.texto === 'pan').hecho, 'maleta: «pantalones» no marca «pan»');
   run('agrega agua, agua y gorra a la lista de gimnasio'); ok(e.listas.gimnasio.filter((x) => x.texto === 'agua').length === 1, 'maleta: sin repetidos en un mismo agrega');
   let r = ''; try { r = run('lista de constructor') || ''; } catch (x) { r = 'ERROR'; } ok(r !== 'ERROR' && /No tengo/.test(r), 'maleta: «constructor» no rompe');
-  ok(MA.toma('ya tengo batería') === null, 'maleta: «ya tengo …» sin lista abierta no se lo come'); }
+  ok(MA.toma('ya tengo batería') === null, 'maleta: «ya tengo …» sin lista abierta no se lo come');
+  run('lista para el viaje: crema y bloqueador solar'); run('ya tengo crema de manos');
+  ok(!e.listas.viaje.find((x) => x.texto === 'crema').hecho, 'maleta: «crema de manos» no marca «crema»');
+  run('ya empaqué el bloqueador'); ok(e.listas.viaje.find((x) => x.texto === 'bloqueador solar').hecho, 'maleta: «bloqueador» marca «bloqueador solar»');
+  run('agrega constructor a la lista de viaje'); ok(e.listas.viaje.some((x) => x.texto === 'constructor'), 'maleta: se puede añadir «constructor»'); }
 
 // conectores: catálogo-espejo + contrato de enlace (ASAGI pide a ARIA usar el conector)
 { const CX = R('conectores.js');

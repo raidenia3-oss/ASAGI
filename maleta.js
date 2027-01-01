@@ -84,7 +84,7 @@ function aplicar(est, c) {
   }
   if (c.tipo === 'agregar') {
     if (!L[nm]) L[nm] = [];
-    var vistos = {}; L[nm].forEach(function (o) { vistos[norm(o.texto)] = 1; });
+    var vistos = Object.create(null); L[nm].forEach(function (o) { vistos[norm(o.texto)] = 1; });
     var nuevas = c.cosas.filter(function (x) { var k = norm(x); if (!k || vistos[k]) return false; vistos[k] = 1; return true; });
     nuevas.forEach(function (x) { L[nm].push({ texto: x, hecho: false }); });
     ult = nm; return fin(nuevas.length ? 'Añadido a la lista de ' + nm + ': ' + nuevas.join(', ') + '.\nVerla: «qué llevo a ' + nm + '».' : 'Eso ya estaba en la lista de ' + nm + '.');
@@ -99,10 +99,11 @@ function aplicar(est, c) {
   if (c.tipo === 'marcar') {
     var hechas = [], nohay = [];
     c.cosas.forEach(function (x) {
-      // primero el nombre exacto; si no, uno que lo contenga como palabra completa («bloqueador» → «bloqueador solar»)
+      // primero el nombre exacto; si no, un ítem que contenga lo dicho como palabra completa («bloqueador» → «bloqueador solar»).
+      // Nunca al revés: «crema de manos» no marca «crema».
       var k = norm(x), pal = function (a, b) { return (' ' + a + ' ').indexOf(' ' + b + ' ') >= 0; };
       var it = k && (L[nm].find(function (o) { return norm(o.texto) === k; }) ||
-        L[nm].find(function (o) { var on = norm(o.texto); return on && !o.hecho && (pal(on, k) || pal(k, on)); }));
+        L[nm].find(function (o) { var on = norm(o.texto); return on && !o.hecho && pal(on, k); }));
       if (it) { it.hecho = true; hechas.push(it.texto); } else nohay.push(x);
     });
     var f = L[nm].filter(function (x) { return !x.hecho; });

@@ -824,7 +824,9 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(SI.enSilencio(r.cfg, new Date(2026, 0, 1, 11, 59)) && !SI.enSilencio(r.cfg, new Date(2026, 0, 1, 12, 1)) && /12\sp\.\sm\./.test(r.texto), 'silencio: pausa de 2 h termina sola (hasta las 12 p. m.)');
   ok(!SI.enSilencio(SI.aplicar(r.cfg, { accion: 'quitar' }, t0).cfg, new Date(2026, 0, 1, 11, 0)), 'silencio: «quita el silencio» corta la pausa');
   ok(SI.enSilencio(SI.DEF, new Date(2026, 0, 1, 23, 30)) && !SI.enSilencio(SI.DEF, new Date(2026, 0, 1, 8, 0)), 'silencio: por defecto 11 p. m. a 7 a. m. (como antes)');
-  ok(/10\sp\.\sm\. a 6\sa\.\sm\./.test(SI.aplicar({}, h, t0).texto), 'silencio: confirma en 12 h'); }
+  ok(/10\sp\.\sm\. a 6\sa\.\sm\./.test(SI.aplicar({}, h, t0).texto), 'silencio: confirma en 12 h');
+  let sinCmd = ''; try { sinCmd = SI.aplicar({}, null, t0).texto; } catch (e) {}
+  ok(/No entendí/.test(sinCmd), 'silencio: frase no entendida (null) da la ayuda, no revienta'); }
 // «traduce … al español» (con ñ) lo entiende utiles; antes caía en un enlace con «al español» pegado al texto
 ok(JSON.stringify(U.parsear('traduce good morning al español')) === JSON.stringify({ accion: 'traducir', texto: 'good morning', a: 'es' }), 'traducir: «al español» con ñ');
 // conectores: catálogo-espejo + contrato de enlace (ASAGI pide a ARIA usar el conector)

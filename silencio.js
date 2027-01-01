@@ -65,6 +65,7 @@ function enSilencio(cfg, ahora) {
 function aplicar(cfg, c, ahora) {
   cfg = Object.assign({}, DEF, cfg || {}); var t = ahora instanceof Date ? ahora.getTime() : (ahora || Date.now());
   var nota = '\nTus recordatorios con hora y las alertas de estafas siguen llegando.';
+  c = c || { accion: 'mal' };   // frase no entendida (parsear devolvió null): respuesta de ayuda, no un error
   if (c.accion === 'horario') {
     cfg.de = c.de; cfg.a = c.a;
     return { cfg: cfg, texto: '🔕 Listo: de ' + texto12(c.de) + ' a ' + texto12(c.a) + ' no te interrumpo con avisos míos. Lo que surja te lo doy junto después.' + nota };

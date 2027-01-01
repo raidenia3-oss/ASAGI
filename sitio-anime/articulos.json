@@ -5,14 +5,16 @@
       "resumen": "Una guía práctica para decidir rápido qué anime empezar cada temporada, con criterios simples y sin spoilers.",
       "tag": "Guía",
       "fecha": "2026-12-26",
-      "url": "articulo/elegir-anime-temporada.html"
+      "url": "articulo/elegir-anime-temporada.html",
+      "reel": "articulo/elegir-anime-temporada-reel.html"
     },
     {
       "titulo": "Bienvenido a AnimeVerse",
       "resumen": "Noticias de anime, rankings de temporada y un RPG idle — todo curado por AURA.",
       "tag": "AnimeVerse",
       "fecha": "2026-12-25",
-      "url": "articulo/bienvenida.html"
+      "url": "articulo/bienvenida.html",
+      "reel": "articulo/bienvenida-reel.html"
     }
   ]
 }

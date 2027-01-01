@@ -13,7 +13,9 @@ function mem() { var m = {}; return { getItem: function (k) { return k in m ? m[
 function almacen(s) { if (s) return s; try { if (typeof localStorage !== 'undefined') return localStorage; } catch (e) {} return mem(); }
 function cargar(s) { try { var l = JSON.parse(almacen(s).getItem(CLAVE) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
 // devuelve false si el celular no dejó guardar (memoria llena, modo privado…): así no decimos «anotada» en falso
-function guardar(l, s) { try { almacen(s).setItem(CLAVE, JSON.stringify(l.slice(0, 80))); return true; } catch (e) { return false; } }
+function guardar(l, s) { try { almacen(s).setItem(CLAVE, JSON.stringify(l)); return true; } catch (e) { return false; } }
+var MAX = 80;
+var LLENO = '📺 Ya tienes ' + MAX + ' series anotadas. Borra una que ya no sigas («borra la serie …») y vuelve a intentarlo.';
 var NO_GUARDO = '⚠ No pude guardarlo en el celular (¿memoria llena?). Inténtalo otra vez.';
 function buscar(l, nombre) {
   var n = norm(nombre); if (!n) return null;
@@ -38,7 +40,7 @@ function parsear(texto, s) {
 }
 function parsear0(texto) {
   var t = norm(texto), m;
-  if (!t || t.length > 90) return null;
+  if (!t || t.length > 140) return null;
   if (/^(?:mis series|mis animes?|que series? (?:estoy viendo|veo)|que estoy viendo|series que (?:estoy viendo|veo))$/.test(t)) return { accion: 'lista' };
   if ((m = /^(?:anota|agrega|apunta|guarda) (?:la serie|el anime|la novela|el dorama) (.+)$/.exec(t)) || (m = /^empece a ver (?:la serie |el anime )?(.+)$/.exec(t))) return { accion: 'nueva', nombre: m[1] };
   if ((m = new RegExp('^(?:voy|estoy|me quede) (?:en|por) el ' + CAP + ' (\\d{1,4}) (?:de|en) (.+)$').exec(t))) return { accion: 'poner', cap: +m[1], nombre: m[2] };
@@ -64,16 +66,19 @@ function ejecutar(c, s, ahora) {
   x = buscar(l, c.nombre);
   if (c.accion === 'nueva') {
     if (x) return '📺 Ya tenía ' + x.nombre + ' (' + (x.fin ? 'terminada' : x.cap ? 'cap. ' + x.cap : 'sin empezar') + ').';
-    x = { nombre: limpio(c.nombre).slice(0, 60), cap: 0, fin: false, t: t };
+    if (l.length >= MAX) return LLENO;   // antes se borraba la más vieja sin avisar
+    x = { nombre: limpio(c.nombre), cap: 0, fin: false, t: t };
     l.unshift(x); if (!guardar(l, s)) return NO_GUARDO;
     return '📺 Anotada: ' + x.nombre + '. Cuando veas uno, di «vi otro capítulo de ' + x.nombre + '».';
   }
   if (c.accion === 'poner' || c.accion === 'sumar') {
-    if (!x) { x = { nombre: limpio(c.nombre).slice(0, 60), cap: 0, fin: false, t: t }; l.unshift(x); }
+    if (!x) { if (l.length >= MAX) return LLENO; x = { nombre: limpio(c.nombre), cap: 0, fin: false, t: t }; l.unshift(x); }
     x.cap = c.accion === 'poner' ? Math.max(0, c.cap) : (x.cap || 0) + 1;
+    var reabierta = !!x.fin;
     x.fin = false; x.t = t;
     l = [x].concat(l.filter(function (y) { return y !== x; })); if (!guardar(l, s)) return NO_GUARDO;
-    return '📺 ' + x.nombre + ': vas en el capítulo ' + x.cap + '. Te toca el ' + (x.cap + 1) + '.';
+    return '📺 ' + x.nombre + ': vas en el capítulo ' + x.cap + '. Te toca el ' + (x.cap + 1) + '.' +
+      (reabierta ? ' (La tenías terminada: la volví a poner como «viendo».)' : '');
   }
   if (!x) return '📺 No tengo ' + limpio(c.nombre) + ' anotada. Di «mis series» para ver cuáles tengo.';
   if (c.accion === 'ver') return '📺 ' + x.nombre + (x.fin ? ': ya la terminaste.' : x.cap ? ': vas en el capítulo ' + x.cap + '. Te toca el ' + (x.cap + 1) + '.' : ': aún no empiezas, te toca el 1.');

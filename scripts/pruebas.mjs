@@ -318,6 +318,17 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const l = SEm.cargar(st), nar = l.find((x) => x.nombre === 'Naruto');
   ok(l.length === 2 && nar.cap === 0 && l.find((x) => x.nombre === 'Naruto Shippuden').cap === 5, 'series: «Naruto Shippuden» no pisa a «Naruto»');
   ok(SEm.parsear('terminé Naruto', st) && SEm.parsear('terminé Naruto', st).accion === 'fin' && !SEm.parsear('terminé la tarea de física', st) && !SEm.parsear('terminé', st), 'series: «terminé X» solo si X está anotada'); }
+{ const SEm = require('../series.js'), st = SEm._mem(), P = (t) => SEm.parsear(t, st);
+  for (let k = 0; k < 80; k++) SEm.ejecutar(P('anota la serie Serie ' + k), st);
+  const r81 = SEm.ejecutar(P('anota la serie Nueva'), st), l2 = SEm.cargar(st);
+  ok(/Ya tienes 80/.test(r81) && l2.length === 80 && l2.some((x) => x.nombre === 'Serie 0'), 'series: la 81 no borra la más vieja sin avisar');
+  const st3 = SEm._mem(), largo = 'Kono Subarashii Sekai ni Shukufuku wo Kurenai Densetsu Extra Largo Final';
+  SEm.ejecutar(SEm.parsear('anota la serie ' + largo, st3), st3);
+  ok(SEm.cargar(st3)[0].nombre === largo && /vas en el capítulo 1/.test(SEm.ejecutar(SEm.parsear('vi otro capítulo de ' + largo, st3), st3)) && SEm.cargar(st3).length === 1, 'series: nombres largos no se cortan');
+  SEm.ejecutar(SEm.parsear('terminé la serie ' + largo, st3), st3);
+  const re = SEm.ejecutar(SEm.parsear('vi otro capítulo de ' + largo, st3), st3);
+  ok(/La tenías terminada/.test(re) && /volví a poner/.test(re), 'series: reabrir una terminada se avisa'); }
+
 { const SC2 = require('../sin-cerebro.js'), AY = (t) => { const r = SC2.entender(t); return r && r.tipo === 'ayuda' ? r.tema : null; };
   ok(AY('ayuda de series') === 'redes' && AY('ayuda de anime') === 'redes' && AY('ayuda de estudio') === 'estudio' && AY('ayuda para aprender con series') !== 'redes', 'ayuda: «series/anime» no le gana a estudio'); }
 

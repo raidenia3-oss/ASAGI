@@ -20,6 +20,7 @@ def catalogo() -> list:
         {"id": "claude", "nombre": "Claude Code", "icono": "🧠", "como": "Instala Claude Code y «conecta claude»."},
         {"id": "musa", "nombre": "Musa (aprende de redes)", "icono": "📚", "como": "Dale tu sesión de Google."},
         {"id": "voz", "nombre": "Voz", "icono": "🎙", "como": "Disponible en ARIA."},
+        {"id": "nube", "nombre": "Cerebro en la nube (Vercel AI Gateway)", "icono": "☁", "como": "Una clave en data/claves_ia.json (proveedor 'vercel'): cerebro grande + imagen."},
     ]
 
 
@@ -49,6 +50,7 @@ def detectar() -> dict:
         "asagi": hay("data", "lan.json") or hay("data", "enlace.json") or hay("data", "lan_clave.txt"),
         "claude": bool(shutil.which("claude")) or os.path.exists(os.path.join(os.path.expanduser("~"), ".local", "bin", "claude.exe")),
         "musa": hay("data", "musa.json") or hay("data", "cuaderno.json"),
+        "nube": hay("data", "claves_ia.json") or hay("data", "vercel.json"),
     }
 
 

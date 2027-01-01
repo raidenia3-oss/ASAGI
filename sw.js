@@ -5,6 +5,7 @@ const APP_SHELL = [
   './ui-adapt.js',
   './brain-router.js',
   './conectores.js',
+  './formato.js',
   './asagi-apps.js',
   './bots.js',
   './bandeja.js',

@@ -837,6 +837,14 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const t = RDn.armar(new Date(2027, 0, 1, 22), 'noche', { pendientes: [], manana: [{ texto: 'comprar pan', hora: '5:00 p. m.' }], medicinas: ['Losartán 8:00 p. m.'] });
   ok(/Hoy ya no queda nada/.test(t) && /Mañana \(1\): comprar pan \(5:00 p\. m\.\)/.test(t) && !/Sin pendientes/.test(t), 'resumen: de noche avisa lo de mañana');
   ok(/Te falta tomar: Losartán/.test(t), 'resumen: recuerda la medicina que falta'); }
+
+// formato.js: helpers extraídos de app.js (Fase 2). Mismo comportamiento.
+{ const F = R('formato.js');
+  ok(F.horaCorta(new Date(2027,0,1,22,49)) === '10:49 p. m.', 'formato: horaCorta 12h pm');
+  ok(F.horaCorta(new Date(2027,0,1,0,5)) === '12:05 a. m.', 'formato: medianoche = 12 a. m.');
+  ok(F.horaCorta(new Date(2027,0,1,9,0)) === '9:00 a. m.', 'formato: am sin cero a la izquierda en la hora');
+  ok(typeof F.uid() === 'string' && F.uid() !== F.uid(), 'formato: uid únicos'); }
+
 // estructura: todo módulo JS nuevo debe estar en index.html y en el APP_SHELL de sw.js
 { const { revisarEstructura } = await import('./estructura.mjs');
   const { errores } = revisarEstructura();

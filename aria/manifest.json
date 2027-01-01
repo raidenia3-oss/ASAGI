@@ -32,7 +32,6 @@
   },
   "aria_va_core.py": {
    "previos": [
-    "ccdfc2778e8a85a2c6c9a05670dd8058a76a54f98a0bce26fb07c1b33a6cba9e",
     "33b1040d6daf017eedd470a323b1e824f370b4257bd4cfa945a54cde887ce624",
     "1945a1aeb7d80da041b1903ca6d57e8d033af25807e970b33f877cdb7355ebbf",
     "4e84b6a13396e1a3a453f109521ed6f7f423b6e306d25f33f058f2011148aae8",
@@ -51,9 +50,10 @@
     "350a869aa76780f8aae1da5bbecb269746d967573a7effe0b1baa5cfd5712c41",
     "3b2b7367277b500e965a6ecf3256a438fc3ba0a6e5e931937849e3faccaa5648",
     "00b929be5407bc287e48032d18f9703e07b05806024c8adca078d1df9008f7ac",
-    "424e04b7bc21e612174b60404b9494b06470aa5cce7ab93014bd1a4a2c15aafe"
+    "424e04b7bc21e612174b60404b9494b06470aa5cce7ab93014bd1a4a2c15aafe",
+    "3e5326c5b89a683a983b8101d3ca7ca1d25c6c8610af41ebf5b089087f55c8dc"
    ],
-   "sha256": "3e5326c5b89a683a983b8101d3ca7ca1d25c6c8610af41ebf5b089087f55c8dc"
+   "sha256": "3ea5ea686cefe28470a76753031e023550440fff5cca3147516ee83fdcf8869e"
   },
   "arranque_pc.py": {
    "previos": [
@@ -487,6 +487,10 @@
   "uso_aria.py": {
    "previos": [],
    "sha256": "340abf300fbd6909fc7a25e49151b68a8aa087c58617d57098086c15b5839931"
+  },
+  "util_io.py": {
+   "previos": [],
+   "sha256": "03c463382fe527e1c7788b9887ae96e548c94c45c49e96c4fbc24dd7aa9b9bfb"
   },
   "video_explicativo.py": {
    "previos": [],

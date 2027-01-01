@@ -29,6 +29,8 @@ from memoria_io import _entrada_de, _parsear_memoria, _append_jsonl, _read_jsonl
 from memoria_sesion import (memory_session_add, memory_session_list,
                             memory_session_clear, memory_session_borrar,
                             memory_session_recall)
+# Utilidades puras (tokenizar texto, JSON IO) extraídas a su módulo (Fase 2).
+from util_io import _words, _load_json, _save_json
 try:
     from path_guard import resolve_allowed as _resolve_allowed
 except Exception:  # noqa: BLE001
@@ -413,27 +415,7 @@ def memory_importar_conversaciones() -> Dict[str, Any]:
     return memory_importar_archivo(str(CONVERSATIONS_FILE))
 
 
-def _words(text: str) -> List[str]:
-    """Palabras de un texto (minusculas, sin signos), en orden."""
-    import re as _re
-
-    return _re.findall(r"\w+", str(text or "").lower(), flags=_re.UNICODE)
-
-
-def _load_json(path: Path, default: Any) -> Any:
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except Exception:
-        return default
-
-
-def _save_json(path: Path, obj: Any) -> None:
-    try:
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(obj, f, indent=2, ensure_ascii=False)
-    except Exception:
-        pass
+# _words, _load_json y _save_json viven ahora en util_io.py (Fase 2), importados arriba.
 
 
 # ─── IA Local: reglas + transformers opcional (sin HTTP) ─────────────────────

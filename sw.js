@@ -99,6 +99,7 @@ const APP_SHELL = [
   './musica.js',
   './resumen-dia.js',
   './compras.js',
+  './propositos.js',
   './menu.js',
   './sobre-mi.js',
   './calculos.js',

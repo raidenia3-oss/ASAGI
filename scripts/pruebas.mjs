@@ -804,6 +804,36 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const nube = BR.armarNube({ clavesExtra: 'vercel: vck_abc123' }, {});
   ok(nube && typeof nube.remotoFn === 'function' && nube.hay >= 2, 'cerebro: Nemotron entra con la key de Vercel (sin key nueva)'); }
 
+// propósitos del año (31-dic): metas medibles con avance y ritmo
+{ const PR = R('propositos.js');
+  const fin = new Date(2026, 11, 31), mitad = new Date(2027, 6, 2);
+  ok(PR.parsear('mi propósito es leer 12 libros').tipo === 'nuevo' && PR.parsear('propósito de año nuevo: bajar 5 kilos').tipo === 'nuevo', 'propósitos: anotar');
+  ok(PR.parsear('este año quiero ir a Cusco').texto === 'ir a Cusco', 'propósitos: «este año quiero…» con tildes');
+  ok(PR.parsear('mis propósitos').tipo === 'ver' && PR.parsear('cómo voy con mis metas').tipo === 'ver', 'propósitos: ver');
+  ok(PR.parsear('avancé 2 en leer').suma === 2 && PR.parsear('avancé en leer').suma === 1 && PR.parsear('llevo 4 en leer').valor === 4, 'propósitos: avance');
+  ok(PR.parsear('ya cumplí 30 años') === null && PR.parsear('ya cumplí con la tarea').explicito === false, 'propósitos: no roba «cumplí años» ni pendientes');
+  ok(PR.medir('leer 12 libros').meta === 12 && PR.medir('ahorrar 2000 soles').unidad === 'soles' && PR.medir('comprar una casa').meta === 0 && PR.medir('leer doce libros').meta === 12, 'propósitos: medir');
+  ok(PR.anioPara(fin) === 2027 && PR.anioPara(new Date(2027, 2, 1)) === 2027 && PR.fraccionAnio(2027, fin) === 0, 'propósitos: año que viene');
+  let r = PR.aplicar([], PR.parsear('mi propósito es leer 12 libros'), fin);
+  ok(r.lista.length === 1 && r.lista[0].meta === 12 && r.lista[0].anio === 2027 && /avancé 1 en leer/.test(r.texto), 'propósitos: guarda meta 12');
+  r = PR.aplicar(r.lista, PR.parsear('mi propósito es leer 12 libros'), fin); ok(r.lista.length === 1 && /ya lo tenías/.test(r.texto), 'propósitos: sin duplicar');
+  r = PR.aplicar(r.lista, PR.parsear('este año quiero ir a Cusco'), fin);
+  r = PR.aplicar(r.lista, PR.parsear('avancé 3 en libros'), mitad); ok(r.lista[0].valor === 3 && /Te faltan 9/.test(r.texto), 'propósitos: suma por palabra parecida');
+  r = PR.aplicar(r.lista, { tipo: 'ver' }, mitad); ok(/atrasado/.test(r.texto) && /3\/12 libros/.test(r.texto) && /0 de 2 cumplidos/.test(r.texto), 'propósitos: ritmo atrasado a mitad de año');
+  r = PR.aplicar(r.lista, PR.parsear('llevo 12 en leer'), mitad); ok(r.lista[0].hecho && /cumplido/.test(r.texto), 'propósitos: llegar a la meta lo cumple');
+  r = PR.aplicar(r.lista, PR.parsear('cumplí ir a Cusco'), mitad); ok(r.lista[1].hecho && /todos los de 2027/.test(r.texto), 'propósitos: cumplir sin número');
+  r = PR.aplicar(r.lista, PR.parsear('borra el propósito de cusco'), mitad); ok(r.lista.length === 1, 'propósitos: borrar');
+  ok(/Aún no tienes/.test(PR.aplicar([], { tipo: 'ver' }, fin).texto), 'propósitos: vacío');
+  // arreglos de la revisión (1-ene): año correcto, decimales, palabras-número, «mi propósito de …»
+  const viejo = [{ texto: 'leer 10 libros', anio: 2026, meta: 10, unidad: 'libros', valor: 2, hecho: false }, { texto: 'leer 12 libros', anio: 2027, meta: 12, unidad: 'libros', valor: 0, hecho: false }];
+  r = PR.aplicar(viejo, PR.parsear('avancé 1 en leer'), mitad); ok(r.lista[1].valor === 1 && r.lista[0].valor === 2, 'propósitos: el avance va al del año en curso');
+  r = PR.aplicar(viejo.slice().reverse(), PR.parsear('borra el propósito de leer'), mitad); ok(r.lista.length === 1 && r.lista[0].anio === 2026, 'propósitos: borrar elige el del año en curso');
+  ok(PR.parsear('llevo 2.5 en ahorrar').valor === 2.5 && PR.parsear('llevo 2,5 en ahorrar').valor === 2.5 && PR.medir('ahorrar 5.000 soles').meta === 5000, 'propósitos: decimales y miles');
+  ok(PR.medir('leer 12, libros').meta === 12 && PR.medir('leer 12, libros').unidad === 'libros' && PR.medir('ahorrar 12,5 soles').meta === 12.5, 'propósitos: coma después del número');
+  ok(PR.medir('conocer Cienfuegos').meta === 0 && PR.medir('aprender dos idiomas').meta === 2, 'propósitos: palabras que empiezan como número');
+  ok(PR.parsear('mi propósito de leer 12 libros').texto === 'leer 12 libros' && PR.parsear('mi propósito de año nuevo es correr').texto === 'correr', 'propósitos: «mi propósito de …»');
+  r = PR.aplicar([], PR.parsear('mi propósito para 2028 es aprender japonés'), mitad); ok(r.lista[0].anio === 2028 && /2028/.test(r.texto), 'propósitos: respeta el año que dices');
+  r = PR.aplicar([], PR.parsear('en 2028 quiero ir a Japón'), mitad); ok(r.lista[0].anio === 2028, 'propósitos: «en 2028 quiero…»'); }
 // conectores: catálogo-espejo + contrato de enlace (ASAGI pide a ARIA usar el conector)
 { const CX = R('conectores.js');
   ok(CX.capacidadDe('hazme un reel de anime') === 'video' && CX.capacidadDe('investiga tendencias') === 'investigar' && CX.capacidadDe('revisa este link sospechoso') === 'seguridad', 'conectores: detecta la capacidad pedida');

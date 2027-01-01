@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reel AnimeVerse</title>
+<!--
+  Reel de AnimeVerse generado por CÓDIGO (no por un modelo de video): gratis, sin créditos ni GPU.
+  Vertical 9:16, tipografía cinética + partículas, paleta "noche carmesí". Se arma desde un PLAN
+  (como el de reel.js). Para publicarlo: pantalla completa (botón) y graba la pantalla, o se captura
+  a mp4 con un render headless. Loop continuo; barra de progreso por escena.
+-->
+<style>
+  :root { --noche:#0b0410; --carmin:#DC143C; --oro:#FFD700; --papel:#F0F0F8; }
+  * { margin:0; box-sizing:border-box; }
+  html,body { height:100%; background:#000; overflow:hidden; font-family:'Inter',system-ui,sans-serif; }
+  #escena { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:#000; }
+  canvas { height:100vh; aspect-ratio:9/16; max-width:100vw; display:block; background:var(--noche); }
+  #ctrl { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); display:flex; gap:8px; z-index:5; }
+  #ctrl button { background:rgba(220,20,60,.14); border:1px solid rgba(220,20,60,.5); color:var(--carmin);
+    font:600 11px/1 ui-monospace,monospace; letter-spacing:.14em; padding:8px 13px; border-radius:999px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div id="escena"><canvas id="cv" width="540" height="960"></canvas></div>
+<div id="ctrl">
+  <button id="full">PANTALLA COMPLETA</button>
+  <button id="replay">↻ REPETIR</button>
+</div>
+<script>
+(function(){
+  'use strict';
+  var C = { noche:'#0b0410', carmin:'#DC143C', oro:'#FFD700', papel:'#F0F0F8' };
+  // PLAN del reel (mismo shape que reel.js). Edítalo o genéralo con AuraReel.plan(tema).
+  var PLAN = {
+    titulo: 'ANIMEVERSE',
+    escenas: [
+      { k:'hook',  l:['Los 3 animes', 'de la temporada', 'que NADIE', 'te contó'], sub:'' },
+      { k:'punto', n:'01', l:['El que arranca', 'lento y te', 'atrapa al', 'episodio 3'], sub:'dale la regla de los 3 episodios' },
+      { k:'punto', n:'02', l:['El detalle', 'de animación', 'que casi', 'nadie nota'], sub:'míralo en cámara lenta' },
+      { k:'punto', n:'03', l:['El final', 'que cambia', 'toda la', 'historia'], sub:'sin spoilers' },
+      { k:'cta',   l:['Ranking completo', 'en AnimeVerse'], sub:'link en bio · síguenos' },
+    ],
+  };
+  var DUR = [2.6, 3.2, 3.2, 3.2, 3.0]; // segundos por escena
+
+  var cv = document.getElementById('cv'), cx = cv.getContext('2d');
+  var W = cv.width, H = cv.height, t0 = performance.now(), parts = [];
+  for (var i=0;i<60;i++) parts.push({ x:Math.random()*W, y:Math.random()*H, r:0.5+Math.random()*2.2, s:6+Math.random()*26, ph:Math.random()*6.28 });
+
+  function esc(hex,a){ var n=parseInt(hex.slice(1),16); return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')'; }
+  function easeOut(x){ return 1-Math.pow(1-x,3); }
+
+  function fondo(tt){
+    var g = cx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#15061a'); g.addColorStop(0.5,C.noche); g.addColorStop(1,'#080308');
+    cx.fillStyle=g; cx.fillRect(0,0,W,H);
+    // halo carmesí que late
+    var cxp=W/2, cyp=H*0.42, rr=W*(0.5+0.06*Math.sin(tt*1.5));
+    var rg=cx.createRadialGradient(cxp,cyp,0,cxp,cyp,rr);
+    rg.addColorStop(0, esc(C.carmin,0.22)); rg.addColorStop(1, esc(C.carmin,0));
+    cx.fillStyle=rg; cx.fillRect(0,0,W,H);
+    // brasas que suben
+    for (var k=0;k<parts.length;k++){ var p=parts[k]; var y=(p.y - tt*p.s)%H; if(y<0)y+=H;
+      var tw=0.3+0.7*Math.abs(Math.sin(tt*2+p.ph));
+      cx.fillStyle=esc(k%3?C.carmin:C.oro, 0.5*tw); cx.beginPath(); cx.arc(p.x,y,p.r,0,7); cx.fill(); }
+  }
+
+  function texto(lineas, prog, base){
+    cx.textAlign='center';
+    var n=lineas.length, lh=W*0.135, y0=H*0.5 - (n-1)*lh/2;
+    for (var i=0;i<n;i++){
+      var ap = Math.max(0, Math.min(1, (prog*n) - i));   // aparición escalonada
+      var e = easeOut(ap);
+      cx.save(); cx.globalAlpha=e;
+      cx.translate(W/2, y0 + i*lh + (1-e)*28);
+      cx.font='800 '+Math.round(W*0.11)+'px Inter,system-ui,sans-serif';
+      cx.fillStyle = (base && i>=base) ? C.oro : C.papel;
+      cx.shadowColor=esc(C.carmin,0.6); cx.shadowBlur=18;
+      cx.fillText(lineas[i].toUpperCase(), 0, 0);
+      cx.restore();
+    }
+  }
+
+  function dibujar(){
+    var now=(performance.now()-t0)/1000, total=DUR.reduce(function(a,b){return a+b;},0);
+    var tt = now % total, acc=0, idx=0, local=0;
+    for (var i=0;i<DUR.length;i++){ if (tt < acc+DUR[i]){ idx=i; local=(tt-acc)/DUR[i]; break; } acc+=DUR[i]; }
+    var e = PLAN.escenas[idx];
+    fondo(now);
+
+    // marca superior
+    cx.textAlign='center'; cx.globalAlpha=0.9;
+    cx.font='700 '+Math.round(W*0.045)+'px ui-monospace,monospace';
+    cx.fillStyle=C.oro; cx.fillText('✦ ANIMEVERSE ✦', W/2, H*0.085);
+    cx.globalAlpha=1;
+
+    // número de punto
+    if (e.k==='punto'){ cx.font='900 '+Math.round(W*0.5)+'px Inter,sans-serif';
+      cx.fillStyle=esc(C.carmin,0.12); cx.textAlign='center'; cx.fillText(e.n, W/2, H*0.52); }
+
+    texto(e.l, Math.min(1, local*1.4), e.k==='cta'?1:null);
+
+    // subtítulo
+    if (e.sub){ cx.globalAlpha=Math.min(1, local*2); cx.font='600 '+Math.round(W*0.042)+'px Inter,sans-serif';
+      cx.fillStyle=esc(C.papel,0.8); cx.textAlign='center'; cx.fillText(e.sub, W/2, H*0.8); cx.globalAlpha=1; }
+
+    // barra de progreso por escena (arriba)
+    var bw=W*0.9, bx=W*0.05, seg=bw/DUR.length, gap=6;
+    for (var s=0;s<DUR.length;s++){ cx.fillStyle = s<idx?C.carmin : s>idx?esc(C.papel,0.15) : esc(C.papel,0.15);
+      cx.fillRect(bx+s*seg, H*0.03, seg-gap, 5);
+      if (s===idx){ cx.fillStyle=C.carmin; cx.fillRect(bx+s*seg, H*0.03, (seg-gap)*local, 5); } }
+
+    requestAnimationFrame(dibujar);
+  }
+  dibujar();
+
+  document.getElementById('full').onclick=function(){ (document.getElementById('escena').requestFullscreen||function(){}).call(document.getElementById('escena')); };
+  document.getElementById('replay').onclick=function(){ t0=performance.now(); };
+})();
+</script>
+</body>
+</html>

@@ -70,6 +70,7 @@ function pagina(meta, cuerpoHtml, sl){
 <main class="cont"><article>
 <div class="meta">${esc(meta.tag||'Anime')} · ${esc(meta.fecha||'')}</div>
 <h1>${esc(meta.titulo||'')}</h1>
+<p><a class="verreel" href="${sl}-reel.html">▶ Ver reel</a></p>
 ${cuerpoHtml}
 <!-- SLOT AFILIADO: ARIA pone aquí enlaces con intención de compra (figuras, dónde ver, mangas). -->
 <div class="afil">¿Te gustó? <b>Encuéntralo aquí</b> — (enlace de afiliado pendiente de activar)</div>
@@ -78,6 +79,53 @@ ${cuerpoHtml}
 <script defer src="/_vercel/insights/script.js"></script>
 <footer><div class="cont"><a class="marca" href="../"><b>Anime</b><i>Verse</i></a><span>Hecho por AURA</span></div></footer>
 </body></html>`;
+}
+
+// Deriva un plan de reel (gancho + 3 puntos + CTA) del título y resumen del artículo.
+function planReel(meta){
+  const tit = meta.titulo || 'Anime';
+  const frases = String(meta.resumen||'').split(/[.;]\s+/).map(s=>s.trim()).filter(Boolean).slice(0,3);
+  const puntos = frases.length ? frases : ['Por qué importa','El detalle clave','Dónde engancha'];
+  const esc3 = s => String(s).replace(/[^\wáéíóúñ0-9 ,¿?¡!:-]/gi,'').slice(0,42);
+  const escenas = [{k:'hook',l:cortar(tit)}];
+  puntos.forEach((p,i)=> escenas.push({k:'punto',n:'0'+(i+1),l:cortar(esc3(p))}));
+  escenas.push({k:'cta',l:['Más en','AnimeVerse'],sub:'link en bio · síguenos'});
+  return escenas;
+}
+function cortar(s){ // parte un texto en líneas cortas para la pantalla vertical
+  const w=String(s).split(/\s+/), out=[]; let ln='';
+  for(const x of w){ if((ln+' '+x).trim().length>14){ out.push(ln.trim()); ln=x; } else ln+=' '+x; }
+  if(ln.trim()) out.push(ln.trim()); return out.slice(0,4);
+}
+// Reel autogenerado por CÓDIGO (gratis, sin GPU) a partir del plan del artículo.
+function reelHtml(meta){
+  const plan = JSON.stringify(planReel(meta));
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reel — ${esc(meta.titulo||'AnimeVerse')}</title>
+<style>*{margin:0;box-sizing:border-box}html,body{height:100%;background:#000;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+#e{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}canvas{height:100vh;aspect-ratio:9/16;max-width:100vw;background:#0b0410}
+#c{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+#c button{background:rgba(220,20,60,.14);border:1px solid rgba(220,20,60,.5);color:#DC143C;font:600 11px/1 ui-monospace,monospace;letter-spacing:.14em;padding:8px 13px;border-radius:999px;cursor:pointer}</style></head>
+<body><div id="e"><canvas id="cv" width="540" height="960"></canvas></div>
+<div id="c"><button id="f">PANTALLA COMPLETA</button><button id="r">↻</button></div>
+<script>(function(){'use strict';var P=${plan};var DUR=P.map(function(s){return s.k==='hook'?2.6:s.k==='cta'?3:3.2});
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),W=cv.width,H=cv.height,t0=performance.now(),ps=[];
+for(var i=0;i<60;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:0.5+Math.random()*2.2,s:6+Math.random()*26,ph:Math.random()*6.28});
+function ea(x){return 1-Math.pow(1-x,3)}function rgb(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
+function fondo(tt){var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#15061a');g.addColorStop(.5,'#0b0410');g.addColorStop(1,'#080308');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+var rr=W*(.5+.06*Math.sin(tt*1.5)),rg=cx.createRadialGradient(W/2,H*.42,0,W/2,H*.42,rr);rg.addColorStop(0,rgb('#DC143C',.22));rg.addColorStop(1,rgb('#DC143C',0));cx.fillStyle=rg;cx.fillRect(0,0,W,H);
+for(var k=0;k<ps.length;k++){var p=ps[k],y=(p.y-tt*p.s)%H;if(y<0)y+=H;var tw=.3+.7*Math.abs(Math.sin(tt*2+p.ph));cx.fillStyle=rgb(k%3?'#DC143C':'#FFD700',.5*tw);cx.beginPath();cx.arc(p.x,y,p.r,0,7);cx.fill();}}
+function txt(L,pr,oro){cx.textAlign='center';var n=L.length,lh=W*.135,y0=H*.5-(n-1)*lh/2;for(var i=0;i<n;i++){var ap=Math.max(0,Math.min(1,pr*n-i)),e=ea(ap);cx.save();cx.globalAlpha=e;cx.translate(W/2,y0+i*lh+(1-e)*28);cx.font='800 '+Math.round(W*.11)+'px Inter,sans-serif';cx.fillStyle=oro?'#FFD700':'#F0F0F8';cx.shadowColor=rgb('#DC143C',.6);cx.shadowBlur=18;cx.fillText(String(L[i]).toUpperCase(),0,0);cx.restore();}}
+function loop(){var now=(performance.now()-t0)/1000,T=DUR.reduce(function(a,b){return a+b},0),tt=now%T,acc=0,idx=0,lo=0;for(var i=0;i<DUR.length;i++){if(tt<acc+DUR[i]){idx=i;lo=(tt-acc)/DUR[i];break}acc+=DUR[i]}var s=P[idx];fondo(now);
+cx.textAlign='center';cx.globalAlpha=.9;cx.font='700 '+Math.round(W*.045)+'px ui-monospace,monospace';cx.fillStyle='#FFD700';cx.fillText('✦ ANIMEVERSE ✦',W/2,H*.085);cx.globalAlpha=1;
+if(s.k==='punto'){cx.font='900 '+Math.round(W*.5)+'px Inter,sans-serif';cx.fillStyle=rgb('#DC143C',.12);cx.fillText(s.n,W/2,H*.52);}
+txt(s.l,Math.min(1,lo*1.4),s.k==='cta');
+if(s.sub){cx.globalAlpha=Math.min(1,lo*2);cx.font='600 '+Math.round(W*.042)+'px Inter,sans-serif';cx.fillStyle=rgb('#F0F0F8',.8);cx.fillText(s.sub,W/2,H*.8);cx.globalAlpha=1;}
+var bw=W*.9,bx=W*.05,seg=bw/DUR.length;for(var q=0;q<DUR.length;q++){cx.fillStyle=q<idx?'#DC143C':rgb('#F0F0F8',.15);cx.fillRect(bx+q*seg,H*.03,seg-6,5);if(q===idx){cx.fillStyle='#DC143C';cx.fillRect(bx+q*seg,H*.03,(seg-6)*lo,5);}}
+requestAnimationFrame(loop);}loop();
+document.getElementById('f').onclick=function(){(document.getElementById('e').requestFullscreen||function(){}).call(document.getElementById('e'))};
+document.getElementById('r').onclick=function(){t0=performance.now()};})();</script></body></html>`;
 }
 
 function construir(){
@@ -89,8 +137,9 @@ function construir(){
     const {meta,cuerpo}=frontmatter(readFileSync(join(DIR,f),'utf8'));
     const sl=meta.slug||slug(meta.titulo||f.replace(/\.md$/,''));
     writeFileSync(join(SAL,sl+'.html'), pagina(meta, md2html(cuerpo), sl));
+    writeFileSync(join(SAL,sl+'-reel.html'), reelHtml(meta));   // reel vertical autogenerado por código
     articulos.push({ titulo:meta.titulo||sl, resumen:meta.resumen||'', tag:meta.tag||'Anime',
-      fecha:meta.fecha||'', url:'articulo/'+sl+'.html' });
+      fecha:meta.fecha||'', url:'articulo/'+sl+'.html', reel:'articulo/'+sl+'-reel.html' });
   }
   articulos.sort((a,b)=> (b.fecha||'').localeCompare(a.fecha||''));
   writeFileSync(join(RAIZ,'articulos.json'), JSON.stringify({articulos},null,2));

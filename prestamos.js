@@ -149,11 +149,18 @@ function aplicar(lista, c, ahora) {
   if (!suyos.length) return { lista: lista, texto: c.dir === 'me' ? 'No tenía anotado que ' + quien + ' te debiera algo.' : 'No tenía anotado que le debieras algo a ' + quien + '.' };
   var k = claveP(c.persona), es = function (o) { return o.dir === c.dir && claveP(o.persona) === k; }, quitado = '', extra = '';
   if (c.cosa) {
-    var kc = norm(c.cosa), i = lista.findIndex(function (o) { return es(o) && o.cosa && (norm(o.cosa) === kc || norm(o.cosa).indexOf(kc) >= 0 || kc.indexOf(norm(o.cosa)) >= 0); });
+    // primero el nombre exacto; solo si no hay, uno parecido («taladro» no debe borrar «taladro grande» si existe «taladro»)
+    var kc = norm(c.cosa), i = lista.findIndex(function (o) { return es(o) && o.cosa && norm(o.cosa) === kc; });
+    if (i < 0) i = lista.findIndex(function (o) { return es(o) && o.cosa && (norm(o.cosa).indexOf(kc) >= 0 || kc.indexOf(norm(o.cosa)) >= 0); });
     if (i < 0) return { lista: lista, texto: 'No tenía anotado «' + c.cosa + '» con ' + quien + '. Lo que hay: ' + resumenDe(suyos, ahora) + '.' };
     quitado = nombreCosa(lista[i], 'asagi'); lista.splice(i, 1);
   } else if (c.monto) {
     var resto = c.monto, mon = c.moneda || 'S/';
+    // si no hay deuda en esa moneda (debe en soles y pagó en dólares), no toco nada y lo digo
+    if (!suyos.some(function (o) { return o.monto && o.moneda === mon; })) {
+      var otras = suyos.filter(function (o) { return o.monto; }).map(function (o) { return o.moneda; });
+      if (otras.length) return { lista: lista, texto: 'La deuda con ' + quien + ' está en ' + otras[0] + ', no en ' + mon + '. No cambié nada: dime el monto en ' + otras[0] + ' (ej.: «' + (c.dir === 'me' ? quien + ' me pagó 20' : 'le pagué 20 a ' + quien) + '»).' };
+    }
     lista.forEach(function (o) { if (resto > 0 && es(o) && o.monto && o.moneda === mon) { var d = Math.min(resto, o.monto); o.monto = Math.round((o.monto - d) * 100) / 100; resto = Math.round((resto - d) * 100) / 100; } });
     lista = lista.filter(function (o) { return !(es(o) && o.cosa == null && !o.monto); });
     var aplicado = Math.round((c.monto - resto) * 100) / 100;

@@ -33,6 +33,13 @@ const P = R('piensa.js'), AG = R('agente.js'), U = R('utiles.js'), C = R('calcul
   let rc = PR.aplicar([], { tipo: 'anotar', dir: 'me', persona: 'constructor', monto: 5, moneda: 'S/' }, 1);
   let vc = null; try { vc = PR.aplicar(rc.lista, { tipo: 'ver' }, 1).texto; } catch (e) {}
   ok(vc && /constructor: S\/ 5/i.test(vc), 'préstamo: nombres raros (constructor) no rompen la lista');
+  r = PR.aplicar([], PR.parsear('le presté mi taladro grande a Pedro'), 1);
+  r = PR.aplicar(r.lista, PR.parsear('le presté mi taladro a Pedro'), 1);
+  r = PR.aplicar(r.lista, PR.parsear('Pedro me devolvió el taladro'), 1);
+  ok(r.lista.length === 1 && r.lista[0].cosa === 'taladro grande', 'préstamo: devolver «taladro» no borra «taladro grande»');
+  r = PR.aplicar([], PR.parsear('le presté 50 soles a Juan'), 1);
+  const rm = PR.aplicar(r.lista, PR.parsear('Juan me pagó 20 dólares'), 1);
+  ok(rm.lista.length === 1 && rm.lista[0].monto === 50 && !/de más/.test(rm.texto) && /S\//.test(rm.texto), 'préstamo: pagar en otra moneda no se toma como pago de más');
   {
     const prev = globalThis.localStorage;
     globalThis.localStorage = { getItem: () => '[]', setItem: () => { throw new Error('lleno'); } };

@@ -22,6 +22,9 @@ from datetime import datetime
 from enum import Enum
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
+
+# Parsers/JSONL de memoria (puros) extraídos a su módulo (Fase 2 reestructura).
+from memoria_io import _entrada_de, _parsear_memoria, _append_jsonl, _read_jsonl
 try:
     from path_guard import resolve_allowed as _resolve_allowed
 except Exception:  # noqa: BLE001
@@ -463,93 +466,6 @@ def memory_importar(entradas: List[Dict[str, Any]]) -> Dict[str, int]:
         return vacio
 
 
-def _entrada_de(item: Any) -> Optional[Dict[str, Any]]:
-    """Normaliza un item importado a {'texto', 'capa', ...}. None si no sirve."""
-    if item is None:
-        return None
-    if isinstance(item, str):
-        t = item.strip()
-        return {"texto": t, "capa": "hechos"} if t else None
-    if not isinstance(item, dict):
-        return None
-    texto = None
-    for clave in ("texto", "text", "contenido", "mensaje", "message", "content", "valor"):
-        if item.get(clave):
-            texto = item[clave]
-            break
-    if not texto and (item.get("user") or item.get("aria") or item.get("assistant")):
-        u = str(item.get("user") or item.get("prompt") or "").strip()
-        a = str(item.get("aria") or item.get("assistant") or item.get("response") or "").strip()
-        texto = f"Usuario: {u} | ARIA: {a}".strip(" |")
-    if not texto:
-        return None
-    capa = item.get("capa") or item.get("tipo") or item.get("layer")
-    if not capa:
-        capa = "experiencias" if ("user" in item or "aria" in item) else "hechos"
-    entrada: Dict[str, Any] = {
-        "texto": str(texto),
-        "capa": str(capa),
-        "fuente": str(item.get("fuente") or item.get("source") or "importado"),
-    }
-    conf = item.get("confianza") or item.get("confidence")
-    if conf:
-        entrada["confianza"] = str(conf)
-    return entrada
-
-
-def _parsear_memoria(texto: str, sufijo: str = ".json") -> List[Dict[str, Any]]:
-    """Convierte el contenido de un archivo en entradas de memoria.
-
-    Acepta JSON (lista de dicts, o {'entries': [...]}) y JSONL (un objeto o un
-    texto por linea). Nunca lanza.
-    """
-    entradas: List[Dict[str, Any]] = []
-    texto = (texto or "").strip()
-    if not texto:
-        return entradas
-    if sufijo == ".json" or texto[:1] in ("[", "{"):
-        try:
-            datos = json.loads(texto)
-        except Exception:
-            datos = None
-        if isinstance(datos, list):
-            for item in datos:
-                e = _entrada_de(item)
-                if e:
-                    entradas.append(e)
-            return entradas
-        if isinstance(datos, dict):
-            for clave in ("entries", "memorias", "memoria", "items", "datos"):
-                if isinstance(datos.get(clave), list):
-                    for item in datos[clave]:
-                        e = _entrada_de(item)
-                        if e:
-                            entradas.append(e)
-                    return entradas
-            e = _entrada_de(datos)
-            if e:
-                entradas.append(e)
-            return entradas
-    # JSONL / texto plano: una entrada por linea.
-    for linea in texto.splitlines():
-        linea = linea.strip()
-        if not linea:
-            continue
-        item = None
-        if linea.startswith("{"):
-            try:
-                item = json.loads(linea)
-            except Exception:
-                item = None
-        if item is not None:
-            e = _entrada_de(item)
-        else:
-            e = {"texto": linea, "capa": "experiencias"}
-        if e:
-            entradas.append(e)
-    return entradas
-
-
 def memory_importar_archivo(ruta: str) -> Dict[str, Any]:
     """Importa un archivo de memoria (JSON o JSONL) en las capas.
 
@@ -579,32 +495,6 @@ def memory_importar_archivo(ruta: str) -> Dict[str, Any]:
 def memory_importar_conversaciones() -> Dict[str, Any]:
     """Importa el historial de conversaciones (conversations.jsonl) como experiencias."""
     return memory_importar_archivo(str(CONVERSATIONS_FILE))
-
-
-def _append_jsonl(path: Path, obj: Dict[str, Any]) -> None:
-    try:
-        with open(path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(obj, ensure_ascii=False) + "\n")
-    except Exception:
-        pass
-
-
-def _read_jsonl(path: Path) -> List[Dict[str, Any]]:
-    out: List[Dict[str, Any]] = []
-    if not path.exists():
-        return out
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if line:
-                    try:
-                        out.append(json.loads(line))
-                    except Exception:
-                        continue
-    except Exception:
-        pass
-    return out
 
 
 def _words(text: str) -> List[str]:

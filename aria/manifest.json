@@ -109,9 +109,15 @@
    ],
    "sha256": "ddedd55def47fe589cd24a3022db725ea39bf6936c7d0ea1e705dfe0f23f1f48"
   },
-  "conexiones_aria.py": {
+  "conectores.py": {
    "previos": [],
-   "sha256": "b49cd0c179184548618e8a32b016001e6fa15200657ce82e84a97b2694efba79"
+   "sha256": "50af06686c85b1e35a2d08d666b5bc3d7f7c786617bc616aad692c8d522556ac"
+  },
+  "conexiones_aria.py": {
+   "previos": [
+    "b49cd0c179184548618e8a32b016001e6fa15200657ce82e84a97b2694efba79"
+   ],
+   "sha256": "22edbd5f95ddb9a79d2553ccae022edca0d2537abe8da11dd09eebf8587ea74a"
   },
   "cookies_pc.py": {
    "previos": [
@@ -199,6 +205,10 @@
     "cf0805137e3507f349df0c3f0f50f701046fa1c981eb2d5be2d426ab893702d2"
    ],
    "sha256": "553d1a9b9591c18764ccaa97c00aa25eee46664304b506efe4900b516309e791"
+  },
+  "fabrica_agentes.py": {
+   "previos": [],
+   "sha256": "aef11c7f42bff3436b51c9f0cc9556a2e14a3d0aaafebc53238dab9026ddffcc"
   },
   "flujos_aria.py": {
    "previos": [
@@ -313,9 +323,10 @@
   },
   "nube_gateway.py": {
    "previos": [
-    "bebd51578b0264fa92d5eba7b237389a176c778aefbb1356ece3e5e2aff76def"
+    "bebd51578b0264fa92d5eba7b237389a176c778aefbb1356ece3e5e2aff76def",
+    "13e381c1838ca0b1978cd8e35912344ecfba8db23cf2ce3a73c6d9646ccddfa2"
    ],
-   "sha256": "13e381c1838ca0b1978cd8e35912344ecfba8db23cf2ce3a73c6d9646ccddfa2"
+   "sha256": "904dc3078d548d70ad4a5cf556552066ac70a66abe5551420b38990c0a8911b0"
   },
   "openverse_pc.py": {
    "previos": [],
@@ -476,6 +487,10 @@
   "vista_previa_aria.py": {
    "previos": [],
    "sha256": "163490d909bc39439f9a291b38dd33476fbbecd1bbc88faccf1edc5a5a6f3505"
+  },
+  "voz_id.py": {
+   "previos": [],
+   "sha256": "6e13d05783ec691bfa1c7ddba26853484552eb3066275860445356938e7d9829"
   },
   "voz_local.py": {
    "previos": [

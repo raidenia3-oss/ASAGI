@@ -2224,6 +2224,9 @@ chatForm.addEventListener('submit', async (event) => {
   }
 
   if (/^(?:no me des|quita|apaga) el resumen de (?:la )?ma[nñ]ana$/i.test(text.trim())) { try { localStorage.setItem('asagi-manana-off', '1'); } catch (e) {} appendMessage('bot', '☀ Listo, ya no te doy el resumen solo. Pídelo con «buenos días» cuando quieras (o «dame el resumen cada mañana»).'); return; }
+  if (/^voz id on$/i.test(text.trim())) { try { window.AsagiVozID.encender(true); } catch (e) {} appendMessage('bot', '🔐 Voice ID activado: por voz solo obedezco si empiezas con "' + (window.AsagiVozID ? window.AsagiVozID.frase() : 'aura') + '". Cámbiala con "mi frase de voz es ___".'); return; }
+  if (/^voz id off$/i.test(text.trim())) { try { window.AsagiVozID.encender(false); } catch (e) {} appendMessage('bot', '🔓 Voice ID desactivado.'); return; }
+  { const mf = text.trim().match(/^mi frase de voz es (.+)$/i); if (mf) { try { window.AsagiVozID.configurar(mf[1]); } catch (e) {} appendMessage('bot', '🔐 Frase de voz guardada: "' + (window.AsagiVozID ? window.AsagiVozID.frase() : mf[1]) + '".'); return; } }
   if (/^modo abierto$/i.test(text.trim())) { try { localStorage.setItem('asagi-modo-abierto', '1'); } catch (e) {} appendMessage('bot', '🔓 Modo abierto activado. Hablo sin rodeos en lo maduro y legal; sigo honesta y con los límites duros (nada de armas, malware, menores ni ataques a terceros).'); return; }
   if (/^modo normal$/i.test(text.trim())) { try { localStorage.setItem('asagi-modo-abierto', '0'); } catch (e) {} appendMessage('bot', '🔒 Modo normal.'); return; }
   if (/^(?:feed|muro|mi muro|el muro)$/i.test(text.trim())) { try { if (window._asagiFeed) window._asagiFeed(); } catch (e) {} appendMessage('bot', '🧱 Abrí el muro de ASAGI: lo que publica sola durante el día.'); return; }
@@ -2631,6 +2634,16 @@ renderBrainControls();
     lang: 'es-ES',
     onParcial(texto) { input.value = texto; },
     onFinal(texto) {
+      // Voice ID: si está activo, solo obedece si la frase empieza con tu clave (filtra TV/otras voces).
+      try {
+        if (window.AsagiVozID && window.AsagiVozID.activo()) {
+          if (!window.AsagiVozID.autorizado(texto)) {
+            if (window._asagiAvatarEstado) window._asagiAvatarEstado('reposo');
+            return;  // no es Daniel (o no dijo la frase): se ignora
+          }
+          texto = window.AsagiVozID.limpiar(texto);
+        }
+      } catch (e) {}
       input.value = texto;
       // Max automatización: al terminar la frase, envía solo tras una pausa breve.
       clearTimeout(enviarTimer);

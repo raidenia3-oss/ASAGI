@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASAGI · Guía de estilo</title>
+<!-- Lee el CSS REAL del proyecto para que la guía nunca mienta sobre cómo se ve. -->
+<link rel="stylesheet" href="tema-asagi.css">
+<style>
+  :root{ --fija-noche:#080408; --fija-asagi:#DC143C; --fija-oro:#FFD700; --fija-papel:#F0F0F8; }
+  body{ margin:0; background:var(--noche,#080408); color:var(--papel,#f0f0f8);
+        font-family:var(--sans,system-ui); padding:24px max(16px,env(safe-area-inset-left)) 64px; }
+  h1{ font:700 2.2rem/1 var(--display,serif); margin:0 0 4px; }
+  h2{ font:600 .72rem/1 var(--mono,monospace); letter-spacing:.3em; text-transform:uppercase;
+      color:var(--oro,#ffd700); margin:40px 0 14px; }
+  .sub{ color:var(--niebla,#a09ca3); margin:0 0 8px; font-size:.9rem; }
+  .fila{ display:flex; flex-wrap:wrap; gap:14px; }
+  .sw{ width:120px; border-radius:12px; overflow:hidden; border:1px solid rgba(240,240,248,.12); }
+  .sw .box{ height:64px; } .sw .cap{ padding:7px 9px; font:500 .7rem/1.3 var(--mono,monospace); }
+  .tipo > *{ margin:6px 0; }
+  .d{ font:700 3.2rem/1 var(--display,serif); }
+  .s{ font:400 1rem/1.5 var(--sans,system-ui); }
+  .m{ font:500 .8rem/1.4 var(--mono,monospace); color:var(--oro,#ffd700); }
+  .drift{ border:1px solid var(--asagi,#DC143C); border-radius:14px; padding:16px; margin-top:8px;
+          background:rgba(222,24,63,.07); }
+  .drift table{ border-collapse:collapse; width:100%; font-size:.85rem; margin-top:8px; }
+  .drift td,.drift th{ text-align:left; padding:6px 10px; border-bottom:1px solid rgba(240,240,248,.1); }
+  .chip{ display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:6px; }
+  .comp{ display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start; }
+  .nota{ color:var(--niebla,#a09ca3); font-size:.82rem; }
+  code{ font-family:var(--mono,monospace); color:var(--oro,#ffd700); }
+</style>
+</head>
+<body>
+  <h1>ASAGI · Guía de estilo</h1>
+  <p class="sub">Referencia viva del diseño — lee <code>tema-asagi.css</code> directamente. Fase 3 del plan (1-ene-2027).</p>
+
+  <h2>Paleta (tokens reales de tema-asagi.css)</h2>
+  <div class="fila" id="swatches"></div>
+
+  <h2>⚠ Drift de paleta — decidir</h2>
+  <div class="drift">
+    <p style="margin:0">El CSS usa colores que <b>no coinciden</b> con la paleta fija de <code>CLAUDE.md</code> (regla 6).
+    No los cambié a ciegas (son 823 líneas y cambiaría el look). Tú decides: <b>(A)</b> dejar el tono actual, o
+    <b>(B)</b> que lo "snappee" a la paleta fija.</p>
+    <table>
+      <tr><th>Rol</th><th>En el CSS ahora</th><th>Paleta fija (CLAUDE.md)</th></tr>
+      <tr><td>Rojo (asagi)</td><td><span class="chip" style="background:#de183f"></span>#de183f</td><td><span class="chip" style="background:#DC143C"></span>#DC143C</td></tr>
+      <tr><td>Fondo (noche)</td><td><span class="chip" style="background:#0f060b"></span>#0f060b</td><td><span class="chip" style="background:#080408"></span>#080408</td></tr>
+      <tr><td>Oro</td><td><span class="chip" style="background:#ffd700"></span>#ffd700</td><td><span class="chip" style="background:#FFD700"></span>#FFD700 ✓</td></tr>
+      <tr><td>Papel</td><td><span class="chip" style="background:#f0f0f8"></span>#f0f0f8</td><td><span class="chip" style="background:#F0F0F8"></span>#F0F0F8 ✓</td></tr>
+    </table>
+    <p class="nota" style="margin:8px 0 0">Oro y papel ya coinciden. Solo rojo y fondo tienen drift. Sin cian en ninguna (regla 6 ✓).</p>
+  </div>
+
+  <h2>Tipografía</h2>
+  <div class="tipo">
+    <div class="d">ASAGI habla</div>
+    <div class="s">Texto de interfaz y chat — Zen Kaku Gothic / sans. Lectura cómoda, ~65 caracteres por línea.</div>
+    <div class="m">ESTADO · MONO · 12 H</div>
+  </div>
+
+  <h2>Reloj 12 h (regla 6)</h2>
+  <p class="m" id="reloj">—</p>
+
+  <h2>Componentes (clases reales)</h2>
+  <div class="comp">
+    <div class="launcher-app" style="text-align:center">
+      <div class="launcher-ico" style="width:56px;height:56px;border-radius:16px;background:var(--laca,#17080e);display:flex;align-items:center;justify-content:center;font-size:1.6rem">☰</div>
+      <div class="launcher-lbl">App</div>
+    </div>
+    <div>
+      <div class="avatar-estado">ESCUCHANDO</div>
+      <p class="nota">.avatar-estado — estado del asistente</p>
+    </div>
+  </div>
+
+  <h2>Principios</h2>
+  <ul class="nota">
+    <li>Paleta fija, <b>sin cian</b>. Relojes siempre 12 h.</li>
+    <li>Oscuro por defecto (fondo noche, texto papel). Oro para acentos y estado.</li>
+    <li>Display serif para titulares; sans para lectura; mono para datos/estado.</li>
+    <li>Un solo acento fuerte por pantalla; lo demás, calmo.</li>
+  </ul>
+
+<script>
+  const tokens = [["--noche","fondo"],["--laca","superficie"],["--asagi","rojo / acento"],
+    ["--oro","acento 2 / estado"],["--carmin","rojo claro"],["--papel","texto"],["--niebla","texto tenue"]];
+  const cs = getComputedStyle(document.documentElement);
+  const cont = document.getElementById('swatches');
+  for (const [v,rol] of tokens){
+    const val = (cs.getPropertyValue(v)||'').trim() || '—';
+    const d = document.createElement('div'); d.className='sw';
+    d.innerHTML = '<div class="box" style="background:var('+v+')"></div><div class="cap">'+v+'<br>'+val+'<br><span style="color:var(--niebla)">'+rol+'</span></div>';
+    cont.appendChild(d);
+  }
+  // Reloj 12 h con el mismo criterio que formato.horaCorta()
+  function horaCorta(d){ d=d||new Date(); const h=d.getHours()%12||12, m=d.getMinutes();
+    return h+':'+(m<10?'0':'')+m+(d.getHours()<12?' a. m.':' p. m.'); }
+  const r=document.getElementById('reloj'); const tic=()=>r.textContent=horaCorta(); tic(); setInterval(tic,10000);
+</script>
+</body>
+</html>

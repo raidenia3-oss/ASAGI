@@ -278,6 +278,40 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(PR.parsear('compara precios de RTX 4060').q === 'rtx 4060' && PR.precioPrincipal(PR.precios('Precio S/ 1,299.00 Antes S/ 1,599 Cuotas de S/ 108.25 al mes S/ 1,299 Funda S/ 49')) === 1299, 'precios');
   ok(PR.tiendaDe('https://articulo.mercadolibre.com.pe/x') === 'Mercado Libre' && PR.tiendaDe('https://evil.com') === null, 'precios: tiendas'); }
 
+{ // hábitos (idea de Loop Habit Tracker)
+  const HA = require('../habitos.js'), d = (s) => new Date(s + 'T10:00:00');
+  ok(HA.parsear('nuevo hábito leer').tipo === 'crear' && HA.parsear('mis hábitos').tipo === 'ver' && HA.parsear('ya hice la tarea', ['Leer']) === null &&
+     HA.parsear('ya hice ejercicio', ['Ejercicio']).tipo === 'marcar' && HA.parsear('marca el hábito leer').nombre === 'leer' && HA.parsear('mis habilidades') === null, 'hábitos: entiende');
+  let r = HA.aplicar([], [], HA.parsear('nuevo hábito tomar agua'), d('2026-11-10'));
+  ok(r.lista.length === 1 && r.lista[0].nombre === 'Tomar agua', 'hábitos: crear');
+  for (const f of ['2026-11-10', '2026-11-11', '2026-11-12']) r = HA.aplicar(r.lista, r.papelera, { tipo: 'marcar', nombre: 'agua' }, d(f));
+  const e = HA.estado(r.lista[0], d('2026-11-12')), e2 = HA.estado(r.lista[0], d('2026-11-14'));
+  ok(e.racha === 3 && e.hoy && e.fuerza > 0 && e.semana.endsWith('●●●') && e2.racha === 0 && e2.fuerza > 0 && e2.fuerza < e.fuerza, 'hábitos: racha y fuerza');
+  r = HA.aplicar(r.lista, r.papelera, { tipo: 'borrar', nombre: 'tomar agua' }, d('2026-11-12'));
+  r = HA.aplicar(r.lista, r.papelera, { tipo: 'recuperar', nombre: 'tomar agua' }, d('2026-11-12'));
+  ok(r.lista.length === 1 && r.lista[0].dias.length === 3, 'hábitos: borrar y recuperar');
+  { // revisión del PR: borrar/crear no tocan un hábito parecido; recuperar respeta el tope de 20
+    let q = HA.aplicar([], [], { tipo: 'crear', nombre: 'leer' }, d('2026-11-12'));
+    q = HA.aplicar(q.lista, q.papelera, { tipo: 'borrar', nombre: 'leer libros' }, d('2026-11-12'));
+    ok(q.lista.length === 1 && q.lista[0].nombre === 'Leer', 'hábitos: borrar «leer libros» no borra «Leer»');
+    q = HA.aplicar(q.lista, q.papelera, { tipo: 'crear', nombre: 'leer libros' }, d('2026-11-12'));
+    ok(q.lista.length === 2, 'hábitos: «leer libros» se crea aunque exista «Leer»');
+    let llenos = []; for (let x = 0; x < 20; x++) llenos.push({ nombre: 'H' + x, creado: '2026-11-01', dias: [] });
+    q = HA.aplicar(llenos, [{ nombre: 'Correr', creado: '2026-11-01', dias: [] }], { tipo: 'recuperar', nombre: 'correr' }, d('2026-11-12'));
+    ok(q.lista.length === 20 && q.papelera.length === 1, 'hábitos: recuperar no pasa de 20');
+    ok(HA.parsear('marca el hábito leer', []).tipo === 'marcar', 'hábitos: el ejemplo de la ayuda siempre va a hábitos');
+    // si falla guardar la papelera al borrar, el hábito no se pierde
+    const mem = { 'asagi-habitos': JSON.stringify([{ nombre: 'Leer', creado: '2026-11-01', dias: ['2026-11-10'] }]) };
+    const antes = globalThis.localStorage;
+    globalThis.localStorage = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { if (k === 'asagi-habitos-borrados') throw new Error('lleno'); mem[k] = v; } };
+    const txt = HA.hacer({ tipo: 'borrar', nombre: 'leer' }, d('2026-11-12'));
+    ok(/No pude/.test(txt) && JSON.parse(mem['asagi-habitos']).length === 1, 'hábitos: papelera llena no pierde el hábito');
+    // marcar no toca la papelera: si esa clave está llena, igual se guarda y no se avisa un falso error
+    const txt2 = HA.hacer({ tipo: 'marcar', nombre: 'leer' }, d('2026-11-12'));
+    ok(/cumplido/.test(txt2) && JSON.parse(mem['asagi-habitos'])[0].dias.includes('2026-11-12'), 'hábitos: marcar no falla por la papelera');
+    globalThis.localStorage = antes;
+  }
+}
 { const TS = require('../termux-saber.js');
   ok(TS.todas().length >= 20 && TS.ayuda().includes('Termux'), 'termux-saber: catálogo y ayuda');
   const s = TS.sugerir('cómo bajo un video de youtube');

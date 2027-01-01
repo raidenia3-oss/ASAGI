@@ -6,8 +6,10 @@ import json
 import urllib.request
 
 URL = "https://ai-gateway.vercel.sh/v1/chat/completions"
+URL_IMAGEN = "https://ai-gateway.vercel.sh/v1/images/generations"
 MODELO = "google/gemini-2.5-flash-lite"   # barato, rápido (tareas fáciles)
 NEMOTRON = "nvidia/nemotron-3.5-lightning-free"   # gratis, 1M contexto, razonamiento (tareas duras)
+MODELO_IMAGEN = "google/gemini-2.5-flash-image"   # imagen por el gateway (ojo: pide tarjeta en Vercel)
 _DURO = ("analiza", "codigo", "código", "code", "depura", "debug", "refactor",
          "plan ", "razona", "paso a paso", "resume este", "resume esto", "traduce todo", "explica por qué")
 
@@ -43,6 +45,29 @@ def responder(prompt, key, modelo=None, timeout=30):
         return ""
 
 
+def _cuerpo_imagen(prompt, modelo=None, n=1, tam="1024x1024"):
+    return json.dumps({"model": modelo or MODELO_IMAGEN, "prompt": str(prompt),
+                       "n": int(n), "size": tam}).encode("utf-8")
+
+
+def generar_imagen(prompt, key, modelo=None, tam="1024x1024", timeout=60):
+    """Pide una imagen al gateway (arte de AnimeVerse/KODAMA). -> url/b64 o ''.
+    Degrada a '' si no hay clave/prompt o falla (p.ej. falta tarjeta en Vercel)."""
+    key = (key or "").strip()
+    if not key or not str(prompt).strip():
+        return ""
+    req = urllib.request.Request(URL_IMAGEN, data=_cuerpo_imagen(prompt, modelo, 1, tam),
+                                 headers={"Content-Type": "application/json",
+                                          "Authorization": "Bearer " + key})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            j = json.loads(r.read().decode("utf-8"))
+        d = (j.get("data") or [{}])[0]
+        return str(d.get("url") or d.get("b64_json") or "")
+    except Exception:
+        return ""
+
+
 if __name__ == "__main__":
     # Auto-prueba PURA (sin red): arma el cuerpo OpenAI-compatible y maneja faltas.
     b = json.loads(_cuerpo("hola", None))
@@ -54,4 +79,9 @@ if __name__ == "__main__":
     assert modelo_para("hola, ¿qué hora es?") == MODELO, "prompt corto -> modelo rápido"
     assert modelo_para("analiza este error y depura el codigo") == NEMOTRON, "palabra dura -> Nemotron"
     assert modelo_para("x" * 900) == NEMOTRON, "prompt largo -> Nemotron"
-    print("nube_gateway.py OK — cliente AI Gateway (puro), selección por dificultad")
+    # Imagen: cuerpo OpenAI-compatible y degradación sin clave/prompt.
+    bi = json.loads(_cuerpo_imagen("un zorro de luz"))
+    assert bi["model"] == MODELO_IMAGEN and bi["prompt"] == "un zorro de luz" and bi["n"] == 1, "cuerpo imagen"
+    assert bi["size"] == "1024x1024", "tamaño por defecto"
+    assert generar_imagen("x", "") == "" and generar_imagen("", "k") == "", "imagen sin clave/prompt -> vacío"
+    print("nube_gateway.py OK — cliente AI Gateway (puro): texto (selección por dificultad) + imagen")

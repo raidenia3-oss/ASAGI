@@ -788,16 +788,22 @@ class LocalAIBrain:
                 self._carga_lista.set()
         _th.Thread(target=_bg_y_avisar, name="aria-carga-modelo", daemon=True).start()
 
-        # Vigia del enlace ASAGI (daemon, cada 5 min). Nunca bloquea el arranque.
-        try:
-            self._enlace_iniciar_vigia()
-        except Exception:
-            pass
-        # Enlace directo con ASAGI por WiFi / Bluetooth / cable USB (lan.py). Nunca bloquea.
-        try:
-            self._lan_iniciar()
-        except Exception:
-            pass
+        # Enlace ASAGI (vigía cada 5 min + LAN directo WiFi/Bluetooth/USB).
+        # ANTES se llamaban aquí, en el hilo de la UI: si `import lan` o el emparejado
+        # tardaban, __init__ no retornaba y ARIA se quedaba pegada en el splash (el log
+        # moría tras "Cerebro local cargado", sin "[UI] VA local iniciado"). Ahora arrancan
+        # en su propio hilo daemon: __init__ retorna al instante y la ventana aparece.
+        def _enlace_lan_bg():
+            try:
+                self._enlace_iniciar_vigia()
+            except Exception:
+                pass
+            try:
+                self._lan_iniciar()
+            except Exception:
+                pass
+        _th.Thread(target=_enlace_lan_bg, name="aria-enlace-lan", daemon=True).start()
+        print("[VA] LocalAIBrain listo (init retornó, enlace/LAN en segundo plano).", flush=True)
 
     def generate_local(self, prompt: str, max_tokens: int = 160) -> str:
         eng = getattr(self, "_engine", None)

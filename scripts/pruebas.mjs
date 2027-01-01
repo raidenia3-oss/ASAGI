@@ -580,6 +580,9 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
     const x = DE.aplicar(muchos, DE.parsear('quiero comprar un libro'), 1); ok(x.lista.length === 100 && x.lista.filter((it) => !it.hecho).length === 96 && x.lista.some((it) => it.texto === 'cosa 5'), 'deseos: el tope borra primero lo ya cumplido');
     const llenos = Array.from({ length: 100 }, (_, i) => ({ texto: 'cosa ' + i, hecho: false }));
     const y = DE.aplicar(llenos, DE.parsear('quiero comprar un libro'), 1); ok(y.lista.length === 100 && y.lista[0].texto === 'cosa 0' && /llena/.test(y.texto), 'deseos: lista llena avisa y no bota nada'); }
+  { const x = DE.aplicar([{ texto: '猫猫猫', hecho: false }, { texto: 'pantalla', hecho: false }], DE.parsear('quita 鱼鱼鱼 de mis deseos'), 1); ok(x.lista.length === 2 && /No encontré/.test(x.texto), 'deseos: nombre no latino no borra otro'); }
+  { const x = DE.aplicar([{ texto: 'пицца большая', hecho: false }], DE.parsear('quita пицца de mis deseos'), 1); ok(x.lista.length === 0, 'deseos: palabra no latina entera sí coincide'); }
+  { const x = DE.aplicar([{ texto: 'pantalla', hecho: false }], DE.parsear('quita 🎁🎁🎁 de mis deseos'), 1); ok(x.lista.length === 1, 'deseos: solo emojis no borra nada'); }
   ok(/No pude guardar/.test(DE.hacer(DE.parsear('quiero comprar un libro'), { leer: () => [], guardar: () => false })), 'deseos: avisa si no se pudo guardar'); }
 
 // Traer de vuelta un recuerdo

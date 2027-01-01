@@ -61,7 +61,7 @@ function aplicar(lista, c, ahora) {
   var faltan = function () { return lista.filter(function (it) { return !it.hecho; }); };
   // Busca un deseo pendiente: primero igual; si no, por palabras enteras («funda» → «funda de celular», pero «pan» no → «pantalla»).
   // soloMios: «ya me compré …» solo mira lo tuyo, nunca un regalo para otra persona.
-  var palabras = function (t) { return ' ' + norm(t).replace(/[^a-z0-9ñ ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '; };
+  var palabras = function (t) { return ' ' + norm(t).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim() + ' '; };
   var busca = function (x, para, soloMios) {
     var k = norm(x), kp = norm(para);
     var vale = function (it) { return !it.hecho && !(soloMios && it.para); };
@@ -69,6 +69,7 @@ function aplicar(lista, c, ahora) {
     var i = lista.findIndex(function (it) { return vale(it) && norm(it.texto) === k; });
     if (i >= 0 || k.length < 3) return i;
     var pk = palabras(x);
+    if (!pk.trim()) return -1; // sin letras ni números (solo emojis o signos): no adivinar
     return lista.findIndex(function (it) { var pj = palabras(it.texto); return vale(it) && (pj.indexOf(pk) >= 0 || pk.indexOf(pj) >= 0); });
   };
   if (c.tipo === 'agregar') {

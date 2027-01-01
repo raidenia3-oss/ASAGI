@@ -823,7 +823,16 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   r = PR.aplicar(r.lista, PR.parsear('llevo 12 en leer'), mitad); ok(r.lista[0].hecho && /cumplido/.test(r.texto), 'propósitos: llegar a la meta lo cumple');
   r = PR.aplicar(r.lista, PR.parsear('cumplí ir a Cusco'), mitad); ok(r.lista[1].hecho && /todos los de 2027/.test(r.texto), 'propósitos: cumplir sin número');
   r = PR.aplicar(r.lista, PR.parsear('borra el propósito de cusco'), mitad); ok(r.lista.length === 1, 'propósitos: borrar');
-  ok(/Aún no tienes/.test(PR.aplicar([], { tipo: 'ver' }, fin).texto), 'propósitos: vacío'); }
+  ok(/Aún no tienes/.test(PR.aplicar([], { tipo: 'ver' }, fin).texto), 'propósitos: vacío');
+  // arreglos de la revisión (1-ene): año correcto, decimales, palabras-número, «mi propósito de …»
+  const viejo = [{ texto: 'leer 10 libros', anio: 2026, meta: 10, unidad: 'libros', valor: 2, hecho: false }, { texto: 'leer 12 libros', anio: 2027, meta: 12, unidad: 'libros', valor: 0, hecho: false }];
+  r = PR.aplicar(viejo, PR.parsear('avancé 1 en leer'), mitad); ok(r.lista[1].valor === 1 && r.lista[0].valor === 2, 'propósitos: el avance va al del año en curso');
+  r = PR.aplicar(viejo.slice().reverse(), PR.parsear('borra el propósito de leer'), mitad); ok(r.lista.length === 1 && r.lista[0].anio === 2026, 'propósitos: borrar elige el del año en curso');
+  ok(PR.parsear('llevo 2.5 en ahorrar').valor === 2.5 && PR.parsear('llevo 2,5 en ahorrar').valor === 2.5 && PR.medir('ahorrar 5.000 soles').meta === 5000, 'propósitos: decimales y miles');
+  ok(PR.medir('conocer Cienfuegos').meta === 0 && PR.medir('aprender dos idiomas').meta === 2, 'propósitos: palabras que empiezan como número');
+  ok(PR.parsear('mi propósito de leer 12 libros').texto === 'leer 12 libros' && PR.parsear('mi propósito de año nuevo es correr').texto === 'correr', 'propósitos: «mi propósito de …»');
+  r = PR.aplicar([], PR.parsear('mi propósito para 2028 es aprender japonés'), mitad); ok(r.lista[0].anio === 2028 && /2028/.test(r.texto), 'propósitos: respeta el año que dices');
+  r = PR.aplicar([], PR.parsear('en 2028 quiero ir a Japón'), mitad); ok(r.lista[0].anio === 2028, 'propósitos: «en 2028 quiero…»'); }
 // conectores: catálogo-espejo + contrato de enlace (ASAGI pide a ARIA usar el conector)
 { const CX = R('conectores.js');
   ok(CX.capacidadDe('hazme un reel de anime') === 'video' && CX.capacidadDe('investiga tendencias') === 'investigar' && CX.capacidadDe('revisa este link sospechoso') === 'seguridad', 'conectores: detecta la capacidad pedida');

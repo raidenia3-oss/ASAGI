@@ -837,6 +837,10 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const t = RDn.armar(new Date(2027, 0, 1, 22), 'noche', { pendientes: [], manana: [{ texto: 'comprar pan', hora: '5:00 p. m.' }], medicinas: ['Losartán 8:00 p. m.'] });
   ok(/Hoy ya no queda nada/.test(t) && /Mañana \(1\): comprar pan \(5:00 p\. m\.\)/.test(t) && !/Sin pendientes/.test(t), 'resumen: de noche avisa lo de mañana');
   ok(/Te falta tomar: Losartán/.test(t), 'resumen: recuerda la medicina que falta'); }
+// estructura: todo módulo JS nuevo debe estar en index.html y en el APP_SHELL de sw.js
+{ const { revisarEstructura } = await import('./estructura.mjs');
+  const { errores } = revisarEstructura();
+  ok(errores.length === 0, 'estructura: módulos JS registrados (' + (errores.join('; ') || 'ok') + ')'); }
 
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

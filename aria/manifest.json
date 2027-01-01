@@ -109,6 +109,10 @@
    ],
    "sha256": "ddedd55def47fe589cd24a3022db725ea39bf6936c7d0ea1e705dfe0f23f1f48"
   },
+  "computer_use.py": {
+   "previos": [],
+   "sha256": "f9fd4675222a461d1970947498dc5ada0f5202d90e8d1d3e7fe4b039216e25e8"
+  },
   "conectores.py": {
    "previos": [],
    "sha256": "50af06686c85b1e35a2d08d666b5bc3d7f7c786617bc616aad692c8d522556ac"
@@ -169,6 +173,10 @@
     "eb0052cf8499fdadde3060d3c480a82d218111e8647c01b49d05a52049c64a6b"
    ],
    "sha256": "9119d0bf8451f28e823bfab78e110120d85630944dab15c7daae0ca2b08eb20f"
+  },
+  "engine_router.py": {
+   "previos": [],
+   "sha256": "60fe7433a879112d5bd04424ce7a4cd05bbc0c8a855831d0c5aefee18f5ad9f5"
   },
   "enlace_qr.py": {
    "previos": [],
@@ -238,6 +246,10 @@
    "previos": [],
    "sha256": "78ef98fd39feb1bda8af1a06c150283347a8e747a78554fff4deb5c3edc87a39"
   },
+  "intent_router.py": {
+   "previos": [],
+   "sha256": "07333d0e23a45d1b9e4e55e04560dbc95e74aa196c3ee3f859daa474ce2afddf"
+  },
   "interprete_aria.py": {
    "previos": [],
    "sha256": "50ee00f7b64d1665b696ea2344fb4fbfe1a8c7d1ed6295b8313b6f137e6fa495"
@@ -297,6 +309,22 @@
   "memoria_sync.py": {
    "previos": [],
    "sha256": "a45afa44d0c1ce4003a20a5c86516648b3a2eb66684af1cf7fe798523198a3f3"
+  },
+  "memory_enhanced.py": {
+   "previos": [],
+   "sha256": "f62894c8437b2378180727b9a36b05e99419f2695b006b1a11a471adf607861e"
+  },
+  "memory_semantic.py": {
+   "previos": [],
+   "sha256": "0232b3dec159f65f24c8c1ec7f10fca4f048ef7f3f1a408ef40d254fad1b6eda"
+  },
+  "memory_tfidf.py": {
+   "previos": [],
+   "sha256": "7acc2e5f368cc2ed6784c5fd1571206e252e41699ace308eaae3c899d3881456"
+  },
+  "modos.py": {
+   "previos": [],
+   "sha256": "8088cb27f3ff1981455703a1ac06d3814646baa3941f1b71acd7d521902ba832"
   },
   "mundo_aria.py": {
    "previos": [],
@@ -384,6 +412,10 @@
    "previos": [],
    "sha256": "0a6c5ba667b97fe1475611a176af1e0f7c00ac77da2dc7e81d82c0fb221d5c6b"
   },
+  "planner.py": {
+   "previos": [],
+   "sha256": "8686cbfb8bea23f7b7d6ce4c9140d1b53d936fc4e7088bd67d3ff8db92cdda17"
+  },
   "publicar_web.py": {
    "previos": [],
    "sha256": "b9a2f4f92ea3ea1cefe6c965d73b61c4e659245ee7c8ffd32ad8bd3e9f37b8b9"
@@ -398,6 +430,10 @@
    "previos": [],
    "sha256": "30ad78c5210a16074d9f4255c3c68d87cf16c066c00f88fcb652e682c4c08eeb"
   },
+  "reasoning_engine.py": {
+   "previos": [],
+   "sha256": "f651dc0501d0d0c2e1af91f70882c3c23c643b949165eafe16e246d461aaeb0c"
+  },
   "recuerdos.py": {
    "previos": [],
    "sha256": "5f87e6bba4401271aadc86f96456dfbb56a543fc39aca638016a9dadfc7bd708"
@@ -405,6 +441,10 @@
   "reintentar.py": {
    "previos": [],
    "sha256": "2cea5b18e990bb0b78550da73c2f5e701ff1895d5e30c4e9acad33aa1a68da12"
+  },
+  "response_composer.py": {
+   "previos": [],
+   "sha256": "38508badab7c1ac4f0d8707995890a9b1098244ba682a6e5cde692cd28f44d5b"
   },
   "rollercoin_google.py": {
    "previos": [
@@ -415,6 +455,14 @@
   "sesiones.py": {
    "previos": [],
    "sha256": "4c2ce72ff568917fddca82bf4a046a693d4e901175cbfbf674d6f7aa6828722c"
+  },
+  "skill_crystallizer.py": {
+   "previos": [],
+   "sha256": "dfb7bf53df20bea2d18ae43691b1515a184e412c65b4e0f2f65e525683652808"
+  },
+  "skill_registry_enhanced.py": {
+   "previos": [],
+   "sha256": "43c5552042b2a11f57433f2773beb556edb7cf6acbd1b6416d82313632d3452e"
   },
   "slop_guard.py": {
    "previos": [],

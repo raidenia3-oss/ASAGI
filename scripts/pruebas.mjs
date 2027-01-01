@@ -813,5 +813,10 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(p.tipo === 'conector' && p.capacidad === 'video' && p.datos.tema === 'anime', 'conectores: arma el pedido al enlace');
   ok(CX.viaEnlace(null, 'video', 'reel') === null, 'conectores: sin enlace no pide nada'); }
 
+// estructura: todo módulo JS nuevo debe estar en index.html y en el APP_SHELL de sw.js
+{ const { revisarEstructura } = await import('./estructura.mjs');
+  const { errores } = revisarEstructura();
+  ok(errores.length === 0, 'estructura: módulos JS registrados (' + (errores.join('; ') || 'ok') + ')'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

@@ -804,6 +804,32 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const nube = BR.armarNube({ clavesExtra: 'vercel: vck_abc123' }, {});
   ok(nube && typeof nube.remotoFn === 'function' && nube.hay >= 2, 'cerebro: Nemotron entra con la key de Vercel (sin key nueva)'); }
 
+// Listas para llevar (maleta.js)
+{ const MA = R('maleta.js'); let e = { listas: {}, ult: '' }; const run = (f) => { const c = MA.parsear(f); if (!c) return null; const r = MA.aplicar(e, c); e = r.estado; return r.texto; };
+  ok(/Guardada/.test(run('Lista para la playa: toalla, bloqueador y lentes') || '') && e.listas.playa.length === 3, 'maleta: crea lista playa');
+  ok(/Añadido/.test(run('agrega cargador a la lista de playa') || '') && e.listas.playa.length === 4, 'maleta: agrega');
+  ok(/3 por empacar|4 por empacar/.test(run('qué llevo a la playa') || ''), 'maleta: ver');
+  ok(/Falta/.test(run('ya empaqué la toalla y los lentes') || '') && e.listas.playa.filter((x) => x.hecho).length === 2, 'maleta: marcar');
+  run('reinicia la lista de playa'); ok(e.listas.playa.every((x) => !x.hecho), 'maleta: reiniciar');
+  ok(MA.parsear('mi lista de compras') === null && MA.parsear('agrega pan a la lista de compras') === null, 'maleta: no toca compras');
+  ok(MA.parsear('lista de deseos') === null && MA.parsear('hola') === null, 'maleta: no toca deseos ni saludos');
+  ok(/Tus listas/.test(run('mis listas para llevar') || ''), 'maleta: mis listas');
+  ok(/Borré/.test(run('borra la lista de playa') || '') && !e.listas.playa, 'maleta: borrar');
+  // arreglos de la revisión de Graphify
+  e = { listas: {}, ult: '' };
+  run('lista para la playa de arena: sombrilla y toalla'); run('lista para la playa: lentes');
+  ok(e.listas['playa de arena'].length === 2 && e.listas.playa.length === 1, 'maleta: crear «playa» no pisa «playa de arena»');
+  run('borra la lista de playa'); ok(e.listas['playa de arena'] && !e.listas.playa, 'maleta: borrar «playa» no borra «playa de arena»');
+  run('lista para el gimnasio: pan, pantalones y toalla'); run('ya empaqué los pantalones');
+  ok(e.listas.gimnasio.find((x) => x.texto === 'pantalones').hecho && !e.listas.gimnasio.find((x) => x.texto === 'pan').hecho, 'maleta: «pantalones» no marca «pan»');
+  run('agrega agua, agua y gorra a la lista de gimnasio'); ok(e.listas.gimnasio.filter((x) => x.texto === 'agua').length === 1, 'maleta: sin repetidos en un mismo agrega');
+  let r = ''; try { r = run('lista de constructor') || ''; } catch (x) { r = 'ERROR'; } ok(r !== 'ERROR' && /No tengo/.test(r), 'maleta: «constructor» no rompe');
+  ok(MA.toma('ya tengo batería') === null, 'maleta: «ya tengo …» sin lista abierta no se lo come');
+  run('lista para el viaje: crema y bloqueador solar'); run('ya tengo crema de manos');
+  ok(!e.listas.viaje.find((x) => x.texto === 'crema').hecho, 'maleta: «crema de manos» no marca «crema»');
+  run('ya empaqué el bloqueador'); ok(e.listas.viaje.find((x) => x.texto === 'bloqueador solar').hecho, 'maleta: «bloqueador» marca «bloqueador solar»');
+  run('agrega constructor a la lista de viaje'); ok(e.listas.viaje.some((x) => x.texto === 'constructor'), 'maleta: se puede añadir «constructor»'); }
+
 // conectores: catálogo-espejo + contrato de enlace (ASAGI pide a ARIA usar el conector)
 { const CX = R('conectores.js');
   ok(CX.capacidadDe('hazme un reel de anime') === 'video' && CX.capacidadDe('investiga tendencias') === 'investigar' && CX.capacidadDe('revisa este link sospechoso') === 'seguridad', 'conectores: detecta la capacidad pedida');

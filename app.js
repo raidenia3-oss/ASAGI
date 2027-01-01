@@ -1798,7 +1798,7 @@ chatForm.addEventListener('submit', async (event) => {
     return;
   }
   // Acceso a todo el celular (Termux:API): batería, ubicación, contactos, mensajes, cámara, linterna…
-  if (window.AsagiCelular && window.AsagiCelular.puede(text)) {
+  if (window.AsagiCelular && window.AsagiCelular.puede(text) && !(window.AsagiMaleta && window.AsagiMaleta.toma(text))) {
     let _celDi = null; const diCel = (m) => { if (!_celDi) _celDi = tareaDecir(); _celDi(m); };
     Promise.resolve(window.AsagiCelular.confirmar(text, diCel)).then((h) => { if (!h) window.AsagiCelular.intentar(text, diCel); });
     return;
@@ -2183,6 +2183,12 @@ chatForm.addEventListener('submit', async (event) => {
       U.ejecutar(c, decir).catch(() => decir(c.accion === 'volumen' ? 'No pude cambiar el volumen.' : 'No pude consultarlo (¿sin internet?).'));
       return;
     }
+  }
+
+  // Listas para llevar (sin internet): «lista para la playa: toalla, bloqueador», «qué llevo a la playa», «ya empaqué la toalla».
+  {
+    const MA = window.AsagiMaleta, c = MA && MA.toma(text);
+    if (c) { appendMessage('bot', MA.hacer(c)); return; }
   }
 
   // Lista de compras (sin internet): «agrega pan y leche a la lista», «mi lista de compras», «ya compré pan».

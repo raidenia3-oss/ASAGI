@@ -132,6 +132,7 @@ const APP_SHELL = [
   './tipeo.js',
   './agente.js',
   './utiles.js',
+  './maleta.js',
   './personajes/indice.json',
   './personajes/patrick-jane.json',
   './personajes/barney-stinson.json',

@@ -282,6 +282,10 @@
    "previos": [],
    "sha256": "3426f07e7947a57a2946bccb55d18376f928464d59ab22a36870608bb3ef72ab"
   },
+  "marioneta.py": {
+   "previos": [],
+   "sha256": "288d93850833bc885bc66813bc6692e9e6910a5c1d17d374d95d72d3170191f5"
+  },
   "memoria_sync.py": {
    "previos": [],
    "sha256": "a45afa44d0c1ce4003a20a5c86516648b3a2eb66684af1cf7fe798523198a3f3"

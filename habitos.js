@@ -124,12 +124,19 @@ function guardarEn(k, l) { try { localStorage.setItem(k, JSON.stringify(l)); ret
 function nombres() { return leerDe(CLAVE).map(function (h) { return h.nombre; }); }
 function entender(t) { return parsear(t, nombres()); }
 function hacer(c, ahora) {
-  var res = aplicar(leerDe(CLAVE), leerDe(PAPELERA), c, ahora);
+  var lista0 = leerDe(CLAVE), papelera0 = leerDe(PAPELERA);
+  var res = aplicar(lista0, papelera0, c, ahora);
   if (c.tipo === 'ver') return res.texto;
-  // Primero se guarda donde el hábito LLEGA y luego de donde sale: si algo falla, nunca se pierde.
-  var orden = c.tipo === 'borrar' ? [[PAPELERA, res.papelera], [CLAVE, res.lista]] : [[CLAVE, res.lista], [PAPELERA, res.papelera]];
+  // Solo se escribe lo que cambió, y primero donde el hábito LLEGA y luego de donde sale: si algo falla, nunca se pierde.
+  var cambia = function (a, b) { return JSON.stringify(a) !== JSON.stringify(b); };
+  var orden = (c.tipo === 'borrar' ? [[PAPELERA, res.papelera, papelera0], [CLAVE, res.lista, lista0]] : [[CLAVE, res.lista, lista0], [PAPELERA, res.papelera, papelera0]])
+    .filter(function (o) { return cambia(o[1], o[2]); });
   for (var x = 0; x < orden.length; x++) {
-    if (!guardarEn(orden[x][0], orden[x][1])) return x === 0 ? '⚠ No pude guardar en el celular (¿sin espacio?). No cambié nada.' : '⚠ No pude terminar de guardar en el celular (¿sin espacio?). Revisa «mis hábitos».';
+    if (guardarEn(orden[x][0], orden[x][1])) continue;
+    if (x === 0) return '⚠ No pude guardar en el celular (¿sin espacio?). No cambié nada.';
+    // Lo importante ya quedó guardado: al recuperar solo falta sacarlo de la papelera (queda una copia, sin daño).
+    if (c.tipo === 'recuperar') return res.texto;
+    return '⚠ No pude terminar de guardar en el celular (¿sin espacio?). Revisa «mis hábitos».';
   }
   return res.texto;
 }

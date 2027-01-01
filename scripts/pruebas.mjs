@@ -306,6 +306,9 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
     globalThis.localStorage = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { if (k === 'asagi-habitos-borrados') throw new Error('lleno'); mem[k] = v; } };
     const txt = HA.hacer({ tipo: 'borrar', nombre: 'leer' }, d('2026-11-12'));
     ok(/No pude/.test(txt) && JSON.parse(mem['asagi-habitos']).length === 1, 'hábitos: papelera llena no pierde el hábito');
+    // marcar no toca la papelera: si esa clave está llena, igual se guarda y no se avisa un falso error
+    const txt2 = HA.hacer({ tipo: 'marcar', nombre: 'leer' }, d('2026-11-12'));
+    ok(/cumplido/.test(txt2) && JSON.parse(mem['asagi-habitos'])[0].dias.includes('2026-11-12'), 'hábitos: marcar no falla por la papelera');
     globalThis.localStorage = antes;
   }
 }

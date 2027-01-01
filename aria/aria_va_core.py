@@ -25,6 +25,10 @@ from typing import Any, Callable, Dict, List, Optional
 
 # Parsers/JSONL de memoria (puros) extraídos a su módulo (Fase 2 reestructura).
 from memoria_io import _entrada_de, _parsear_memoria, _append_jsonl, _read_jsonl
+# Recuerdos de sesión (volátiles) extraídos a su módulo (Fase 2 reestructura).
+from memoria_sesion import (memory_session_add, memory_session_list,
+                            memory_session_clear, memory_session_borrar,
+                            memory_session_recall)
 try:
     from path_guard import resolve_allowed as _resolve_allowed
 except Exception:  # noqa: BLE001
@@ -344,96 +348,8 @@ def memory_conteo() -> Dict[str, int]:
         return {}
 
 
-# ─── Recuerdos de sesión (volátiles, solo en este proceso) ───────────────────
-# Son los "recuerdos de esta sesión": viven en RAM y desaparecen cuando ARIA
-# se cierra. No dependen del flag ARIA_MEMORY_SQLITE: se pueden usar con la
-# memoria persistente apagada.
-
-_session_memory: List[Dict[str, Any]] = []
-_session_lock = threading.RLock()
-_session_next_id = 1
-
-#: Tope de recuerdos de sesion: lo mas viejo se va falling out.
-SESSION_MEMORY_MAX = 200
-
-
-def memory_session_add(texto: str, capa: str = "observaciones",
-                       fuente: str = "usuario") -> Optional[int]:
-    """Guarda un recuerdo de esta sesion. Devuelve su id, o None si no se guardo."""
-    global _session_next_id
-    if texto is None:
-        return None
-    t = str(texto).strip()
-    if not t:
-        return None
-    if len(t) > 4096:
-        t = t[:4096]
-    capas_validas = ("reglas", "hechos", "experiencias", "observaciones", "modelos")
-    with _session_lock:
-        rid = _session_next_id
-        _session_next_id += 1
-        _session_memory.append({
-            "id": rid,
-            "capa": "sesion",
-            "subcapa": capa if capa in capas_validas else "observaciones",
-            "texto": t,
-            "fuente": fuente,
-            "confianza": "usuario",
-            "created_at": time.time(),
-        })
-        # La sesion no crece sin limite.
-        if len(_session_memory) > SESSION_MEMORY_MAX:
-            del _session_memory[: len(_session_memory) - SESSION_MEMORY_MAX]
-    return rid
-
-
-def memory_session_list() -> List[Dict[str, Any]]:
-    """Los recuerdos de esta sesion, del mas nuevo al mas viejo."""
-    with _session_lock:
-        return list(reversed(_session_memory))
-
-
-def memory_session_clear() -> int:
-    """Vacia los recuerdos de la sesion. Devuelve cuantos habia."""
-    global _session_next_id
-    with _session_lock:
-        n = len(_session_memory)
-        _session_memory.clear()
-        _session_next_id = 1
-        return n
-
-
-def memory_session_borrar(id_: int) -> bool:
-    """Borra un recuerdo concreto de la sesion."""
-    with _session_lock:
-        for i, e in enumerate(_session_memory):
-            if int(e.get("id", -1)) == int(id_):
-                del _session_memory[i]
-                return True
-    return False
-
-
-def memory_session_recall(consulta: str, k: int = 5) -> List[Dict[str, Any]]:
-    """Busca en los recuerdos de la sesion por palabras.
-
-    No usa FTS: la lista es corta, y asi funciona aunque la memoria
-    persistente este apagada.
-    """
-    palabras = [p for p in str(consulta or "").lower().split() if len(p) > 2]
-    if not palabras:
-        return []
-    with _session_lock:
-        candidatos = list(reversed(_session_memory))
-    hits: List[Dict[str, Any]] = []
-    for e in candidatos:
-        texto = str(e.get("texto", "")).lower()
-        puntos = sum(1 for p in palabras if p in texto)
-        if puntos:
-            copia = dict(e)
-            copia["bm25"] = -float(puntos)
-            copia["sesion"] = True
-            hits.append(copia)
-    return hits[: max(1, int(k))]
+# Los recuerdos de sesión (memory_session_*) viven ahora en memoria_sesion.py
+# (Fase 2), importados arriba. Aquí se usan tal cual.
 
 
 # ─── Alta manual e importacion ───────────────────────────────────────────────

@@ -32,7 +32,6 @@
   },
   "aria_va_core.py": {
    "previos": [
-    "4428495ff840a854d8e6d33f13c4a5492363ffad2a773decde463e50eac10887",
     "ccdfc2778e8a85a2c6c9a05670dd8058a76a54f98a0bce26fb07c1b33a6cba9e",
     "33b1040d6daf017eedd470a323b1e824f370b4257bd4cfa945a54cde887ce624",
     "1945a1aeb7d80da041b1903ca6d57e8d033af25807e970b33f877cdb7355ebbf",
@@ -51,9 +50,10 @@
     "49002c6aa3e50c5a1c75b07e328c3b0d8ce1d2d16ed3d31615336fe3b4b20bac",
     "350a869aa76780f8aae1da5bbecb269746d967573a7effe0b1baa5cfd5712c41",
     "3b2b7367277b500e965a6ecf3256a438fc3ba0a6e5e931937849e3faccaa5648",
-    "00b929be5407bc287e48032d18f9703e07b05806024c8adca078d1df9008f7ac"
+    "00b929be5407bc287e48032d18f9703e07b05806024c8adca078d1df9008f7ac",
+    "424e04b7bc21e612174b60404b9494b06470aa5cce7ab93014bd1a4a2c15aafe"
    ],
-   "sha256": "424e04b7bc21e612174b60404b9494b06470aa5cce7ab93014bd1a4a2c15aafe"
+   "sha256": "3e5326c5b89a683a983b8101d3ca7ca1d25c6c8610af41ebf5b089087f55c8dc"
   },
   "arranque_pc.py": {
    "previos": [
@@ -289,6 +289,10 @@
   "memoria_io.py": {
    "previos": [],
    "sha256": "3269e95a3cf4a966536b9db02fa1c7d157820a907d84af768f8ae5c116981787"
+  },
+  "memoria_sesion.py": {
+   "previos": [],
+   "sha256": "49bdb3425fc9afd1b3b47bf3b787c2e8bc8617812edcf08735709f568109c13b"
   },
   "memoria_sync.py": {
    "previos": [],

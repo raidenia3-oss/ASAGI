@@ -10,6 +10,10 @@
    ],
    "sha256": "793c5526185e10d0064d967fd7c49c09fd478f9e8a707e368f8e6d1ca27ff908"
   },
+  "aprendizaje.py": {
+   "previos": [],
+   "sha256": "fb2c0f2611fbbfdbddf492a0f7e0e49c83b40974ac0afc5a95c0d91b92bfcbd8"
+  },
   "aria_actualizador.py": {
    "previos": [],
    "sha256": "c77115bdeed9782f8288428e1eec593a448d6ecac7bd43566b4c4d5f16880149"
@@ -91,6 +95,10 @@
    ],
    "sha256": "7762c2bb58122e089f2030788f169acb231722313df5eeb5b4a397ace0797ea0"
   },
+  "certeza.py": {
+   "previos": [],
+   "sha256": "26265289a652d7c2e26a67c27d17a850f48748317ec3b5f1af99722166bb0e80"
+  },
   "claude_pc.py": {
    "previos": [],
    "sha256": "9722c73078bb8ffc72b5499fcefe4a7926ccb4688f33cd1e7486d9791d87fc22"
@@ -134,6 +142,18 @@
   "conversacion.py": {
    "previos": [],
    "sha256": "35d723e457bdd51c6209e02593848cb095e5e584119bfce2e16b3250b8a742df"
+  },
+  "conversation_continuity.py": {
+   "previos": [],
+   "sha256": "c39706674dbac0301a04639eb11d76a3e780eafcc21c27d2475a6a159dbdcfc7"
+  },
+  "conversation_quality.py": {
+   "previos": [],
+   "sha256": "0c9d319ec917f590b0c41a47a1072cc0c842e6e494d6c6af96efd3c6842e54c4"
+  },
+  "conversation_starters.py": {
+   "previos": [],
+   "sha256": "bb65ccd8693836327a609267caf4fd96c9c6b9c628f42574b1c19367847a38ad"
   },
   "cookies_pc.py": {
    "previos": [
@@ -190,6 +210,10 @@
    "previos": [],
    "sha256": "58c3d614bb4c18bd204fa297218e60040082509c5c08f0383503baf44b9eed52"
   },
+  "engagement_loop.py": {
+   "previos": [],
+   "sha256": "1f42682efc4da8db3cf7926c6a2a48038868fcfbf0e638074cbc89170ebf6a7a"
+  },
   "engine_router.py": {
    "previos": [],
    "sha256": "60fe7433a879112d5bd04424ce7a4cd05bbc0c8a855831d0c5aefee18f5ad9f5"
@@ -221,6 +245,10 @@
   "escucha_resumen.py": {
    "previos": [],
    "sha256": "04c7e081e7e46f777669f197930730dfa682d26ab468326544f070489a721f85"
+  },
+  "experiencia.py": {
+   "previos": [],
+   "sha256": "b55f5f7509118431993673d0974fefc7e24f36d8b0230063b7136a2297bc7656"
   },
   "extras_pc.py": {
    "previos": [
@@ -306,6 +334,10 @@
    ],
    "sha256": "3535024c0ce6fbf722eb77a36b04e8405b966685abc53c1bc6a41449eb844865"
   },
+  "language_style.py": {
+   "previos": [],
+   "sha256": "60bc1ce70ed2fce2eed6df97889b16482a14dc095c7b03cdd628eeab134e2e87"
+  },
   "limpieza_pc.py": {
    "previos": [],
    "sha256": "2ba6edaf65455a1046f8ef5b624dd73403bc0213ff1f8afc2e015e0d758b5501"
@@ -321,6 +353,10 @@
   "marioneta.py": {
    "previos": [],
    "sha256": "288d93850833bc885bc66813bc6692e9e6910a5c1d17d374d95d72d3170191f5"
+  },
+  "mejora.py": {
+   "previos": [],
+   "sha256": "b1db33415a7a6ec5de88a707bfae86121fd1d88c35fcbd44ffcb50e3500c6771"
   },
   "memoria_io.py": {
    "previos": [],
@@ -400,6 +436,10 @@
    ],
    "sha256": "904dc3078d548d70ad4a5cf556552066ac70a66abe5551420b38990c0a8911b0"
   },
+  "nucleo.py": {
+   "previos": [],
+   "sha256": "3e20f50e7dd6fc8fec7721a7bfb9d90ec0ab6b778464510fa0ea5d71e2c826a3"
+  },
   "openverse_pc.py": {
    "previos": [],
    "sha256": "6e71ccc1bf133d431dd4ef964b07cc0cf01e34eeb263894ba42dbfb1744d9aab"
@@ -444,9 +484,25 @@
    "previos": [],
    "sha256": "0a6c5ba667b97fe1475611a176af1e0f7c00ac77da2dc7e81d82c0fb221d5c6b"
   },
+  "personalization_engine.py": {
+   "previos": [],
+   "sha256": "7f0a6ad9942779607923acdec5cb69b8f249acdeecc5afc5b46e985b3df7faae"
+  },
   "planner.py": {
    "previos": [],
    "sha256": "8686cbfb8bea23f7b7d6ce4c9140d1b53d936fc4e7088bd67d3ff8db92cdda17"
+  },
+  "presence.py": {
+   "previos": [],
+   "sha256": "159ed7e5366cee547123d97ecdfb9fedcd0841c7cb52945df59c0e285205799b"
+  },
+  "presencia.py": {
+   "previos": [],
+   "sha256": "23ba2b3b7de456b855398b764d13ad988bad2c59e0b1db3cc6875ef7e6363eba"
+  },
+  "proactive_nudges.py": {
+   "previos": [],
+   "sha256": "618aeeab7c5a4695210c31e536b778ff1734309d107176e9f2246b1d34ba59ed"
   },
   "publicar_web.py": {
    "previos": [],

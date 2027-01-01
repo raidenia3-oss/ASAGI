@@ -445,7 +445,18 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   globalThis.localStorage = { getItem: () => '[]', setItem: () => { throw new Error('QuotaExceeded'); } };
   const r = LE.ejecutar(LE.parsear('para leer después https://x.org/c'));
   globalThis.localStorage = prev;
-  ok(/No pude guardar/.test(r.texto) && !/Guardado/.test(r.texto), 'lectura: si no se puede guardar, no dice «guardado»'); }
+  ok(/No pude guardar/.test(r.texto) && !/Guardado/.test(r.texto), 'lectura: si no se puede guardar, no dice «guardado»');
+  // muchos «)» seguidos: rápido (antes re-dividía la URL en cada vuelta)
+  const t1 = Date.now(), largo = LE.parsear('para leer después https://x.org/a' + ')'.repeat(20000));
+  ok(largo.url === 'https://x.org/a' && Date.now() - t1 < 500, 'lectura: muchos paréntesis sin demora');
+  // «%» suelto en la consulta: el escudo lanza URIError al limpiarla; ahora se guarda igual sin romper
+  const prevW = globalThis.window, prevL = globalThis.localStorage;
+  globalThis.window = {}; require('../escudo.js');
+  if (!globalThis.window.AsagiEscudo) globalThis.window.AsagiEscudo = require('../escudo.js');
+  let mem = '[]'; globalThis.localStorage = { getItem: () => mem, setItem: (k, v) => { mem = v; } };
+  let rr; try { rr = LE.ejecutar(LE.parsear('para leer después https://example.com/?%=x')); } catch (e) { rr = { texto: 'EXC ' + e.message }; }
+  globalThis.window = prevW; globalThis.localStorage = prevL;
+  ok(/Guardado/.test(rr.texto) && /%=x/.test(mem), 'lectura: «%» suelto en el enlace no rompe el guardado'); }
 // «hola» ya no se lo traga el sistema de intenciones (antes quedaba sin respuesta)
 { const src = require('fs').readFileSync(new URL('../intenciones-registro.js', import.meta.url), 'utf8');
   ok(!/reg\('SinCerebro'/.test(src), 'intenciones: SinCerebro no se registra (se tragaba la charla)'); }

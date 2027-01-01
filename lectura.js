@@ -9,12 +9,14 @@ function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace
 // La puntuación final se quita, pero un «)» se queda si cierra un «(» del enlace (Wikipedia: …/Python_(lenguaje)).
 function urlDe(t) {
   var m = String(t || '').match(/https?:\/\/[^\s<>"'«»]+/); if (!m) return '';
-  var u = m[0], c;
-  while ((c = u.slice(-1)) && /[).,;:]/.test(c)) {
-    if (c === ')' && (u.split('(').length - 1) >= (u.split(')').length - 1)) break;
-    u = u.slice(0, -1);
+  var u = m[0], i, abre = 0, cierra = 0;
+  for (i = 0; i < u.length; i++) { if (u[i] === '(') abre++; else if (u[i] === ')') cierra++; }   // se cuenta una sola vez
+  i = u.length;
+  while (i && /[).,;:]/.test(u[i - 1])) {
+    if (u[i - 1] === ')') { if (abre >= cierra) break; cierra--; }
+    i--;
   }
-  return u;
+  return u.slice(0, i);
 }
 function esYouTube(u) { return /^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/|youtu\.be\/)/i.test(u); }
 
@@ -83,8 +85,10 @@ function recien() { return Date.now() - vista < 10 * 60000; }
 function analizar(u) {
   var E = typeof window !== 'undefined' && window.AsagiEscudo;
   if (!E || !E.analizarUrl) return { nivel: 'ok', url: u };
-  var r = E.analizarUrl(u) || {};
-  return { nivel: r.nivel || 'ok', motivo: (r.motivos || [])[0] || '', url: E.limpiarUrl ? E.limpiarUrl(u) : u };
+  var r = E.analizarUrl(u) || {}, limpia = u;
+  // limpiarUrl decodifica la consulta: un «%» suelto (…/?%=x) lanza URIError. Se guarda tal cual en vez de romper.
+  try { if (E.limpiarUrl) limpia = E.limpiarUrl(u); } catch (e) {}
+  return { nivel: r.nivel || 'ok', motivo: (r.motivos || [])[0] || '', url: limpia };
 }
 // Ejecuta en la app: devuelve { texto, url? }; si trae url, app.js pide «resume este enlace …».
 function ejecutar(c) {

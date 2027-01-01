@@ -1,18 +1,6 @@
-// Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema.
-function horaCorta(d) {
-  d = d || new Date();
-  const h = d.getHours() % 12 || 12, m = d.getMinutes();
-  return h + ':' + (m < 10 ? '0' : '') + m + (d.getHours() < 12 ? ' a. m.' : ' p. m.');
-}
+// horaCorta() y uid() viven ahora en formato.js (Fase 2: partir app.js). Se cargan
+// como globales ANTES que app.js en index.html, así que aquí se usan tal cual.
 const STORAGE_KEY = 'asagi-state-v2';
-
-// Identificador estable aunque crypto.randomUUID no exista (contexto no seguro).
-function uid() {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID();
-  }
-  return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-}
 
 const defaultState = {
   activeSection: 'launcher',

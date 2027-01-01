@@ -824,6 +824,14 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   r = PR.aplicar(r.lista, PR.parsear('cumplí ir a Cusco'), mitad); ok(r.lista[1].hecho && /todos los de 2027/.test(r.texto), 'propósitos: cumplir sin número');
   r = PR.aplicar(r.lista, PR.parsear('borra el propósito de cusco'), mitad); ok(r.lista.length === 1, 'propósitos: borrar');
   ok(/Aún no tienes/.test(PR.aplicar([], { tipo: 'ver' }, fin).texto), 'propósitos: vacío'); }
+// conectores: catálogo-espejo + contrato de enlace (ASAGI pide a ARIA usar el conector)
+{ const CX = R('conectores.js');
+  ok(CX.capacidadDe('hazme un reel de anime') === 'video' && CX.capacidadDe('investiga tendencias') === 'investigar' && CX.capacidadDe('revisa este link sospechoso') === 'seguridad', 'conectores: detecta la capacidad pedida');
+  ok(CX.esGratis('cerebro') === true && CX.esGratis('investigar') === true && CX.esGratis('video') === false, 'conectores: marca qué es gratis y qué gasta');
+  ok(CX.avisoCosto('video') && /OK antes/.test(CX.avisoCosto('video')) && CX.avisoCosto('cerebro') === null, 'conectores: avisa antes de gastar (regla 9)');
+  const p = CX.pedido('video', 'reel', { tema: 'anime' });
+  ok(p.tipo === 'conector' && p.capacidad === 'video' && p.datos.tema === 'anime', 'conectores: arma el pedido al enlace');
+  ok(CX.viaEnlace(null, 'video', 'reel') === null, 'conectores: sin enlace no pide nada'); }
 
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

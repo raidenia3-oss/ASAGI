@@ -103,6 +103,10 @@
    ],
    "sha256": "b855969227b7587a003469a07bca1786fa8a2412100952ee9209b6f63b991e1a"
   },
+  "coherencia.py": {
+   "previos": [],
+   "sha256": "5afe495ec68186caf71bd41fd2dcc29ec58af3a481b1a9f100d9d219eece79db"
+  },
   "componentes.py": {
    "previos": [
     "265bbcbc7fb95349b34b2b75c9ee80f8031ef39930c12e9aaf7f9ab829ad3d52"
@@ -122,6 +126,14 @@
     "b49cd0c179184548618e8a32b016001e6fa15200657ce82e84a97b2694efba79"
    ],
    "sha256": "22edbd5f95ddb9a79d2553ccae022edca0d2537abe8da11dd09eebf8587ea74a"
+  },
+  "conocimiento.py": {
+   "previos": [],
+   "sha256": "25bfc9b643ce7f5f845d538a5785b4ecee5929042ea473e12067fdc43bf01751"
+  },
+  "conversacion.py": {
+   "previos": [],
+   "sha256": "35d723e457bdd51c6209e02593848cb095e5e584119bfce2e16b3250b8a742df"
   },
   "cookies_pc.py": {
    "previos": [
@@ -173,6 +185,10 @@
     "eb0052cf8499fdadde3060d3c480a82d218111e8647c01b49d05a52049c64a6b"
    ],
    "sha256": "9119d0bf8451f28e823bfab78e110120d85630944dab15c7daae0ca2b08eb20f"
+  },
+  "emotion_engine.py": {
+   "previos": [],
+   "sha256": "58c3d614bb4c18bd204fa297218e60040082509c5c08f0383503baf44b9eed52"
   },
   "engine_router.py": {
    "previos": [],
@@ -246,6 +262,10 @@
    "previos": [],
    "sha256": "78ef98fd39feb1bda8af1a06c150283347a8e747a78554fff4deb5c3edc87a39"
   },
+  "inner_thoughts.py": {
+   "previos": [],
+   "sha256": "5c3c6eff81c2e77815731e89b78cacd070bc7aa2270190cbcae4c18e2c835aa9"
+  },
   "intent_router.py": {
    "previos": [],
    "sha256": "07333d0e23a45d1b9e4e55e04560dbc95e74aa196c3ee3f859daa474ce2afddf"
@@ -253,6 +273,10 @@
   "interprete_aria.py": {
    "previos": [],
    "sha256": "50ee00f7b64d1665b696ea2344fb4fbfe1a8c7d1ed6295b8313b6f137e6fa495"
+  },
+  "investigacion.py": {
+   "previos": [],
+   "sha256": "dbb1638a1fc1b67c599821f2ab538fae4397a4eae275a4e0197a93400859f049"
   },
   "kaggle_gpu.py": {
    "previos": [],
@@ -322,6 +346,10 @@
    "previos": [],
    "sha256": "7acc2e5f368cc2ed6784c5fd1571206e252e41699ace308eaae3c899d3881456"
   },
+  "memory_triggers.py": {
+   "previos": [],
+   "sha256": "ddfe0073a82b93f4ad883adbf1ab519f6cc0483fb058f8e34daa1697d68f4042"
+  },
   "modos.py": {
    "previos": [],
    "sha256": "8088cb27f3ff1981455703a1ac06d3814646baa3941f1b71acd7d521902ba832"
@@ -360,6 +388,10 @@
   "notas_rag.py": {
    "previos": [],
    "sha256": "75ebab574cd018e56929cb1b6f2b7d9a4d915f6232f15df2f2c2b0f95017ede9"
+  },
+  "noticias.py": {
+   "previos": [],
+   "sha256": "0f00b303cb457dfbb1529cebfa2e7e562ac86247e89efd662a33af056c05c7cc"
   },
   "nube_gateway.py": {
    "previos": [
@@ -438,6 +470,10 @@
    "previos": [],
    "sha256": "5f87e6bba4401271aadc86f96456dfbb56a543fc39aca638016a9dadfc7bd708"
   },
+  "reflective_memory.py": {
+   "previos": [],
+   "sha256": "5e0c8bbadcac39fb90957d87044ee59c795b6e07a5f24025cf5f290322f66cc2"
+  },
   "reintentar.py": {
    "previos": [],
    "sha256": "2cea5b18e990bb0b78550da73c2f5e701ff1895d5e30c4e9acad33aa1a68da12"
@@ -451,6 +487,10 @@
     "e20ad0c550ac0860887ed85e72ccf2566c9b32eec00e834f6d053f711c375ec5"
    ],
    "sha256": "b8bcf7711c8e73c42bab014bbd9b880d910e1d2b42d06927bd0c3acc080bce4f"
+  },
+  "self_learning.py": {
+   "previos": [],
+   "sha256": "174c54f4e3e743a64e2d6b6286c72cd9163daa33169f524839fd1a65532138d4"
   },
   "sesiones.py": {
    "previos": [],
@@ -552,6 +592,10 @@
    "previos": [],
    "sha256": "163490d909bc39439f9a291b38dd33476fbbecd1bbc88faccf1edc5a5a6f3505"
   },
+  "voice_enhanced.py": {
+   "previos": [],
+   "sha256": "ddcd7e4df36c5abb8983384cabe0db1352dd28a58b14578a2b67fa4df28463c4"
+  },
   "voz_id.py": {
    "previos": [],
    "sha256": "6e13d05783ec691bfa1c7ddba26853484552eb3066275860445356938e7d9829"
@@ -583,6 +627,18 @@
     "8b05b7dcdf3778d1ebec5a7bc02c5f6b73cfee804c4f31a2b549cd89158fbcf7"
    ],
    "sha256": "cef1ca6704d6a36995956cb102d9b2b3e5d56940172f3de8fd8a187b009b89ee"
+  },
+  "youtube_enhanced.py": {
+   "previos": [],
+   "sha256": "eb688311f196ff24c7b02b9da77228db4a9efa1539f04d66482c20c96fa640d3"
+  },
+  "youtube_enhanced_v2.py": {
+   "previos": [],
+   "sha256": "4a0b37327f79e34c3fe0897f45f1bed487792b065ea3c29e8282105537b5f9c6"
+  },
+  "youtube_transcripts_tool.py": {
+   "previos": [],
+   "sha256": "5c7ab907f32693d210336fa6c4768490242bab7fce5d47fb0b7b10d948f163ed"
   }
  },
  "version": 1

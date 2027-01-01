@@ -555,15 +555,7 @@ function createBotReply(messageText) {
 }
 
 // Lo que se lee en voz alta: sin emojis, markdown ni enlaces; símbolos dichos como palabras.
-function paraVoz(t) {
-  return String(t || '')
-    .replace(/https?:\/\/\S+/g, 'el enlace')
-    .replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '')
-    .replace(/[*#_`|•]+/g, '').replace(/«|»/g, '')
-    .replace(/S\/\s?(\d+(?:[.,]\d+)?)/g, '$1 soles').replace(/\s·\s/g, ', ').replace(/(\d)\s?°C?/g, '$1 grados').replace(/(\d)\s?%/g, '$1 por ciento')
-    .replace(/\s+/g, ' ').trim();
-}
-window._asagiParaVoz = paraVoz;
+// paraVoz() vive ahora en formato.js (Fase 2), como global; aquí se usa tal cual.
 
 // Mensajes de avance («📖 Leyendo 2/6…»): si el último mensaje ya es de avance, se reemplaza en vez de apilar.
 function progresoBot(text) {

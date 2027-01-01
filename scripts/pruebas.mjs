@@ -818,7 +818,9 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(F.horaCorta(new Date(2027,0,1,22,49)) === '10:49 p. m.', 'formato: horaCorta 12h pm');
   ok(F.horaCorta(new Date(2027,0,1,0,5)) === '12:05 a. m.', 'formato: medianoche = 12 a. m.');
   ok(F.horaCorta(new Date(2027,0,1,9,0)) === '9:00 a. m.', 'formato: am sin cero a la izquierda en la hora');
-  ok(typeof F.uid() === 'string' && F.uid() !== F.uid(), 'formato: uid únicos'); }
+  ok(typeof F.uid() === 'string' && F.uid() !== F.uid(), 'formato: uid únicos');
+  ok(F.paraVoz('Mira https://x.com 😀 **hola** S/ 20') === 'Mira el enlace hola 20 soles', 'formato: paraVoz limpia enlace/emoji/markdown y expande soles');
+  ok(F.paraVoz('30°C y 50%') === '30 grados y 50 por ciento', 'formato: paraVoz expande unidades'); }
 
 // estructura: todo módulo JS nuevo debe estar en index.html y en el APP_SHELL de sw.js
 { const { revisarEstructura } = await import('./estructura.mjs');

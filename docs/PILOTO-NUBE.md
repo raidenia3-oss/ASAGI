@@ -46,12 +46,39 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 <!-- BITACORA (lo nuevo va arriba; el runner inserta aquí) -->
 
+### 2027-01-01 07:07 UTC (2027-01-01 02:07 Lima) · ✅ sano · 6360b12
+- Pruebas: OK — ✓ 352/352 pruebas
+- Web: Archivos: 152
+- Manifest ARIA: OK
+- Cola → nube: 0 · para Kilo (pc/android/gpu): 3
+  - Para el piloto: (ninguna)
+
+### 2026-12-31 19:57 UTC (2026-12-31 14:57 Lima) · ✅ sano · cc0e6c7
+- Pruebas: OK — ✓ 347/347 pruebas
+- Web: Archivos: 151
+- Manifest ARIA: OK
+- Cola → nube: 0 · para Kilo (pc/android/gpu): 3
+  - Para el piloto: (ninguna)
+
+
+### 2026-12-31 06:39 UTC (2026-12-31 01:39 Lima) · ✅ sano · a208ff9
+- Pruebas: OK — ✓ 347/347 pruebas
+- Web: Archivos: 151
+- Manifest ARIA: OK
+- Cola → nube: 0 · para Kilo (pc/android/gpu): 3
+  - Para el piloto: (ninguna)
+
+
+
 ### 2026-12-30 19:40 UTC (2026-12-30 14:40 Lima) · ✅ sano · 3dd13fb
 - Pruebas: OK — ✓ 337/337 pruebas
 - Web: Archivos: 149
 - Manifest ARIA: OK
 - Cola → nube: 0 · para Kilo (pc/android/gpu): 4
   - Para el piloto: (ninguna)
+
+
+
 
 ### 2026-12-30 06:43 UTC (2026-12-30 01:43 Lima) · ✅ sano · 8c694a7
 - Pruebas: OK — ✓ 337/337 pruebas
@@ -61,12 +88,18 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
   - Para el piloto: (ninguna)
 
 
+
+
+
 ### 2026-12-29 20:05 UTC (2026-12-29 15:05 Lima) · ✅ sano · 0c77bc9
 - Pruebas: OK — ✓ 337/337 pruebas
 - Web: Archivos: 149
 - Manifest ARIA: OK
 - Cola → nube: 0 · para Kilo (pc/android/gpu): 4
   - Para el piloto: (ninguna)
+
+
+
 
 
 
@@ -80,12 +113,18 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
+
+
 ### 2026-12-29 03:56 UTC (2026-12-28 22:56 Lima) · ✅ sano · 8accc7c
 - Pruebas: OK — ✓ 334/334 pruebas
 - Web: Archivos: 149
 - Manifest ARIA: OK
 - Cola → nube: 0 · para Kilo (pc/android/gpu): 4
   - Para el piloto: (ninguna)
+
+
+
 
 
 
@@ -103,12 +142,18 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
+
+
 ### 2026-12-28 06:51 UTC (2026-12-28 01:51 Lima) · ✅ sano · cdb7b84
 - Pruebas: OK — ✓ 329/329 pruebas
 - Web: Archivos: 148
 - Manifest ARIA: OK
 - Cola → nube: 1 · para Kilo (pc/android/gpu): 4
   - Para el piloto: senal-utilidad.md
+
+
+
 
 
 
@@ -130,12 +175,18 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
+
+
 ### 2026-12-27 13:30 UTC (2026-12-27 08:30 Lima) · ✅ sano · f6a9939
 - Pruebas: OK — ✓ 329/329 pruebas
 - Web: Archivos: 148
 - Manifest ARIA: OK
 - Cola → nube: 1 · para Kilo (pc/android/gpu): 4
   - Para el piloto: senal-utilidad.md
+
+
+
 
 
 
@@ -161,12 +212,18 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
+
+
 ### 2026-12-27 02:28 UTC (2026-12-26 21:28 Lima) · ✅ sano · 97e40b1
 - Pruebas: OK — ✓ 329/329 pruebas
 - Web: Archivos: 148
 - Manifest ARIA: OK
 - Cola → nube: 1 · para Kilo (pc/android/gpu): 4
   - Para el piloto: senal-utilidad.md
+
+
+
 
 
 
@@ -196,12 +253,18 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
+
+
 ### 2026-12-27 01:50 UTC (2026-12-26 20:50 Lima) · ✅ sano · 134f229
 - Pruebas: OK — ✓ 315/315 pruebas
 - Web: Archivos: 146
 - Manifest ARIA: OK
 - Cola → nube: 0 · para Kilo (pc/android/gpu): 4
   - Para el piloto: (ninguna)
+
+
+
 
 
 
@@ -235,12 +298,18 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
+
+
 ### 2026-12-27 01:43 UTC (2026-12-26 20:43 Lima) · ✅ sano · bb53223
 - Pruebas: OK — ✓ 305/305 pruebas
 - Web: Archivos: 144
 - Manifest ARIA: OK
 - Cola → nube: 3 · para Kilo (pc/android/gpu): 4
   - Para el piloto: animeverse-articulo-seo.md, feed-ia-asagi.md, memoria-editable.md
+
+
+
 
 
 
@@ -278,6 +347,9 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
 
 
 
+
+
+
 ### 2026-12-26 19:04 UTC (2026-12-26 14:04 Lima) · ✅ sano · 625116b
 - Pruebas: OK — ✓ 302/302 pruebas
 - Web: Archivos: 144
@@ -286,27 +358,6 @@ Sin etiqueta se trata como `pc` (no se toca), por prudencia.
   - Para el piloto: (ninguna)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### 2026-12-26 19:01 UTC (2026-12-26 14:01 Lima) · ✅ sano · be40fb4
-- Pruebas: OK — ✓ 302/302 pruebas
-- Web: Archivos: 144
-- Manifest ARIA: OK
-- Cola → nube: 0 · para Kilo (pc/android/gpu): 4
-  - Para el piloto: (ninguna)
 
 
 

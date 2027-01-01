@@ -152,6 +152,7 @@ const APP_SHELL = [
   './juegos.js',
   './racha.js',
   './recuerdo.js',
+  './deseos.js',
   './assets/vendor/lottie.min.js',
   './assets/anim/pulso.json',
   './app.js',

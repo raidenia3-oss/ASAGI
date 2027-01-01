@@ -813,5 +813,30 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(p.tipo === 'conector' && p.capacidad === 'video' && p.datos.tema === 'anime', 'conectores: arma el pedido al enlace');
   ok(CX.viaEnlace(null, 'video', 'reel') === null, 'conectores: sin enlace no pide nada'); }
 
+// medicinas: tomas diarias, «ya tomé…», qué falta y avisos (idea de Dose/RxDroid)
+{ const MD = R('medicinas.js');
+  ok(JSON.stringify(MD.parsearHoras('8 am y 8 pm')) === '["08:00","20:00"]', 'medicinas: entiende «8 am y 8 pm»');
+  ok(JSON.stringify(MD.parsearHoras('las 8 de la mañana, 2 de la tarde y las 9:30 de la noche')) === '["08:00","14:00","21:30"]', 'medicinas: entiende «de la mañana/tarde/noche»');
+  ok(JSON.stringify(MD.parsearHoras('cada 8 horas desde las 6 am')) === '["06:00","14:00","22:00"]', 'medicinas: «cada 8 horas desde las 6 am»');
+  const c = MD.parsear('medicina losartán a las 8 am y 8 pm');
+  ok(c && c.accion === 'agregar' && c.nombre === 'losartán' && c.horas.length === 2, 'medicinas: anota «medicina losartán a las 8 am y 8 pm»');
+  ok(MD.parsear('tomo la pastilla de la presión a las 9 am').nombre === 'pastilla de la presión', 'medicinas: «tomo la pastilla de… a las 9 am»');
+  ok(MD.parsear('tomo el bus a las 7 am') === null, 'medicinas: «tomo el bus a las 7» no es medicina');
+  ok(MD.parsear('mis medicinas').accion === 'lista' && MD.parsear('¿ya tomé mis pastillas?').accion === 'lista', 'medicinas: lista y pregunta');
+  const d = MD.vacio(), a8 = new Date(2027, 0, 1, 8, 20);
+  ok(/Anotado: Losartán/.test(MD.ejecutar(d, c, a8)) && d.meds.length === 1, 'medicinas: guarda la medicina');
+  ok(MD.porAvisar(d, a8).length === 1 && MD.porAvisar(d, new Date(2027, 0, 1, 7, 0)).length === 0, 'medicinas: avisa solo cuando llega la hora');
+  ok(/8:00 a\. m\. marcada/.test(MD.ejecutar(d, MD.parsear('ya tomé losartán'), a8)), 'medicinas: «ya tomé losartán» marca la toma más cercana');
+  ok(MD.porAvisar(d, a8).length === 0 && MD.faltanHoy(d, a8).join() === 'Losartán 8:00 p. m.', 'medicinas: ya tomada no avisa y falta la de la noche');
+  ok(MD.ejecutar(d, MD.parsear('ya tomé agua'), a8) === null, 'medicinas: «ya tomé agua» sigue al resto del chat');
+  ok(MD.programables(d).length === 2 && MD.programables(d)[0].schedule.on.hour === 8, 'medicinas: aviso nativo diario por cada hora');
+  ok(/ya no te aviso de Losartán/.test(MD.ejecutar(d, MD.parsear('ya no tomo losartán'), a8)) && !d.meds.length, 'medicinas: «ya no tomo…» la borra'); }
+
+// resumen del día: «buenas noches» ya no dice «sin pendientes» si hay cosas para mañana
+{ const RDn = require('../resumen-dia.js');
+  const t = RDn.armar(new Date(2027, 0, 1, 22), 'noche', { pendientes: [], manana: [{ texto: 'comprar pan', hora: '5:00 p. m.' }], medicinas: ['Losartán 8:00 p. m.'] });
+  ok(/Hoy ya no queda nada/.test(t) && /Mañana \(1\): comprar pan \(5:00 p\. m\.\)/.test(t) && !/Sin pendientes/.test(t), 'resumen: de noche avisa lo de mañana');
+  ok(/Te falta tomar: Losartán/.test(t), 'resumen: recuerda la medicina que falta'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

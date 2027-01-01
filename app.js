@@ -1,18 +1,6 @@
-// Hora en 12 h ("10:49 p. m."), igual que el reloj del celular, sin depender del idioma del sistema.
-function horaCorta(d) {
-  d = d || new Date();
-  const h = d.getHours() % 12 || 12, m = d.getMinutes();
-  return h + ':' + (m < 10 ? '0' : '') + m + (d.getHours() < 12 ? ' a. m.' : ' p. m.');
-}
+// horaCorta() y uid() viven ahora en formato.js (Fase 2: partir app.js). Se cargan
+// como globales ANTES que app.js en index.html, así que aquí se usan tal cual.
 const STORAGE_KEY = 'asagi-state-v2';
-
-// Identificador estable aunque crypto.randomUUID no exista (contexto no seguro).
-function uid() {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID();
-  }
-  return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-}
 
 const defaultState = {
   activeSection: 'launcher',
@@ -571,15 +559,7 @@ function createBotReply(messageText) {
 }
 
 // Lo que se lee en voz alta: sin emojis, markdown ni enlaces; símbolos dichos como palabras.
-function paraVoz(t) {
-  return String(t || '')
-    .replace(/https?:\/\/\S+/g, 'el enlace')
-    .replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '')
-    .replace(/[*#_`|•]+/g, '').replace(/«|»/g, '')
-    .replace(/S\/\s?(\d+(?:[.,]\d+)?)/g, '$1 soles').replace(/\s·\s/g, ', ').replace(/(\d)\s?°C?/g, '$1 grados').replace(/(\d)\s?%/g, '$1 por ciento')
-    .replace(/\s+/g, ' ').trim();
-}
-window._asagiParaVoz = paraVoz;
+// paraVoz() vive ahora en formato.js (Fase 2), como global; aquí se usa tal cual.
 
 // Mensajes de avance («📖 Leyendo 2/6…»): si el último mensaje ya es de avance, se reemplaza en vez de apilar.
 function progresoBot(text) {

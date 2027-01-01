@@ -818,5 +818,28 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const nube = BR.armarNube({ clavesExtra: 'vercel: vck_abc123' }, {});
   ok(nube && typeof nube.remotoFn === 'function' && nube.hay >= 2, 'cerebro: Nemotron entra con la key de Vercel (sin key nueva)'); }
 
+// conectores: catálogo-espejo + contrato de enlace (ASAGI pide a ARIA usar el conector)
+{ const CX = R('conectores.js');
+  ok(CX.capacidadDe('hazme un reel de anime') === 'video' && CX.capacidadDe('investiga tendencias') === 'investigar' && CX.capacidadDe('revisa este link sospechoso') === 'seguridad', 'conectores: detecta la capacidad pedida');
+  ok(CX.esGratis('cerebro') === true && CX.esGratis('investigar') === true && CX.esGratis('video') === false, 'conectores: marca qué es gratis y qué gasta');
+  ok(CX.avisoCosto('video') && /OK antes/.test(CX.avisoCosto('video')) && CX.avisoCosto('cerebro') === null, 'conectores: avisa antes de gastar (regla 9)');
+  const p = CX.pedido('video', 'reel', { tema: 'anime' });
+  ok(p.tipo === 'conector' && p.capacidad === 'video' && p.datos.tema === 'anime', 'conectores: arma el pedido al enlace');
+  ok(CX.viaEnlace(null, 'video', 'reel') === null, 'conectores: sin enlace no pide nada'); }
+
+// formato.js: helpers extraídos de app.js (Fase 2). Mismo comportamiento.
+{ const F = R('formato.js');
+  ok(F.horaCorta(new Date(2027,0,1,22,49)) === '10:49 p. m.', 'formato: horaCorta 12h pm');
+  ok(F.horaCorta(new Date(2027,0,1,0,5)) === '12:05 a. m.', 'formato: medianoche = 12 a. m.');
+  ok(F.horaCorta(new Date(2027,0,1,9,0)) === '9:00 a. m.', 'formato: am sin cero a la izquierda en la hora');
+  ok(typeof F.uid() === 'string' && F.uid() !== F.uid(), 'formato: uid únicos');
+  ok(F.paraVoz('Mira https://x.com 😀 **hola** S/ 20') === 'Mira el enlace hola 20 soles', 'formato: paraVoz limpia enlace/emoji/markdown y expande soles');
+  ok(F.paraVoz('30°C y 50%') === '30 grados y 50 por ciento', 'formato: paraVoz expande unidades'); }
+
+// estructura: todo módulo JS nuevo debe estar en index.html y en el APP_SHELL de sw.js
+{ const { revisarEstructura } = await import('./estructura.mjs');
+  const { errores } = revisarEstructura();
+  ok(errores.length === 0, 'estructura: módulos JS registrados (' + (errores.join('; ') || 'ok') + ')'); }
+
 console.log((fallos ? '✗ ' : '✓ ') + (total - fallos) + '/' + total + ' pruebas');
 process.exit(fallos ? 1 : 0);

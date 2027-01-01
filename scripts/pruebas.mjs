@@ -829,6 +829,7 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   r = PR.aplicar(viejo, PR.parsear('avancé 1 en leer'), mitad); ok(r.lista[1].valor === 1 && r.lista[0].valor === 2, 'propósitos: el avance va al del año en curso');
   r = PR.aplicar(viejo.slice().reverse(), PR.parsear('borra el propósito de leer'), mitad); ok(r.lista.length === 1 && r.lista[0].anio === 2026, 'propósitos: borrar elige el del año en curso');
   ok(PR.parsear('llevo 2.5 en ahorrar').valor === 2.5 && PR.parsear('llevo 2,5 en ahorrar').valor === 2.5 && PR.medir('ahorrar 5.000 soles').meta === 5000, 'propósitos: decimales y miles');
+  ok(PR.medir('leer 12, libros').meta === 12 && PR.medir('leer 12, libros').unidad === 'libros' && PR.medir('ahorrar 12,5 soles').meta === 12.5, 'propósitos: coma después del número');
   ok(PR.medir('conocer Cienfuegos').meta === 0 && PR.medir('aprender dos idiomas').meta === 2, 'propósitos: palabras que empiezan como número');
   ok(PR.parsear('mi propósito de leer 12 libros').texto === 'leer 12 libros' && PR.parsear('mi propósito de año nuevo es correr').texto === 'correr', 'propósitos: «mi propósito de …»');
   r = PR.aplicar([], PR.parsear('mi propósito para 2028 es aprender japonés'), mitad); ok(r.lista[0].anio === 2028 && /2028/.test(r.texto), 'propósitos: respeta el año que dices');

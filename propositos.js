@@ -21,7 +21,7 @@ function numero(s) { s = String(s || '').replace(',', '.'); var x = parseFloat(s
 
 // «leer 12 libros» -> { meta: 12, unidad: 'libros' }; «ir a Cusco» -> { meta: 0 }
 function medir(texto) {
-  var n = norm(texto), m = n.match(/(?:^|\s)(\d+(?:[.,]\d+)?|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|cien|mil)(?=\s|$)(?:\s+(?:de\s+)?([a-zñ]{2,20}))?/);
+  var n = norm(texto), m = n.match(/(?:^|\s)(\d+(?:[.,]\d+)?|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|cien|mil)(?=[\s,;:]|$)(?:[,;:]?\s+(?:de\s+)?([a-zñ]{2,20}))?/);
   if (!m) return { meta: 0, unidad: '' };
   var v = numero(m[1]);
   // «un viaje», «una casa» sin más número no son metas medibles

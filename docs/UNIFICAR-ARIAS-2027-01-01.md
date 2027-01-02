@@ -33,3 +33,14 @@ Es un cambio que toca lo que corre en tu PC y puede ir para cualquier lado:
   (son sensibles y quizá ni las usas). Al cambiar, ARIA perdería eso hasta portarlo con tu OK.
 
 **Pendiente de tu decisión**, porque cambia la ARIA que usas a diario.
+
+## U3 — EJECUTADO (2027-01-02, opción A)
+Daniel eligió A: la PC pasa a correr ARIA desde el clon del repo (`asagi/aria/`), no desde `ARIA_APP`.
+Hecho, todo reversible:
+- Datos migrados (COPIA, ARIA_APP intacto): `data/` (memorias, DBs, enlace_cfg, claves_ia…) + `.aria_lan_clave` + `.aria_mi_celular.json` → `asagi/aria/`.
+- Modelo NO copiado: el núcleo lo auto-descubre desde `../../ARIA_APP/models/*.gguf`.
+- Arranque probado sin ventana: núcleo del repo **init en 0.24 s**, `[VA] LocalAIBrain listo`, encuentra modelo + enlace + DBs.
+- Autoarranque repuntado al clon: clave de registro HKCU\...\Run "ARIA OS" y `Inicio\aria_main.bat`.
+- Respaldo del valor viejo en `docs/U3_autoarranque_respaldo.txt`; reversión en 1 paso: `docs/REVERTIR_U3.ps1`.
+- `INICIAR_AURA.vbs`/`INICIAR_TODO.ps1` son del ecosistema Termux/Tailscale, NO arrancan ARIA — no se tocaron.
+- PENDIENTE: validar la VENTANA (GUI) del clon — bloqueada por el candado de instancia única mientras corre la ARIA actual; se valida al reiniciar ARIA o en el próximo arranque.

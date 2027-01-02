@@ -28,8 +28,15 @@ function hora12(d) {
 function armar(d, momento, x) {
   var l = [saludo(momento, d.getHours()) + ' · ' + d.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + hora12(d)];
   var pen = x.pendientes || [];
-  if (momento === 'noche') l.push(pen.length ? '📌 Quedan ' + pen.length + ' pendiente(s): ' + pen.slice(0, 3).map(function (p) { return p.texto; }).join(' · ') + '.' : '📌 Sin pendientes: día cerrado.');
+  var man = x.manana || [], manTxt = man.slice(0, 3).map(function (p) { return p.texto + (p.hora ? ' (' + p.hora + ')' : ''); }).join(' · ');
+  if (momento === 'noche') {
+    // «Sin pendientes» a secas confundía si ya había cosas anotadas para mañana: ahora se dicen.
+    l.push(pen.length ? '📌 Quedan ' + pen.length + ' pendiente(s): ' + pen.slice(0, 3).map(function (p) { return p.texto; }).join(' · ') + '.'
+      : man.length ? '📌 Hoy ya no queda nada.' : '📌 Sin pendientes: día cerrado.');
+    if (man.length) l.push('🗓 Mañana (' + man.length + '): ' + manTxt + '.');
+  }
   else l.push(pen.length ? '📌 Para hoy (' + pen.length + '): ' + pen.slice(0, 4).map(function (p) { return p.texto; }).join(' · ') + '.' : '📌 Nada pendiente hoy. Dime «recuérdame…» si algo surge.');
+  if (x.medicinas && x.medicinas.length) { var mt = x.medicinas.slice(0, 3).join(' · '); l.push('💊 Te falta tomar: ' + mt + (/\.$/.test(mt) ? '' : '.')); }
   if (x.clima) l.push(x.clima);
   if (x.menu && momento !== 'noche') l.push('🍲 Hoy toca: ' + x.menu + '.');
   if (x.compras && x.compras.length) l.push('🛒 Por comprar (' + x.compras.length + '): ' + x.compras.slice(0, 4).join(', ') + (x.compras.length > 4 ? '…' : '') + '.');
@@ -50,7 +57,11 @@ async function datos() {
   try {
     var l = JSON.parse(localStorage.getItem('asagi-pendientes') || '[]'), fin = new Date(); fin.setHours(23, 59, 59, 999);
     x.pendientes = (Array.isArray(l) ? l : []).filter(function (p) { return p && !p.hecho && (!p.cuando || p.cuando <= fin.getTime()); });
+    var finM = fin.getTime() + 24 * 3600000;
+    x.manana = (Array.isArray(l) ? l : []).filter(function (p) { return p && !p.hecho && p.cuando && p.cuando > fin.getTime() && p.cuando <= finM; })
+      .sort(function (a, b) { return a.cuando - b.cuando; }).map(function (p) { return { texto: p.texto, hora: hora12(new Date(p.cuando)) }; });
   } catch (e) { x.pendientes = []; }
+  try { var MD = window.AsagiMedicinas; if (MD) x.medicinas = MD.faltanHoy(MD.cargar(), new Date()); } catch (e) {}
   try { var va = parseInt(localStorage.getItem('asagi-aria-visto') || '0', 10); if (va && Date.now() - va < 12 * 60000) x.aria = JSON.parse(localStorage.getItem('asagi-aria-estado') || '{}') || {}; } catch (e) {}
   try { x.ytDespues = (JSON.parse(localStorage.getItem('asagi-yt-despues') || '[]') || []).length; } catch (e) {}
   try { var MN = window.AsagiMenu; if (MN) x.menu = MN.hoyToca(); } catch (e) {}

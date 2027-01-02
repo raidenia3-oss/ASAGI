@@ -1214,6 +1214,13 @@ chatForm.addEventListener('submit', async (event) => {
       if (JG.pendiente()) { const r = JG.responder(text); if (r) { input.value = ''; appendMessage('bot', r); return; } }
     }
   }
+  // Mis medicinas (idea de Dose/RxDroid): «medicina losartán a las 8 am y 8 pm», «ya tomé losartán», «mis medicinas».
+  // Va antes que los pendientes («tengo que tomar…») y solo responde si de verdad es de medicinas.
+  {
+    const MD = window.AsagiMedicinas, c = !reesc && MD && MD.parsear(text);
+    const r = c && MD.hacer(c);
+    if (r) { input.value = ''; appendMessage('bot', r); return; }
+  }
   // Estudia conmigo / Focus Timer (idea de NariYume): «estudia conmigo», «enfoque 25», «pomodoro».
   {
     const EF = window.AsagiEnfoque, c = !reesc && EF && EF.parsear(text);

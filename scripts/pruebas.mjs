@@ -473,6 +473,20 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   const a = MN.aplicar(m, { tipo: 'armar' }, lun).menu;
   ok(Object.keys(a).length === 7 && a.lunes === 'lomo saltado' && new Set(Object.values(a)).size === 7, 'menú: armar llena la semana sin repetir y respeta lo anotado'); }
 
+// Diario de ánimo
+{ const AN = R('animo.js'), D = 86400000, t0 = Date.UTC(2026, 11, 20, 15);
+  const a = AN.parsear('Ánimo 8: dormí bien y fui al gym.');
+  ok(a && a.tipo === 'anotar' && a.v === 8 && a.nota === 'dormí bien y fui al gym', 'ánimo: anota con nota');
+  ok(AN.parsear('hoy estoy en 5').v === 5 && AN.parsear('mi ánimo de hoy es 7/10').v === 7, 'ánimo: otras formas');
+  ok(AN.parsear('ánimo 15').tipo === 'fuera' && AN.parsear('cómo ha estado mi ánimo').tipo === 'resumen' && AN.parsear('borra el último ánimo').tipo === 'deshacer', 'ánimo: fuera/resumen/deshacer');
+  ok(!AN.parsear('estoy cansado') && !AN.parsear('hola') && !AN.parsear('ánimo'), 'ánimo: no roba frases normales');
+  let l = [];
+  [[8, 'gym con amigos'], [9, 'gym y buen sueño'], [4, 'trabajo tarde'], [3, 'trabajo y poco sueño'], [7, '']].forEach(([v, n], i) => { l = AN.registrar(l, v, n, t0 - (14 - i) * D); });
+  [[8, 'gym'], [5, 'trabajo pesado']].forEach(([v, n], i) => { l = AN.registrar(l, v, n, t0 - (2 - i) * D); });
+  const r = AN.resumen(l, t0);
+  ok(/esta semana: 6\.5\/10/.test(r) && /gym/.test(r) && /trabajo/.test(r), 'ánimo: resumen semanal + qué sube/baja');
+  ok(/Aún no anotas/.test(AN.resumen([], t0)) && /Día pesado/.test(AN.respuestaAnotado(l, 2, t0)), 'ánimo: vacío y día bajo'); }
+
 // Todo módulo que app.js usa debe cargarse en index.html (el 22-nov se cayeron brain-router.js, bots.js, bandeja.js… y nadie lo notó)
 { const fs = require('fs'), html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), app = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
   const faltan = fs.readdirSync(new URL('..', import.meta.url)).filter((f) => f.endsWith('.js') && f !== 'app.js' && f !== 'sw.js').filter((f) => {

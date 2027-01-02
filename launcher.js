@@ -6,7 +6,7 @@
 'use strict';
 
 const _MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const _DIAS = ['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab'];
+const _DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
 function _n(x) { return x < 10 ? '0' + x : '' + x; }
 

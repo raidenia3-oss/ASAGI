@@ -32,9 +32,9 @@ function parsear(t) {
   if ((m = n.match(/^(?:que dia (?:cae|es|sera)|cuando (?:cae|es)) (?:el |la )?(navidad|ano nuevo|dia de la madre|dia del padre|fiestas patrias|halloween|san valentin|semana santa|\d{1,2} de [a-z]+)$/))) return { accion: 'falta', que: m[1] };
   // traducir (frases cortas; lo largo lo hace el cerebro): «traduce buenos días al inglés», «cómo se dice gato en japonés», «qué significa thank you»
   var LANG = '(ingles|espanol|castellano|frances|portugues|italiano|aleman|japones|chino|coreano|ruso|quechua)';
-  if ((m = String(t).trim().replace(/[¿?¡!]+/g, '').match(new RegExp('^(?:traduce(?:me)?|traducir)\\s+[«"\']?(.{1,120}?)[»"\']?\\s+(?:al?|en)\\s+' + LANG.replace(/a/g, '[aá]').replace(/e/g, '[eé]') + '$', 'i'))))
+  if ((m = String(t).trim().replace(/[¿?¡!]+/g, '').match(new RegExp('^(?:traduce(?:me)?|traducir)\\s+[«"\']?(.{1,120}?)[»"\']?\\s+(?:al?|en)\\s+' + LANG.replace(/a/g, '[aá]').replace(/e/g, '[eé]').replace('p[aá]nol', 'p[aá][nñ]ol') + '$', 'i'))))
     return { accion: 'traducir', texto: m[1], a: IDIOMA[norm(m[2])] };
-  if ((m = String(t).trim().replace(/[¿?¡!]+/g, '').match(new RegExp('^c[oó]mo se dice\\s+[«"\']?(.{1,80}?)[»"\']?\\s+en\\s+' + LANG.replace(/a/g, '[aá]').replace(/e/g, '[eé]') + '$', 'i'))))
+  if ((m = String(t).trim().replace(/[¿?¡!]+/g, '').match(new RegExp('^c[oó]mo se dice\\s+[«"\']?(.{1,80}?)[»"\']?\\s+en\\s+' + LANG.replace(/a/g, '[aá]').replace(/e/g, '[eé]').replace('p[aá]nol', 'p[aá][nñ]ol') + '$', 'i'))))
     return { accion: 'traducir', texto: m[1], a: IDIOMA[norm(m[2])] };
   if ((m = String(t).trim().replace(/[¿?¡!]+/g, '').match(/^qu[eé] significa\s+[«"']?([a-z' ]{2,60}?)[»"']?(?:\s+en (?:español|espanol|castellano))?$/i)) && /^[a-z' ]+$/i.test(m[1]) && !/\b(?:la|el|los|las|de|del|que|y|mi|tu|un|una|es|ser|estar|vida|amor)\b/i.test(m[1]))
     return { accion: 'traducir', texto: m[1], a: 'es', de: 'en' };

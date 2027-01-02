@@ -59,6 +59,10 @@
    ],
    "sha256": "3ea5ea686cefe28470a76753031e023550440fff5cca3147516ee83fdcf8869e"
   },
+  "aria_version.py": {
+   "previos": [],
+   "sha256": "9b75b773ce94d9f7cd6398697fc16147829bbbb408870201a7b60e1d6c13056e"
+  },
   "arranque_pc.py": {
    "previos": [
     "48d8520ab04378b34f294fd8d98469305a00c90c58c7973f37f9f62a5d0e5865",
@@ -213,6 +217,10 @@
    ],
    "sha256": "55e8b00fa45dc2f063e4fe2a3e9bf05d92169e8e337f2f4cc884cc7ffc6e7d65"
   },
+  "dibujo_iterativo.py": {
+   "previos": [],
+   "sha256": "855e1dfe09b65d471ded843409e2e493fba35a1e8e63a75ad246753e4f093dd7"
+  },
   "dictado_pc.py": {
    "previos": [
     "85c5afc60380be3093c7f4538f98a62d73be5431d9fed0720a74aab99b17fe75",
@@ -250,6 +258,10 @@
   "ensenar.py": {
    "previos": [],
    "sha256": "c342df0c3f7ba428915b44596eb1964ec6c019b989216696ce02f610f3de62a6"
+  },
+  "entrenamiento_adaptativo.py": {
+   "previos": [],
+   "sha256": "a75b738bbb27ca8ff919c641efb1d30e0aa5a4daceefc7d933a97d94039cf00b"
   },
   "entrenamiento_social.py": {
    "previos": [],
@@ -305,6 +317,10 @@
    "previos": [],
    "sha256": "bbbc65e36741b8444dd9391e06d505c2b6435b69cd04d837d0559e20854f6481"
   },
+  "geo_locate.py": {
+   "previos": [],
+   "sha256": "ddd05348d7cd4a1d1b76ecdff81c3731679b175b8673cbc98e6a000ddcebf456"
+  },
   "google_link.py": {
    "previos": [],
    "sha256": "fc4dfd605fd3d1470ccee3deab3ae17b725a9b7cd5455615beda1b53fd1ce343"
@@ -318,6 +334,10 @@
     "f549ab6733c6936bcbeeb24dfbe764900771a7716c975a7bbf80bedca708ca6b"
    ],
    "sha256": "a2c069f35dc468e665c48c3ff96e82978167b1bf7a03c54f9061f7ea93dcd083"
+  },
+  "hud_cyber.py": {
+   "previos": [],
+   "sha256": "6f4c1c6a3674080b4032a664b408df37fa67bb266123ba032ae2f0701b3684f7"
   },
   "informe.py": {
    "previos": [],
@@ -382,6 +402,10 @@
   "mapa.py": {
    "previos": [],
    "sha256": "3426f07e7947a57a2946bccb55d18376f928464d59ab22a36870608bb3ef72ab"
+  },
+  "mapa_mundo.py": {
+   "previos": [],
+   "sha256": "a2deedcb7051aa71bbef02593ed39ed8f02325b28cfa06ddef56fdbc427cdc0d"
   },
   "marioneta.py": {
    "previos": [],
@@ -472,6 +496,10 @@
   "nucleo.py": {
    "previos": [],
    "sha256": "3e20f50e7dd6fc8fec7721a7bfb9d90ec0ab6b778464510fa0ea5d71e2c826a3"
+  },
+  "omnisense.py": {
+   "previos": [],
+   "sha256": "ebf9ed6a372ac34cd3cfe7aa94357405fa5da548138c921e5deb8d08843a48a1"
   },
   "openverse_pc.py": {
    "previos": [],
@@ -570,6 +598,10 @@
   "response_composer.py": {
    "previos": [],
    "sha256": "38508badab7c1ac4f0d8707995890a9b1098244ba682a6e5cde692cd28f44d5b"
+  },
+  "retro_ascii.py": {
+   "previos": [],
+   "sha256": "c36dce34306039ed2e4caaeaa202cb3c80cddd417d7f09bff5d793e1b2160cff"
   },
   "rollercoin_google.py": {
    "previos": [
@@ -701,6 +733,10 @@
    "previos": [],
    "sha256": "ddcd7e4df36c5abb8983384cabe0db1352dd28a58b14578a2b67fa4df28463c4"
   },
+  "voz_edge.py": {
+   "previos": [],
+   "sha256": "22bf3e429c76e49cca959beeb1775c285c19a6aa170fd80d592c310e1a9cdd21"
+  },
   "voz_id.py": {
    "previos": [],
    "sha256": "6e13d05783ec691bfa1c7ddba26853484552eb3066275860445356938e7d9829"
@@ -725,6 +761,14 @@
     "4954bb9b7d86e5778f8bd2caafc2095398e752dec88cbf7a3b3e0827930fd288"
    ],
    "sha256": "e447bd9b0750e1a9fb12e4b27e24fd6ea97ea5e9f180e7dcceee1eb432fd43ea"
+  },
+  "voz_piper.py": {
+   "previos": [],
+   "sha256": "acdabc198707294550dc31f4011b3d940ed9579e1973006626ecae04689b859b"
+  },
+  "wifi_sense.py": {
+   "previos": [],
+   "sha256": "060ffb79fc790bd64f98886cca7082d45a8088ab5f98e0607280236e4ea8f5b1"
   },
   "wiki_pc.py": {
    "previos": [

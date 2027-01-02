@@ -70,6 +70,14 @@
    "previos": [],
    "sha256": "2fd4f4ba0ab00be8567837dd9b5a54365017a4dea32c0f1b548b69e910a2e489"
   },
+  "atomizacion.py": {
+   "previos": [],
+   "sha256": "59d084a135bd588f0016f45ee7236aa146ae54f0d260ea49325909917e50f8ba"
+  },
+  "auditoria.py": {
+   "previos": [],
+   "sha256": "1b4322d0d1e977c89f72a8b5e9aad42a5ee361b67d228a874dd7578e46f8737a"
+  },
   "aura_mem.py": {
    "previos": [
     "7a0b7bd8b65ae249321f143d58d8f7260de91347d3bc2f371e3ced23144d972d"
@@ -78,9 +86,10 @@
   },
   "bitacora.py": {
    "previos": [
-    "06ef20356d3964bdcaf0132b89c45b5d7b64868c6c9d2f84945bd95844a2a39f"
+    "06ef20356d3964bdcaf0132b89c45b5d7b64868c6c9d2f84945bd95844a2a39f",
+    "300feb5da19930d936cea3ec773dd4fc3bc91d4ea63ba7075918a8d0801ef0b5"
    ],
-   "sha256": "300feb5da19930d936cea3ec773dd4fc3bc91d4ea63ba7075918a8d0801ef0b5"
+   "sha256": "8ad827496f779e4d0a9cd93afa49b080883736fa7cd3208d570a1f5bd9d095dd"
   },
   "bots_agenda.py": {
    "previos": [
@@ -95,9 +104,17 @@
    ],
    "sha256": "7762c2bb58122e089f2030788f169acb231722313df5eeb5b4a397ace0797ea0"
   },
+  "brief.py": {
+   "previos": [],
+   "sha256": "cb1176b615835d094a0ade9df254eef284dac436056a9a461e461c53212c5123"
+  },
   "certeza.py": {
    "previos": [],
    "sha256": "26265289a652d7c2e26a67c27d17a850f48748317ec3b5f1af99722166bb0e80"
+  },
+  "cita_sim.py": {
+   "previos": [],
+   "sha256": "7fac5bb2282ae9a15f387c3eaf0173b3b61c4cd285ae9c4ff3f02c94b634d0d7"
   },
   "claude_pc.py": {
    "previos": [],
@@ -111,9 +128,17 @@
    ],
    "sha256": "b855969227b7587a003469a07bca1786fa8a2412100952ee9209b6f63b991e1a"
   },
+  "coder_skill.py": {
+   "previos": [],
+   "sha256": "9e1c3dca4e2daaeb1302a704d99dc02fa2a1eaffd846aedb22db8f47d040fad7"
+  },
   "coherencia.py": {
    "previos": [],
    "sha256": "5afe495ec68186caf71bd41fd2dcc29ec58af3a481b1a9f100d9d219eece79db"
+  },
+  "companion.py": {
+   "previos": [],
+   "sha256": "6b791755c513fe95d6c117975e17d881fec356befdd32955fbaf849c9e24ec7e"
   },
   "componentes.py": {
    "previos": [
@@ -226,6 +251,10 @@
    "previos": [],
    "sha256": "c342df0c3f7ba428915b44596eb1964ec6c019b989216696ce02f610f3de62a6"
   },
+  "entrenamiento_social.py": {
+   "previos": [],
+   "sha256": "3b78304af26e4cc96cfcae4dad4871d099519152a5ace8a765206bd1ac5e436e"
+  },
   "equipo.py": {
    "previos": [
     "3169c8530b57ad9388ed87eb3a0b6aa3482aa4dd26fbdda2f5cf866c3a5bf750"
@@ -271,6 +300,10 @@
   "fondo_foto.py": {
    "previos": [],
    "sha256": "4695a125591f9646ca0af709f6e7dedaf6ee41b654176f8b7d99bbc0cb0b43c9"
+  },
+  "forma.py": {
+   "previos": [],
+   "sha256": "bbbc65e36741b8444dd9391e06d505c2b6435b69cd04d837d0559e20854f6481"
   },
   "google_link.py": {
    "previos": [],
@@ -564,11 +597,27 @@
    "previos": [],
    "sha256": "5f3f4b9e5b5f1df3ca3c1e5e7b3cf5b9ca973c352cddc3a2463d41b50843e54c"
   },
+  "social_rolemodels.py": {
+   "previos": [],
+   "sha256": "9f86113d196b40c609c0d1347c015c48797e3985a3ef4512f41be095bdc8f60a"
+  },
+  "social_sandbox.py": {
+   "previos": [],
+   "sha256": "116992bf15479efedab7adc4c596337bc0394ce65e046a67ec1701f1c80852fb"
+  },
+  "social_skills.py": {
+   "previos": [],
+   "sha256": "131e14dc6baa95e4c8b066980bb422d1350d732a6b64db81b6ce7388db928fde"
+  },
   "taller_web.py": {
    "previos": [
     "148faa84e507d728eb2d7d1f3d24c47ad585ccb1e318280902246931250cc9fc"
    ],
    "sha256": "43c51ae089702d0a9ab11358fbc1243302c5f0fa874e48f818a92a597c21d4fd"
+  },
+  "themes.py": {
+   "previos": [],
+   "sha256": "b28d0c924bc5d63a5c6ff4b03fdb63e2cdab14b4b18a707eda323e559a965419"
   },
   "traductor.py": {
    "previos": [],

@@ -1063,6 +1063,7 @@ button { cursor: pointer; }
   animation: aviso-entra .25s ease-out;
 }
 @keyframes aviso-entra { from { opacity: 0; transform: translate(-50%, -12px); } }
+.aviso-modo:empty { display: none; }
 .aviso-txt { flex: 1 1 auto; color: var(--text); font-size: 14px; }
 .aviso-modo { flex: 0 0 auto; font-size: 11px; color: var(--muted); }
 .aviso-x { flex: 0 0 auto; border: none; background: transparent; color: var(--muted);

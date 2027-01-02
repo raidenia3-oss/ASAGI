@@ -126,6 +126,16 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(E.estafaTexto('Hola mamá, cambié de número, yapéame 200 urgente que estoy en problemas').nivel === 'peligro' && E.estafaTexto('Te llegó un código de verificación por SMS, pásame el código porfa es urgente').nivel === 'peligro' &&
      E.estafaTexto('BCP: Tu tarjeta será bloqueada. Verifica tus datos en bcp-seguro.xyz').nivel === 'peligro' && E.estafaTexto('Te pagamos S/ 50 diarios por dar likes en TikTok, únete al grupo urgente').nivel === 'peligro' && E.estafaTexto('Cobra tu Bono Yape 2026 aquí: bonoyape-peru.xyz y regístrate hoy mismo').nivel === 'peligro' && E.estafaTexto('Mañana almorzamos a la 1, avisa si llegas tarde').nivel === 'ok' &&
      E.parsearTexto('¿esto es estafa? Ganaste un premio, reclama aquí con tus datos').texto.startsWith('Ganaste'), 'escudo: mensajes de estafa');
+  { const CSm = require('../casa.js'); const P = CSm.parsear;
+    ok(P('riego las plantas cada 3 días').cadaDias === 3 && P('recuérdame cambiar las sábanas cada semana').texto === 'cambiar las sábanas' && P('Limpiar el filtro cada 3 meses').cadaDias === 90 && P('cada dos semanas lavo el carro').cadaDias === 14, 'casa: entiende tareas que se repiten');
+    ok(P('medicina losartán cada 8 horas') === null && P('alarma cada día') === null && P('qué hago cada semana') === null && P('qué toca en la casa').accion === 'ver', 'casa: no se mete con medicinas, alarmas ni preguntas');
+    const t0 = new Date(2027, 0, 2, 10).getTime(), t5 = t0 + 5 * 86400000; let L = [];
+    L = CSm.aplicar(L, P('riego las plantas cada 3 días'), t0).lista; L = CSm.aplicar(L, P('limpiar el baño cada semana'), t0).lista;
+    ok(L.length === 2 && CSm.faltan(L[0], t0) === 3 && /ya tocaba hace 2 días/.test(CSm.aplicar(L, { accion: 'ver' }, t5).texto) && CSm.tocanHoy(L, t5)[0] === 'riego las plantas', 'casa: cuándo toca y vencidas');
+    const h = CSm.aplicar(L, P('ya regué las plantas'), t5); ok(h && /hecho/.test(h.texto) && CSm.faltan(h.lista[0], t5) === 3, 'casa: «ya regué las plantas» vuelve a contar');
+    ok(CSm.aplicar(L, P('ya limpié mi cuarto'), t5) === null && CSm.aplicar(L, P('ya pagué internet'), t5) === null, 'casa: «ya …» ajeno lo deja a los pendientes');
+    ok(CSm.aplicar(L, P('ya no riego las plantas'), t5).lista.length === 1 && CSm.avisos(L, t0).length === 2 && CSm.avisos(L, t0)[0].schedule.at.getHours() === 9, 'casa: quitar y aviso a las 9 am');
+    const RDc = require('../resumen-dia.js'); ok(/Toca en la casa: riego las plantas/.test(RDc.armar(new Date(t5), 'dia', { casa: ['riego las plantas'] })) && /Buenos días/.test(RDc.armar(new Date(2027, 0, 2, 3), 'manana', {})), 'mi día: tareas de la casa y «buenos días» de madrugada'); }
   { const RDm = require('../resumen-dia.js'); const t = RDm.armar(new Date(2026, 10, 15, 9), 'manana', { redes: [['Instagram', 3], ['WhatsApp', 12]], ytDespues: 2 });
     ok(/Redes: Instagram 3 · WhatsApp 12/.test(t) && /2 video\(s\) para después/.test(t), 'mi día: redes y videos'); }
   { const SCm = require('../sin-cerebro.js'); const c = SCm.entender('¿Qué hay de nuevo en ASAGI?'); ok(c && c.tema === 'nuevo' && /explora/.test(SCm.ayudaTexto('nuevo')), 'ayuda: lo nuevo'); }

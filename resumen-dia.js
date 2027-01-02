@@ -15,6 +15,8 @@ function parsear(t) {
 }
 function saludo(momento, h) {
   if (momento === 'noche') return '🌙 Cierre del día';
+  // Si Daniel dice «buenos días» de madrugada, no se le contradice con «Buenas noches».
+  if (momento === 'manana' && h < 5) return '🌅 Buenos días, Daniel (¡qué temprano!)';
   if (h < 5) return '🌙 Buenas noches, Daniel';
   if (h < 12) return '☀ Buenos días, Daniel';
   if (h < 19) return '🌤 Buenas tardes, Daniel';
@@ -30,6 +32,7 @@ function armar(d, momento, x) {
   var pen = x.pendientes || [];
   if (momento === 'noche') l.push(pen.length ? '📌 Quedan ' + pen.length + ' pendiente(s): ' + pen.slice(0, 3).map(function (p) { return p.texto; }).join(' · ') + '.' : '📌 Sin pendientes: día cerrado.');
   else l.push(pen.length ? '📌 Para hoy (' + pen.length + '): ' + pen.slice(0, 4).map(function (p) { return p.texto; }).join(' · ') + '.' : '📌 Nada pendiente hoy. Dime «recuérdame…» si algo surge.');
+  if (x.casa && x.casa.length && momento !== 'noche') l.push('🧹 Toca en la casa: ' + x.casa.slice(0, 3).join(' · ') + (x.casa.length > 3 ? '…' : '') + '.');
   if (x.clima) l.push(x.clima);
   if (x.menu && momento !== 'noche') l.push('🍲 Hoy toca: ' + x.menu + '.');
   if (x.compras && x.compras.length) l.push('🛒 Por comprar (' + x.compras.length + '): ' + x.compras.slice(0, 4).join(', ') + (x.compras.length > 4 ? '…' : '') + '.');
@@ -54,6 +57,7 @@ async function datos() {
   try { var va = parseInt(localStorage.getItem('asagi-aria-visto') || '0', 10); if (va && Date.now() - va < 12 * 60000) x.aria = JSON.parse(localStorage.getItem('asagi-aria-estado') || '{}') || {}; } catch (e) {}
   try { x.ytDespues = (JSON.parse(localStorage.getItem('asagi-yt-despues') || '[]') || []).length; } catch (e) {}
   try { var MN = window.AsagiMenu; if (MN) x.menu = MN.hoyToca(); } catch (e) {}
+  try { var CS = window.AsagiCasa; if (CS) x.casa = CS.tocanHoy(CS.cargar(), Date.now()); } catch (e) {}
   try { var CO = window.AsagiCompras; if (CO) x.compras = CO.faltantes().map(function (it) { return it.texto; }); } catch (e) {}
   var C = window.Capacitor && window.Capacitor.Plugins, AC = C && C.AsagiControl;
   try {

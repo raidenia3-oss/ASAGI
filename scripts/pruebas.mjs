@@ -304,6 +304,18 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
   ok(PIm.racha(o, f3) === 3 && PIm.hechos(o) === 3 && PIm.cerebro(3).nivel >= 1, 'piloto: racha 3 y cerebro crece');
   ok(PIm.racha({ dias: { '2026-11-20': {} } }, f3) === 0, 'piloto: racha cortada si no es hoy/ayer'); }
 
+{ const EMm = require('../emergencia.js');
+  ok(EMm.parsear('emergencia').tipo === 'numeros' && /106/.test(EMm.texto(EMm.parsear('números de emergencia'))) && EMm.parsear('primeros auxilios').tipo === 'indice' &&
+     EMm.parsear('qué hago si alguien se atraganta').clave === 'atragantamiento' && EMm.parsear('me quemé la mano').clave === 'quemadura' && EMm.parsear('mi papá se desmayó').clave === 'desmayo' &&
+     !EMm.parsear('se cortó la luz') && !EMm.parsear('se quemó la comida') && !EMm.parsear('ayuda de protección') && !EMm.parsear('hola') && /no reemplaza/.test(EMm.texto({ tipo: 'ficha', clave: 'rcp' })), 'emergencia: números y fichas sin falsos positivos'); }
+{ const EMm = require('../emergencia.js'), ix = [...EMm.texto({ tipo: 'indice' }).matchAll(/«(primeros auxilios [^»]+)»/g)].map((m) => EMm.parsear(m[1]));
+  ok(ix.length === EMm.claves.length && ix.every((c) => c && c.tipo === 'ficha'), 'emergencia: cada frase del índice abre su ficha'); }
+{ const EMm = require('../emergencia.js'), k = (f) => { const r = EMm.parsear(f); return r && r.clave; };
+  ok(k('se desmayó y no respira') === 'rcp' && k('me quemé con la olla') === 'quemadura' && k('me corté con el pan') === 'sangrado' &&
+     k('me cortó el dedo') === 'sangrado' && k('me golpeó la cabeza') === 'golpe' && !k('me corté el pelo') && !k('ya se quemó el arroz') &&
+     /Bebé menor de 1 año: NADA en la barriga/.test(EMm.texto({ tipo: 'ficha', clave: 'atragantamiento' })) &&
+     k('mi papá tiene un infarto') === 'infarto' && k('le duele el pecho') !== 'rcp' && k('mi papá tiene un infarto y no respira') === 'rcp' && !/compresiones|hunde/.test(EMm.texto({ tipo: 'ficha', clave: 'infarto' })), 'emergencia: lo grave primero, accidentes de cocina, tildes y bebés (revisión Graphify)'); }
+
 { const RT = require('../reintento.js');
   ok(RT.diagnostico('Request timeout').estrategia === 'esperar' && RT.diagnostico('permission denied').estrategia === 'permiso' &&
      RT.diagnostico('').estrategia === 'reformular' && RT.diagnostico('ECONNREFUSED network').estrategia === 'esperar' &&

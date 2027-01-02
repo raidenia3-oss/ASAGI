@@ -79,6 +79,10 @@
    "previos": [],
    "sha256": "9b75b773ce94d9f7cd6398697fc16147829bbbb408870201a7b60e1d6c13056e"
   },
+  "aria_vscode_bridge.py": {
+   "previos": [],
+   "sha256": "c1c6932f13314837b0df71de979df2fac745478f4cfa3bcdebb93d7b7a419f14"
+  },
   "arranque_pc.py": {
    "previos": [
     "48d8520ab04378b34f294fd8d98469305a00c90c58c7973f37f9f62a5d0e5865",
@@ -103,6 +107,10 @@
     "7a0b7bd8b65ae249321f143d58d8f7260de91347d3bc2f371e3ced23144d972d"
    ],
    "sha256": "9419aa0c5fb522b26469669885ef2bb0c00c277fa799256ac1ea80a22e921201"
+  },
+  "auto_fix_bundle.py": {
+   "previos": [],
+   "sha256": "c4ec7cc174aad9dd1332fb429a721f3872363472d13d771ecf7d1474b179ced6"
   },
   "bandeja_sistema.py": {
    "previos": [],
@@ -221,6 +229,14 @@
    ],
    "sha256": "010ca4071f610d2202ff65e96869367e8bc00254b71816b5f9c9a84d4c128399"
   },
+  "debug_perf.py": {
+   "previos": [],
+   "sha256": "02bec04671fc181fd51e2cd1d800fddf3da927c21d4dfe4e817d3a780ef0768c"
+  },
+  "demo.py": {
+   "previos": [],
+   "sha256": "3827ea10eebfbf141ee58118fd7c3b830f63312e83ea956d07caa72774626da4"
+  },
   "descargar_cerebro.py": {
    "previos": [
     "83e2d5f19e882c72fdd6909c1be8d2c388500503aa749e539c650f13724b0da1"
@@ -299,6 +315,10 @@
    ],
    "sha256": "53bce33f7ba11a91ba4db2b53053866d26261eb9db229992ad99540483bdc8a6"
   },
+  "escritorio.py": {
+   "previos": [],
+   "sha256": "4806402e6427b8d9bc3da1463ea69cec05bbac1b23a341f9b24189e833ed18e6"
+  },
   "escritorio_pc.py": {
    "previos": [
     "6daced9a57fedf1902c23dcb15d4c115ef385406f713a303cb379fa69181f82d"
@@ -342,6 +362,10 @@
   "forma.py": {
    "previos": [],
    "sha256": "bbbc65e36741b8444dd9391e06d505c2b6435b69cd04d837d0559e20854f6481"
+  },
+  "gen_imagen.py": {
+   "previos": [],
+   "sha256": "55bc0ec4f4ab4de4a4d10f0432323bdfc249543c98a2a3c6bf20b6108b10abc9"
   },
   "geo_locate.py": {
    "previos": [],
@@ -540,6 +564,10 @@
   "orquestador.py": {
    "previos": [],
    "sha256": "903f57f6e2aaf0fb3ba343f82fcca8337cd974cb5c6872ff52437a03a7d778b1"
+  },
+  "patch_fase5.py": {
+   "previos": [],
+   "sha256": "7900a23945b0e5129868842239a1f5a8ac79111ca7d6c9724a005e867f7d32d2"
   },
   "paypal_oauth.py": {
    "previos": [],
@@ -755,6 +783,14 @@
   "util_io.py": {
    "previos": [],
    "sha256": "03c463382fe527e1c7788b9887ae96e548c94c45c49e96c4fbc24dd7aa9b9bfb"
+  },
+  "validate_all.py": {
+   "previos": [],
+   "sha256": "df5f33ddaf8dc4a04a6d4a521dc687438ec11abacd1926c3578515d0f1f78128"
+  },
+  "validate_fases.py": {
+   "previos": [],
+   "sha256": "eec0378f75ff89d24ab6183b90dc3b791c597360210d48b4762a90bf8e5e0749"
   },
   "video_explicativo.py": {
    "previos": [],

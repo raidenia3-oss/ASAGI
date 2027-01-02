@@ -3078,22 +3078,25 @@ renderBrainControls();
     function construir() {
       const ahora = Date.now();
       const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-      const nuevos = [];
+      const nuevos = [], ids = [];
       for (var i = 0; i < lista.length; i++) {
         var it = lista[i];
         if (reportados.has(it.id)) continue;
         if (!it.hecho && it.creado >= hoy.getTime()) {
           nuevos.push(it.texto + (it.cuando ? ' (' + it.etiqueta + ')' : ''));
-          reportados.add(it.id);
+          ids.push(it.id);
         }
       }
-      guardar();
-      return nuevos.length ? 'Hoy en el celular: ' + nuevos.join('; ') : null;
+      return nuevos.length ? { texto: 'Hoy en el celular: ' + nuevos.join('; '), ids: ids } : null;
     }
+    // Solo se marcan como reportados si ARIA de verdad los recibió; si no, se reintentan la próxima vez.
     async function enviar() {
       var res = construir();
       if (!res || !window._asagiEnlaceEnviar) return;
-      try { await window._asagiEnlaceEnviar(res); } catch (e) {}
+      try {
+        var r = await window._asagiEnlaceEnviar(res.texto, true);
+        if (r && r.ok) { res.ids.forEach(function (id) { reportados.add(id); }); guardar(); }
+      } catch (e) {}
     }
     setTimeout(enviar, 30000);
     setInterval(enviar, 24 * 60 * 60 * 1000);
@@ -5344,12 +5347,14 @@ if ('serviceWorker' in navigator) {
   }
 
   // Desde el chat: "dile a ARIA que ..."
-  window._asagiEnlaceEnviar = async function (texto) {
+  // silencioso: envíos automáticos (bitácora diaria) que Daniel no pidió → nada de burbujas en el chat.
+  window._asagiEnlaceEnviar = async function (texto, silencioso) {
     if (!cli.vinculado()) {
-      appendMessage('bot', 'Aún no estoy enlazada con ARIA. Ábrelo en Estado → Enlace con ARIA.');
+      if (!silencioso) appendMessage('bot', 'Aún no estoy enlazada con ARIA. Ábrelo en Estado → Enlace con ARIA.');
       return;
     }
     const r = await enviar('nota', texto);
+    if (silencioso) return r;
     appendMessage('bot', r.ok ? '📡 Enviado a ARIA: ' + texto : '📡 ' + r.texto);
   };
 

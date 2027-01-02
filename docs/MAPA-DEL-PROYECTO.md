@@ -19,6 +19,7 @@ Una línea por archivo, tomada de su comentario inicial. Regenerar con `node scr
 | `brain-router.js` | 198 | Clasifica la dificultad del prompt para elegir backend. |
 | `buscar-mis-cosas.js` | 75 | «Busca en mis cosas» (idea de Khoj: un asistente que busca en TUS datos, no en internet). |
 | `calculos.js` | 115 | Cálculos de todos los días, sin internet ni cerebro (ideas de Dicio y Leon, asistentes libres): |
+| `casa.js` | 171 | Tareas que se repiten (idea de Donetick: https://github.com/donetick/donetick). |
 | `celular.js` | 132 | ASAGI - Acceso a TODO el celular vía Termux:API (sin dependencias nuevas). Lee/actúa sobre el |
 | `centro.js` | 110 | Centro de control (idea robada del reel de iControl): arriba de Ajustes, todo a un toque. |
 | `chrome.js` | 104 | Chrome como herramienta de ASAGI: abre una página en el Chrome de Daniel (con SUS sesiones: YouTube, Instagram…), |

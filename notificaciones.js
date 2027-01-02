@@ -84,8 +84,10 @@ function resumenNotif(lista) {
 }
 
 // ---- con el plugin ----
-async function asegurar(decir) {
-  var p = P(); if (!p || !p.notifEstado) { decir('Esto necesita la app instalada en el celular.'); return false; }
+async function asegurar(decir, que) {
+  var p = P(); if (!p || !p.notifEstado) { decir(que === 'gastos'
+    ? '💸 Tus gastos los leo de los avisos de Yape, Plin y tu banco, y eso solo funciona en la app ASAGI del celular.'
+    : '🔔 Leer tus notificaciones solo funciona en la app ASAGI del celular.'); return false; }
   var e = await p.notifEstado();
   if (e && e.activo) return true;
   decir('🔔 Para leer tus notificaciones, Android pide un permiso que solo tú puedes dar: te abro Ajustes, activa «ASAGI» y vuelve. Es una sola vez; nada sale del celular y los códigos de verificación los ignoro.');
@@ -98,7 +100,7 @@ async function notificaciones(decir) {
   decir(resumenNotif((r && r.lista) || []));
 }
 async function gastos(c, decir) {
-  if (!(await asegurar(decir))) return;
+  if (!(await asegurar(decir, 'gastos'))) return;
   var per = inicioPeriodo(c.periodo);
   var r = await P().notifFinanzas({ desde: per.desde });
   var movs = unicos(((r && r.lista) || []).map(movimiento).filter(Boolean)).filter(function (m) { return m.ts < per.hasta; });

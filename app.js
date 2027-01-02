@@ -1214,6 +1214,13 @@ chatForm.addEventListener('submit', async (event) => {
       if (JG.pendiente()) { const r = JG.responder(text); if (r) { input.value = ''; appendMessage('bot', r); return; } }
     }
   }
+  // Tareas que se repiten (idea de Donetick): «riego las plantas cada 3 días», «ya regué las plantas», «qué toca en la casa».
+  // Va antes que los pendientes: «ya …» solo lo toma si de verdad se parece a una tarea anotada.
+  {
+    const CS = window.AsagiCasa, c = !reesc && CS && CS.parsear(text);
+    const r = c && CS.hacer(c);
+    if (r) { input.value = ''; appendMessage('bot', r); return; }
+  }
   // Estudia conmigo / Focus Timer (idea de NariYume): «estudia conmigo», «enfoque 25», «pomodoro».
   {
     const EF = window.AsagiEnfoque, c = !reesc && EF && EF.parsear(text);

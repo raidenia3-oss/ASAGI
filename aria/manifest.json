@@ -1,5 +1,9 @@
 {
  "archivos": {
+  "actividad.py": {
+   "previos": [],
+   "sha256": "8d08cd878cdd5cd38a7051defd095dd57c87da11ae43fbc62df21a79df0e8705"
+  },
   "ambiente.py": {
    "previos": [],
    "sha256": "d9e97907da7564c27d824e39998b7d2243254be4acd8b2225ff50fcc5af336de"
@@ -14,6 +18,10 @@
    "previos": [],
    "sha256": "fb2c0f2611fbbfdbddf492a0f7e0e49c83b40974ac0afc5a95c0d91b92bfcbd8"
   },
+  "aria_activities.py": {
+   "previos": [],
+   "sha256": "3c48447351dfa243c27fb8699ca35b0074264aa28df135f1a9d97ff32a08e85c"
+  },
   "aria_actualizador.py": {
    "previos": [],
    "sha256": "c77115bdeed9782f8288428e1eec593a448d6ecac7bd43566b4c4d5f16880149"
@@ -23,6 +31,10 @@
     "c59025233c13073597c679b9c646f1106cb265972569dee1d0fe3a5368a6cce6"
    ],
    "sha256": "7038c311546af74957ca24ecc6c2f661b53b6dea0a903592b00923c138d35c83"
+  },
+  "aria_logic_engine.py": {
+   "previos": [],
+   "sha256": "9f40abd0d6c75f8b0a2889f25cd53732d167d949bbc08223c3e4b87f5329ec9e"
   },
   "aria_main.py": {
    "previos": [
@@ -146,9 +158,10 @@
   },
   "componentes.py": {
    "previos": [
-    "265bbcbc7fb95349b34b2b75c9ee80f8031ef39930c12e9aaf7f9ab829ad3d52"
+    "265bbcbc7fb95349b34b2b75c9ee80f8031ef39930c12e9aaf7f9ab829ad3d52",
+    "ddedd55def47fe589cd24a3022db725ea39bf6936c7d0ea1e705dfe0f23f1f48"
    ],
-   "sha256": "ddedd55def47fe589cd24a3022db725ea39bf6936c7d0ea1e705dfe0f23f1f48"
+   "sha256": "8b731c94bd9bbab7e9f76bdd66a5bfa38f065338ca6fc6493a1da0df188cbf68"
   },
   "computer_use.py": {
    "previos": [],
@@ -549,6 +562,10 @@
    "previos": [],
    "sha256": "7f0a6ad9942779607923acdec5cb69b8f249acdeecc5afc5b46e985b3df7faae"
   },
+  "planificador.py": {
+   "previos": [],
+   "sha256": "5e5f6eb877d5fffe131d93917968359c5d761619266ad87f18d770f76fa72d1b"
+  },
   "planner.py": {
    "previos": [],
    "sha256": "8686cbfb8bea23f7b7d6ce4c9140d1b53d936fc4e7088bd67d3ff8db92cdda17"
@@ -598,6 +615,10 @@
   "response_composer.py": {
    "previos": [],
    "sha256": "38508badab7c1ac4f0d8707995890a9b1098244ba682a6e5cde692cd28f44d5b"
+  },
+  "resurgir.py": {
+   "previos": [],
+   "sha256": "9fd03dfdc55badff4fbe11bb41e498483fcaeb7ac0a5b8d44b88e6a045d61996"
   },
   "retro_ascii.py": {
    "previos": [],

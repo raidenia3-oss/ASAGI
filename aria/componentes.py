@@ -90,6 +90,9 @@ def funciones(raiz=_DIR):
         ("MCP para Kilo", "registrado" if mcp else "no registrado"),
         ("Mascota que ve tu pantalla", "lista" if os.path.exists(os.path.join(raiz, "ui", "mascota_vision.py"))
          else "PENDIENTE: la hace Kilo cuando apruebes el avatar (KILO_PROMPT.md)"),
+        ("VS Code Copilot (ARIA)", "listo" if os.path.exists(os.path.join(raiz, "aria_vscode_bridge.py"))
+         and os.path.exists(os.path.join(raiz, "vscode-extension", "dist", "extension.js"))
+         else "compilar vscode-extension (npm run compile)"),
     ]
 
 
@@ -97,16 +100,16 @@ def reporte(mods, libs, modelos, datos, funcs):
     """Texto para el chat. PURO."""
     lin = ["Componentes de ARIA · %s" % time.strftime("%d/%m %H:%M"), ""]
     lin.append("Funciones:")
-    lin += ["  · %s: %s" % f for f in funcs]
+    lin += ["  - %s: %s" % f for f in funcs]
     lin.append("")
-    lin.append("Librerías:")
-    lin += ["  %s %s — %s" % ("✓" if ok else "✗", n, para) for n, para, ok in libs]
+    lin.append("Librerias:")
+    lin += ["  %s %s - %s" % ("+" if ok else "-", n, para) for n, para, ok in libs]
     lin.append("")
     lin.append("Modelos (%d, %s):" % (len(modelos), _tam(sum(t for _, t in modelos))))
-    lin += ["  · %s (%s)" % (n, _tam(t)) for n, t in modelos[:6]] or ["  (ninguno en models/)"]
+    lin += ["  - %s (%s)" % (n, _tam(t)) for n, t in modelos[:6]] or ["  (ninguno en models/)"]
     lin.append("")
-    lin.append("Datos: %d archivos, %s. «componentes datos» los lista." % (len(datos), _tam(sum(t for _, t in datos))))
-    lin.append("Módulos propios cargados ahora (%d): %s" % (len(mods), ", ".join(mods[:40]) + (" …" if len(mods) > 40 else "")))
+    lin.append("Datos: %d archivos, %s. 'componentes datos' los lista." % (len(datos), _tam(sum(t for _, t in datos))))
+    lin.append("Modulos propios cargados ahora (%d): %s" % (len(mods), ", ".join(mods[:40]) + (" ..." if len(mods) > 40 else "")))
     return "\n".join(lin)
 
 

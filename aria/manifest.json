@@ -46,6 +46,10 @@
    "previos": [],
    "sha256": "6761b0c9e0a994f04be37cd8bf7d7e9ee39fdec4eee1cd279f10ea7174facd74"
   },
+  "aria_startup.py": {
+   "previos": [],
+   "sha256": "a405c33a7be0c309898bf5e8b663fcd8567a39e72c5d3008f4bcf6ce79029f60"
+  },
   "aria_va_core.py": {
    "previos": [
     "33b1040d6daf017eedd470a323b1e824f370b4257bd4cfa945a54cde887ce624",
@@ -100,12 +104,20 @@
    ],
    "sha256": "9419aa0c5fb522b26469669885ef2bb0c00c277fa799256ac1ea80a22e921201"
   },
+  "bandeja_sistema.py": {
+   "previos": [],
+   "sha256": "51fe6ca1145debdab49958e74cd0eae9782dc74cf3f10282767e750be990b11f"
+  },
   "bitacora.py": {
    "previos": [
     "06ef20356d3964bdcaf0132b89c45b5d7b64868c6c9d2f84945bd95844a2a39f",
     "300feb5da19930d936cea3ec773dd4fc3bc91d4ea63ba7075918a8d0801ef0b5"
    ],
    "sha256": "8ad827496f779e4d0a9cd93afa49b080883736fa7cd3208d570a1f5bd9d095dd"
+  },
+  "bot_factory.py": {
+   "previos": [],
+   "sha256": "9d978bf4a73baef8912085220baa7592dc50b5cc3b680697d9c525dc16cd4c47"
   },
   "bots_agenda.py": {
    "previos": [
@@ -238,9 +250,10 @@
    "previos": [
     "85c5afc60380be3093c7f4538f98a62d73be5431d9fed0720a74aab99b17fe75",
     "1abd67207795735bb354bd60efb386e234cc88d130ad9733940716cd81a136e9",
-    "fe00c20d074ebd8695a289389ab8f9610144a042a6550d48c00e4450d364fc10"
+    "fe00c20d074ebd8695a289389ab8f9610144a042a6550d48c00e4450d364fc10",
+    "a0dde3c9aa92f037458de5da947ed0c9ac4a57abbfb7f962e3014440b0a5ba56"
    ],
-   "sha256": "a0dde3c9aa92f037458de5da947ed0c9ac4a57abbfb7f962e3014440b0a5ba56"
+   "sha256": "1abd67207795735bb354bd60efb386e234cc88d130ad9733940716cd81a136e9"
   },
   "editor_video.py": {
    "previos": [
@@ -588,9 +601,10 @@
   },
   "radio.py": {
    "previos": [
-    "3e3134bb45411e45836961b8d6d9f7d7858535f3cdf5aae57ddc397a2767c1db"
+    "3e3134bb45411e45836961b8d6d9f7d7858535f3cdf5aae57ddc397a2767c1db",
+    "7fd9fabbc07351622ac9b59324547801b7b6f3f34a17625f8b70c17dd6b51453"
    ],
-   "sha256": "7fd9fabbc07351622ac9b59324547801b7b6f3f34a17625f8b70c17dd6b51453"
+   "sha256": "511a4c7341ff73624da9c89501e2bd9617489b2bf1e827df6a1995448571db5a"
   },
   "radio_garden.py": {
    "previos": [],
@@ -661,6 +675,10 @@
   "social_skills.py": {
    "previos": [],
    "sha256": "131e14dc6baa95e4c8b066980bb422d1350d732a6b64db81b6ce7388db928fde"
+  },
+  "sync_memoria.py": {
+   "previos": [],
+   "sha256": "034dc2a7993b7c2ad4c785566d55b583581fde1d779a22d56574cacf0bc43d7d"
   },
   "taller_web.py": {
    "previos": [

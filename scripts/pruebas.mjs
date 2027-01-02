@@ -8,6 +8,27 @@ const ok = (c, m) => { total++; if (!c) { fallos++; console.log('FALLA', m); } }
 
 const P = R('piensa.js'), AG = R('agente.js'), U = R('utiles.js'), C = R('calculos.js'), SM = R('sobre-mi.js'), SC = R('sin-cerebro.js'), CO = R('compras.js'), RZ = R('razonamiento.js');
 
+// contadores (idea de gentlecat/counter)
+{
+  const CT = R('contadores.js');
+  ok(CT.parsear('+1 agua').n === 1 && CT.parsear('+1 agua').nombre === 'agua', 'contador: +1 agua');
+  ok(CT.parsear('agua +2').n === 2, 'contador: agua +2');
+  ok(CT.parsear('suma 10 a flexiones').n === 10 && CT.parsear('resta uno a agua').n === -1, 'contador: suma/resta');
+  ok(CT.parsear('cuenta un vaso de agua').nombre === 'vaso de agua', 'contador: cuenta un vaso');
+  ok(CT.parsear('cuenta un chiste') === null && CT.parsear('suma 2 a 5') === null && CT.parsear('cuenta de 150 con 10% de propina entre 3') === null, 'contador: no se mete');
+  ok(CT.parsear('mi lista de compras') === null && CT.parsear('agrega pan a la lista') === null, 'contador: no pisa compras');
+  ok(CT.parsear('cuántos vasos de agua llevo').tipo === 'uno' && CT.parsear('mis contadores').tipo === 'ver', 'contador: consultar');
+  let r = CT.aplicar([], { tipo: 'sumar', n: 1, nombre: 'agua' }, '2026-12-21');
+  r = CT.aplicar(r.lista, CT.parsear('cuenta un vaso de agua'), '2026-12-21');
+  ok(r.lista.length === 1 && r.lista[0].total === 2, 'contador: vaso de agua suma a agua');
+  r = CT.aplicar(r.lista, { tipo: 'sumar', n: 1, nombre: 'agua' }, '2026-12-22');
+  ok(r.lista[0].total === 3 && r.lista[0].hoy === 1 && /hoy 1/.test(r.texto), 'contador: hoy se reinicia al cambiar de día');
+  r = CT.aplicar(r.lista, { tipo: 'sumar', n: -9, nombre: 'agua' }, '2026-12-22');
+  ok(r.lista[0].total === 0, 'contador: no baja de 0');
+  ok(/No tengo/.test(CT.aplicar([], { tipo: 'sumar', n: -1, nombre: 'pan' }).texto), 'contador: restar a uno que no existe');
+  ok(CT.aplicar(r.lista, { tipo: 'borrar', nombre: 'agua' }).lista.length === 0, 'contador: borrar');
+}
+
 // memoria de la charla
 const h = P.historial([{ sender: 'user', text: 'cuánto cuesta un iphone' }, { sender: 'bot', text: 'Unos 1000 dólares.' }, { sender: 'user', text: 'y en soles' }], 'y en soles', 8, 280);
 ok(h.includes('Daniel: cuánto cuesta') && !h.includes('y en soles'), 'historial');

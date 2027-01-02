@@ -415,6 +415,51 @@ ok(SC.entender('mi examen de la UNI es en agosto') === null && SC.entender('ayú
      IP.parsear('ejecuta código: 2+2').codigo === '2+2' && IP.parsear('calcula con codigo: 3*3').codigo === '3*3' &&
      IP.parsear('hola qué tal') === null, 'intérprete: evaluar, extraer y ruteo'); }
 
+// para leer después (idea de Readeck)
+{ const LE = R('lectura.js'), t0 = new Date(2026, 11, 9, 10, 0).getTime();
+  ok(LE.parsear('guarda para leer después https://elcomercio.pe/economia/como-ahorrar-en-2026-noticia/').accion === 'guardar' &&
+     LE.parsear('https://ejemplo.com/a para después').accion === 'guardar' && LE.parsear('Léelo luego https://x.org/b').accion === 'guardar', 'lectura: guardar');
+  ok(LE.parsear('guarda para después https://youtu.be/abc') === null && LE.parsear('resume este enlace https://x.org/b') === null, 'lectura: no roba YouTube ni resumir');
+  ok(LE.parsear('mi lista de lectura').accion === 'lista' && LE.parsear('¿Qué tengo para leer?').accion === 'lista' && LE.parsear('mis videos para después') === null, 'lectura: lista');
+  ok(LE.parsear('lee el 2') === null && LE.parsear('lee el 2', true).n === 2 && LE.parsear('lee el 3 de mi lista de lectura').n === 3 &&
+     LE.parsear('ya leí el 1').accion === 'leido' && LE.parsear('borra el 1') === null, 'lectura: leer/leído con contexto');
+  ok(LE.tituloDe('https://elcomercio.pe/economia/como-ahorrar-en-2026-noticia/') === 'elcomercio.pe · como ahorrar en 2026 noticia' && LE.tituloDe('https://www.bbc.com/') === 'bbc.com', 'lectura: título del enlace');
+  const peligro = () => ({ nivel: 'peligro', motivo: 'imita a un banco' });
+  ok(/No lo guardo/.test(LE.aplicar([], LE.parsear('para leer después http://bcp-seguro.xyz/login'), t0, peligro).texto), 'lectura: escudo');
+  let r = LE.aplicar([], LE.parsear('para leer después https://a.com/uno-dos'), t0);
+  r = LE.aplicar(r.lista, LE.parsear('para leer después https://b.com/tres'), t0 + 864e5);
+  ok(/Ya lo tenía/.test(LE.aplicar(r.lista, LE.parsear('para leer después https://b.com/tres'), t0).texto), 'lectura: sin duplicados');
+  const ls = LE.aplicar(r.lista, { accion: 'lista' }, t0 + 2 * 864e5).texto;
+  ok(/Para leer \(2\)/.test(ls) && /1\. a\.com · uno dos \(hace 2 días\)/.test(ls) && /2\. b\.com · tres \(ayer\)/.test(ls), 'lectura: lista numerada');
+  const lr = LE.aplicar(r.lista, { accion: 'leer', n: 2 }, t0 + 3 * 864e5);
+  // leer NO la saca: si la página no carga, el enlace sigue en la lista (antes se perdía 30 días)
+  ok(lr.url === 'https://b.com/tres' && /Para leer \(2\)/.test(LE.aplicar(lr.lista, { accion: 'lista' }, t0).texto) && /ya leí el 2/.test(lr.texto), 'lectura: leer no la saca');
+  ok(/Te queda 1\./.test(LE.aplicar(r.lista, { accion: 'leido', n: 1 }, t0).texto) &&
+     /ya no te queda/i.test(LE.aplicar(LE.aplicar(r.lista, { accion: 'leido', n: 1 }, t0).lista, { accion: 'leido', n: 1 }, t0).texto) && /va del 1 al 2/.test(LE.aplicar(r.lista, { accion: 'leer', n: 9 }, t0).texto), 'lectura: leído y fuera de rango'); }
+// enlaces con paréntesis (Wikipedia) y almacenamiento que falla
+{ const LE = R('lectura.js');
+  ok(LE.parsear('para leer después https://es.wikipedia.org/wiki/Python_(lenguaje)').url === 'https://es.wikipedia.org/wiki/Python_(lenguaje)' &&
+     LE.parsear('(para leer después https://x.org/a).').url === 'https://x.org/a' &&
+     LE.parsear('para leer después https://x.org/b, porfa').url === 'https://x.org/b', 'lectura: paréntesis del enlace');
+  const prev = globalThis.localStorage;
+  globalThis.localStorage = { getItem: () => '[]', setItem: () => { throw new Error('QuotaExceeded'); } };
+  const r = LE.ejecutar(LE.parsear('para leer después https://x.org/c'));
+  globalThis.localStorage = prev;
+  ok(/No pude guardar/.test(r.texto) && !/Guardado/.test(r.texto), 'lectura: si no se puede guardar, no dice «guardado»');
+  // muchos «)» seguidos: rápido (antes re-dividía la URL en cada vuelta)
+  const t1 = Date.now(), largo = LE.parsear('para leer después https://x.org/a' + ')'.repeat(20000));
+  ok(largo.url === 'https://x.org/a' && Date.now() - t1 < 500, 'lectura: muchos paréntesis sin demora');
+  // «%» suelto en la consulta: el escudo lanza URIError al limpiarla; ahora se guarda igual sin romper
+  const prevW = globalThis.window, prevL = globalThis.localStorage;
+  globalThis.window = {}; require('../escudo.js');
+  if (!globalThis.window.AsagiEscudo) globalThis.window.AsagiEscudo = require('../escudo.js');
+  let mem = '[]'; globalThis.localStorage = { getItem: () => mem, setItem: (k, v) => { mem = v; } };
+  let rr; try { rr = LE.ejecutar(LE.parsear('para leer después https://example.com/?%=x')); } catch (e) { rr = { texto: 'EXC ' + e.message }; }
+  globalThis.window = prevW; globalThis.localStorage = prevL;
+  ok(/Guardado/.test(rr.texto) && /%=x/.test(mem), 'lectura: «%» suelto en el enlace no rompe el guardado'); }
+// «hola» ya no se lo traga el sistema de intenciones (antes quedaba sin respuesta)
+{ const src = require('fs').readFileSync(new URL('../intenciones-registro.js', import.meta.url), 'utf8');
+  ok(!/reg\('SinCerebro'/.test(src), 'intenciones: SinCerebro no se registra (se tragaba la charla)'); }
 { const C = require('../compresor.js');
   const larga = 'Pues bueno, o sea, en realidad la UNI es es muy muy difícil. La UNI es muy difícil.';
   const corta = C.comprimirA(larga, 0);
